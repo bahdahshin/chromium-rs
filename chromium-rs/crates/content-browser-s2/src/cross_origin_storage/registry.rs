@@ -268,6 +268,14 @@ impl<D: TrustworthyDeps> StorageBackend<D> {
         self.root_directory.join(STAGING_DIRECTORY_NAME)
     }
 
+    /// `StagingDirectory().IsParent(path)`: true when `path` lies below the
+    /// staging directory. `FilePath::IsParent` is strict, so the directory
+    /// itself is not inside it.
+    fn is_inside_staging(&self, path: &Path) -> bool {
+        let staging = self.staging_directory();
+        path != staging.as_path() && path.starts_with(&staging)
+    }
+
     fn metadata_path(&self) -> PathBuf {
         self.root_directory.join(METADATA_FILE_NAME)
     }
@@ -367,16 +375,14 @@ impl<D: TrustworthyDeps> StorageBackend<D> {
     ) -> CrossOriginStorageStatus {
         if staging_result.status != CrossOriginStorageStatus::Success {
             let staging_path = staging_result.release_path();
-            if !staging_path.as_os_str().is_empty()
-                && staging_path.starts_with(self.staging_directory())
-            {
+            if !staging_path.as_os_str().is_empty() && self.is_inside_staging(&staging_path) {
                 self.delete_staging_file(&staging_path);
             }
             return staging_result.status;
         }
 
         let staging_path = staging_result.release_path();
-        if !staging_path.starts_with(self.staging_directory()) {
+        if !self.is_inside_staging(&staging_path) {
             return CrossOriginStorageStatus::OperationFailed;
         }
         if !staging_path.exists() {

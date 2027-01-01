@@ -12,21 +12,23 @@
 //! The methods that the C++ base class defines in this file have default
 //! bodies in the trait.
 //!
-//! Types that are not ported in any crate are associated types of the trait,
-//! so that this file does not invent them: the web app install info, the
-//! launch parameters, the tab context menu commands, the background task info,
-//! the browser delegate and the profile. A class that implements the trait
-//! names them.
+//! The tab context menu command and the background task info are the types of
+//! their own crates. Types that are not ported in any crate are associated
+//! types of the trait, so that this file does not invent them: the web app
+//! install info, the launch parameters, the browser delegate, the web app
+//! provider and the profile. A class that implements the trait names them.
 
 // `Origin` keeps a cache of its nonce in a `Cell`, which its `Ord` and `Eq` do
 // not read. A map keyed by it is the C++ `std::map<url::Origin, ...>`.
 #![allow(clippy::mutable_key_type)]
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, HashSet};
 use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
 use chromeos_ash_s30::system_web_app_type::SystemWebAppType;
+use chromeos_ash_s38::system_web_app_background_task_info::SystemWebAppBackgroundTaskInfo;
+use components_reporting_s1::tab_context_menu_command::TabContextMenuCommand;
 use ui_gfx_s1::geometry::size::Size;
 use ui_gfx_s2::geometry::rect::Rect;
 use url_parse_s1::Url;
@@ -99,12 +101,10 @@ pub trait SystemWebAppDelegate {
     type WebAppInstallInfo;
     /// `apps::AppLaunchParams`.
     type AppLaunchParams;
-    /// `tabs::TabContextMenuCommand`.
-    type TabContextMenuCommand: Copy + Ord;
-    /// `SystemWebAppBackgroundTaskInfo`.
-    type BackgroundTaskInfo;
     /// `BrowserDelegate`.
     type BrowserDelegate: ?Sized;
+    /// `web_app::WebAppProvider`.
+    type WebAppProvider: ?Sized;
 
     /// The fields of the base class.
     fn data(&self) -> &SystemWebAppDelegateData<Self::Profile>;
@@ -151,6 +151,17 @@ pub trait SystemWebAppDelegate {
     fn get_minimum_window_size(&self) -> Size {
         Size::default()
     }
+
+    /// `GetWindowForLaunch(profile, url)`: the existing app window that a launch
+    /// of `url` reuses, or `None` for a new window. The C++ definition is in
+    /// `chrome/browser/ui/ash/system_web_apps/system_web_app_delegate_ui_impl.cc`,
+    /// outside this slice, so this method has no default body. The browser
+    /// keeps the window alive; the `Rc` is a handle to it.
+    fn get_window_for_launch(
+        &self,
+        profile: Option<&Self::Profile>,
+        url: &GURL,
+    ) -> Option<Rc<Self::BrowserDelegate>>;
 
     /// `ShouldShowNewWindowMenuOption()`.
     fn should_show_new_window_menu_option(&self) -> bool {
@@ -229,7 +240,7 @@ pub trait SystemWebAppDelegate {
     }
 
     /// `GetTimerInfo()`: the background task, if there is one.
-    fn get_timer_info(&self) -> Option<Self::BackgroundTaskInfo> {
+    fn get_timer_info(&self) -> Option<SystemWebAppBackgroundTaskInfo> {
         None
     }
 
@@ -245,7 +256,7 @@ pub trait SystemWebAppDelegate {
 
     /// `GetAllowedTabMenuCommands()`: `None` when the standard web app tab menu
     /// is built.
-    fn get_allowed_tab_menu_commands(&self) -> Option<BTreeSet<Self::TabContextMenuCommand>> {
+    fn get_allowed_tab_menu_commands(&self) -> Option<HashSet<TabContextMenuCommand>> {
         None
     }
 
@@ -253,7 +264,7 @@ pub trait SystemWebAppDelegate {
     fn should_show_tab_context_menu_shortcut(
         &self,
         _profile: Option<&Self::Profile>,
-        _command: Self::TabContextMenuCommand,
+        _command: TabContextMenuCommand,
     ) -> bool {
         true
     }
@@ -262,6 +273,19 @@ pub trait SystemWebAppDelegate {
     fn should_restore_override_url(&self) -> bool {
         false
     }
+
+    /// `LaunchAndNavigateSystemWebApp(profile, provider, url, params)`: launches
+    /// the app and returns its window, or `None` when the launch was aborted.
+    /// The C++ definition is in
+    /// `chrome/browser/ui/ash/system_web_apps/system_web_app_delegate_ui_impl.cc`,
+    /// outside this slice, so this method has no default body.
+    fn launch_and_navigate_system_web_app(
+        &self,
+        profile: Option<&Self::Profile>,
+        provider: Option<&Self::WebAppProvider>,
+        url: &GURL,
+        params: &Self::AppLaunchParams,
+    ) -> Option<Rc<Self::BrowserDelegate>>;
 
     /// `IsUrlInSystemAppScope(url)`.
     fn is_url_in_system_app_scope(&self, _url: &GURL) -> bool {
@@ -301,9 +325,8 @@ mod tests {
         type Profile = FakeProfile;
         type WebAppInstallInfo = FakeInstallInfo;
         type AppLaunchParams = ();
-        type TabContextMenuCommand = u8;
-        type BackgroundTaskInfo = ();
         type BrowserDelegate = RefCell<()>;
+        type WebAppProvider = ();
 
         fn data(&self) -> &SystemWebAppDelegateData<FakeProfile> {
             &self.data
@@ -311,6 +334,24 @@ mod tests {
 
         fn get_web_app_info(&self) -> Box<FakeInstallInfo> {
             Box::new(FakeInstallInfo)
+        }
+
+        fn get_window_for_launch(
+            &self,
+            _profile: Option<&FakeProfile>,
+            _url: &GURL,
+        ) -> Option<Rc<RefCell<()>>> {
+            None
+        }
+
+        fn launch_and_navigate_system_web_app(
+            &self,
+            _profile: Option<&FakeProfile>,
+            _provider: Option<&()>,
+            _url: &GURL,
+            _params: &(),
+        ) -> Option<Rc<RefCell<()>>> {
+            None
         }
     }
 
@@ -376,7 +417,8 @@ mod tests {
         assert!(delegate.is_app_enabled());
         assert_eq!(Rect::default(), delegate.get_default_bounds(None));
         assert!(delegate.get_allowed_tab_menu_commands().is_none());
-        assert!(delegate.should_show_tab_context_menu_shortcut(None, 1));
+        assert!(delegate
+            .should_show_tab_context_menu_shortcut(None, TabContextMenuCommand::CommandReload));
         assert!(!delegate.should_restore_override_url());
         assert!(!delegate.is_url_in_system_app_scope(&url_parse_s1::gurl("chrome://x/")));
         assert!(delegate.use_system_theme_color());
@@ -390,9 +432,8 @@ mod tests {
             type Profile = FakeProfile;
             type WebAppInstallInfo = FakeInstallInfo;
             type AppLaunchParams = ();
-            type TabContextMenuCommand = u8;
-            type BackgroundTaskInfo = ();
             type BrowserDelegate = RefCell<()>;
+            type WebAppProvider = ();
 
             fn data(&self) -> &SystemWebAppDelegateData<FakeProfile> {
                 &self.0.data
@@ -402,6 +443,24 @@ mod tests {
                 Box::new(FakeInstallInfo)
             }
 
+            fn get_window_for_launch(
+                &self,
+                _profile: Option<&FakeProfile>,
+                _url: &GURL,
+            ) -> Option<Rc<RefCell<()>>> {
+                None
+            }
+
+            fn launch_and_navigate_system_web_app(
+                &self,
+                _profile: Option<&FakeProfile>,
+                _provider: Option<&()>,
+                _url: &GURL,
+                _params: &(),
+            ) -> Option<Rc<RefCell<()>>> {
+                None
+            }
+
             fn should_show_in_launcher(&self) -> bool {
                 false
             }
@@ -409,6 +468,19 @@ mod tests {
         let profile = Rc::new(FakeProfile);
         let hidden = Hidden(make_delegate(&profile));
         assert!(!hidden.should_handle_file_open_intents());
+    }
+
+    #[test]
+    fn launch_methods_are_the_implementation_of_the_delegate() {
+        let profile = Rc::new(FakeProfile);
+        let delegate = make_delegate(&profile);
+        // The test delegate has no window to reuse and launches nothing.
+        assert!(delegate
+            .get_window_for_launch(None, &url_parse_s1::gurl("chrome://x/"))
+            .is_none());
+        assert!(delegate
+            .launch_and_navigate_system_web_app(None, None, &url_parse_s1::gurl("chrome://x/"), &())
+            .is_none());
     }
 
     /// `chrome://` is a standard scheme only once the browser registers it, so

@@ -463,8 +463,8 @@ mod tests {
             ("%=%", b"%25=%25"),
             // '#' is escaped.
             ("%23=%23", b"%23=%23"),
-            // '\0' is escaped.
-            ("%00=%00", b"%00=%00"),
+            // '\0' is escaped. The query holds raw NUL bytes, as in the C++ test.
+            ("\0=\0", b"%00=%00"),
             // Valid UTF-8 is not escaped.
             ("%c2%a5", b"\xc2\xa5="),
             ("=%c2%a5", b"=\xc2\xa5"),
@@ -478,7 +478,9 @@ mod tests {
             assert_eq!(serialized, expected, "query=\"{}\"", query);
             // Loop the result through GURL again to check it is unchanged. This
             // shows that serialize_as_utf8 is injective for these objects.
-            let url_from_serialized = make_url_with_query(&String::from_utf8_lossy(&serialized));
+            let serialized_text =
+                std::str::from_utf8(&serialized).expect("every expected output is UTF-8");
+            let url_from_serialized = make_url_with_query(serialized_text);
             let recreated_params = UrlSearchParamsView::new(&url_from_serialized);
             assert_eq!(recreated_params.serialize_as_utf8(), serialized);
         }

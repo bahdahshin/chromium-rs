@@ -89,7 +89,7 @@ pub trait BubbleControllerBase {
 
     /// The weak pointer to this controller. The implementation invalidates it as
     /// soon as the controller is dropped.
-    fn get_bubble_controller_base_weak_ptr(&self) -> Weak<dyn BubbleControllerBase>;
+    fn get_bubble_controller_base_weak_ptr(&mut self) -> Weak<dyn BubbleControllerBase>;
 }
 
 #[cfg(test)]

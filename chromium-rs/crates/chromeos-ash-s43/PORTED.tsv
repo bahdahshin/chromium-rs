@@ -1,0 +1,189 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/services/bluetooth_config/device_cache.h	41	(file)	traits DeviceCache and DeviceCacheObserver, struct DeviceCacheBase
+chromeos/ash/services/bluetooth_config/device_cache.h	41	DeviceCache::Observer::OnPairedDevicesListChanged	DeviceCacheObserver::on_paired_devices_list_changed
+chromeos/ash/services/bluetooth_config/device_cache.h	41	DeviceCache::Observer::OnUnpairedDevicesListChanged	DeviceCacheObserver::on_unpaired_devices_list_changed
+chromeos/ash/services/bluetooth_config/device_cache.h	41	DeviceCache::PerformGetPairedDevices	DeviceCache::perform_get_paired_devices
+chromeos/ash/services/bluetooth_config/device_cache.h	41	DeviceCache::PerformGetUnpairedDevices	DeviceCache::perform_get_unpaired_devices
+chromeos/ash/services/bluetooth_config/device_cache.h	41	DeviceCache::adapter_state_controller	DeviceCacheBase::adapter_state_controller
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::DeviceCache	DeviceCacheBase::new
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::GetPairedDevices	DeviceCache::get_paired_devices
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::GetUnpairedDevices	DeviceCache::get_unpaired_devices
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::AddObserver	DeviceCacheBase::add_observer
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::RemoveObserver	DeviceCacheBase::remove_observer
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::NotifyPairedDevicesListChanged	DeviceCacheBase::notify_paired_devices_list_changed
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::NotifyUnpairedDevicesListChanged	DeviceCacheBase::notify_unpaired_devices_list_changed
+chromeos/ash/services/bluetooth_config/device_cache.cc	46	DeviceCache::IsBluetoothEnabledOrEnabling	DeviceCacheBase::is_bluetooth_enabled_or_enabling
+chromeos/ash/services/bluetooth_config/initializer.h	56	(file)	trait Initializer; traits BluetoothDeviceStatusNotifier, BluetoothPowerController, DiscoveredDevicesProvider, DiscoverySessionManager and FastPairDelegate, which are in no crate
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateAdapterStateController	Initializer::create_adapter_state_controller
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateBluetoothDeviceStatusNotifier	Initializer::create_bluetooth_device_status_notifier
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateBluetoothPowerController	Initializer::create_bluetooth_power_controller
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateDeviceNameManager	Initializer::create_device_name_manager
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateDeviceCache	Initializer::create_device_cache
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateDiscoveredDevicesProvider	Initializer::create_discovered_devices_provider
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateDiscoverySessionManager	Initializer::create_discovery_session_manager
+chromeos/ash/services/bluetooth_config/initializer.h	56	Initializer::CreateDeviceOperationHandler	Initializer::create_device_operation_handler
+chromeos/ash/services/bluetooth_config/system_properties_provider.h	28	(file)	trait SystemPropertiesProvider, struct SystemPropertiesProviderBase
+chromeos/ash/services/bluetooth_config/system_properties_provider.h	28	SystemPropertiesProvider::ComputeSystemState	SystemPropertiesProvider::compute_system_state
+chromeos/ash/services/bluetooth_config/system_properties_provider.h	28	SystemPropertiesProvider::ComputeModificationState	SystemPropertiesProvider::compute_modification_state
+chromeos/ash/services/bluetooth_config/system_properties_provider.h	28	SystemPropertiesProvider::GetPairedDevices	SystemPropertiesProvider::get_paired_devices
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	SystemPropertiesProvider::Observe	SystemPropertiesProvider::observe
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	SystemPropertiesProvider::NotifyPropertiesChanged	SystemPropertiesProvider::notify_properties_changed
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	SystemPropertiesProvider::GenerateProperties	generate_properties
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	SystemPropertiesProvider::FlushForTesting	SystemPropertiesProvider::flush_for_testing
+chromeos/ash/services/bluetooth_config/system_properties_provider.cc	33	SystemPropertiesProvider::NotifyObserver	SystemPropertiesProviderBase::notify_observer
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.h	37	(file)	trait CryptAuthDeviceActivityGetter, struct CryptAuthDeviceActivityGetterBase, callback types
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.h	37	CryptAuthDeviceActivityGetter::OnAttemptStarted	CryptAuthDeviceActivityGetter::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.cc	27	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.cc	27	CryptAuthDeviceActivityGetter::GetDevicesActivityStatus	CryptAuthDeviceActivityGetter::get_devices_activity_status
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.cc	27	CryptAuthDeviceActivityGetter::FinishAttemptSuccessfully	CryptAuthDeviceActivityGetterBase::finish_attempt_successfully
+chromeos/ash/services/device_sync/cryptauth_device_activity_getter.cc	27	CryptAuthDeviceActivityGetter::FinishAttemptWithError	CryptAuthDeviceActivityGetterBase::finish_attempt_with_error
+chromeos/ash/services/device_sync/cryptauth_key.h	55	(file)	struct CryptAuthKey, enum Status as struct Status, enum KeyType (from cryptauth_common.proto)
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::status	CryptAuthKey::status
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::type	CryptAuthKey::key_type
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::symmetric_key	CryptAuthKey::symmetric_key
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::public_key	CryptAuthKey::public_key
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::private_key	CryptAuthKey::private_key
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::handle	CryptAuthKey::handle
+chromeos/ash/services/device_sync/cryptauth_key.h	55	CryptAuthKey::set_status	CryptAuthKey::set_status
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	(file)	kHandleDictKey and the other dictionary keys: see the as_* functions
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CreateHandle	create_handle
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	IsSymmetricKeyType	is_symmetric_key_type
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	IsAsymmetricKeyType	is_asymmetric_key_type
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::FromDictionary	CryptAuthKey::from_dictionary
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::CryptAuthKey	CryptAuthKey::new_symmetric
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::CryptAuthKey	CryptAuthKey::new_asymmetric
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::IsSymmetricKey	CryptAuthKey::is_symmetric_key
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::IsAsymmetricKey	CryptAuthKey::is_asymmetric_key
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::AsSymmetricKeyDictionary	CryptAuthKey::as_symmetric_key_dictionary
+chromeos/ash/services/device_sync/cryptauth_key.cc	112	CryptAuthKey::AsAsymmetricKeyDictionary	CryptAuthKey::as_asymmetric_key_dictionary
+chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.h	42	(file)	trait CryptAuthGroupPrivateKeySharer, struct CryptAuthGroupPrivateKeySharerBase, callback types
+chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.h	42	CryptAuthGroupPrivateKeySharer::OnAttemptStarted	CryptAuthGroupPrivateKeySharer::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.cc	26	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.cc	26	CryptAuthGroupPrivateKeySharer::ShareGroupPrivateKey	CryptAuthGroupPrivateKeySharer::share_group_private_key
+chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.cc	26	CryptAuthGroupPrivateKeySharer::OnAttemptFinished	CryptAuthGroupPrivateKeySharerBase::on_attempt_finished
+chromeos/ash/services/device_sync/cryptauth_metadata_syncer.h	53	(file)	trait CryptAuthMetadataSyncer, struct CryptAuthMetadataSyncerBase, callback types
+chromeos/ash/services/device_sync/cryptauth_metadata_syncer.h	53	CryptAuthMetadataSyncer::OnAttemptStarted	CryptAuthMetadataSyncer::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_metadata_syncer.cc	31	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/device_sync/cryptauth_metadata_syncer.cc	31	CryptAuthMetadataSyncer::SyncMetadata	CryptAuthMetadataSyncer::sync_metadata
+chromeos/ash/services/device_sync/cryptauth_metadata_syncer.cc	31	CryptAuthMetadataSyncer::OnAttemptFinished	CryptAuthMetadataSyncerBase::on_attempt_finished
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.h	34	(file)	trait AccountStatusChangeDelegateNotifier, struct AccountStatusChangeDelegateNotifierBase
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.h	34	AccountStatusChangeDelegateNotifier::delegate	AccountStatusChangeDelegateNotifierBase::delegate
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.cc	26	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.cc	26	AccountStatusChangeDelegateNotifier::SetAccountStatusChangeDelegateRemote	AccountStatusChangeDelegateNotifier::set_account_status_change_delegate_remote
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.cc	26	AccountStatusChangeDelegateNotifier::OnDelegateSet	AccountStatusChangeDelegateNotifier::on_delegate_set
+chromeos/ash/services/multidevice_setup/account_status_change_delegate_notifier.cc	26	AccountStatusChangeDelegateNotifier::FlushForTesting	AccountStatusChangeDelegateNotifier::flush_for_testing
+chromeos/ash/services/multidevice_setup/feature_state_manager.h	38	(file)	trait FeatureStateManager, trait FeatureStateManagerObserver, struct FeatureStateManagerBase, type FeatureStatesMap
+chromeos/ash/services/multidevice_setup/feature_state_manager.h	38	FeatureStateManager::Observer::OnFeatureStatesChange	FeatureStateManagerObserver::on_feature_states_change
+chromeos/ash/services/multidevice_setup/feature_state_manager.h	38	FeatureStateManager::GetFeatureStates	FeatureStateManager::get_feature_states
+chromeos/ash/services/multidevice_setup/feature_state_manager.h	38	FeatureStateManager::PerformSetFeatureEnabledState	FeatureStateManager::perform_set_feature_enabled_state
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	FeatureStateManager::SetFeatureEnabledState	FeatureStateManager::set_feature_enabled_state
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	FeatureStateManager::AddObserver	FeatureStateManager::add_observer
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	FeatureStateManager::RemoveObserver	FeatureStateManager::remove_observer
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	FeatureStateManager::NotifyFeatureStatesChange	FeatureStateManagerBase::notify_feature_states_change
+chromeos/ash/services/multidevice_setup/feature_state_manager.cc	40	operator<<	format_feature_states_map
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	(file)	trait HostBackendDelegate, trait HostBackendDelegateObserver, struct HostBackendDelegateBase
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::Observer::OnHostChangedOnBackend	HostBackendDelegateObserver::on_host_changed_on_backend
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::Observer::OnBackendRequestFailed	HostBackendDelegateObserver::on_backend_request_failed
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::Observer::OnPendingHostRequestChange	HostBackendDelegateObserver::on_pending_host_request_change
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::AttemptToSetMultiDeviceHostOnBackend	HostBackendDelegate::attempt_to_set_multi_device_host_on_backend
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::HasPendingHostRequest	HostBackendDelegate::has_pending_host_request
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::GetPendingHostRequest	HostBackendDelegate::get_pending_host_request
+chromeos/ash/services/multidevice_setup/host_backend_delegate.h	40	HostBackendDelegate::GetMultiDeviceHostFromBackend	HostBackendDelegate::get_multi_device_host_from_backend
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	HostBackendDelegate::AddObserver	HostBackendDelegate::add_observer
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	HostBackendDelegate::RemoveObserver	HostBackendDelegate::remove_observer
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	HostBackendDelegate::NotifyHostChangedOnBackend	HostBackendDelegateBase::notify_host_changed_on_backend
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	HostBackendDelegate::NotifyBackendRequestFailed	HostBackendDelegateBase::notify_backend_request_failed
+chromeos/ash/services/multidevice_setup/host_backend_delegate.cc	25	HostBackendDelegate::NotifyPendingHostRequestChange	HostBackendDelegateBase::notify_pending_host_request_change
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.h	27	(file)	struct OobeCompletionTracker and trait OobeCompletionObserver
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.h	27	OobeCompletionTracker::Observer::OnOobeCompleted	OobeCompletionObserver::on_oobe_completed
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.cc	17	(file)	constructors and destructor: derived Default
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.cc	17	OobeCompletionTracker::AddObserver	OobeCompletionTracker::add_observer
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.cc	17	OobeCompletionTracker::RemoveObserver	OobeCompletionTracker::remove_observer
+chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.cc	17	OobeCompletionTracker::MarkOobeShown	OobeCompletionTracker::mark_oobe_shown
+chromeos/ash/services/nearby/public/cpp/nearby_client_uuids.h	9	(file)	declarations of get_nearby_client_uuids and is_nearby_client_uuid
+chromeos/ash/services/nearby/public/cpp/nearby_client_uuids.cc	32	(file)	the five UUID strings, inside the functions
+chromeos/ash/services/nearby/public/cpp/nearby_client_uuids.cc	32	GetNearbyClientUuids	get_nearby_client_uuids
+chromeos/ash/services/nearby/public/cpp/nearby_client_uuids.cc	32	IsNearbyClientUuid	is_nearby_client_uuid
+chromeos/ash/services/orca/public/cpp/orca_entry.h	32	(file)	enums OrcaLogSeverity and OrcaBindServiceStatus; OrcaLogger as a callback type
+chromeos/ash/services/orca/orca_library.h	41	(file)	struct OrcaLibrary, traits OrcaSharedLibrary and OrcaLibraryLoader, BindError and BindErrorCode
+chromeos/ash/services/orca/orca_library.cc	86	(file)	constants: DEFAULT_ORCA_LIBRARY_NAME, RESET_SERVICE_FUNCTION, BIND_SERVICE_V2_FUNCTION
+chromeos/ash/services/orca/orca_library.cc	86	GetDefaultOrcaLibraryPath	DEFAULT_ORCA_LIBRARY_NAME
+chromeos/ash/services/orca/orca_library.cc	86	ConvertLogSeverity	convert_log_severity
+chromeos/ash/services/orca/orca_library.cc	86	DefaultLogSink	default_log_sink
+chromeos/ash/services/orca/orca_library.cc	86	CreateOrcaLogger	OrcaLibrary::bind_receiver
+chromeos/ash/services/orca/orca_library.cc	86	OrcaLibrary::OrcaLibrary	OrcaLibrary::new
+chromeos/ash/services/orca/orca_library.cc	86	OrcaLibrary::OrcaLibrary	OrcaLibrary::with_path
+chromeos/ash/services/orca/orca_library.cc	86	OrcaLibrary::OrcaLibrary	OrcaLibrary::with_log_sink
+chromeos/ash/services/orca/orca_library.cc	86	OrcaLibrary::~OrcaLibrary	builtin Drop for OrcaLibrary
+chromeos/ash/services/orca/orca_library.cc	86	OrcaLibrary::BindReceiver	OrcaLibrary::bind_receiver
+chromeos/ash/services/quick_pair/public/cpp/not_discoverable_advertisement.h	28	(file)	struct NotDiscoverableAdvertisement, fields as pub fields
+chromeos/ash/services/quick_pair/public/cpp/not_discoverable_advertisement.cc	24	(file)	constructors and assignments: see the struct
+chromeos/ash/services/quick_pair/public/cpp/not_discoverable_advertisement.cc	24	NotDiscoverableAdvertisement::NotDiscoverableAdvertisement	NotDiscoverableAdvertisement::new
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	(file)	traits BleAdvertiser and BleAdvertiserDelegate
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	BleAdvertiser::Delegate::OnAdvertisingSlotEnded	BleAdvertiserDelegate::on_advertising_slot_ended
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	BleAdvertiser::Delegate::OnFailureToGenerateAdvertisement	BleAdvertiserDelegate::on_failure_to_generate_advertisement
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	BleAdvertiser::AddAdvertisementRequest	BleAdvertiser::add_advertisement_request
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	BleAdvertiser::UpdateAdvertisementRequestPriority	BleAdvertiser::update_advertisement_request_priority
+chromeos/ash/services/secure_channel/ble_advertiser.h	38	BleAdvertiser::RemoveAdvertisementRequest	BleAdvertiser::remove_advertisement_request
+chromeos/ash/services/secure_channel/ble_advertiser.cc	15	(file)	struct BleAdvertiserBase holds the delegate
+chromeos/ash/services/secure_channel/ble_advertiser.cc	15	BleAdvertiser::BleAdvertiser	BleAdvertiserBase::new
+chromeos/ash/services/secure_channel/ble_advertiser.cc	15	BleAdvertiser::NotifyAdvertisingSlotEnded	BleAdvertiserBase::notify_advertising_slot_ended
+chromeos/ash/services/secure_channel/ble_advertiser.cc	15	BleAdvertiser::NotifyFailureToGenerateAdvertisement	BleAdvertiserBase::notify_failure_to_generate_advertisement
+chromeos/ash/services/secure_channel/ble_initiator_failure_type.h	15	(file)	enum BleInitiatorFailureType
+chromeos/ash/services/secure_channel/ble_initiator_failure_type.cc	24	(file)	log strings: BleInitiatorFailureType::as_log_str
+chromeos/ash/services/secure_channel/ble_initiator_failure_type.cc	24	operator<<	builtin Display::fmt for BleInitiatorFailureType
+chromeos/ash/services/secure_channel/ble_weave_defines.h	33	(file)	enums PacketType, ControlCommand, ReasonForClose, type Packet and the constants
+chromeos/ash/services/secure_channel/connection_metrics_logger.h	17	(file)	enum NearbyInitiatorConnectionResult, constant NEARBY_INITIATOR_CONNECTION_RESULT_MAX_VALUE
+chromeos/ash/services/secure_channel/connection_metrics_logger.cc	19	(file)	constants MIN_LATENCY_DURATION, MAX_LATENCY_DURATION, NUM_METRICS_BUCKETS
+chromeos/ash/services/secure_channel/connection_metrics_logger.cc	19	LogNearbyInitiatorConnectionResult	log_nearby_initiator_connection_result
+chromeos/ash/services/secure_channel/connection_metrics_logger.cc	19	LogLatencyMetric	log_latency_metric
+chromeos/ash/services/secure_channel/data_with_timestamp.h	22	(file)	struct DataWithTimestamp, fields as pub fields
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	(file)	constructor checks: see DataWithTimestamp::new
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	DataWithTimestamp::DataWithTimestamp	DataWithTimestamp::new
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	DataWithTimestamp::DataWithTimestamp	builtin Clone (derive; the checks are in new)
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	DataWithTimestamp::ToDebugString	DataWithTimestamp::to_debug_string
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	DataWithTimestamp::ContainsTime	DataWithTimestamp::contains_time
+chromeos/ash/services/secure_channel/data_with_timestamp.cc	51	DataWithTimestamp::DataInHex	DataWithTimestamp::data_in_hex
+chromeos/ash/services/secure_channel/device_id_pair.h	27	(file)	class DeviceIdPair, type DeviceIdPairSet
+chromeos/ash/services/secure_channel/device_id_pair.h	27	DeviceIdPair::remote_device_id	DeviceIdPair::remote_device_id
+chromeos/ash/services/secure_channel/device_id_pair.h	27	DeviceIdPair::local_device_id	DeviceIdPair::local_device_id
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	(file)	hash: derived Hash on DeviceIdPair
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	DeviceIdPair::DeviceIdPair	DeviceIdPair::new
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	DeviceIdPair::DeviceIdPair	builtin Clone (derive)
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	DeviceIdPair::operator<	builtin PartialOrd (derive)
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	DeviceIdPairHash::operator()	builtin Hash (derive; DeviceIdPairSet is a HashSet)
+chromeos/ash/services/secure_channel/device_id_pair.cc	35	operator<<	builtin Display::fmt for DeviceIdPair
+chromeos/ash/services/secure_channel/pending_connection_request_delegate.h	26	(file)	enum FailedConnectionReason and trait PendingConnectionRequestDelegate
+chromeos/ash/services/secure_channel/pending_connection_request_delegate.h	26	PendingConnectionRequestDelegate::OnRequestFinishedWithoutConnection	PendingConnectionRequestDelegate::on_request_finished_without_connection
+chromeos/ash/services/secure_channel/pending_connection_request_delegate.cc	19	(file)	the Reason alias: see FailedConnectionReason
+chromeos/ash/services/secure_channel/pending_connection_request_delegate.cc	19	operator<<	builtin Display::fmt for FailedConnectionReason
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_structured_metrics_logger.h	19	(file)	struct SecureChannelStructuredMetricsLogger (the receiver holds the implementation passed to generate_remote)
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_structured_metrics_logger.cc	14	(file)	no constants or types; the functions are in the rows below
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_structured_metrics_logger.cc	14	SecureChannelStructuredMetricsLogger::GenerateRemote	SecureChannelStructuredMetricsLogger::generate_remote
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_structured_metrics_logger.cc	14	SecureChannelStructuredMetricsLogger::UnbindReceiver	SecureChannelStructuredMetricsLogger::unbind_receiver
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h	43	(file)	trait SecureChannelClient, enum ConnectionMedium
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h	43	SecureChannelClient::InitiateConnectionToDevice	SecureChannelClient::initiate_connection_to_device
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h	43	SecureChannelClient::ListenForConnectionFromDevice	SecureChannelClient::listen_for_connection_from_device
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h	43	SecureChannelClient::SetNearbyConnector	SecureChannelClient::set_nearby_connector
+chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h	43	SecureChannelClient::GetLastSeenTimestamp	SecureChannelClient::get_last_seen_timestamp
+chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.h	13	(file)	enum ConnectionPriority
+chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.cc	18	(file)	log strings: Display for ConnectionPriority
+chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.cc	18	operator<<	builtin Display::fmt for ConnectionPriority
+chromeos/ash/services/secure_channel/wire_message.h	31	(file)	class WireMessage, constructors and accessors
+chromeos/ash/services/secure_channel/wire_message.h	31	WireMessage::payload	WireMessage::payload
+chromeos/ash/services/secure_channel/wire_message.h	31	WireMessage::feature	WireMessage::feature
+chromeos/ash/services/secure_channel/wire_message.h	31	WireMessage::body	WireMessage::body
+chromeos/ash/services/secure_channel/wire_message.h	31	WireMessage::sequence_number	WireMessage::sequence_number
+chromeos/ash/services/secure_channel/wire_message.cc	181	(file)	constants and kV3Features (joined entry, see the module)
+chromeos/ash/services/secure_channel/wire_message.cc	181	DeserializeJsonMessageBody	deserialize_json_message_body
+chromeos/ash/services/secure_channel/wire_message.cc	181	DeserializeV3OrV4Message	deserialize_v3_or_v4
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::Deserialize	WireMessage::deserialize
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::Serialize	WireMessage::serialize
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::WireMessage	WireMessage::with_sequence_number
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::WireMessage	WireMessage::new
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::WireMessage	WireMessage::from_body
+chromeos/ash/services/secure_channel/wire_message.cc	181	WireMessage::WireMessage	builtin Clone (derive)

@@ -47,7 +47,7 @@ pub trait Incident {
 
 /// The part of `safe_browsing::Incident` that is not virtual: the payload, which
 /// an implementation of [`Incident`] holds.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct IncidentBase {
     payload: Option<Box<ClientIncidentReport_IncidentData>>,
 }

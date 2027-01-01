@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //! - `chrome/browser/ui/extensions/settings_overridden_dialog_controller.h` and `.cc`
@@ -29,18 +29,11 @@
 //! - `chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.h` and `.cc`
 //!
 //! ## Not ported
-//! - `lobster_mojom_traits.h`: the traits between the generated
-//!   `lobster::mojom` types and `ash::LobsterErrorCode` and `LobsterMetricState`.
-//!   The generated bindings are not in `chromium-mojom`.
-//! - `constants_util.h` and `.cc`: `AllSections`, `AllSubpages` and `AllSettings`
-//!   walk the generated `chromeos::settings::mojom` enums and `IsKnownEnumValue`.
-//!   Those bindings are not in `chromium-mojom`.
-//! - `search_engine_choice_handler.cc`: the constructor, which binds a
-//!   `mojo::Receiver` to the generated `search_engine_choice::mojom::PageHandler`,
-//!   and `RecordScrollState`, which takes the generated `PageHandler_ScrollState`.
-//!   The four methods that the interface calls are ported.
-//! - `immersive_mode_controller.h`: `CreateImmersiveModeController` is defined in
-//!   `immersive_mode_controller_factory.cc`, which is not in this slice.
+//! - `immersive_mode_controller.h`: `chrome::CreateImmersiveModeController` has a
+//!   Mac branch, which is not ported. On ChromeOS and Linux it makes
+//!   `ImmersiveModeControllerChromeos` or `ImmersiveModeControllerStub`, which are
+//!   classes of `chrome/browser/ui/views/frame` that no crate has. The function
+//!   takes them through `ImmersiveModeControllerFactory`.
 //!
 //! ## Tests not ported
 //! None. The only unit test of the slice, `media_preview_metrics_unittest.cc`,
@@ -54,9 +47,11 @@
 //! - `EduCoexistenceStateTracker::Get()` is a thread-local singleton, used
 //!   through `with_instance`. Methods that C++ calls a callback return it as a
 //!   closure, which the caller runs after the borrow of the singleton has ended.
-//!   In `on_dialog_closed`, the histogram is recorded and the state is removed
-//!   before the pending consent callback runs with `false`. C++ runs the callback
-//!   first.
+//!   `on_dialog_closed` returns one such call: the pending consent callback with
+//!   `false`, then the histogram and the removal of the state, in the order of
+//!   the C++ code. The state is still there while the callback runs.
+//! - The `CHECK`s with `base::NotFatalUntil::M162` of the tracker are `assert!`s,
+//!   so they always panic when they fail.
 //! - Observers are held as `Rc`, with weak references in the observer list, as
 //!   `chromium_base::observers::ObserverList` does.
 //! - `std::u16string` text is a `Vec<u16>`, so that unpaired surrogates are kept.
@@ -64,8 +59,23 @@
 //!   returns the concrete controller type. The registration in the host is the
 //!   `register_controller` guard, which the concrete controller keeps.
 //! - `image_fetcher::ImageFetcher` and `BrowserView` are empty stand-in traits.
-//! - `ReadAnythingOpenTrigger` and `parent_access_ui::mojom::ParentAccessParams::FlowType`
-//!   are declared here with the values of their `.mojom` files.
+//! - Generated mojom types that are not in `chromium-mojom` are declared here with
+//!   the values of their `.mojom` files: `ReadAnythingOpenTrigger`,
+//!   `parent_access_ui::mojom::ParentAccessParams::FlowType`, the `lobster::mojom`
+//!   enums `StatusCode` and `WebUIMetricEvent` (in `lobster_mojom_traits::mojom`),
+//!   the `chromeos::settings::mojom` enums `Section`, `Subpage` and `Setting` (in
+//!   `constants_util::mojom`, with their lists generated from the `.mojom` files),
+//!   and the interface `search_engine_choice::mojom::PageHandler` with its
+//!   `ScrollState` (in `search_engine_choice_handler`). Rust names drop the `k`,
+//!   and a name that starts with a digit gets a `K` in front, as in `K24HourClock`.
+//! - `lobster_mojom_traits`: the C++ `EnumTraits::FromMojom` functions return
+//!   `None` for the values that have no Rust result: `kOk` of `StatusCode`, and
+//!   `kUnknown` of `WebUIMetricEvent`. The data view of `FeedbackPreviewDataView`
+//!   is not in `chromium-mojom`, so `feedback_preview_read` takes no input and
+//!   always returns false.
+//! - `SearchEngineChoiceHandler::new` returns an `Rc`. The receiver is bound to a
+//!   target that holds a `Weak` reference to the handler, so the receiver does not
+//!   keep the handler alive.
 //! - `DrivePickerHostRequest` takes the type of the pending remote as a parameter.
 //! - Android-only values (`kWindowResized`) and deprecated page action icon values
 //!   are left out.
@@ -75,9 +85,11 @@
 mod uma;
 
 pub mod chrome_signout_confirmation_prompt;
+pub mod constants_util;
 pub mod drive_picker_host_request;
 pub mod edu_coexistence_state_tracker;
 pub mod immersive_mode_controller;
+pub mod lobster_mojom_traits;
 pub mod media_preview_metrics;
 pub mod omnibox_popup_state_manager;
 pub mod page_action_icon_type;

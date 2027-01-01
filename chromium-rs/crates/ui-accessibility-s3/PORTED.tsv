@@ -1,0 +1,156 @@
+# C++ file	lines	function	in Rust
+ui/accessibility/ax_action_target.h	40	(file)	AXActionTargetType
+ui/accessibility/ax_action_target.h	40	AXActionTarget::GetType	AXActionTarget::get_type
+ui/accessibility/ax_action_target.h	40	AXActionTarget::PerformAction	AXActionTarget::perform_action
+ui/accessibility/ax_action_target.h	40	AXActionTarget::GetRelativeBounds	AXActionTarget::get_relative_bounds
+ui/accessibility/ax_action_target.h	40	AXActionTarget::GetScrollOffset	AXActionTarget::get_scroll_offset
+ui/accessibility/ax_action_target.h	40	AXActionTarget::MinimumScrollOffset	AXActionTarget::minimum_scroll_offset
+ui/accessibility/ax_action_target.h	40	AXActionTarget::MaximumScrollOffset	AXActionTarget::maximum_scroll_offset
+ui/accessibility/ax_action_target.h	40	AXActionTarget::SetScrollOffset	AXActionTarget::set_scroll_offset
+ui/accessibility/ax_action_target.h	40	AXActionTarget::SetSelection	AXActionTarget::set_selection
+ui/accessibility/ax_action_target.h	40	AXActionTarget::ScrollToMakeVisible	AXActionTarget::scroll_to_make_visible
+ui/accessibility/ax_action_target.h	40	AXActionTarget::ScrollToMakeVisibleWithSubFocus	AXActionTarget::scroll_to_make_visible_with_sub_focus
+ui/accessibility/ax_attributes.h	77	(file)	AXAttributes
+ui/accessibility/ax_attributes.h	77	AXAttributes::Has	AXAttributes::has
+ui/accessibility/ax_attributes.h	77	AXAttributes::Get	AXAttributes::get
+ui/accessibility/ax_attributes.h	77	AXAttributes::Set	AXAttributes::set
+ui/accessibility/ax_attributes.h	77	AXAttributes::Remove	AXAttributes::remove
+ui/accessibility/ax_attributes.h	77	AXAttributes::size	AXAttributes::size
+ui/accessibility/ax_attributes.h	77	AXAttributes::begin	AXAttributes::iter_mut
+ui/accessibility/ax_attributes.h	77	AXAttributes::end	AXAttributes::iter_mut
+ui/accessibility/ax_attributes.h	77	AXAttributes::begin	AXAttributes::iter
+ui/accessibility/ax_attributes.h	77	AXAttributes::end	AXAttributes::iter
+ui/accessibility/ax_attributes.h	77	AXAttributes::clear	AXAttributes::clear
+ui/accessibility/ax_attributes.h	77	AXAttributes::container	AXAttributes::container
+ui/accessibility/ax_attributes.h	77	AXAttributes::container	AXAttributes::container_mut
+ui/accessibility/ax_attributes.h	77	FundamentalAttributeTraits::GetDefault	FundamentalAttributeTraits::get_default
+ui/accessibility/ax_attributes.h	77	ListAttributeTraits::GetDefault	ListAttributeTraits::get_default
+ui/accessibility/ax_attributes.cc	8	(file)	StringAttributeTraits
+ui/accessibility/ax_attributes.cc	8	ObjectAttributeTraits::GetDefault	StringAttributeTraits::get_default
+ui/accessibility/ax_bitset.h	72	(file)	BitsetEnum
+ui/accessibility/ax_bitset.h	72	AXBitset::AXBitset	AXBitset::new
+ui/accessibility/ax_bitset.h	72	AXBitset::GetSetBits	AXBitset::get_set_bits
+ui/accessibility/ax_bitset.h	72	AXBitset::GetValues	AXBitset::get_values
+ui/accessibility/ax_bitset.h	72	AXBitset::Get	AXBitset::get
+ui/accessibility/ax_bitset.h	72	AXBitset::Set	AXBitset::set
+ui/accessibility/ax_bitset.h	72	AXBitset::Unset	AXBitset::unset
+ui/accessibility/ax_bitset.h	72	AXBitset::ForEach	AXBitset::for_each
+ui/accessibility/ax_bitset.h	72	AXBitset::Append	AXBitset::append
+ui/accessibility/ax_bitset.h	72	AXBitset::Size	AXBitset::size
+ui/accessibility/ax_bitset.h	72	operator==	PartialEq::eq
+ui/accessibility/ax_common.h	35	(file)	sanitizer_check
+ui/accessibility/ax_common.h	35	SanitizerNotreachedInternalAlwaysFalse	sanitizer_notreached_internal_always_false
+ui/accessibility/ax_mode_histogram_logger.h	11	(file)	AXHistogramPrefix
+ui/accessibility/ax_mode_histogram_logger.cc	90	(file)	none
+ui/accessibility/ax_mode_histogram_logger.cc	90	RecordModeFlag	record_mode_flag
+ui/accessibility/ax_mode_histogram_logger.cc	90	RecordAccessibilityModeHistograms	record_accessibility_mode_histograms
+ui/accessibility/ax_text_utils.h	35	(file)	TextBreaks
+ui/accessibility/ax_text_utils.h	35	ActionVerbToLocalizedString	missing declared in the header, defined in no file of the source tree
+ui/accessibility/ax_text_utils.h	35	ActionVerbToUnlocalizedString	missing declared in the header, defined in no file of the source tree
+ui/accessibility/ax_text_utils.cc	270	(file)	Breaks
+ui/accessibility/ax_text_utils.cc	270	IsEditingWordBreak	is_editing_word_break
+ui/accessibility/ax_text_utils.cc	270	IsEditingWordBoundary	is_editing_word_boundary
+ui/accessibility/ax_text_utils.cc	270	ICUBreakTypeForBoundaryType	open_breaks
+ui/accessibility/ax_text_utils.cc	270	FindAccessibleTextBoundary	find_accessible_text_boundary
+ui/accessibility/ax_text_utils.cc	270	GetWordStartOffsets	get_word_start_offsets
+ui/accessibility/ax_text_utils.cc	270	GetWordEndOffsets	get_word_end_offsets
+ui/accessibility/ax_text_utils.cc	270	ComputeBlinkCompatibleWordBoundaries	compute_blink_compatible_word_boundaries
+ui/accessibility/ax_text_utils.cc	270	ComputeIcuWordBoundaries	compute_icu_word_boundaries
+ui/accessibility/ax_text_utils.cc	270	GetSentenceStartOffsets	get_sentence_start_offsets
+ui/accessibility/ax_text_utils.cc	270	GetSentenceEndOffsets	get_sentence_end_offsets
+ui/accessibility/null_ax_action_target.h	37	(file)	NullAXActionTarget
+ui/accessibility/null_ax_action_target.cc	44	(file)	none
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::GetType	NullAXActionTarget::get_type
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::PerformAction	NullAXActionTarget::perform_action
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::GetRelativeBounds	NullAXActionTarget::get_relative_bounds
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::GetScrollOffset	NullAXActionTarget::get_scroll_offset
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::MinimumScrollOffset	NullAXActionTarget::minimum_scroll_offset
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::MaximumScrollOffset	NullAXActionTarget::maximum_scroll_offset
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::SetScrollOffset	NullAXActionTarget::set_scroll_offset
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::SetSelection	NullAXActionTarget::set_selection
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::ScrollToMakeVisible	NullAXActionTarget::scroll_to_make_visible
+ui/accessibility/null_ax_action_target.cc	44	NullAXActionTarget::ScrollToMakeVisibleWithSubFocus	NullAXActionTarget::scroll_to_make_visible_with_sub_focus
+ui/accessibility/platform/inspect/ax_inspect_utils.h	17	(file)	none
+ui/accessibility/platform/inspect/ax_inspect_utils.cc	66	(file)	CONST_VALUE_PREFIX SET_KEY_PREFIX_DICT_ATTR ORDERED_KEY_PREFIX_DICT_ATTR
+ui/accessibility/platform/inspect/ax_inspect_utils.cc	66	AXMakeConst	ax_make_const
+ui/accessibility/platform/inspect/ax_inspect_utils.cc	66	AXMakeSetKey	ax_make_set_key
+ui/accessibility/platform/inspect/ax_inspect_utils.cc	66	AXMakeOrderedKey	ax_make_ordered_key
+ui/accessibility/platform/inspect/ax_inspect_utils.cc	66	AXFormatValue	ax_format_value
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	(file)	AXTreeIndexer
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	AXTreeIndexer::AXTreeIndexer	AXTreeIndexer::new
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	AXTreeIndexer::~AXTreeIndexer	builtin Drop
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	AXTreeIndexer::IndexBy	AXTreeIndexer::index_by
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	AXTreeIndexer::NodeBy	AXTreeIndexer::node_by
+ui/accessibility/platform/inspect/ax_tree_indexer.h	56	AXTreeIndexer::Build	AXTreeIndexer::build
+ui/gl/debug_utils.h	13	(file)	PrivateData D3d11DeviceChild DxgiObject
+ui/gl/debug_utils.cc	19	(file)	module debug_utils
+ui/gl/debug_utils.cc	19	SetDebugNameInternal	set_debug_name_internal
+ui/gl/debug_utils.cc	19	SetDebugName	set_debug_name_device_child
+ui/gl/debug_utils.cc	19	SetDebugName	set_debug_name_dxgi_object
+ui/gl/gl_helper.h	16	(file)	GlHelperCalls
+ui/gl/gl_helper.cc	70	(file)	GL_FALSE GL_TRUE GL_FLOAT GL_TRIANGLE_STRIP GL_ARRAY_BUFFER GL_STATIC_DRAW GL_COMPILE_STATUS GL_LINK_STATUS GL_BLEND GL_CULL_FACE GL_DITHER GL_DEPTH_TEST GL_SCISSOR_TEST
+ui/gl/gl_helper.cc	70	GLHelper::CompileShader	GlHelper::compile_shader
+ui/gl/gl_helper.cc	70	GLHelper::LoadShader	GlHelper::load_shader
+ui/gl/gl_helper.cc	70	GLHelper::LinkProgram	GlHelper::link_program
+ui/gl/gl_helper.cc	70	GLHelper::SetupProgram	GlHelper::setup_program
+ui/gl/gl_helper.cc	70	GLHelper::SetupQuadVertexBuffer	GlHelper::setup_quad_vertex_buffer
+ui/gl/gl_helper.cc	70	GLHelper::DrawQuad	GlHelper::draw_quad
+ui/gl/scoped_egl_image.h	18	(file)	EglImageKhr
+ui/gl/scoped_egl_image.cc	29	(file)	EGL_NO_IMAGE_KHR
+ui/gl/scoped_egl_image.cc	29	MakeScopedEGLImage	make_scoped_egl_image
+ui/gl/scoped_egl_image.cc	29	DeleteEGLImageTraits::InvalidValue	DeleteEglImageTraits::invalid_value
+ui/gl/scoped_egl_image.cc	29	DeleteEGLImageTraits::Free	DeleteEglImageTraits::free
+ui/gl/sync_control_vsync_provider.h	45	(file)	SyncControlSource
+ui/gl/sync_control_vsync_provider.h	45	SyncControlVSyncProvider::IsSupported	SyncControlVSyncProvider::is_supported
+ui/gl/sync_control_vsync_provider.h	45	SyncControlVSyncProvider::GetSyncValues	SyncControlSource::get_sync_values
+ui/gl/sync_control_vsync_provider.h	45	SyncControlVSyncProvider::GetMscRate	SyncControlSource::get_msc_rate
+ui/gl/sync_control_vsync_provider.cc	122	(file)	MICROSECONDS_PER_SECOND MIN_VSYNC_INTERVAL_US MAX_VSYNC_INTERVAL_US RELATIVE_INTERVAL_DIFFERENCE_THRESHOLD
+ui/gl/sync_control_vsync_provider.cc	122	SyncControlVSyncProvider::SyncControlVSyncProvider	SyncControlVSyncProvider::new
+ui/gl/sync_control_vsync_provider.cc	122	SyncControlVSyncProvider::~SyncControlVSyncProvider	builtin Drop
+ui/gl/sync_control_vsync_provider.cc	122	SyncControlVSyncProvider::GetVSyncParameters	SyncControlVSyncProvider::get_vsync_parameters
+ui/gl/sync_control_vsync_provider.cc	122	SyncControlVSyncProvider::GetVSyncParametersIfAvailable	SyncControlVSyncProvider::get_vsync_parameters_if_available
+ui/gl/sync_control_vsync_provider.cc	122	SyncControlVSyncProvider::SupportGetVSyncParametersIfAvailable	SyncControlVSyncProvider::support_get_vsync_parameters_if_available
+google_apis/gcm/base/mcs_message.h	48	(file)	McsWire
+google_apis/gcm/base/mcs_message.h	48	MCSMessage::tag	MCSMessage::tag
+google_apis/gcm/base/mcs_message.h	48	MCSMessage::size	MCSMessage::size
+google_apis/gcm/base/mcs_message.cc	57	(file)	none
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::Core::Core	builtin Core
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::Core::Core	builtin Core
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::Core::~Core	builtin Drop
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::Core::Get	field protobuf
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::MCSMessage	builtin Default
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::MCSMessage	MCSMessage::from_message
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::MCSMessage	MCSMessage::with_tag
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::MCSMessage	MCSMessage::with_owned_tag
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::~MCSMessage	builtin Drop
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::IsValid	MCSMessage::is_valid
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::SerializeAsString	MCSMessage::serialize_as_string
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::GetProtobuf	MCSMessage::get_protobuf
+google_apis/gcm/base/mcs_message.cc	57	MCSMessage::CloneProtobuf	MCSMessage::clone_protobuf
+google_apis/gcm/engine/connection_event_tracker.h	28	(file)	ClientEvent
+google_apis/gcm/engine/connection_event_tracker.cc	60	(file)	MAX_CLIENT_EVENTS
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::IsEventInProgress	ConnectionEventTracker::is_event_in_progress
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::StartConnectionAttempt	ConnectionEventTracker::start_connection_attempt
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::EndConnectionAttempt	ConnectionEventTracker::end_connection_attempt
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::ConnectionAttemptSucceeded	ConnectionEventTracker::connection_attempt_succeeded
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::ConnectionLoginFailed	ConnectionEventTracker::connection_login_failed
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::ConnectionAttemptFailed	ConnectionEventTracker::connection_attempt_failed
+google_apis/gcm/engine/connection_event_tracker.cc	60	ConnectionEventTracker::WriteToLoginRequest	ConnectionEventTracker::write_to_login_request
+google_apis/gcm/engine/heartbeat_manager.h	58	(file)	ReconnectCallback HeartbeatConfig
+google_apis/gcm/engine/heartbeat_manager.cc	174	(file)	CELL_HEARTBEAT_DEFAULT_MS WIFI_HEARTBEAT_DEFAULT_MS HEARTBEAT_ACK_DEFAULT_MS MIN_SUSPEND_TIME_MS HEARTBEAT_MISSED_CHECK_MS
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::HeartbeatManager	HeartbeatManager::new
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::~HeartbeatManager	builtin Drop for HeartbeatManager
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::Start	HeartbeatManager::start
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::SendImmediateHeartbeat	HeartbeatManager::send_immediate_heartbeat
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::Stop	HeartbeatManager::stop
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::OnHeartbeatAcked	HeartbeatManager::on_heartbeat_acked
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::UpdateHeartbeatConfig	HeartbeatManager::update_heartbeat_config
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::GetNextHeartbeatTimeForTesting	HeartbeatManager::get_next_heartbeat_time_for_testing
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::OnSuspend	HeartbeatManager::on_suspend
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::OnResume	HeartbeatManager::on_resume
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::OnHeartbeatTriggered	on_heartbeat_triggered
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::RestartTimer	restart_timer
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::CheckForMissedHeartbeat	check_for_missed_heartbeat
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::UpdateHeartbeatInterval	update_heartbeat_interval
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::GetDefaultHeartbeatInterval	default_heartbeat_interval
+google_apis/gcm/engine/heartbeat_manager.cc	174	HeartbeatManager::ResetConnection	reset_connection

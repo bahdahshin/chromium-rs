@@ -54,8 +54,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two C++ simulation tests of the
-//! request throttling are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -64,10 +64,13 @@
 //! - `FormDataParser::Create` and `CreateFromContentTypeHeader` return `None`
 //!   where the C++ returns null. The C++ `SetSource` check for a null
 //!   `string_view` has no counterpart, because a Rust slice is never null.
-//! - `OffscreenDocumentHost`, `Extension`, `CrxInstallError`, `PermissionSet`,
-//!   `SkBitmap`, `content::BrowserContext` and `FetchItemSnippetResponse` are
-//!   not in any crate. They are type parameters or associated types of the
-//!   traits here.
+//! - `OffscreenDocumentHost`, `Extension`, `PermissionSet` and
+//!   `FetchItemSnippetResponse` are not in any crate. They are type parameters
+//!   or associated types of the traits here.
+//! - `CrxInstallError` (`extensions-common-s2`), `SkBitmap` (the `Bitmap` of
+//!   `third-party-api`) and `content::BrowserContext` (`content-public-s2`)
+//!   are not dependencies of this crate. They are associated types of
+//!   [`extension_install_prompt_client::ExtensionInstallPromptClient`] instead.
 //! - `UNINSTALL_REASON_MAX` is kept as the variant `UninstallReason::Max`.
 //!
 //! ## Tests not ported
@@ -84,8 +87,10 @@
 //! ## Differences from the C++
 //!
 //! - Strings are bytes: `&[u8]` and `Vec<u8>`, as the C++ `std::string` may
-//!   hold any bytes. Extension IDs and messages are `&str` in the webstore
-//!   delegate.
+//!   hold any bytes. Extension IDs are `&str` in the webstore delegate, and
+//!   its error text is bytes.
+//! - The offscreen document is held as a reference, so it cannot be null. The
+//!   C++ class holds a pointer.
 //! - The form data parser copies its source. The C++ keeps a `string_view`
 //!   into the caller's data.
 //! - The form data parser does not use RE2. Each pattern of the C++ file is

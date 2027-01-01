@@ -158,6 +158,8 @@ impl LogFile {
         if std::fs::metadata(self.path()).is_err() {
             return false;
         }
+        // access(R_OK): a file that cannot be opened for reading is refused,
+        // before the stream is made, as in the C++.
         let Ok(file) = File::open(self.path()) else {
             return false;
         };

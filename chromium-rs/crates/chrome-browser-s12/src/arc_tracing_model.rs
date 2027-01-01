@@ -120,8 +120,7 @@ fn find_subslice(bytes: &[u8], pattern: &[u8]) -> Option<usize> {
 /// `ParseUint32(str, pos, end_char, &res)`: parses the digits at `pos` after
 /// spaces. Returns the position after the digits, and the value. Returns `None`
 /// where the C++ returns `npos`. Stops at `end_char`, or at the end of the text
-/// when `end_char` is 0. The overflow check is the one of the C++, which misses
-/// some overflows.
+/// when `end_char` is 0. The overflow check is the one of the C++, in `u32`.
 fn parse_uint32(bytes: &[u8], mut pos: usize, end_char: u8) -> Option<(usize, u32)> {
     let len = bytes.len();
     let mut res: u32 = 0;
@@ -398,12 +397,15 @@ fn handle_graphics_event(
                 .entry(tid)
                 .or_default();
             // The beginning event may not exist.
-            let Some(index) = stack.pop() else {
+            if stack.is_empty() {
                 return true;
-            };
+            }
             if parse_uint32(line, event_position + 2, 0).is_none() {
                 return false; // Cannot parse pid of trace event.
             }
+            let Some(index) = stack.pop() else {
+                return true;
+            };
             if let Some(completed_event) = context.converted_events.get_mut(index) {
                 completed_event.set_phase(TRACE_EVENT_PHASE_COMPLETE);
                 completed_event

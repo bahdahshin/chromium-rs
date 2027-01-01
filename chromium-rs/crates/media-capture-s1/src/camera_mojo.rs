@@ -14,6 +14,7 @@
 
 use std::sync::Weak;
 
+use chromium_base::token::UnguessableToken;
 use chromium_mojom::bindings::Handle;
 use chromium_mojom::chromeos::ash::components::mojo_service_manager::mojom::mojo_service_manager::{
     ErrorOrServiceState, ServiceObserver, ServiceProvider,
@@ -60,6 +61,41 @@ pub trait CameraHalClient: Send {
 /// calls; the service calls them through a [`Weak`] handle, which stops working
 /// when the dispatcher releases its observer.
 pub trait CrosCameraServiceObserver: Send + Sync {
+    /// `CameraDeviceActivityChange`.
+    fn camera_device_activity_change(
+        &self,
+        camera_id: i32,
+        opened: bool,
+        client_type: CameraClientType,
+    );
+
+    /// `CameraPrivacySwitchStateChange`.
+    fn camera_privacy_switch_state_change(&self, state: CameraPrivacySwitchState, camera_id: i32);
+
+    /// `CameraSWPrivacySwitchStateChange`.
+    fn camera_sw_privacy_switch_state_change(&self, state: CameraPrivacySwitchState);
+
+    /// `CameraEffectChange`. A null config is `None`.
+    fn camera_effect_change(&self, config: Option<EffectsConfig>);
+
+    /// `AutoFramingStateChange`.
+    fn auto_framing_state_change(&self, state: CameraAutoFramingState);
+}
+
+/// `cros::mojom::CameraHalDispatcher`, the interface that camera HAL clients
+/// call. The dispatcher serves it on the pipes that `ServiceProvider::Request`
+/// gives it. The calls are the ones that the dispatcher implements.
+pub trait CameraHalDispatcher {
+    /// `RegisterClientWithToken`. `callback` gets the result: 0, or `-EPERM`
+    /// when the token is not accepted.
+    fn register_client_with_token(
+        &self,
+        client: Box<dyn CameraHalClient>,
+        client_type: CameraClientType,
+        auth_token: Option<UnguessableToken>,
+        callback: Box<dyn FnOnce(i32) + Send>,
+    );
+
     /// `CameraDeviceActivityChange`.
     fn camera_device_activity_change(
         &self,

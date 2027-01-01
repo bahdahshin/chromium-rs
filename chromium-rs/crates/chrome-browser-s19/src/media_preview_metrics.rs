@@ -287,7 +287,7 @@ mod tests {
         assert_eq!(histograms.count(metric_name, 2), 1);
 
         // Add one sample to bucket with min_value = 0.
-        record_media_preview_duration(&context, TimeDelta::from_millis(5));
+        record_media_preview_duration(&context, TimeDelta::from_micros(5340));
         assert_eq!(histograms.total(metric_name), 2);
         assert_eq!(histograms.count(metric_name, 0), 1);
         assert_eq!(histograms.count(metric_name, 2), 1);

@@ -1,0 +1,22 @@
+[package]
+name = "chromeos-process-proxy-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/process_proxy"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s17 = { path = "../chromeos-ash-s17" }
+chromeos-ash-s41 = { path = "../chromeos-ash-s41" }
+chromium-base = { path = "../chromium-base" }
+crypto-s1 = { path = "../crypto-s1" }
+chromium-proto = { path = "../chromium-proto" }
+printing-s1 = { path = "../printing-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -3,8 +3,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!

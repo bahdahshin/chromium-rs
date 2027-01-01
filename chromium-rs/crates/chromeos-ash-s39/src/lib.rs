@@ -10,8 +10,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -19,7 +19,8 @@
 //!   `SystemWebAppDelegate::GetWindowForLaunch` and
 //!   `SystemWebAppDelegate::LaunchAndNavigateSystemWebApp` are declared there.
 //!   Their definitions are in `chrome/browser/ui/ash/system_web_apps/`, which is
-//!   outside this slice, so they are not in the trait.
+//!   outside this slice. They are required methods of the trait, with no
+//!   default body, so each implementer gives its own behaviour.
 //! - The Bluetooth implementations of the adapter state controller and the
 //!   device name manager. Only their interfaces are in this crate.
 //!
@@ -61,8 +62,11 @@
 //! - `SystemWebAppDelegate` is a trait. Its fields are in
 //!   `SystemWebAppDelegateData`, which holds the profile as a `Weak`. The
 //!   types that no crate has yet are associated types of the trait:
-//!   `WebAppInstallInfo`, `AppLaunchParams`, `TabContextMenuCommand`,
-//!   `BackgroundTaskInfo`, `BrowserDelegate` and `Profile`.
+//!   `WebAppInstallInfo`, `AppLaunchParams`, `BrowserDelegate`,
+//!   `WebAppProvider` and `Profile`. The background task info and the tab
+//!   context menu command are the types of their crates. The allowed tab menu
+//!   commands are a `HashSet`, since the command type has no `Ord`, so their
+//!   iteration order is not the sorted order of the C++ `flat_set`.
 //! - `get_origin` needs a URL whose scheme is standard. The `chrome://` scheme
 //!   is registered by the browser, not by this crate.
 

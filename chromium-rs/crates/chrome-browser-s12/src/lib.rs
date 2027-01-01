@@ -9,8 +9,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -45,11 +45,16 @@
 //! ## Tests not ported
 //!
 //! - `arc_tracing_model_unittest.cc`, `TopLevel`, `TimeMinMax` and
-//!   `AsynchronousSystemEvents`: they read trace files under
+//!   `AsynchronousSystemEvents`: they read the trace files `trace.dat.gz`,
+//!   `trace_time.dat` and `trace_async_events.json` under
 //!   `chrome/test/data/arc_overview_tracing`, which are not in the source tree.
+//!   `TopLevel` also builds an `ArcTracingGraphicsModel`, see below.
 //! - `arc_tracing_model_unittest.cc`, `FrameDisplayed` and
 //!   `GraphicsModelLoadSerialize`: they test `ArcTracingGraphicsModel` and
-//!   `PresentFramesTracer`, whose implementation files are in no slice.
+//!   `PresentFramesTracer`, whose implementation files
+//!   `arc_tracing_graphics_model.cc` and `present_frames_tracer.cc` are in no
+//!   slice. `GraphicsModelLoadSerialize` also reads `gm_good.json`, which is not
+//!   in the source tree.
 //!
 //! The other tests are ported: the three tests of
 //! `arc_file_system_watcher_util_unittest.cc`, the eight of
@@ -73,6 +78,11 @@
 //! - `PersistentDb` is a stub in C++, and it is a stub here: it returns the
 //!   default value, stores nothing and has size 0. The singleton is per thread.
 //!   The sequence checker is left out.
+//! - `InitializeForTesting` takes the database by value, so the singleton owns
+//!   it. `ShutdownForTesting` drops it. In C++ the caller owns the pointer.
+//! - `PersistentDb::Get()` is `with_db`: the singleton is not borrowed while the
+//!   closure runs, so the closure may call `is_initialized` or `shutdown`. A
+//!   call of `with_db` from inside the closure panics.
 //! - The sorts of the tracing model are stable sorts. Events that compare equal
 //!   keep their input order. `std::sort` does not say which order they get.
 //! - The schedwakeup format flags are static in C++, for the whole process.
@@ -86,6 +96,15 @@
 //!   C++.
 //! - `sscanf` with `%u` and `%d` is written out as a small scanner that has the
 //!   same results for the formats used.
+//! - The phase letters (`B`, `E`, `X`, `I`, `C`, `M`, `S`, `T`, `F`) are those
+//!   of the Trace Event Format. Their macros are in a Perfetto header that is
+//!   not in the source tree, so they were not compared with it.
+//! - An event that is still open at the end of the systrace gets the distance
+//!   to the last open event of its thread as its duration. The Rust computes
+//!   that in `u64` and gives 0 where the distance would be negative. The C++
+//!   computes it in `double`.
+//! - `EXPECT_NE(nullptr, event.GetDictionary())` in `Event` and `EventId2` has
+//!   no counterpart: an `ArcTracingEvent` always holds its dictionary.
 
 pub mod arc_file_system_watcher_util;
 pub mod arc_tracing_model;

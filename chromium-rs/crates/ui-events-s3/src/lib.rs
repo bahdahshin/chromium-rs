@@ -40,8 +40,7 @@
 //! ## State
 //!
 //! This crate has not been accepted, because the Wayland event watcher does
-//! not poll on a thread of its own, and most files have not been compared with
-//! the C++.
+//! not poll on a thread of its own.
 //!
 //! ## Not ported
 //!

@@ -9,9 +9,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the manifest traits and the
-//! download policy of a navigation are not ported, and some of its files have
-//! not been compared with the C++.
+//! This crate has not been accepted, because the manifest traits are not
+//! ported, and some of its files have not been compared with the C++.
 //!
 //! ## Ported
 //!

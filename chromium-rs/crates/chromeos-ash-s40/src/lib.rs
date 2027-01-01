@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -35,12 +35,13 @@
 //!   not ported. They have no effect on the results.
 //! - The UMA histograms of `cryptauth_task_metrics_logger.cc` are written to a
 //!   [`chromium_base::metrics::Histograms`] recorder that the caller passes in.
-//! - The `operator<<` overloads write the readable dictionary as JSON. The
-//!   port has `readable_json` methods for them.
+//! - The `operator<<` overloads write the readable dictionary as pretty-printed
+//!   JSON, as `DictValue::DebugString()` does. The port has `readable_json`
+//!   methods for them, and [`cryptauth_device::dict_debug_string`].
 //! - The `CryptAuthScheduler` and `CryptAuthEnrollmentManager` implementations
 //!   are in other slices. Only their interfaces are here.
 //! - The `CryptAuthClient` implementation is in another slice.
-//! - `DeviceSyncBase`'s `Shutdown()` is the closure passed to `DeviceSyncBase::new`.
+//! - `DeviceSyncBase`'s `Shutdown()` is the `Fn` closure passed to `DeviceSyncBase::new`.
 //!
 //! ## Tests not ported
 //!
@@ -89,12 +90,14 @@
 //! - The `DeviceOperationHandler` virtual methods are the trait
 //!   [`device_operation_handler::DeviceOperationDelegate`], held as a `Weak`.
 //!   No `RefCell` borrow is held while a delegate method or a callback runs.
-//!   While the delegate handles a timeout, the running operation is taken out
-//!   of the handler, so the delegate does not see it.
-//! - The IME directories depend on `IME_DIR_STRING`, which is set in the build
-//!   files. It is a parameter of the functions in [`ime_constants`].
-//! - `DeviceSyncBase`'s receivers are bound to an `Rc<dyn DeviceSync>` that the
-//!   caller passes in, as `this` is in the C++.
+//!   While the delegate handles a timeout, the running operation stays current.
+//!   The delegate gets a copy of it without the callback.
+//! - The IME directories are built from `IME_DIR_STRING`, which `constants.cc`
+//!   defines as `input_methods`. The Google Chrome branding flag is a parameter
+//!   of the functions in [`ime_constants`], so both branches are available.
+//! - `DeviceSyncBase`'s receivers are bound to a target that holds a `Weak`
+//!   reference to the derived object, which the caller passes in, as `this` is
+//!   in the C++ without being owned.
 //! - The `DeviceSyncBase` disconnect handler holds a `Weak` to the receiver
 //!   set, so the set does not keep itself alive.
 

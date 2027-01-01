@@ -1,0 +1,93 @@
+# C++ file	lines	function	in Rust
+chromeos/process_proxy/process_output_watcher.h	45	(file)	ProcessOutputType, ProcessOutputCallback, OutputSource
+chromeos/process_proxy/process_output_watcher.h	45	ProcessOutputWatcher::GetWeakPtr	missing no weak pointer: the watcher is read by its owner on the same thread, not posted to another thread
+chromeos/process_proxy/process_output_watcher.cc	106	(file)	ACK_WINDOW, CBU8_MAX_LENGTH, READ_BUFFER_SIZE, is_trail
+chromeos/process_proxy/process_output_watcher.cc	106	UTF8SizeFromLeadingByte	utf8_size_from_leading_byte
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::ProcessOutputWatcher	ProcessOutputWatcher::new
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::Start	ProcessOutputWatcher::start
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::OnProcessOutputCanReadWithoutBlocking	ProcessOutputWatcher::on_output_can_read_without_blocking
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::WatchProcessOutput	ProcessOutputWatcher::watch_process_output
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::ReadFromFd	ProcessOutputWatcher::read_from_fd
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::OutputSizeWithoutIncompleteUTF8	ProcessOutputWatcher::output_size_without_incomplete_utf8
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::ReportOutput	ProcessOutputWatcher::report_output
+chromeos/process_proxy/process_output_watcher.cc	106	ProcessOutputWatcher::AckOutput	ProcessOutputWatcher::ack_output
+chromeos/process_proxy/process_proxy.h	65	(file)	OutputCallback, LaunchOptions, PtyMaster, PtySlave, ChildProcess, ProcessSystem
+chromeos/process_proxy/process_proxy.cc	211	(file)	PseudoTerminalFd, replaced by PtyMaster and PtySlave
+chromeos/process_proxy/process_proxy.cc	211	StopOutputWatcher	stop_output_watcher
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::ProcessProxy	ProcessProxy::new
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::Open	ProcessProxy::open
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::StartWatchingOutput	ProcessProxy::start_watching_output
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::OnProcessOutput	OutputCallbackState::on_process_output
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::CallOnProcessOutputCallback	OutputCallbackState::on_process_output
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::AckOutput	ProcessProxy::ack_output
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::StopWatching	ProcessProxy::stop_watching
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::Close	ProcessProxy::close
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::Write	ProcessProxy::write
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::OnTerminalResize	ProcessProxy::on_terminal_resize
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::~ProcessProxy	ProcessProxy::drop
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::CreatePseudoTerminalPair	ProcessSystem::create_pseudo_terminal
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::LaunchProcess	ProcessSystem::launch_process
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::CloseFdPair	ProcessProxy::close_fd_pair
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::CloseFd	close_fd
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::ClearFdPair	ProcessProxy::clear_fd_pair
+chromeos/process_proxy/process_proxy.cc	211	ProcessProxy::GetProcessForTesting	ProcessProxy::get_process_for_testing
+chromeos/process_proxy/process_proxy_registry.h	59	(file)	ProcessProxyInfo, RegistryOutputCallback
+chromeos/process_proxy/process_proxy_registry.cc	147	(file)	STDOUT_OUTPUT_TYPE, EXIT_OUTPUT_TYPE, REGISTRY (thread-local); kWatcherThreadName is not used
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessOutputTypeToString	process_output_type_to_string
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::ProcessProxyInfo::ProcessProxyInfo	builtin Default, and no copy: entries are made in place
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::~ProcessProxyRegistry	ProcessProxyRegistry::drop
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::ShutDown	ProcessProxyRegistry::shut_down
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::Get	ProcessProxyRegistry::get_with
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::ConvertToSystemPID	ProcessProxyRegistry::convert_to_system_pid
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::GetTaskRunner	missing no task runner: the registry is owned by one thread, and no sequence is created
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::OpenProcess	ProcessProxyRegistry::open_process
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::SendInput	ProcessProxyRegistry::send_input
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::CloseProcess	ProcessProxyRegistry::close_process
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::OnTerminalResize	ProcessProxyRegistry::on_terminal_resize
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::AckOutput	ProcessProxyRegistry::ack_output
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::OnProcessOutput	ProcessProxyRegistry::on_process_output
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::EnsureWatcherThreadStarted	ProcessProxyRegistry::ensure_watcher_thread_started
+chromeos/process_proxy/process_proxy_registry.cc	147	ProcessProxyRegistry::GetProcessForTesting	ProcessProxyRegistry::get_process_for_testing
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.h	45	(file)	SecureMessageSchemes, MessageCallback, ValidationCallback, ValidateHelloCallback
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	(file)	PAYLOAD_FILLER, GCM_METADATA_VERSION, D2D_PROTOCOL_VERSION, InitiatorHello, DeviceToDeviceMessage
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnHelloMessageUnwrapped	on_hello_message_unwrapped
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnHelloMessageValidatedForResponderAuth	on_hello_message_validated_for_responder_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnInnerMessageCreatedForResponderAuth	on_inner_message_created_for_responder_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnMiddleMessageCreatedForResponderAuth	on_middle_message_created_for_responder_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnSessionSymmetricKeyDerivedForResponderAuth	on_session_symmetric_key_derived_for_responder_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnInnerMessageUnwrappedForInitiatorAuth	on_inner_message_unwrapped_for_initiator_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	OnOuterMessageUnwrappedForInitiatorAuth	on_outer_message_unwrapped_for_initiator_auth
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	DeviceToDeviceResponderOperations::ValidateHelloMessage	DeviceToDeviceResponderOperations::validate_hello_message
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	DeviceToDeviceResponderOperations::CreateResponderAuthMessage	DeviceToDeviceResponderOperations::create_responder_auth_message
+chromeos/ash/services/secure_channel/device_to_device_responder_operations.cc	242	DeviceToDeviceResponderOperations::ValidateInitiatorAuthMessage	DeviceToDeviceResponderOperations::validate_initiator_auth_message
+chromeos/printing/cups_printer_status.h	62	(file)	PrinterAuthenticationInfo, CupsPrinterStatusReason, CupsPrinterStatus
+chromeos/printing/cups_printer_status.h	62	CupsPrinterStatus::CupsPrinterStatusReason::operator==	builtin PartialEq (derive)
+chromeos/printing/cups_printer_status.h	62	CupsPrinterStatus::CupsPrinterStatusReason::operator<	builtin PartialOrd (derive)
+chromeos/printing/cups_printer_status.h	62	CupsPrinterStatus::operator==	CupsPrinterStatus::eq (PartialEq by hand: reasons and authentication only)
+chromeos/printing/cups_printer_status.h	62	CupsPrinterStatus::GetAuthenticationInfo	CupsPrinterStatus::get_authentication_info
+chromeos/printing/cups_printer_status.cc	58	(file)	CupsPrinterStatusReason alias of CupsPrinterStatus::CupsPrinterStatusReason
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatusReason::CupsPrinterStatusReason	CupsPrinterStatusReason::new
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatusReason::GetReason	CupsPrinterStatusReason::get_reason
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatusReason::GetSeverity	CupsPrinterStatusReason::get_severity
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::CupsPrinterStatus	CupsPrinterStatus::new
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::GetPrinterId	CupsPrinterStatus::get_printer_id
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::GetStatusReasons	CupsPrinterStatus::get_status_reasons
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::GetTimestamp	CupsPrinterStatus::get_timestamp
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::AddStatusReason	CupsPrinterStatus::add_status_reason
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::SetAuthenticationInfo	CupsPrinterStatus::set_authentication_info
+chromeos/printing/cups_printer_status.cc	58	CupsPrinterStatus::ConvertToValue	CupsPrinterStatus::convert_to_value
+chromeos/printing/printer_error_codes.h	27	(file)	PrinterErrorCode
+chromeos/printing/printer_error_codes.cc	54	(file)	PrinterErrorCode
+chromeos/printing/printer_error_codes.cc	54	PrinterErrorCodeFromPrinterStatusReasons	printer_error_code_from_printer_status_reasons
+chromeos/printing/usb_printer_id.h	38	(file)	UsbPrinterId, DeviceIdMapping
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::make	UsbPrinterId::make
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::model	UsbPrinterId::model
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::command_set	UsbPrinterId::command_set
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::raw_id	UsbPrinterId::raw_id
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::set_make	UsbPrinterId::set_make
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::set_model	UsbPrinterId::set_model
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::set_command_set	UsbPrinterId::set_command_set
+chromeos/printing/usb_printer_id.h	38	UsbPrinterId::set_raw_id	UsbPrinterId::set_raw_id
+chromeos/printing/usb_printer_id.cc	63	(file)	MANUFACTURER, MANUFACTURER_ABBR, MODEL, MODEL_ABBR, COMMAND_SET, COMMAND_SET_ABBR, CHROMEOS_RAW_ID
+chromeos/printing/usb_printer_id.cc	63	UsbPrinterId::UsbPrinterId	UsbPrinterId::from_device_id_data
+chromeos/printing/usb_printer_id.cc	63	BuildDeviceIdMapping	build_device_id_mapping

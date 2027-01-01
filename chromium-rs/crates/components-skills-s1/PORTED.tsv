@@ -1,0 +1,143 @@
+# C++ file	lines	function	in Rust
+components/skills/public/skills_metrics.h	120	(file)	enums in skills_metrics, mojom enums in skills_metrics::mojom
+components/skills/public/skills_metrics.cc	158	(file)	enums and histogram names in skills_metrics
+components/skills/public/skills_metrics.cc	158	GetSkillsDialogActionHistogramName	get_skills_dialog_action_histogram_name
+components/skills/public/skills_metrics.cc	158	GetSkillsPageHistogramName	get_skills_page_histogram_name
+components/skills/public/skills_metrics.cc	158	IsEditMode	is_edit_mode
+components/skills/public/skills_metrics.cc	158	ResolveEntryPointForWebClient	resolve_entry_point_for_web_client
+components/skills/public/skills_metrics.cc	158	ResolveEntryPointForManagementPage	resolve_entry_point_for_management_page
+components/skills/public/skills_metrics.cc	158	RecordSkillsDialogAction	record_skills_dialog_action
+components/skills/public/skills_metrics.cc	158	RecordSkillsInvokeAction	record_skills_invoke_action
+components/skills/public/skills_metrics.cc	158	RecordSkillsInvokeResult	record_skills_invoke_result
+components/skills/public/skills_metrics.cc	158	RecordSkillsPromptRefinementOutcome	record_skills_prompt_refinement_outcome
+components/skills/public/skills_metrics.cc	158	RecordSkillsSaveResult	record_skills_save_result
+components/skills/public/skills_metrics.cc	158	RecordSkillsRefineResult	record_skills_refine_result
+components/skills/public/skills_metrics.cc	158	RecordSkillsRefineLatency	record_skills_refine_latency
+components/skills/public/skills_metrics.cc	158	RecordUserSkillCount	record_user_skill_count
+components/skills/public/skills_metrics.cc	158	RecordSkillsManagementAction	record_skills_management_action
+components/skills/public/skills_metrics.cc	158	RecordSkillsFetchResult	record_skills_fetch_result
+components/skills/public/skills_metrics.cc	158	RecordSkillsHttpCode	record_skills_http_code
+components/skills/public/skills_metrics.cc	158	RecordSkillsDownloadRequestStatus	record_skills_download_request_status
+components/skills/public/skills_metrics.cc	158	RecordSkillsManagementError	record_skills_management_error
+components/skills/public/skills_metrics.cc	158	AppendOpenStartTime	append_open_start_time
+components/skills/public/skills_metrics.cc	158	RecordEnterprisePublishedSkillsError	record_enterprise_published_skills_error
+components/skills/public/skills_mojom_traits.h	112	(file)	MojomSkillSource, SkillDataView and TopicInfoDataView traits, SerializedSkill, TopicInfo
+components/skills/public/skills_mojom_traits.h	112	EnumTraits<skills::mojom::SkillSource, sync_pb::SkillSource>::ToMojom	skill_source_to_mojom
+components/skills/public/skills_mojom_traits.h	112	EnumTraits<skills::mojom::SkillSource, sync_pb::SkillSource>::FromMojom	skill_source_from_mojom
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::id	field id
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::name	field name
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::icon	field icon
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::source_skill_id	field source_skill_id
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::prompt	field prompt
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::source	field source
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::description	field description
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::curated_by	field curated_by
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::image_url	field image_url
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::category	field category
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::creation_time	field creation_time
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::last_update_time	field last_update_time
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::SkillDataView, skills::Skill>::enabled	field enabled
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::TopicInfoDataView, skills::proto::TopicInfo>::category_name	field category_name
+components/skills/public/skills_mojom_traits.h	112	StructTraits<skills::mojom::TopicInfoDataView, skills::proto::TopicInfo>::display_name	field display_name
+components/skills/public/skills_mojom_traits.cc	54	(file)	read_skill and read_topic_info
+components/skills/public/skills_mojom_traits.cc	54	StructTraits::Read	read_skill
+components/skills/public/skills_mojom_traits.cc	54	StructTraits:: Read	read_topic_info
+components/reporting/util/encrypted_reporting_json_keys.h	55	(file)	constants in encrypted_reporting_json_keys, ALL_KEYS
+components/reporting/util/statusor.h	22	(file)	ErrorStatus, StatusOr alias
+components/reporting/util/statusor.cc	25	(file)	ErrorStatus and create_unknown_error_status_or
+components/reporting/util/statusor.cc	25	ErrorStatus::ErrorStatus	ErrorStatus::new
+components/reporting/util/statusor.cc	25	ErrorStatus::ErrorStatus	ErrorStatus::new
+components/reporting/util/statusor.cc	25	CreateUnknownErrorStatusOr	create_unknown_error_status_or
+components/reporting/encryption/encryption_module_interface.h	47	(file)	EncryptionModuleInterface, EncryptionModuleImpl trait, PublicKeyId
+components/reporting/encryption/encryption_module_interface.h	47	EncryptionModuleInterface::EncryptRecordImpl	EncryptionModuleImpl::encrypt_record_impl
+components/reporting/encryption/encryption_module_interface.h	47	EncryptionModuleInterface::UpdateAsymmetricKeyImpl	EncryptionModuleImpl::update_asymmetric_key_impl
+components/reporting/encryption/encryption_module_interface.cc	66	(file)	ENCRYPTED_REPORTING_FEATURE
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::is_enabled	EncryptionModuleInterface::is_enabled
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::EncryptionModuleInterface	EncryptionModuleInterface::new
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::EncryptRecord	EncryptionModuleInterface::encrypt_record
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::UpdateAsymmetricKey	EncryptionModuleInterface::update_asymmetric_key
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::has_encryption_key	EncryptionModuleInterface::has_encryption_key
+components/reporting/encryption/encryption_module_interface.cc	66	EncryptionModuleInterface::need_encryption_key	EncryptionModuleInterface::need_encryption_key
+components/unexportable_keys/background_task.h	36	(file)	BackgroundTaskStatus, BackgroundTask trait, SequencedTaskRunner trait
+components/unexportable_keys/background_task.h	36	BackgroundTask::Run	BackgroundTask::run
+components/unexportable_keys/background_task.h	36	BackgroundTask::ReplyWithResult	BackgroundTask::reply_with_result
+components/unexportable_keys/background_task.h	36	BackgroundTask::ResetStateBeforeRetry	BackgroundTask::reset_state_before_retry
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetStatus	BackgroundTask::get_status
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetPriority	BackgroundTask::get_priority
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetType	BackgroundTask::get_type
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetElapsedTimeSinceScheduled	BackgroundTask::get_elapsed_time_since_scheduled
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetElapsedTimeSinceRun	BackgroundTask::get_elapsed_time_since_run
+components/unexportable_keys/background_task.h	36	BackgroundTask::GetRetryCount	BackgroundTask::get_retry_count
+components/unexportable_keys/background_task.h	36	BackgroundTask::ShouldRetry	BackgroundTask::should_retry
+components/unexportable_keys/background_task_impl.h	111	(file)	BackgroundTaskImpl, Reply, PreReplyCallback, ShouldRetryBasedOnResult
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::BackgroundTaskImpl	BackgroundTaskImpl::new
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::Run	BackgroundTask::run
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::ReplyWithResult	BackgroundTask::reply_with_result
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::ResetStateBeforeRetry	BackgroundTask::reset_state_before_retry
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetStatus	BackgroundTask::get_status
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetPriority	BackgroundTask::get_priority
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetType	BackgroundTask::get_type
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetElapsedTimeSinceScheduled	BackgroundTask::get_elapsed_time_since_scheduled
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetElapsedTimeSinceRun	BackgroundTask::get_elapsed_time_since_run
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::GetRetryCount	BackgroundTask::get_retry_count
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::ShouldRetry	BackgroundTask::should_retry
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::ShouldRetryBasedOnResult	BackgroundTaskImpl::with_should_retry_based_on_result
+components/unexportable_keys/background_task_impl.h	111	BackgroundTaskImpl::OnTaskComplete	BackgroundTaskImpl::on_task_complete
+components/unexportable_keys/background_task_origin.h	15	(file)	BackgroundTaskOrigin enum
+components/unexportable_keys/background_task_origin.cc	19	(file)	consts-free file: the suffix function is the only item
+components/unexportable_keys/background_task_origin.cc	19	GetBackgroundTaskOriginSuffixForHistograms	get_background_task_origin_suffix_for_histograms
+components/unexportable_keys/features.h	14	(file)	consts in unexportable_keys_features
+components/unexportable_keys/features.cc	20	(file)	consts in unexportable_keys_features
+components/affiliations/core/browser/domain_matching/domain_relation_checker.h	60	(file)	DomainRelationChecker, MatchCallback
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	(file)	DomainRelationChecker, MatchCallback, Barrier
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	CombineMatches	combine_matches
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::DomainRelationChecker	DomainRelationChecker::new
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::Check	DomainRelationChecker::check
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::Check	DomainRelationChecker::check_scheme_host_port
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::CheckAffiliations	DomainRelationChecker::check_affiliations
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::OnAffiliationsAvailabilityChecked	DomainRelationChecker::on_affiliations_availability_checked
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::OnCacheUpdated	DomainRelationChecker::on_cache_updated
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::OnAffiliationsRetrieved	DomainRelationChecker::on_affiliations_retrieved
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::OnPSLExtensionsRetrieved	DomainRelationChecker::on_psl_extensions_retrieved
+components/affiliations/core/browser/domain_matching/domain_relation_checker.cc	159	DomainRelationChecker::OnGroupingInfoRetrieved	DomainRelationChecker::on_grouping_info_retrieved
+components/language/core/browser/ulp_metrics_logger.h	72	(file)	ULPMetricsLogger, ULPLanguageStatus, LanguageTag trait, histogram name consts
+components/language/core/browser/ulp_metrics_logger.cc	160	(file)	histogram name consts in ulp_metrics_logger
+components/language/core/browser/ulp_metrics_logger.cc	160	HasBaseLanguageMatch	has_base_language_match
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationLanguageCount	ULPMetricsLogger::record_initiation_language_count
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationUILanguageInULP	ULPMetricsLogger::record_initiation_ui_language_in_ulp
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationTranslateTargetInULP	ULPMetricsLogger::record_initiation_translate_target_in_ulp
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationTopAcceptLanguageInULP	ULPMetricsLogger::record_initiation_top_accept_language_in_ulp
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationAcceptLanguagesULPOverlap	ULPMetricsLogger::record_initiation_accept_languages_ulp_overlap
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationNeverLanguagesMissingFromULP	ULPMetricsLogger::record_initiation_never_languages_missing_from_ulp
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationNeverLanguagesMissingFromULPCount	ULPMetricsLogger::record_initiation_never_languages_missing_from_ulp_count
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationAcceptLanguagesPageLanguageOverlap	ULPMetricsLogger::record_initiation_accept_languages_page_language_overlap
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationPageLanguagesMissingFromULP	ULPMetricsLogger::record_initiation_page_languages_missing_from_ulp
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RecordInitiationPageLanguagesMissingFromULPCount	ULPMetricsLogger::record_initiation_page_languages_missing_from_ulp_count
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::DetermineLanguageStatus	ULPMetricsLogger::determine_language_status
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::DetermineLanguageStatus	ULPMetricsLogger::determine_language_status_for_str
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::LanguagesOverlapRatio	ULPMetricsLogger::languages_overlap_ratio
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::LanguagesOverlapRatio	ULPMetricsLogger::languages_overlap_ratio_for_strings
+components/language/core/browser/ulp_metrics_logger.cc	160	ULPMetricsLogger::RemoveULPLanguages	ULPMetricsLogger::remove_ulp_languages
+components/private_verification_tokens/common/private_verification_tokens_parameters.h	21	(file)	PrivateVerificationTokensParameters, ATHM_TOKEN_TYPE
+components/private_verification_tokens/common/private_verification_tokens_parameters.cc	21	(file)	no types or constants besides the struct and ATHM_TOKEN_TYPE, which are in the .h
+components/private_verification_tokens/common/private_verification_tokens_parameters.cc	21	GetParametersForVersion	get_parameters_for_version
+components/private_verification_tokens/common/private_verification_tokens_public_key.h	41	(file)	PrivateVerificationTokensPublicKey
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	(file)	no constants; the struct is in the .h
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::PrivateVerificationTokensPublicKey	PrivateVerificationTokensPublicKey::new
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::issuer	PrivateVerificationTokensPublicKey::issuer
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::public_key	PrivateVerificationTokensPublicKey::public_key
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::public_key_proof	PrivateVerificationTokensPublicKey::public_key_proof
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::key_id	PrivateVerificationTokensPublicKey::key_id
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::truncated_key_id	PrivateVerificationTokensPublicKey::truncated_key_id
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::expiration	PrivateVerificationTokensPublicKey::expiration
+components/private_verification_tokens/common/private_verification_tokens_public_key.cc	55	PrivateVerificationTokensPublicKey::version	PrivateVerificationTokensPublicKey::version
+components/private_verification_tokens/common/private_verification_tokens_token.h	42	(file)	SerializedToken, PrivateVerificationTokensToken
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	(file)	no constants; the struct is in the .h
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::PrivateVerificationTokensToken	PrivateVerificationTokensToken::new
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::issuer	PrivateVerificationTokensToken::issuer
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::token	PrivateVerificationTokensToken::token
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::key_id	PrivateVerificationTokensToken::key_id
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::expiration	PrivateVerificationTokensToken::expiration
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::version	PrivateVerificationTokensToken::version
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::creation_time	PrivateVerificationTokensToken::creation_time
+components/private_verification_tokens/common/private_verification_tokens_token.cc	58	PrivateVerificationTokensToken::is_proxied	PrivateVerificationTokensToken::is_proxied

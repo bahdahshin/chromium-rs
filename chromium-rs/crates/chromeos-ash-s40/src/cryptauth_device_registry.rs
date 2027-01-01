@@ -13,7 +13,7 @@ use std::collections::BTreeMap;
 use chromeos_ash_s37::cryptauth_logging::TimeFormatter;
 use chromium_base::value::{Dict, Value};
 
-use crate::cryptauth_device::CryptAuthDevice;
+use crate::cryptauth_device::{dict_debug_string, CryptAuthDevice};
 
 /// `CryptAuthDeviceRegistry::InstanceIdToDeviceMap`. The keys are instance IDs,
 /// which are bytes, and are ordered as `std::string` orders them.
@@ -79,9 +79,10 @@ impl CryptAuthDeviceRegistry {
         true
     }
 
-    /// `operator<<`: the readable dictionary written as JSON.
+    /// `operator<<`: the readable dictionary as `DictValue::DebugString()`
+    /// gives it, which is pretty-printed JSON.
     pub fn readable_json(&self, formatter: &dyn TimeFormatter) -> String {
-        Value::Dict(self.as_readable_dictionary(formatter)).to_json()
+        dict_debug_string(&self.as_readable_dictionary(formatter))
     }
 
     /// `AsReadableDictionary()`: one entry per device, keyed by

@@ -1,0 +1,144 @@
+# C++ file	lines	function	in Rust
+components/url_pattern_index/closed_hash_map.h	145	(file)	EMPTY_SLOT HashMap ClosedHashMap KeyHasher StdKeyHasher Prober SimpleQuadraticProber
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::ClosedHashMap	ClosedHashMap::default
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::ClosedHashMap	ClosedHashMap::with_capacity
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::size	ClosedHashMap::size
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::table_size	ClosedHashMap::table_size
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::hash_table	ClosedHashMap::hash_table
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::entries	ClosedHashMap::entries
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::Get	ClosedHashMap::get
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::Insert	ClosedHashMap::insert
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::operator[]	ClosedHashMap::get_or_insert_default
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::Rehash	ClosedHashMap::rehash
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::Reserve	ClosedHashMap::reserve
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::EmptySlot	EMPTY_SLOT
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::CalculateHashTableSizeFor	calculate_hash_table_size_for
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::EmplaceKeyValue	ClosedHashMap::emplace_key_value
+components/url_pattern_index/closed_hash_map.h	145	ClosedHashMap::FindSlotForKey	ClosedHashMap::find_slot_for_key
+components/url_pattern_index/closed_hash_map.h	145	SimpleQuadraticProber::SimpleQuadraticProber	SimpleQuadraticProber::new
+components/url_pattern_index/closed_hash_map.h	145	SimpleQuadraticProber::FindSlot	SimpleQuadraticProber::find_slot
+components/url_pattern_index/fuzzy_pattern_matching.h	35	(file)	SEPARATOR_PLACEHOLDER
+components/url_pattern_index/fuzzy_pattern_matching.h	35	IsAscii	is_ascii
+components/url_pattern_index/fuzzy_pattern_matching.h	35	IsAlphaNumericAscii	is_alpha_numeric_ascii
+components/url_pattern_index/fuzzy_pattern_matching.h	35	IsSeparator	is_separator
+components/url_pattern_index/fuzzy_pattern_matching.cc	45	(file)	no types or constants outside functions
+components/url_pattern_index/fuzzy_pattern_matching.cc	45	StartsWithFuzzyImpl	starts_with_fuzzy_impl
+components/url_pattern_index/fuzzy_pattern_matching.cc	45	StartsWithFuzzy	starts_with_fuzzy
+components/url_pattern_index/fuzzy_pattern_matching.cc	45	EndsWithFuzzy	ends_with_fuzzy
+components/url_pattern_index/fuzzy_pattern_matching.cc	45	FindFuzzy	find_fuzzy
+components/url_pattern_index/ngram_extractor.h	96	(file)	NGramCaseExtraction NGramInt NGramExtractor NGramIterator create_ngram_extractor
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::Iterator	NGramIterator::new
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::operator==	builtin Iterator::next returns None at the end
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::operator*	builtin Iterator::next returns the N-gram
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::operator->	builtin Iterator::next returns the N-gram by value
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::operator++	builtin Iterator::next
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::operator++	builtin Iterator::next
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::ExtractHeadByte	NGramIterator::extract_head_byte
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::Iterator::CompleteNGramFrom	NGramIterator::complete_ngram_from
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::NGramExtractor	NGramExtractor::new
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::begin	NGramExtractor::iter
+components/url_pattern_index/ngram_extractor.h	96	NGramExtractor::end	builtin Iterator::next returns None at the end
+components/url_pattern_index/ngram_extractor.h	96	CreateNGramExtractor	create_ngram_extractor
+components/url_pattern_index/string_splitter.h	72	(file)	StringSplitter StringSplitterIterator create_string_splitter
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::operator==	builtin Iterator::next returns None at the end
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::operator*	builtin Iterator::next returns the token
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::operator->	builtin Iterator::next returns the token by value
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::operator++	builtin Iterator::next
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::operator++	builtin Iterator::next
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::Iterator	StringSplitter::iter
+components/url_pattern_index/string_splitter.h	72	StringSplitter::Iterator::Advance	StringSplitterIterator::next
+components/url_pattern_index/string_splitter.h	72	StringSplitter::StringSplitter	StringSplitter::new
+components/url_pattern_index/string_splitter.h	72	StringSplitter::begin	StringSplitter::iter
+components/url_pattern_index/string_splitter.h	72	StringSplitter::end	builtin Iterator::next returns None at the end
+components/url_pattern_index/string_splitter.h	72	CreateStringSplitter	create_string_splitter
+components/url_pattern_index/uint64_hasher.h	35	(file)	uint64_hash32 uint64_hash64 Uint64ToUint32Hasher
+components/url_pattern_index/uint64_hasher.h	35	Uint64Hash	uint64_hash32
+components/url_pattern_index/uint64_hasher.h	35	Uint64Hash	uint64_hash64
+components/url_pattern_index/uint64_hasher.h	35	Uint64ToUint32Hasher::operator()	Uint64ToUint32Hasher::hash_key
+components/speech/chunked_byte_buffer.h	35	(file)	ChunkedByteBuffer Chunk
+components/speech/chunked_byte_buffer.h	35	ChunkedByteBuffer::GetTotalLength	ChunkedByteBuffer::get_total_length
+components/speech/chunked_byte_buffer.cc	95	(file)	HEADER_LENGTH Chunk
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::ChunkedByteBuffer	ChunkedByteBuffer::new
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::~ChunkedByteBuffer	builtin Drop
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::Append	ChunkedByteBuffer::append
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::HasChunks	ChunkedByteBuffer::has_chunks
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::PopChunk	ChunkedByteBuffer::pop_chunk
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::Clear	ChunkedByteBuffer::clear
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::Chunk::Chunk	Chunk::new
+components/speech/chunked_byte_buffer.cc	95	ChunkedByteBuffer::Chunk::ExpectedContentLength	Chunk::expected_content_length
+components/speech/endpointer/endpointer.h	60	(file)	Endpointer
+components/speech/endpointer/endpointer.h	60	Endpointer::DidStartReceivingSpeech	Endpointer::did_start_receiving_speech
+components/speech/endpointer/endpointer.h	60	Endpointer::IsEstimatingEnvironment	Endpointer::is_estimating_environment
+components/speech/endpointer/endpointer.h	60	Endpointer::set_speech_input_complete_silence_length	Endpointer::set_speech_input_complete_silence_length
+components/speech/endpointer/endpointer.h	60	Endpointer::set_long_speech_input_complete_silence_length	Endpointer::set_long_speech_input_complete_silence_length
+components/speech/endpointer/endpointer.h	60	Endpointer::set_speech_input_possibly_complete_silence_length	Endpointer::set_speech_input_possibly_complete_silence_length
+components/speech/endpointer/endpointer.h	60	Endpointer::set_long_speech_length	Endpointer::set_long_speech_length
+components/speech/endpointer/endpointer.h	60	Endpointer::speech_input_complete	Endpointer::speech_input_complete
+components/speech/endpointer/endpointer.h	60	Endpointer::speech_start_time_us	Endpointer::speech_start_time_us
+components/speech/endpointer/endpointer.h	60	Endpointer::speech_end_time_us	Endpointer::speech_end_time_us
+components/speech/endpointer/endpointer.h	60	Endpointer::audio_frame_time_us	Endpointer::audio_frame_time_us
+components/speech/endpointer/endpointer.h	60	Endpointer::reset_speech_start_time	Endpointer::reset_speech_start_time
+components/speech/endpointer/endpointer.h	60	Endpointer::NoiseLevelDb	Endpointer::noise_level_db
+components/speech/endpointer/endpointer.cc	134	(file)	MICROSECONDS_PER_SECOND FRAME_RATE
+components/speech/endpointer/endpointer.cc	134	Endpointer::Endpointer	Endpointer::new
+components/speech/endpointer/endpointer.cc	134	Endpointer::Reset	Endpointer::reset
+components/speech/endpointer/endpointer.cc	134	Endpointer::StartSession	Endpointer::start_session
+components/speech/endpointer/endpointer.cc	134	Endpointer::EndSession	Endpointer::end_session
+components/speech/endpointer/endpointer.cc	134	Endpointer::SetEnvironmentEstimationMode	Endpointer::set_environment_estimation_mode
+components/speech/endpointer/endpointer.cc	134	Endpointer::SetUserInputMode	Endpointer::set_user_input_mode
+components/speech/endpointer/endpointer.cc	134	Endpointer::Status	Endpointer::status
+components/speech/endpointer/endpointer.cc	134	Endpointer::ProcessAudio	Endpointer::process_audio_chunk
+components/speech/endpointer/endpointer.cc	134	Endpointer::ProcessAudio	Endpointer::process_audio
+components/performance_manager/freezing/frozen_data.h	22	(file)	LifecycleState FrozenData
+components/performance_manager/freezing/frozen_data.h	22	FrozenData::active_frame_count	FrozenData::active_frame_count
+components/performance_manager/freezing/frozen_data.h	22	FrozenData::frozen_frame_count	FrozenData::frozen_frame_count
+components/performance_manager/freezing/frozen_data.cc	34	(file)	LifecycleState
+components/performance_manager/freezing/frozen_data.cc	34	FrozenData::IsFrozen	FrozenData::is_frozen
+components/performance_manager/freezing/frozen_data.cc	34	FrozenData::AsLifecycleState	FrozenData::as_lifecycle_state
+components/performance_manager/freezing/frozen_data.cc	34	FrozenData::ChangeFrameCounts	FrozenData::change_frame_counts
+components/performance_manager/freezing/frozen_data.cc	34	FrozenData::Describe	FrozenData::describe
+components/performance_manager/graph/node_attached_data_storage.h	24	(file)	NodeAttachedDataStorage
+components/performance_manager/graph/node_attached_data_storage.cc	36	(file)	NodeAttachedDataStorage
+components/performance_manager/graph/node_attached_data_storage.cc	36	NodeAttachedDataStorage::AttachData	NodeAttachedDataStorage::attach_data
+components/performance_manager/graph/node_attached_data_storage.cc	36	NodeAttachedDataStorage::GetData	NodeAttachedDataStorage::get_data
+components/performance_manager/graph/node_attached_data_storage.cc	36	NodeAttachedDataStorage::DetachData	NodeAttachedDataStorage::detach_data
+components/performance_manager/public/freezing/cannot_freeze_reason.h	37	(file)	CannotFreezeReason CannotFreezeReasonSet CannotFreezeReason::to_str
+components/performance_manager/public/priority/priority.h	55	(file)	Priority VoteContext Vote VoterId VoteObserver VotingChannel VotingChannelFactory ClosingPageVoter ClosingPageGraph set_page_is_closing PriorityAndReason reason_compare
+components/performance_manager/public/priority/priority.h	55	PriorityAndReason::PriorityAndReason	PriorityAndReason
+components/performance_manager/public/priority/priority.h	55	PriorityAndReason::priority	PriorityAndReason::priority
+components/performance_manager/public/priority/priority.h	55	PriorityAndReason::reason	PriorityAndReason::reason
+components/performance_manager/public/priority/priority.h	55	PriorityAndReason::operator<=>	PriorityAndReason::cmp PriorityAndReason::eq
+components/performance_manager/public/priority/max_vote_aggregator.h	91	(file)	MaxVoteAggregator MaxVoteObserver NodeHandle StampedVote VoteData
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::Observer::OnFrameTopVoteChanged	MaxVoteObserver::on_frame_top_vote_changed
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::Observer::OnWorkerTopVoteChanged	MaxVoteObserver::on_worker_top_vote_changed
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::Observer::OnPageTopVoteChanged	MaxVoteObserver::on_page_top_vote_changed
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::Observer::OnProcessTopVoteChanged	MaxVoteObserver::on_process_top_vote_changed
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::StampedVote::operator<	StampedVote::cmp
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::StampedVote::vote	StampedVote
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::StampedVote::vote_id	StampedVote
+components/performance_manager/public/priority/max_vote_aggregator.h	91	MaxVoteAggregator::StampedVote::SetVote	VoteData::set_vote
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	(file)	ProcessUsageError ProcessCpuUsageError ProcessId NULL_PROCESS_ID CpuMeasurementDelegate CpuMeasurementDelegateFactory ProcessNodeView process_node_has_running_process
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	CPUMeasurementDelegate::GetCumulativeCPUUsage	CpuMeasurementDelegate::get_cumulative_cpu_usage
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	CPUMeasurementDelegate::Factory::ShouldMeasureProcess	CpuMeasurementDelegateFactory::should_measure_process
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	CPUMeasurementDelegate::Factory::CreateDelegateForProcess	CpuMeasurementDelegateFactory::create_delegate_for_process
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	CPUMeasurementDelegate::Factory::SetDelegateFactoryForTesting	missing needs resource_attribution QueryScheduler (364 and 174 lines), CPUMeasurementMonitor (946 lines) and base::ProcessMetrics, none of which are ported
+components/performance_manager/public/resource_attribution/cpu_measurement_delegate.h	35	CPUMeasurementDelegate::Factory::GetDefaultFactory	missing needs resource_attribution QueryScheduler (364 and 174 lines), CPUMeasurementMonitor (946 lines) and base::ProcessMetrics, none of which are ported
+components/history_clusters/core/history_clusters_util.h	34	(file)	apply_search_query cull_non_prominent_or_duplicate_clusters cull_visits_that_should_be_hidden coalesce_related_searches sort_clusters stable_sort_visits is_ui_request_source is_shown_visit_candidate is_visit_in_categories is_cluster_in_categories get_cluster_category_ids
+components/history_clusters/core/history_clusters_util.cc	306	(file)	apply_search_query cull_non_prominent_or_duplicate_clusters cull_visits_that_should_be_hidden coalesce_related_searches sort_clusters stable_sort_visits is_ui_request_source is_shown_visit_candidate is_visit_in_categories is_cluster_in_categories get_cluster_category_ids does_query_match_cluster_keywords mark_matches_and_get_score promote_matching_visits_above_non_matching_visits
+components/history_clusters/core/history_clusters_util.cc	306	DoesQueryMatchClusterKeywords	does_query_match_cluster_keywords
+components/history_clusters/core/history_clusters_util.cc	306	MarkMatchesAndGetScore	mark_matches_and_get_score
+components/history_clusters/core/history_clusters_util.cc	306	PromoteMatchingVisitsAboveNonMatchingVisits	promote_matching_visits_above_non_matching_visits
+components/history_clusters/core/history_clusters_util.cc	306	ComputeURLForDeduping	missing needs the url_formatter environment (UrlEnv, IDN spoof checker, UIDNA) for StripWWW and a UrlFunctions implementation for GURL::ReplaceComponents; neither is a dependency of this crate
+components/history_clusters/core/history_clusters_util.cc	306	ComputeURLForDisplay	missing needs the url_formatter environment (UrlEnv, IDN spoof checker, UIDNA) for FormatUrl; not a dependency of this crate
+components/history_clusters/core/history_clusters_util.cc	306	StableSortVisits	stable_sort_visits
+components/history_clusters/core/history_clusters_util.cc	306	ApplySearchQuery	apply_search_query
+components/history_clusters/core/history_clusters_util.cc	306	CullNonProminentOrDuplicateClusters	cull_non_prominent_or_duplicate_clusters
+components/history_clusters/core/history_clusters_util.cc	306	CullVisitsThatShouldBeHidden	cull_visits_that_should_be_hidden
+components/history_clusters/core/history_clusters_util.cc	306	CoalesceRelatedSearches	coalesce_related_searches
+components/history_clusters/core/history_clusters_util.cc	306	SortClusters	sort_clusters
+components/history_clusters/core/history_clusters_util.cc	306	IsTransitionUserVisible	missing needs ui::PageTransition from ui-base-s1, which is not a dependency of this crate
+components/history_clusters/core/history_clusters_util.cc	306	IsUIRequestSource	is_ui_request_source
+components/history_clusters/core/history_clusters_util.cc	306	IsShownVisitCandidate	is_shown_visit_candidate
+components/history_clusters/core/history_clusters_util.cc	306	IsVisitInCategories	is_visit_in_categories
+components/history_clusters/core/history_clusters_util.cc	306	IsClusterInCategories	is_cluster_in_categories
+components/history_clusters/core/history_clusters_util.cc	306	GetClusterCategoryIds	get_cluster_category_ids

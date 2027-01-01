@@ -1,0 +1,75 @@
+# C++ file	lines	function	in Rust
+gpu/ipc/common/gpu_peak_memory.h	31	(file)	gpu_peak_memory::GpuPeakMemoryAllocationSource
+gpu/ipc/common/gpu_peak_memory.h	31	GetAllocationSourceName	get_allocation_source_name
+gpu/ipc/common/memory_stats.h	23	(file)	memory_stats::VideoMemoryUsageStats
+gpu/ipc/common/memory_stats.cc	11	(file)	memory_stats::ProcessStats
+gpu/ipc/common/memory_stats.cc	11	VideoMemoryUsageStats::VideoMemoryUsageStats	VideoMemoryUsageStats::new
+gpu/ipc/common/memory_stats.cc	11	VideoMemoryUsageStats::ProcessStats::ProcessStats	builtin Default
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	(file)	vulkan_info_mojom_traits::physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::properties	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::extensions	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::features	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::feature_sampler_ycbcr_conversion	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::feature_protected_memory	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::queue_families	physical_device_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanPhysicalDeviceInfoDataView, gpu::VulkanPhysicalDeviceInfo>::Read	physical_device_info_read
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::api_version	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::used_api_version	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::instance_extensions	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::enabled_instance_extensions	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::instance_layers	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::physical_devices	vulkan_info_to_mojom
+gpu/ipc/common/vulkan_info_mojom_traits.h	93	StructTraits<gpu::mojom::VulkanInfoDataView, gpu::VulkanInfo>::Read	vulkan_info_read
+gpu/ipc/host/shader_cache_metrics.h	13	(file)	RECORD_SHADER_CACHE_DISK_SIZE
+gpu/ipc/host/shader_cache_metrics.cc	20	(file)	shader_cache_metrics::directory_exists
+gpu/ipc/host/shader_cache_metrics.cc	20	RecordShaderCacheDiskSize	record_shader_cache_disk_size
+gpu/ipc/host/gpu_disk_cache.h	130	(file)	GpuDiskCacheFactory
+gpu/ipc/host/gpu_disk_cache.h	130	GpuDiskCache::backend	GpuDiskCache::with_backend
+gpu/ipc/host/gpu_disk_cache.cc	660	(file)	GpuDiskCache
+gpu/ipc/host/gpu_disk_cache.cc	660	GetCacheNameForMetrics	get_cache_name_for_metrics
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::GpuDiskCacheEntry	GpuDiskCacheEntry::new_shared
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::~GpuDiskCacheEntry	GpuDiskCacheEntry::drop
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::OpenEntry	GpuDiskCacheEntry::open_entry
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::Cache	GpuDiskCacheEntry::open_entry
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::OnOpComplete	GpuDiskCacheEntry::on_op_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::OnEntryOpenComplete	GpuDiskCacheEntry::on_entry_open_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::OpenCallback	GpuDiskCacheEntry::open_callback
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::ReopenCallback	GpuDiskCacheEntry::reopen_callback
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::WriteCallback	GpuDiskCacheEntry::write_callback
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheEntry::IOComplete	GpuDiskCacheEntry::io_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::GpuDiskCacheReadHelper	GpuDiskCacheReadHelper::new_shared
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::~GpuDiskCacheReadHelper	GpuDiskCacheReadHelper::drop
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::LoadCache	GpuDiskCacheReadHelper::load_cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::OnOpComplete	GpuDiskCacheReadHelper::on_op_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::OnEntryOpenComplete	GpuDiskCacheReadHelper::on_entry_open_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::OpenNextEntry	GpuDiskCacheReadHelper::open_next_entry
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::OpenNextEntryComplete	GpuDiskCacheReadHelper::open_next_entry_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::ReadComplete	GpuDiskCacheReadHelper::read_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheReadHelper::IterationComplete	GpuDiskCacheReadHelper::iteration_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheClearHelper::GpuDiskCacheClearHelper	GpuDiskCacheClearHelper::new_shared
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheClearHelper::~GpuDiskCacheClearHelper	builtin Drop
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheClearHelper::Clear	GpuDiskCacheClearHelper::clear
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheClearHelper::DoClearGpuCache	GpuDiskCacheClearHelper::do_clear_gpu_cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::GpuDiskCacheFactory	GpuDiskCacheFactory::new
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::GetCacheHandle	GpuDiskCacheFactory::get_cache_handle
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::ReleaseCacheHandle	GpuDiskCacheFactory::release_cache_handle
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::Get	GpuDiskCacheFactory::get
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::Create	GpuDiskCacheFactory::create
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::GetOrCreateByPath	GpuDiskCacheFactory::get_or_create_by_path
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::AddToCache	GpuDiskCacheFactory::add_to_cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::RemoveFromCache	GpuDiskCacheFactory::remove_from_cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::MaybeRecordCacheSize	GpuDiskCacheFactory::maybe_record_cache_size
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::ClearByCache	GpuDiskCacheFactory::clear_by_cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::ClearByPath	GpuDiskCacheFactory::clear_by_path
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCacheFactory::CacheCleared	GpuDiskCacheFactory::cache_cleared
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::GpuDiskCache	GpuDiskCache::new
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::~GpuDiskCache	GpuDiskCache::drop
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::Init	GpuDiskCache::init
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::Cache	GpuDiskCache::cache
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::Clear	GpuDiskCache::clear
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::Size	GpuDiskCache::size
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::SetAvailableCallback	GpuDiskCache::set_available_callback
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::CacheCreatedCallback	GpuDiskCache::cache_created
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::EntryComplete	GpuDiskCache::entry_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::ReadComplete	GpuDiskCache::read_complete
+gpu/ipc/host/gpu_disk_cache.cc	660	GpuDiskCache::SetCacheCompleteCallback	GpuDiskCache::set_cache_complete_callback

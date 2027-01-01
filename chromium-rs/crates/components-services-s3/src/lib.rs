@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the access to the one registry of
-//! the process is not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -32,11 +32,6 @@
 //!
 //! ## Not ported
 //!
-//! - `components/services/app_service/public/cpp/app_service_registry.cc`,
-//!   `AppServiceRegistry::Get()`: the process-wide singleton. A static
-//!   reference to a generic registry cannot be kept in safe Rust, so callers
-//!   own an [`AppServiceRegistry`](app_service_registry::AppServiceRegistry)
-//!   and pass it on. `PORTED.tsv` marks this row as missing.
 //! - `components/services/storage/public/cpp/constants.h`,
 //!   `kMediaLicenseDatabaseFileName`: declared, but defined in no file of the
 //!   tree, so it has no value to port. The other constants are in
@@ -79,6 +74,16 @@
 //!   passed to the constructor. C++ reaches it through globals.
 //! - The inactivity timer posts to a `TaskQueue`. Dropping it cancels the
 //!   pending task.
+//! - `AppServiceRegistry::get()` is the C++ `AppServiceRegistry::Get()`. The
+//!   instance is kept per thread, while the C++ keeps it per process. It
+//!   returns an [`AppServiceRegistryHandle`](app_service_registry::AppServiceRegistryHandle),
+//!   which refers to the entries of the registry, not to the registry itself.
+//!   `AppServiceRegistry::new()` and `Default` need `S: 'static`, because the
+//!   instance is type-erased in the thread-local slot. The C++ constructor
+//!   registers `this` with no such bound.
+//! - `PendingBackend::new` is public here. The C++ constructor
+//!   `PendingBackend(PendingFileSet)` is private, and only its friends can call
+//!   it.
 //! - `RunOnOsLogin::default()` is `Unknown` and `false`. The C++ fields are
 //!   uninitialized until set.
 //! - `base::ByteSize` is a plain byte count (`u64`). `get_total_bytes()`

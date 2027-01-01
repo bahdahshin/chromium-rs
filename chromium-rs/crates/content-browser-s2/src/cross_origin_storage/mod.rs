@@ -7,3 +7,6 @@
 
 pub mod file_writer_impl;
 pub mod registry;
+
+#[cfg(test)]
+mod registry_tests;

@@ -19,6 +19,11 @@ pub enum CryptAuthAsyncTaskResult {
     Error = 2,
 }
 
+impl CryptAuthAsyncTaskResult {
+    /// `CryptAuthAsyncTaskResult::kMaxValue`, the last value.
+    pub const MAX_VALUE: Self = Self::Error;
+}
+
 /// `CryptAuthApiCallResult`. The values are logged and must not change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i64)]
@@ -77,6 +82,11 @@ pub fn log_cryptauth_api_call_success_metric(
     histograms.record(metric_name, result as i64);
 }
 
+impl CryptAuthApiCallResult {
+    /// `CryptAuthApiCallResult::kMaxValue`, the last value.
+    pub const MAX_VALUE: Self = Self::NetworkRequestErrorUnknown;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -114,5 +124,7 @@ mod tests {
         );
         assert_eq!(histograms.samples("Cryptauth.Task"), vec![1]);
         assert_eq!(histograms.samples("Cryptauth.Api"), vec![8]);
+        assert_eq!(CryptAuthAsyncTaskResult::MAX_VALUE as i64, 2);
+        assert_eq!(CryptAuthApiCallResult::MAX_VALUE as i64, 8);
     }
 }

@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because seven of its files have not been
-//! compared with the C++, and the polling proxy service is not fully ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -38,9 +38,9 @@
 //! ## Not ported
 //!
 //! - `PollingProxyConfigService::GetLatestProxyConfig` and its `Core` copy.
-//!   They copy a `ProxyConfigWithAnnotation` into the caller's value, and that
-//!   type has no `Clone` in `net-proxy-resolution-s1`. The inherent method
-//!   returns an `Rc` instead.
+//!   They copy a `ProxyConfigWithAnnotation` into the caller's value, and
+//!   neither that type nor `ProxyConfig` has a `Clone` in
+//!   `net-proxy-resolution-s1`. The inherent method returns an `Rc` instead.
 //! - `PollingProxyConfigService::Core::LazyInitializeOriginLoop`. No origin
 //!   task runner exists in this crate. The [`polling_proxy_config_service::PollTaskRunner`] runs the poll.
 //!
@@ -80,8 +80,9 @@
 //!   bound.
 //! - `net_task_queues` does not record the trace counters of
 //!   `OnWillProcessTask`. The histograms are recorded into
-//!   `chromium_base::metrics::Histograms`, which stands in for UMA. Every
-//!   sample is recorded, because the subsampling is always on.
+//!   `chromium_base::metrics::Histograms`, which stands in for UMA. The
+//!   subsampling at 0.001 draws a random number, as in the C++. The tests
+//!   record every sample with a sampler of their own.
 //! - `ReportingPolicy::use_policy_for_testing` is thread-local, where the C++
 //!   one is process-global.
 

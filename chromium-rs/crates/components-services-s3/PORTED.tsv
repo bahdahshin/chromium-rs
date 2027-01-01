@@ -3,7 +3,7 @@ components/services/app_service/public/cpp/app_service_registry.h	23	(file)	app_
 components/services/app_service/public/cpp/app_service_registry.cc	35	(file)	app_service_registry
 components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::AppServiceRegistry	new
 components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::~AppServiceRegistry	builtin Drop
-components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::Get	missing the process-wide singleton Get(): a static reference to a generic registry cannot be kept in safe Rust, so callers hold their own registry
+components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::Get	AppServiceRegistry::get
 components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::Find	find
 components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::Register	register
 components/services/app_service/public/cpp/app_service_registry.cc	35	AppServiceRegistry::Unregister	unregister

@@ -4,84 +4,52 @@
 
 //! Port of `pdf/pdf_accessibility_constants_helper.{h,cc}`.
 
+use chromium_mojom::ui::accessibility::ax_enums::Role;
+
 use crate::pdf_accessibility_constants::*;
 
-/// The accessibility roles that the PDF tags map to. This stands for the
-/// `ax::mojom::Role` values of `ui/accessibility/ax_enums.mojom-shared.h`, of
-/// which only these are used here. Their numeric values are not compared.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum AxRole {
-    Document,
-    DocPart,
-    Article,
-    Section,
-    GenericContainer,
-    Blockquote,
-    Caption,
-    DocToc,
-    ListItem,
-    DocIndex,
-    Paragraph,
-    Heading,
-    List,
-    ListMarker,
-    None,
-    Table,
-    Row,
-    RowHeader,
-    RowGroup,
-    Cell,
-    StaticText,
-    Link,
-    Ruby,
-    RubyAnnotation,
-    Figure,
-    Math,
-    Form,
-}
-
 /// The accessibility role of each tag type that maps to one. Tag types that are
-/// not in this table (`None` and `Unknown`) map to `GenericContainer`.
-const AX_ROLE_FROM_PDF_TAG_TYPE_MAP: &[(PdfTagType, AxRole)] = &[
-    (PdfTagType::Document, AxRole::Document),
-    (PdfTagType::Part, AxRole::DocPart),
-    (PdfTagType::Art, AxRole::Article),
-    (PdfTagType::Sect, AxRole::Section),
-    (PdfTagType::Div, AxRole::GenericContainer),
-    (PdfTagType::BlockQuote, AxRole::Blockquote),
-    (PdfTagType::Caption, AxRole::Caption),
-    (PdfTagType::Toc, AxRole::DocToc),
-    (PdfTagType::Toci, AxRole::ListItem),
-    (PdfTagType::Index, AxRole::DocIndex),
-    (PdfTagType::NonStruct, AxRole::GenericContainer),
-    (PdfTagType::P, AxRole::Paragraph),
-    // All heading types map to the heading role.
-    (PdfTagType::H, AxRole::Heading),
-    (PdfTagType::H1, AxRole::Heading),
-    (PdfTagType::H2, AxRole::Heading),
-    (PdfTagType::H3, AxRole::Heading),
-    (PdfTagType::H4, AxRole::Heading),
-    (PdfTagType::H5, AxRole::Heading),
-    (PdfTagType::H6, AxRole::Heading),
-    (PdfTagType::L, AxRole::List),
-    (PdfTagType::Li, AxRole::ListItem),
-    (PdfTagType::Lbl, AxRole::ListMarker),
-    // LBody is presentational, maps to the none role.
-    (PdfTagType::LBody, AxRole::None),
-    (PdfTagType::Table, AxRole::Table),
-    (PdfTagType::Tr, AxRole::Row),
-    (PdfTagType::Th, AxRole::RowHeader),
-    (PdfTagType::Thead, AxRole::RowGroup),
-    (PdfTagType::Tbody, AxRole::RowGroup),
-    (PdfTagType::Tfoot, AxRole::RowGroup),
-    (PdfTagType::Td, AxRole::Cell),
-    (PdfTagType::Span, AxRole::StaticText),
-    (PdfTagType::Link, AxRole::Link),
-    (PdfTagType::Ruby, AxRole::Ruby),
-    (PdfTagType::Rt, AxRole::RubyAnnotation),
-    (PdfTagType::Figure, AxRole::Figure),
-    (PdfTagType::Formula, AxRole::Math),
-    (PdfTagType::Form, AxRole::Form),
+/// not in this table (`None` and `Unknown`) map to `kGenericContainer`.
+const AX_ROLE_FROM_PDF_TAG_TYPE_MAP: &[(PdfTagType, Role)] = &[
+    (PdfTagType::Document, Role::kDocument),
+    (PdfTagType::Part, Role::kDocPart),
+    (PdfTagType::Art, Role::kArticle),
+    (PdfTagType::Sect, Role::kSection),
+    (PdfTagType::Div, Role::kGenericContainer),
+    (PdfTagType::BlockQuote, Role::kBlockquote),
+    (PdfTagType::Caption, Role::kCaption),
+    (PdfTagType::Toc, Role::kDocToc),
+    (PdfTagType::Toci, Role::kListItem),
+    (PdfTagType::Index, Role::kDocIndex),
+    (PdfTagType::NonStruct, Role::kGenericContainer),
+    (PdfTagType::P, Role::kParagraph),
+    // All heading types map to kHeading role.
+    (PdfTagType::H, Role::kHeading),
+    (PdfTagType::H1, Role::kHeading),
+    (PdfTagType::H2, Role::kHeading),
+    (PdfTagType::H3, Role::kHeading),
+    (PdfTagType::H4, Role::kHeading),
+    (PdfTagType::H5, Role::kHeading),
+    (PdfTagType::H6, Role::kHeading),
+    (PdfTagType::L, Role::kList),
+    (PdfTagType::Li, Role::kListItem),
+    (PdfTagType::Lbl, Role::kListMarker),
+    // LBody is presentational, maps to kNone.
+    (PdfTagType::LBody, Role::kNone),
+    (PdfTagType::Table, Role::kTable),
+    (PdfTagType::Tr, Role::kRow),
+    (PdfTagType::Th, Role::kRowHeader),
+    (PdfTagType::Thead, Role::kRowGroup),
+    (PdfTagType::Tbody, Role::kRowGroup),
+    (PdfTagType::Tfoot, Role::kRowGroup),
+    (PdfTagType::Td, Role::kCell),
+    (PdfTagType::Span, Role::kStaticText),
+    (PdfTagType::Link, Role::kLink),
+    (PdfTagType::Ruby, Role::kRuby),
+    (PdfTagType::Rt, Role::kRubyAnnotation),
+    (PdfTagType::Figure, Role::kFigure),
+    (PdfTagType::Formula, Role::kMath),
+    (PdfTagType::Form, Role::kForm),
 ];
 
 /// The PDF structure type name of each tag type, in the order of the C++ map.
@@ -128,13 +96,13 @@ const STRING_TO_PDF_TAG_TYPE_MAP: &[(&str, PdfTagType)] = &[
 ];
 
 /// Returns the accessibility role of `tag_type`. Tag types without a role
-/// (`None`, `Unknown`) give `GenericContainer`.
-pub fn ax_role_from_pdf_tag_type(tag_type: PdfTagType) -> AxRole {
+/// (`None`, `Unknown`) give `kGenericContainer`.
+pub fn ax_role_from_pdf_tag_type(tag_type: PdfTagType) -> Role {
     AX_ROLE_FROM_PDF_TAG_TYPE_MAP
         .iter()
         .find(|(tag, _)| *tag == tag_type)
         .map(|(_, role)| *role)
-        .unwrap_or(AxRole::GenericContainer)
+        .unwrap_or(Role::kGenericContainer)
 }
 
 /// The table from PDF structure type names to tag types.
@@ -197,40 +165,41 @@ mod tests {
     fn roles_of_tags() {
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::Document),
-            AxRole::Document
+            Role::kDocument
         );
-        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Part), AxRole::DocPart);
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Part), Role::kDocPart);
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::Div),
-            AxRole::GenericContainer
+            Role::kGenericContainer
         );
-        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::H3), AxRole::Heading);
-        assert_eq!(
-            ax_role_from_pdf_tag_type(PdfTagType::Toci),
-            AxRole::ListItem
-        );
-        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::LBody), AxRole::None);
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::H3), Role::kHeading);
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Toci), Role::kListItem);
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::LBody), Role::kNone);
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::Thead),
-            AxRole::RowGroup
+            Role::kRowGroup
         );
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::Span),
-            AxRole::StaticText
+            Role::kStaticText
         );
-        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Formula), AxRole::Math);
-        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Form), AxRole::Form);
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Formula), Role::kMath);
+        assert_eq!(
+            ax_role_from_pdf_tag_type(PdfTagType::Rt),
+            Role::kRubyAnnotation
+        );
+        assert_eq!(ax_role_from_pdf_tag_type(PdfTagType::Form), Role::kForm);
     }
 
     #[test]
     fn tags_without_role_are_generic_containers() {
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::None),
-            AxRole::GenericContainer
+            Role::kGenericContainer
         );
         assert_eq!(
             ax_role_from_pdf_tag_type(PdfTagType::Unknown),
-            AxRole::GenericContainer
+            Role::kGenericContainer
         );
     }
 

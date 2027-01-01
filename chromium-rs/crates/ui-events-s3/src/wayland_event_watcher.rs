@@ -807,6 +807,13 @@ impl<W: FdWatch + Send + 'static> Drop for ThreadedWaylandEventWatcher<W> {
             // A panic on the watch thread has already been reported.
             let _ = thread.join();
         }
+        // The watch thread may have started the watch after the stop above saw
+        // nothing to stop. The thread is joined now, so this thread is the only
+        // one that uses the watch, and it stops the watch itself.
+        let watching = self.shared.lock().watching;
+        if watching {
+            stop_processing_events_internal(&self.shared);
+        }
     }
 }
 
@@ -959,6 +966,32 @@ mod tests {
             .unwrap_or_else(PoisonError::into_inner)
             .clone();
         assert_eq!(stopped, vec![started[0].1]);
+    }
+
+    #[test]
+    fn dropping_a_threaded_watcher_leaves_nothing_watched() {
+        // The drop may come before the watch thread has started the watch, or
+        // after it. Either way every start is matched by a stop.
+        for _ in 0..20 {
+            let display = Arc::new(SharedDisplay::default());
+            let watch = SharedWatch::default();
+            let ui = TaskQueue::default();
+            let mut watcher =
+                ThreadedWaylandEventWatcher::new_threaded(display, &ui, watch.clone());
+            watcher.start_processing_events();
+            drop(watcher);
+            let started = watch
+                .started
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .len();
+            let stopped = watch
+                .stopped
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .len();
+            assert_eq!(started, stopped);
+        }
     }
 
     #[test]

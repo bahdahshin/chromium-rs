@@ -20,8 +20,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because ten C++ tests of the cross-origin
-//! storage registry are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -53,22 +53,27 @@
 //!
 //! ## Tests not ported
 //!
-//! Not ported yet: the 10 tests of `CrossOriginStorageRegistryTest` in
-//! `content/browser/cross_origin_storage/cross_origin_storage_registry_unittest.cc`
-//! (`OffTheRecordBrowserContextReturnsNull`, `CommitMatchingAndMismatchedDigest`,
-//! `AccessControlSameSiteAllowedOriginsAndWildcard`,
-//! `StaleMetadataNotInheritedWhenBlobIsMissingOnDisk`,
-//! `PersistenceAcrossRestartsAndStartupStagingSweep`,
-//! `CorruptOrIncompatibleMetadataRecoversCleanly`,
-//! `ConcurrentStagingWritersAndAbortedWritesLeaveNoStaleEntries`,
-//! `CancelledCreateStagingWriterCleansUpOffUIThread`,
-//! `AllowedOriginsCapacityCapped`, `WriteStreamCopiesSharedMemoryBeforeHashing`).
-//! The fixture is not written: it needs a browser context fake, a
-//! `StagingEnvironment` with a data pipe watcher, and a `TrustworthyDeps` type.
-//! This crate cannot implement `TrustworthyDeps` for `url_parse_s1::Url`
-//! directly, since both are foreign here (`net-base-s6` does it in its own test
-//! module, where the trait is local). A local wrapper around `Url` that forwards
-//! `UrlFunctions` and `OtherCanonicalizers` is the way to port them.
+//! Not ported: `WriteStreamCopiesSharedMemoryBeforeHashing` of
+//! `content/browser/cross_origin_storage/cross_origin_storage_registry_unittest.cc`.
+//! It keeps a writable view of the shared ring buffer of a data pipe after
+//! `EndWriteData` (`BeginWriteData`), and changes the last byte through it while
+//! the registry streams the pipe. `chromium-mojom` has no such two-phase write:
+//! `DataPipeProducer` has `write` and `write_all_or_none`, and its reads copy the
+//! bytes out. The race that this test checks cannot be made, so the test is not
+//! ported.
+//!
+//! Ported in `registry_tests.rs`: the other nine tests of
+//! `CrossOriginStorageRegistryTest`. Their fixture is a browser context fake, a
+//! staging environment with real files, the reference primitives and a queue for
+//! the deletions that the C++ posts to the thread pool, and a local type `UrlDeps`
+//! that forwards the URL functions to `url_parse_s1::Url`. `UrlDeps` is needed
+//! because `Url` and `TrustworthyDeps` are both foreign to this crate. The tests
+//! pump the backend queue, the UI queue and the staging queue in place of the
+//! waits on `TestFuture`.
+//!
+//! The ported `CancelledCreateStagingWriterCleansUpOffUIThread` does not model
+//! the `ScopedDisallowBlocking` of the C++: the Rust port has no blocking check.
+//! The test checks the end state instead, which is an empty staging directory.
 //!
 //! The other tests of that file are not in this crate: `CrossOriginStorageTypesTest`
 //! (3 tests, `hash_create_validation`, `hash_matches_digest`,
@@ -81,9 +86,11 @@
 //!
 //! ## Differences from the C++
 //!
-//! - A callback is never run in the call that starts its operation. The
-//!   registry runs its backend on its own `TaskQueue`, and posts the callbacks
-//!   to the UI queue, as the C++ posts them to the calling sequence.
+//! - The registry's callbacks are never run in the call that starts their
+//!   operation. The registry runs its backend on its own `TaskQueue`, and posts
+//!   the callbacks to the UI queue, as the C++ posts them to the calling
+//!   sequence. The file writer runs its callback at once only for the
+//!   immediate `kInvalidState` errors, as the C++ does.
 //! - `DedicatedTaskRunnerForResource` runs its tasks on a thread of its own,
 //!   started with the first handle for a path. `TaskTraits` are kept but not
 //!   applied, since a dedicated std thread has no priority to set.
@@ -101,12 +108,17 @@
 //! - `MojoFailureReasonFromRegistrationProto` and `ToBackgroundFetchRegistration`
 //!   have no default branch for unknown proto values, since the proto enums are
 //!   Rust enums. Both return `true`.
+//! - `RemoveUniqueParamFromCacheURL` with a query that does not split into one
+//!   or two pieces has a `NOTREACHED()` in the C++. The query comes from the
+//!   page, so here the URL is returned unchanged and nothing panics.
 //! - `MakeCacheUrlUnique` and `RemoveUniqueParamFromCacheURL` use
 //!   `url_s1::url_canon::Replacements` with the spec of the URL.
 //! - The staging file name is a random UUID-shaped name from the standard
 //!   library's random state, not `base::Uuid::GenerateRandomV4`.
 //! - The total disk space is a parameter of the registry, which decides the
 //!   maximum resource size as in `Initialize()`.
+//! - The tests of the registry pass no total disk space, so the default maximum
+//!   resource size applies. The C++ tests read the disk of the machine.
 //! - The staging file is created with `create_new`, so an existing file is
 //!   never reused.
 //! - `CrossOriginStorageFileWriterImpl` with no staging writer does nothing on

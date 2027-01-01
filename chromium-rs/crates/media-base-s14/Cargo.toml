@@ -1,0 +1,32 @@
+[package]
+name = "media-base-s14"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-system-s1 = { path = "../ash-system-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-viz-s1 = { path = "../components-viz-s1" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s10 = { path = "../media-base-s10" }
+media-base-s11 = { path = "../media-base-s11" }
+media-base-s12 = { path = "../media-base-s12" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s7 = { path = "../media-base-s7" }
+media-base-s8 = { path = "../media-base-s8" }
+media-base-s9 = { path = "../media-base-s9" }
+media-gpu-s3 = { path = "../media-gpu-s3" }
+net-disk-cache-s3 = { path = "../net-disk-cache-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+media-base-s6 = { path = "../media-base-s6" }

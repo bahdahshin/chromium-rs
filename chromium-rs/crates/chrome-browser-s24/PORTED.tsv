@@ -1,0 +1,147 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/printing/history/print_job_database_impl.h	65	(file)	PrintJobDatabaseImpl, its InitStatus, kPrintJobDatabaseName and kMaxInitializeAttempts (print_job_database_impl)
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	(file)	the helpers of PrintJobDatabaseImpl, their state and the constants (print_job_database_impl)
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::PrintJobDatabaseImpl	new
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::Initialize	initialize
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::IsInitialized	is_initialized
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::SavePrintJob	save_print_job
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::DeletePrintJobs	delete_print_jobs
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::Clear	clear
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::GetPrintJobs	get_print_jobs
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::OnInitialized	on_initialized
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::OnKeysAndEntriesLoaded	on_keys_and_entries_loaded
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::FinishInitialization	finish_initialization
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::OnPrintJobSaved	on_print_job_saved
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::OnPrintJobsDeleted	on_print_jobs_deleted
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::GetPrintJobsFromProtoDatabase	get_print_jobs_from_proto_database
+chrome/browser/ash/printing/history/print_job_database_impl.cc	219	PrintJobDatabaseImpl::OnPrintJobRetrievedFromDatabase	get_print_jobs_from_proto_database_on
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	(file)	ProfileRegistryServiceCreationResult and ProfileRegistryDeleteReason, with MAX_VALUE (profile_registry_metrics)
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistryServiceCreationResult	record_profile_registry_service_creation_result
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistryKeychainWriteStatus	record_profile_registry_keychain_write_status
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistryKeychainDeleteStatus	record_profile_registry_keychain_delete_status
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistryKeychainReadAllStatus	record_profile_registry_keychain_read_all_status
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistryDeleteReason	record_profile_registry_delete_reason
+chrome/browser/browser_actuator/profile_registry/profile_registry_metrics.h	51	RecordProfileRegistrySweepRemovedCount	record_profile_registry_sweep_removed_count
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	(file)	ChromeBrowsingDataLifetimeManagerDelegate (trait), the feature as DEFER_CLEAR_BROWSING_DATA_ON_EXIT_DURING_CHROMEOS_SHUTDOWN, and create_default_delegate (the non-ChromeOS Create of chrome_browsing_data_lifetime_manager_delegate_default.cc)
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::OnExitDeletionHandle::IsHoldingKeepAlive	is_holding_keep_alive
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::OnExitDeletionHandle::OnCompleted	on_completed
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::OnClearBrowsingDataOnExitPolicyConfigured	on_clear_browsing_data_on_exit_policy_configured
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::ShouldDeferOnExitDeletion	should_defer_on_exit_deletion
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::CreateOnExitDeletionHandle	create_on_exit_deletion_handle
+chrome/browser/chromeos/extensions/telemetry/api/diagnostics/diagnostics_api_metrics.h	20	(file)	DiagnosticRoutineCategoryHistogramValue and RoutineArgumentTag (diagnostics_api_metrics)
+chrome/browser/chromeos/extensions/telemetry/api/diagnostics/diagnostics_api_metrics.cc	55	(file)	the tests' table and the recording functions (diagnostics_api_metrics)
+chrome/browser/chromeos/extensions/telemetry/api/diagnostics/diagnostics_api_metrics.cc	55	ConvertToHistogramValue	convert_to_histogram_value
+chrome/browser/chromeos/extensions/telemetry/api/diagnostics/diagnostics_api_metrics.cc	55	RecordRoutineCreation	record_routine_creation
+chrome/browser/chromeos/extensions/telemetry/api/diagnostics/diagnostics_api_metrics.cc	55	RecordRoutineSupportedStatusQuery	record_routine_supported_status_query
+chrome/browser/context_hub/auto_todos/auto_todo_entry.h	82	(file)	GmailReference, ChromeHistoryEntry, SearchQuery, SourceReference, FirstPartyData, ThirdPartyData, GroupType, AutoTodoEntry, AutoTodoStatus, AutoTodoData and AutoTodosGenerationMetadata (auto_todo_entry)
+chrome/browser/context_hub/auto_todos/auto_todo_entry.h	82	AutoTodoEntry::is_third_party	is_third_party
+chrome/browser/context_hub/auto_todos/auto_todo_entry.h	82	AutoTodoEntry::is_first_party	is_first_party
+chrome/browser/context_hub/auto_todos/auto_todo_entry.h	82	AutoTodoEntry::tab_id	tab_id
+chrome/browser/context_hub/auto_todos/auto_todo_entry.h	82	AutoTodoEntry::group_type	group_type
+chrome/browser/context_hub/storage/context_hub_backend.h	58	(file)	ContextHubBackend trait, with the associated types Entry and Embedding (context_hub_backend)
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::AddOrUpdateMemoryBankEntry	add_or_update_memory_bank_entry
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::UpdateMemoryBankEntryAnnotations	update_memory_bank_entry_annotations
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::DeleteMemoryBankEntries	delete_memory_bank_entries
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::GetAllMemoryBankEntries	get_all_memory_bank_entries
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::GetMemoryBankEntriesByIds	get_memory_bank_entries_by_ids
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::GetAllMemoryBankTags	get_all_memory_bank_tags
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::GetAllMemoryBankCollections	get_all_memory_bank_collections
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::AddOrUpdateMemoryBankEmbeddings	add_or_update_memory_bank_embeddings
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::SearchMemoryBankEntriesByEmbedding	search_memory_bank_entries_by_embedding
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::GetMemoryBankEntryIdsWithoutEmbeddings	get_memory_bank_entry_ids_without_embeddings
+chrome/browser/context_hub/storage/context_hub_backend.h	58	ContextHubBackend::SetMemoryBankEmbeddingsVersion	set_memory_bank_embeddings_version
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.h	63	(file)	ScoredPassage, TabSimilarityScores, QueryStateSignals, TabSignals, get_score_with_static_signals and get_score_with_all_signals (contextual_tasks_context_scoring_utils)
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	(file)	the defaults of the structs are Default, and move and copy are Rust's own (contextual_tasks_context_scoring_utils)
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	ProbOr	prob_or
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	HarmonicMean	harmonic_mean
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	ComputeContentScore	compute_content_score
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	ComputeEngagementScore	compute_engagement_score
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	GetScoreWithStaticSignals	get_score_with_static_signals
+chrome/browser/contextual_tasks/contextual_tasks_context_scoring_utils.cc	69	GetScoreWithAllSignals	get_score_with_all_signals
+chrome/browser/data_sharing/data_sharing_navigation_utils.h	26	(file)	DataSharingNavigationUtils struct (data_sharing_navigation_utils)
+chrome/browser/data_sharing/data_sharing_navigation_utils.h	26	DataSharingNavigationUtils::set_clock_for_testing	set_clock_for_testing
+chrome/browser/data_sharing/data_sharing_navigation_utils.cc	32	(file)	DefaultClock and the map (data_sharing_navigation_utils)
+chrome/browser/data_sharing/data_sharing_navigation_utils.cc	32	DataSharingNavigationUtils::GetInstance	with_instance
+chrome/browser/data_sharing/data_sharing_navigation_utils.cc	32	DataSharingNavigationUtils::UpdateLastUserInteractionTime	update_last_user_interaction_time
+chrome/browser/data_sharing/data_sharing_navigation_utils.cc	32	DataSharingNavigationUtils::IsLastUserInteractionExpired	is_last_user_interaction_expired
+chrome/browser/dictation/dictation_multiplexer.h	31	(file)	DictationMultiplexer, StreamId and StreamIdGenerator (dictation_multiplexer)
+chrome/browser/dictation/dictation_multiplexer.cc	38	(file)	the constructors and destructor are Default and Drop (dictation_multiplexer)
+chrome/browser/dictation/dictation_multiplexer.cc	38	DictationMultiplexer::GenerateStreamId	generate_stream_id
+chrome/browser/dictation/dictation_multiplexer.cc	38	DictationMultiplexer::UpdateTranscription	update_transcription
+chrome/browser/dictation/dictation_multiplexer.cc	38	DictationMultiplexer::SetStreamState	set_stream_state
+chrome/browser/dictation/dictation_multiplexer.cc	38	DictationMultiplexer::RegisterStreamProvider	register_stream_provider
+chrome/browser/dictation/dictation_multiplexer.cc	38	DictationMultiplexer::UnregisterStreamProvider	unregister_stream_provider
+chrome/browser/dictation/format_transcription.h	13	(file)	CharacterProperties trait, and the public functions whitespace_needed, trim_trailing_period_if_single_sentence and format_transcription (format_transcription)
+chrome/browser/dictation/format_transcription.cc	145	(file)	the enums Script, CharType and EastAsianWidth (format_transcription)
+chrome/browser/dictation/format_transcription.cc	145	IsScriptWithoutSpaces	is_script_without_spaces
+chrome/browser/dictation/format_transcription.cc	145	IsFullWidthOrWidePunctuation	is_full_width_or_wide_punctuation
+chrome/browser/dictation/format_transcription.cc	145	IsPrefixCharacterOrOpenPunctuation	is_prefix_character_or_open_punctuation
+chrome/browser/dictation/format_transcription.cc	145	IsClosingPunctuationOrAttachingPunctuation	is_closing_punctuation_or_attaching_punctuation
+chrome/browser/dictation/format_transcription.cc	145	IsSentenceEndingPeriod	is_sentence_ending_period
+chrome/browser/dictation/format_transcription.cc	145	IsEllipsisAt	is_ellipsis_at
+chrome/browser/dictation/format_transcription.cc	145	EndsWithSentenceEndingPeriod	ends_with_sentence_ending_period
+chrome/browser/dictation/format_transcription.cc	145	HasAtMostOneSentence	has_at_most_one_sentence
+chrome/browser/dictation/format_transcription.cc	145	WhitespaceNeeded	whitespace_needed
+chrome/browser/dictation/format_transcription.cc	145	TrimTrailingPeriodIfSingleSentence	trim_trailing_period_if_single_sentence
+chrome/browser/dictation/format_transcription.cc	145	FormatTranscription	format_transcription
+chrome/browser/dictation/session_state.h	15	(file)	SessionState enum (session_state)
+chrome/browser/dictation/session_state.cc	21	(file)	the enum names (session_state)
+chrome/browser/dictation/session_state.cc	21	ToString	to_name
+chrome/browser/dictation/session_state.cc	21	operator<<	fmt
+chrome/browser/enterprise/connectors/device_trust/key_management/browser/commands/key_rotation_command.h	32	(file)	Status, Callback, Params and the KeyRotationCommand trait (key_rotation_command)
+chrome/browser/enterprise/connectors/device_trust/key_management/browser/commands/key_rotation_command.h	32	KeyRotationCommand::Trigger	trigger
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.h	24	(file)	DataControlsDialogFactory trait and DialogShown (data_controls_dialog_factory)
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.h	24	DataControlsDialogFactory::CreateDialog	create_dialog
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.cc	49	(file)	CURRENT_DIALOGS and the factory functions (data_controls_dialog_factory)
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.cc	49	CurrentDialogsStorage	CURRENT_DIALOGS
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.cc	49	GetCurrentDialog	get_current_dialog
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.cc	49	DataControlsDialogFactory::ShowDialogIfNeeded	show_dialog_if_needed
+chrome/browser/enterprise/data_controls/data_controls_dialog_factory.cc	49	DataControlsDialogFactory::ShowDialogIfNeeded	show_dialog_if_needed_without_callback
+chrome/browser/enterprise/platform_auth/extensible_enterprise_sso_metadata.h	25	(file)	the provider and extension constants, SsoExtensionMetadata (extensible_enterprise_sso_metadata)
+chrome/browser/enterprise/platform_auth/extensible_enterprise_sso_metadata.cc	46	(file)	constants and SUPPORTED_IDPS (extensible_enterprise_sso_metadata)
+chrome/browser/enterprise/platform_auth/extensible_enterprise_sso_metadata.cc	46	GetSupportedIdentityProviders	get_supported_identity_providers
+chrome/browser/enterprise/platform_auth/extensible_enterprise_sso_metadata.cc	46	FindSsoExtensionMetadata	find_sso_extension_metadata
+chrome/browser/enterprise/signin/enterprise_signin_prefs.h	25	(file)	ProfileReauthPrompt and the prefs module: the preference names (enterprise_signin_prefs)
+chrome/browser/enterprise/signin/enterprise_signin_prefs.cc	14	(file)	prefs names and the ProfileReauthPrompt default (enterprise_signin_prefs)
+chrome/browser/enterprise/signin/enterprise_signin_prefs.cc	14	RegisterProfilePrefs	register_profile_prefs
+chrome/browser/enterprise/signin/signals_disclaimer_metrics.h	48	(file)	histogram names and the enum values, with MAX_VALUE (signals_disclaimer_metrics)
+chrome/browser/extensions/api/downloads/download_extension_errors.h	45	(file)	EMPTY_FILE to USER_GESTURE (download_extension_errors)
+chrome/browser/extensions/api/image_writer_private/extraction_properties.h	26	(file)	ExtractionProperties struct (extraction_properties)
+chrome/browser/extensions/api/image_writer_private/extraction_properties.cc	8	(file)	ExtractionProperties: Default derive; the move constructor and destructor are Rust's own (extraction_properties)
+chrome/browser/extensions/api/sessions/session_id.h	23	(file)	SessionId struct (session_id)
+chrome/browser/extensions/api/sessions/session_id.h	23	SessionId::session_tag	session_tag
+chrome/browser/extensions/api/sessions/session_id.h	23	SessionId::id	id
+chrome/browser/extensions/api/sessions/session_id.cc	34	(file)	ID_SEPARATOR (session_id)
+chrome/browser/extensions/api/sessions/session_id.cc	34	SessionId::Parse	parse
+chrome/browser/extensions/api/sessions/session_id.cc	34	SessionId::SessionId	new
+chrome/browser/extensions/api/sessions/session_id.cc	34	SessionId::IsForeign	is_foreign
+chrome/browser/extensions/api/sessions/session_id.cc	34	SessionId::ToString	fmt
+chrome/browser/extensions/api/web_navigation/web_navigation_api_constants.h	35	(file)	missing the nine event names kOnBeforeNavigate to kOnTabReplaced are declared extern here, but no definition of them is in the tree (the generated API uses web_navigation::OnBeforeNavigate::kEventName)
+chrome/browser/extensions/api/web_navigation/web_navigation_api_constants.cc	24	(file)	ERROR_KEY, DOCUMENT_ID_KEY and the other keys (web_navigation_api_constants)
+chrome/browser/extensions/bookmarks/bookmarks_error_constants.h	19	(file)	NO_NODE_ERROR, INVALID_URL_ERROR and the other messages (bookmarks_error_constants)
+chrome/browser/extensions/bookmarks/bookmarks_error_constants.cc	20	(file)	NO_NODE_ERROR, INVALID_URL_ERROR and the other messages (bookmarks_error_constants)
+chrome/browser/glic/common/future_browser_features.h	42	(file)	register_browser_did_close, register_active_tab_did_change, is_active, get_browser_window_interface_weak_ptr (future_browser_features)
+chrome/browser/glic/common/future_browser_features.h	42	RegisterBrowserDidClose	register_browser_did_close
+chrome/browser/glic/common/future_browser_features.h	42	RegisterActiveTabDidChange	register_active_tab_did_change
+chrome/browser/glic/common/future_browser_features.h	42	IsActive	is_active
+chrome/browser/glic/common/future_browser_features.h	42	GetBrowserWindowInterfaceWeakPtr	get_browser_window_interface_weak_ptr
+chrome/browser/glic/host/glic_skills_manager.h	39	(file)	GlicSkillsManager (trait) and SkillsDialogType (glic_skills_manager)
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::Bind	bind
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::UpdateSkillPreviews	update_skill_previews
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::LaunchSkillsDialog	launch_skills_dialog
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::ShowManageSkillsUi	show_manage_skills_ui
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::ShowBrowseSkillsUi	show_browse_skills_ui
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::NotifyPanelOpenedOrActivated	notify_panel_opened_or_activated
+chrome/browser/glic/host/glic_skills_manager.h	39	GlicSkillsManager::NotifyContextualSkillsChanged	notify_contextual_skills_changed
+chrome/browser/glic/public/glic_cui_tracker.h	36	(file)	GlicCuiOutcome, GlicCuiTracker and GlicCuiTrackerHooks (glic_cui_tracker)
+chrome/browser/glic/public/glic_cui_tracker.h	36	GlicCuiTracker::IsResolved	is_resolved
+chrome/browser/glic/public/glic_cui_tracker.h	36	GlicCuiTracker::GetMetricName	get_metric_name
+chrome/browser/glic/public/glic_cui_tracker.cc	62	(file)	GlicCuiTracker methods (glic_cui_tracker)
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::GlicCuiTracker	new
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::~GlicCuiTracker	drop
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::Resolve	resolve
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::OnEvent	on_event
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::GetEventOutcome	get_event_outcome
+chrome/browser/glic/public/glic_cui_tracker.cc	62	GlicCuiTracker::GetHistogramMax	get_histogram_max
+chrome/browser/new_tab_page/modules/modules_constants.h	31	(file)	ALL_MODULES_ID to TAB_GROUPS_MODULE_ID, MICROSOFT_AUTH_DEPENDENT_MODULE_IDS and ORDERED_MODULE_IDS (modules_constants)
+chrome/browser/browsing_data/chrome_browsing_data_lifetime_manager_delegate.h	40	ChromeBrowsingDataLifetimeManagerDelegate::Create	missing the ChromeOS Create is defined in chrome_browsing_data_lifetime_manager_delegate_chromeos.cc, which is not in this slice; the default one is create_default_delegate

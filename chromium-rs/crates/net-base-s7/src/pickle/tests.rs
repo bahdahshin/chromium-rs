@@ -120,7 +120,9 @@ macro_rules! for_each_large_test_value {
             (Vec::new(), LinkedList::from([0x7fffi16])),
         ]));
         $m!(BTreeSet::from([1u64, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+        $m!(vec![b'a' as i8, b'c' as i8]);
         $m!(vec![1u8, 2, 3]);
+        $m!(VecDeque::from([1i16, -1]));
         $m!(vec![true, false, true]);
         $m!(vec![1i8, 2, 3, 4]);
         $m!(BTreeSet::from([81i64, 12, 17]));

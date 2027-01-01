@@ -56,8 +56,9 @@ pub trait TouchSelectionControllerClientManager {
     /// `InvalidateClient`.
     fn invalidate_client(&self, client: &Self::Client);
 
-    /// `GetTouchSelectionController`.
-    fn get_touch_selection_controller(&self) -> &Self::Controller;
+    /// `GetTouchSelectionController`. `None` where the C++ returns a null
+    /// pointer, which its callers check for.
+    fn get_touch_selection_controller(&self) -> Option<&Self::Controller>;
 
     /// `AddObserver`.
     fn add_observer(&self, observer: &Self::Observer);

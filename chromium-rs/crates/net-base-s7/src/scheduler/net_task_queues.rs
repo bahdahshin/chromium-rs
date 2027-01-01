@@ -20,6 +20,7 @@ use std::rc::{Rc, Weak};
 
 use chromium_base::metrics::Histograms;
 use chromium_base::time::{TimeDelta, TimeTicks};
+use chromium_base::token::{Random, SystemRandom};
 use net_base_s2::request_priority::{RequestPriority, DEFAULT_PRIORITY};
 
 use super::net_task_priority::{QueuePriority, PRIORITY_COUNT};
@@ -96,8 +97,9 @@ pub trait TaskObserver {
     fn did_process_task(&self, pending_task: &PendingTask);
 }
 
-/// `base::SingleThreadTaskRunner`: posts closures to one thread. No crate has
-/// this trait, so it is the part of it that the queues give out.
+/// `base::SingleThreadTaskRunner`: posts closures to one thread.
+/// `chromium_base::task::TaskQueue` is not a runner, so this trait is the part
+/// of the runner that the queues give out.
 pub trait SingleThreadTaskRunner {
     /// Posts `task` to run on the thread, in order with the other tasks of the
     /// queue.
@@ -139,12 +141,12 @@ pub trait NetTaskMetrics {
     fn now(&self) -> TimeTicks;
 }
 
-/// The test stand-in of `chromium_base::metrics::Histograms`. Every sample is
-/// recorded: the subsampling of the C++ is always on, as in
-/// `MetricsSubSampler::ScopedAlwaysSampleForTesting`.
+/// `chromium_base::metrics::Histograms` as the metrics of the queues. The
+/// subsampling draws a random number for each task, as
+/// `base::ShouldRecordSubsampledMetric` does.
 impl NetTaskMetrics for Histograms {
-    fn should_record_subsampled(&self, _rate: f64) -> bool {
-        true
+    fn should_record_subsampled(&self, rate: f64) -> bool {
+        SystemRandom.double() < rate
     }
 
     fn uma_counts_1000(&self, name: &str, sample: usize) {

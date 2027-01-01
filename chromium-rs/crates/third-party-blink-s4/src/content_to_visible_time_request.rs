@@ -116,9 +116,162 @@ impl RecordContentToVisibleTimeRequest {
     }
 }
 
+/// The traits of `third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc`.
+///
+/// The generated `blink::mojom::RecordContentToVisibleTimeRequest` types are not
+/// in `chromium-mojom`, so the mojom shapes are written here with the names of
+/// the mojom file. The Mojo wire encoding is not part of this crate, so a round
+/// trip here is a conversion to the mojom shape and back.
+pub mod mojom_traits {
+    use super::*;
+
+    /// `blink::mojom::VisibleTimeTabSwitchReason`.
+    #[derive(Debug, Clone, Copy, Default, PartialEq)]
+    pub struct VisibleTimeTabSwitchReasonData {
+        pub destination_is_loaded: bool,
+        pub had_saved_frame_at_start: bool,
+        pub destination_is_frozen: bool,
+    }
+
+    /// `blink::mojom::VisibleTimeEventReason`, a union.
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    pub enum VisibleTimeEventReasonData {
+        TabSwitch(VisibleTimeTabSwitchReasonData),
+        BfcacheRestore,
+    }
+
+    /// `blink::mojom::VisibleTimeEvent`.
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    pub struct VisibleTimeEventData {
+        pub event_start_time: TimeTicks,
+        pub reason: VisibleTimeEventReasonData,
+    }
+
+    /// `blink::mojom::RecordContentToVisibleTimeRequest`.
+    #[derive(Debug, Clone, Default, PartialEq)]
+    pub struct RecordContentToVisibleTimeRequestData {
+        pub events: Vec<VisibleTimeEventData>,
+        pub browser_dispatch_time: Option<TimeTicks>,
+    }
+
+    /// `StructTraits<VisibleTimeTabSwitchReasonDataView, TabSwitchReason>`, the
+    /// writing side.
+    pub fn tab_switch_reason_to_mojom(reason: &TabSwitchReason) -> VisibleTimeTabSwitchReasonData {
+        VisibleTimeTabSwitchReasonData {
+            destination_is_loaded: reason.destination_is_loaded,
+            had_saved_frame_at_start: reason.had_saved_frame_at_start,
+            destination_is_frozen: reason.destination_is_frozen,
+        }
+    }
+
+    /// `StructTraits<VisibleTimeTabSwitchReasonDataView, TabSwitchReason>::Read`.
+    pub fn tab_switch_reason_from_mojom(data: &VisibleTimeTabSwitchReasonData) -> TabSwitchReason {
+        TabSwitchReason {
+            destination_is_loaded: data.destination_is_loaded,
+            had_saved_frame_at_start: data.had_saved_frame_at_start,
+            destination_is_frozen: data.destination_is_frozen,
+        }
+    }
+
+    /// `UnionTraits<VisibleTimeEventReasonDataView, Reason>::GetTag` and the
+    /// writing side of the union.
+    pub fn reason_to_mojom(reason: &VisibleTimeEventReason) -> VisibleTimeEventReasonData {
+        match reason {
+            VisibleTimeEventReason::TabSwitch(tab_switch) => {
+                VisibleTimeEventReasonData::TabSwitch(tab_switch_reason_to_mojom(tab_switch))
+            }
+            VisibleTimeEventReason::BfCacheRestore(_) => VisibleTimeEventReasonData::BfcacheRestore,
+        }
+    }
+
+    /// `UnionTraits<VisibleTimeEventReasonDataView, Reason>::Read`.
+    pub fn reason_from_mojom(data: &VisibleTimeEventReasonData) -> VisibleTimeEventReason {
+        match data {
+            VisibleTimeEventReasonData::TabSwitch(tab_switch) => {
+                VisibleTimeEventReason::TabSwitch(tab_switch_reason_from_mojom(tab_switch))
+            }
+            VisibleTimeEventReasonData::BfcacheRestore => {
+                VisibleTimeEventReason::BfCacheRestore(BfCacheRestoreReason)
+            }
+        }
+    }
+
+    /// `StructTraits<VisibleTimeEventDataView, VisibleTimeEvent>`.
+    pub fn event_to_mojom(event: &VisibleTimeEvent) -> VisibleTimeEventData {
+        VisibleTimeEventData {
+            event_start_time: event.event_start_time,
+            reason: reason_to_mojom(&event.reason),
+        }
+    }
+
+    /// `StructTraits<VisibleTimeEventDataView, VisibleTimeEvent>::Read`.
+    pub fn event_from_mojom(data: &VisibleTimeEventData) -> VisibleTimeEvent {
+        VisibleTimeEvent {
+            event_start_time: data.event_start_time,
+            reason: reason_from_mojom(&data.reason),
+        }
+    }
+
+    /// `StructTraits<RecordContentToVisibleTimeRequestDataView, RecordContentToVisibleTimeRequest>`.
+    pub fn request_to_mojom(
+        request: &RecordContentToVisibleTimeRequest,
+    ) -> RecordContentToVisibleTimeRequestData {
+        RecordContentToVisibleTimeRequestData {
+            events: request.events.iter().map(event_to_mojom).collect(),
+            browser_dispatch_time: request.browser_dispatch_time,
+        }
+    }
+
+    /// `StructTraits<RecordContentToVisibleTimeRequestDataView, RecordContentToVisibleTimeRequest>::Read`.
+    pub fn request_from_mojom(
+        data: &RecordContentToVisibleTimeRequestData,
+    ) -> RecordContentToVisibleTimeRequest {
+        RecordContentToVisibleTimeRequest {
+            events: data.events.iter().map(event_from_mojom).collect(),
+            browser_dispatch_time: data.browser_dispatch_time,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chromium_base::time::TimeDelta;
+
+    /// `ContentToVisibleTimeRequestTest.MojoRoundTrip`, as a conversion to the
+    /// mojom shape and back.
+    #[test]
+    fn mojo_round_trip() {
+        let input = RecordContentToVisibleTimeRequest {
+            events: vec![VisibleTimeEvent {
+                event_start_time: TimeTicks::from_origin(TimeDelta::from_millis(1234)),
+                reason: VisibleTimeEventReason::TabSwitch(TabSwitchReason {
+                    destination_is_loaded: true,
+                    had_saved_frame_at_start: false,
+                    destination_is_frozen: true,
+                }),
+            }],
+            browser_dispatch_time: Some(TimeTicks::from_origin(TimeDelta::from_millis(1234))),
+        };
+        let output = mojom_traits::request_from_mojom(&mojom_traits::request_to_mojom(&input));
+        assert_eq!(input, output);
+    }
+
+    /// `ContentToVisibleTimeRequestTest.MojoRoundTripWithoutBrowserDispatchTime`:
+    /// a request without a dispatch time stays without one.
+    #[test]
+    fn mojo_round_trip_without_browser_dispatch_time() {
+        let input = RecordContentToVisibleTimeRequest {
+            events: vec![VisibleTimeEvent {
+                event_start_time: TimeTicks::from_origin(TimeDelta::from_millis(1234)),
+                reason: VisibleTimeEventReason::BfCacheRestore(BfCacheRestoreReason),
+            }],
+            browser_dispatch_time: None,
+        };
+        let output = mojom_traits::request_from_mojom(&mojom_traits::request_to_mojom(&input));
+        assert_eq!(output.browser_dispatch_time, None);
+        assert_eq!(input, output);
+    }
 
     fn tab_switch(had_saved_frame_at_start: bool) -> VisibleTimeEvent {
         VisibleTimeEvent {

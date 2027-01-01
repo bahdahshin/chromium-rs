@@ -122,6 +122,28 @@ impl SingleThreadTaskRunner for FakeTaskRunner {
     }
 }
 
+/// The histograms with every sample recorded, as
+/// `MetricsSubSampler::ScopedAlwaysSampleForTesting` of the C++ test does.
+struct AlwaysSampled(Histograms);
+
+impl NetTaskMetrics for AlwaysSampled {
+    fn should_record_subsampled(&self, _rate: f64) -> bool {
+        true
+    }
+
+    fn uma_counts_1000(&self, name: &str, sample: usize) {
+        self.0.uma_counts_1000(name, sample);
+    }
+
+    fn uma_times(&self, name: &str, sample: TimeDelta) {
+        self.0.uma_times(name, sample);
+    }
+
+    fn now(&self) -> TimeTicks {
+        self.0.now()
+    }
+}
+
 /// The fixture of the C++ test: a sequence manager, the queues, and the
 /// histograms that the queues record.
 struct Fixture {
@@ -134,7 +156,8 @@ impl Fixture {
     fn new() -> Self {
         let sequence_manager = FakeSequenceManager::default();
         let histograms = Histograms::default();
-        let queues = NetTaskQueues::new(&sequence_manager, Rc::new(histograms.clone()));
+        let metrics = AlwaysSampled(histograms.clone());
+        let queues = NetTaskQueues::new(&sequence_manager, Rc::new(metrics));
         Self {
             sequence_manager,
             queues,
@@ -247,4 +270,13 @@ fn queue_names_and_strings() {
     );
     assert_eq!(priority_to_string(RequestPriority::Idle), "Idle");
     assert_eq!(priority_to_string(RequestPriority::Medium), "Medium");
+}
+
+// The real subsampling draws for each sample: a rate of 0 never records, and a
+// rate of 1 always records.
+#[test]
+fn histograms_subsample_at_the_given_rate() {
+    let histograms = Histograms::default();
+    assert!((0..1000).all(|_| !histograms.should_record_subsampled(0.0)));
+    assert!((0..1000).all(|_| histograms.should_record_subsampled(1.0)));
 }

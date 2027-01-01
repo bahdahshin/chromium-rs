@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -40,8 +40,11 @@
 //! ## Tests not ported
 //!
 //! `content/browser/smart_card/emulation/smart_card_emulation_unittest.cc` is not
-//! ported. It tests `SmartCardEmulationManager`, whose implementation is not in
-//! this crate.
+//! ported here. It is not in this slice's test list: the slice `content-browser-s3`
+//! owns it. Its 40 tests of the factory, the context and the connection use a
+//! mock manager, and they are not ported in this crate. Its 3 tests of the
+//! transaction belong to `emulated_smart_card_transaction.cc`, which INDEX.tsv does
+//! not list.
 //!
 //! The tests of `sd_jwt_unittest.cc` are all ported.
 //!

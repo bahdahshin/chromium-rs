@@ -129,7 +129,7 @@ chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::
 chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::OnDeviceSyncSchedulingStarted	CryptAuthScheduler::on_device_sync_scheduling_started
 chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::NotifyEnrollmentRequested	SchedulerDelegates::notify_enrollment_requested
 chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::NotifyDeviceSyncRequested	SchedulerDelegates::notify_device_sync_requested
-chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.h	33	(file)	CryptAuthAsyncTaskResult and CryptAuthApiCallResult enums
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.h	33	(file)	CryptAuthAsyncTaskResult and CryptAuthApiCallResult enums, MAX_VALUE constants (kMaxValue)
 chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	(file)	metrics functions; Histograms recorder stands for UMA
 chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	CryptAuthApiCallResultFromNetworkRequestError	cryptauth_api_call_result_from_network_request_error
 chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	LogCryptAuthAsyncTaskSuccessMetric	log_cryptauth_async_task_success_metric
@@ -151,5 +151,5 @@ chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::NotifyO
 chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::OnDisconnection	DeviceSyncBase::on_disconnection
 chromeos/ash/services/device_sync/pref_names.h	25	(file)	CRYPTAUTH_* string constants
 chromeos/ash/services/device_sync/pref_names.cc	36	(file)	CRYPTAUTH_* string constants
-chromeos/ash/services/ime/constants.h	17	(file)	input_methods_dir_name, bundled_input_methods_dir_path, user_input_methods_dir_path, language_data_dir_name
-chromeos/ash/services/ime/constants.cc	26	(file)	ime_constants functions; IME_DIR_STRING and GOOGLE_CHROME_BRANDING are parameters
+chromeos/ash/services/ime/constants.h	17	(file)	IME_DIR_STRING, INPUT_METHODS_DIR_NAME, bundled_input_methods_dir_path, user_input_methods_dir_path, language_data_dir_name
+chromeos/ash/services/ime/constants.cc	26	(file)	IME_DIR_STRING, INPUT_METHODS_DIR_NAME; the branding paths are functions with GOOGLE_CHROME_BRANDING as a parameter

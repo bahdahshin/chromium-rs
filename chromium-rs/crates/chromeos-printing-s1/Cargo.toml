@@ -1,0 +1,23 @@
+[package]
+name = "chromeos-printing-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/printing"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-s3 = { path = "../chrome-updater-s3" }
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+third-party-api = { path = "../third-party-api" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s4 = { path = "../net-base-s4" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

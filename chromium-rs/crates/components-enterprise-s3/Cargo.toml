@@ -1,0 +1,26 @@
+[package]
+name = "components-enterprise-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/enterprise/connectors/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-offline-pages-s1 = { path = "../components-offline-pages-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s4 = { path = "../components-sync-s4" }
+content-public-s3 = { path = "../content-public-s3" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

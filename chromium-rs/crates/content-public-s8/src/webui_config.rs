@@ -63,11 +63,14 @@ impl WebUIConfig {
 
 /// The virtual methods of `content::WebUIConfig`.
 pub trait WebUIConfigBehavior {
+    /// `content::BrowserContext` of the calls that take one.
+    type Context: BrowserContext;
+
     /// The data of the configuration.
     fn config(&self) -> &WebUIConfig;
 
     /// `IsWebUIEnabled`: true by default.
-    fn is_web_ui_enabled<B: BrowserContext>(&self, _browser_context: &B) -> bool {
+    fn is_web_ui_enabled(&self, _browser_context: &Self::Context) -> bool {
         true
     }
 
@@ -95,13 +98,17 @@ pub trait WebUIConfigBehavior {
     fn create_web_ui_controller(&self, web_ui: &dyn WebUI, url: &GURL) -> Box<dyn WebUIController>;
 
     /// `RegisterURLDataSource`: does nothing by default.
-    fn register_url_data_source<B: BrowserContext>(&self, _browser_context: &B) {}
+    fn register_url_data_source(&self, _browser_context: &Self::Context) {}
 }
 
 /// The controller that `DefaultWebUIConfig<T>` creates. The C++ template
 /// picks one of the constructors `T(WebUI*)` and `T(WebUI*, const GURL&)` at
 /// compile time. Here the implementation of this trait makes that choice.
 pub trait DefaultWebUIController: WebUIController + Sized + 'static {
+    /// The `content::BrowserContext` of the configuration that makes this
+    /// controller.
+    type Context: BrowserContext;
+
     /// Creates the controller for `web_ui` at `url`.
     fn new_for(web_ui: &dyn WebUI, url: &GURL) -> Self;
 }
@@ -123,6 +130,8 @@ impl<T: DefaultWebUIController> DefaultWebUIConfig<T> {
 }
 
 impl<T: DefaultWebUIController> WebUIConfigBehavior for DefaultWebUIConfig<T> {
+    type Context = T::Context;
+
     fn config(&self) -> &WebUIConfig {
         &self.config
     }

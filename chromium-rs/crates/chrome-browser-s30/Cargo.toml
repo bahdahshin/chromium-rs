@@ -1,0 +1,34 @@
+[package]
+name = "chrome-browser-s30"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/web_applications/ui_manager"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+components-compose-s1 = { path = "../components-compose-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+content-public-s6 = { path = "../content-public-s6" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+extensions-common-s1 = { path = "../extensions-common-s1" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-accessibility-s1 = { path = "../ui-accessibility-s1" }
+ui-color-s1 = { path = "../ui-color-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

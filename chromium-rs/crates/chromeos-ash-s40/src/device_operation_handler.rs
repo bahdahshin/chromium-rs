@@ -280,17 +280,27 @@ fn perform_next_operation(inner: &Rc<Inner>) {
 }
 
 fn on_operation_timeout(inner: &Rc<Inner>) {
-    // The operation is taken out while the delegate handles the timeout, so
-    // that no borrow is held during the call.
-    let operation = inner.state.borrow_mut().current_operation.take();
-    let Some(operation) = operation else {
+    // The delegate gets a copy of the running operation without its callback.
+    // The operation stays current while the delegate runs, as in the C++, so a
+    // call back into the handler queues work. No borrow is held during the call.
+    let snapshot = inner
+        .state
+        .borrow()
+        .current_operation
+        .as_ref()
+        .map(|operation| PendingOperation {
+            operation: operation.operation,
+            device_id: operation.device_id.clone(),
+            transport_type: operation.transport_type,
+            callback: None,
+        });
+    let Some(snapshot) = snapshot else {
         debug_assert!(false, "timeout without a running operation");
         return;
     };
     if let Some(delegate) = inner.delegate.upgrade() {
-        delegate.handle_operation_timeout(&operation);
+        delegate.handle_operation_timeout(&snapshot);
     }
-    inner.state.borrow_mut().current_operation = Some(operation);
     handle_finished_operation(inner, false);
 }
 
@@ -339,7 +349,7 @@ mod tests {
     #[derive(Default)]
     struct FakeDelegate {
         performed: RefCell<Vec<(Operation, Vec<u8>)>>,
-        timeouts: Cell<u32>,
+        timeouts: RefCell<Vec<(Operation, Vec<u8>, BluetoothTransport)>>,
         metrics: RefCell<Vec<(BluetoothTransport, Option<ConnectErrorCode>)>>,
     }
 
@@ -359,8 +369,12 @@ mod tests {
                 .borrow_mut()
                 .push((Operation::Forget, device_id.to_vec()));
         }
-        fn handle_operation_timeout(&self, _operation: &PendingOperation) {
-            self.timeouts.set(self.timeouts.get() + 1);
+        fn handle_operation_timeout(&self, operation: &PendingOperation) {
+            self.timeouts.borrow_mut().push((
+                operation.operation,
+                operation.device_id.clone(),
+                operation.transport_type,
+            ));
         }
         fn find_device_transport(&self, device_id: &[u8]) -> Option<BluetoothTransport> {
             (device_id == b"classic").then_some(BluetoothTransport::Classic)
@@ -490,7 +504,15 @@ mod tests {
         if let Some(callback) = callback {
             callback();
         }
-        assert_eq!(fixture.delegate.timeouts.get(), 1);
+        assert_eq!(
+            *fixture.delegate.timeouts.borrow(),
+            vec![(
+                Operation::Connect,
+                b"classic".to_vec(),
+                BluetoothTransport::Classic
+            )]
+        );
         assert_eq!(*results.borrow(), vec![false]);
+        assert_eq!(fixture.timer.stops.get(), 1);
     }
 }

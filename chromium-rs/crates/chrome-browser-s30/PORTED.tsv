@@ -1,0 +1,84 @@
+# C++ file	lines	function	in Rust
+chrome/browser/web_applications/ui_manager/update_dialog_types.h	56	(file)	kIconSizeForUpdateDialog WebAppIdentity WebAppIdentityUpdate WebAppIdentityUpdateResult UpdateReviewDialogCallback
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	(file)	constructors and defaults of WebAppIdentity and WebAppIdentityUpdate
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	WebAppIdentity::WebAppIdentity	WebAppIdentity::new
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	WebAppIdentityUpdate::MakeOldIdentity	WebAppIdentityUpdate::make_old_identity
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	WebAppIdentityUpdate::MakeNewIdentity	WebAppIdentityUpdate::make_new_identity
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	WebAppIdentityUpdate::GetCombinationChangeIndex	WebAppIdentityUpdate::get_combination_change_index
+chrome/browser/web_applications/ui_manager/update_dialog_types.cc	39	WebAppIdentityUpdate::HasTitleChange	WebAppIdentityUpdate::has_title_change
+chrome/browser/webauthn/gpm_pin_crypto.h	48	(file)	PinMetadata HashedPin WrappedPin Form Hash PinCrypto
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	(file)	constants and the PIN claim layout
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	MakeCryptoPassKey	make_crypto_pass_key
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	PinMetadata::FromProto	PinMetadata::from_proto
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	HashedPIN::~HashedPIN	HashedPin::drop
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	HashedPIN::ToWrappedPIN	HashedPin::to_wrapped_pin
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	CheckPINInvariants	check_pin_invariants
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	HashPINSlowly	hash_pin_slowly
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	MakeClaimedPINSlowly	make_claimed_pin_slowly
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	EncryptWrappedPIN	encrypt_wrapped_pin
+chrome/browser/webauthn/gpm_pin_crypto.cc	162	MakeWrappedPINForTesting	make_wrapped_pin_for_testing
+chrome/browser/webshare/store_file_task.h	46	(file)	StoreFileTask SharedFile SerializedBlob ShareError
+chrome/browser/webshare/store_file_task.cc	145	(file)	constants and the data pipe capacity
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::StoreFileTask	StoreFileTask::new
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::Start	StoreFileTask::start
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::StartRead	StoreFileTask::start_read
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::SkipCopyingForTesting	skip_copying_for_testing
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::OnDataPipeReadable	StoreFileTask::on_data_pipe_readable
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::OnSuccess	StoreFileTask::on_success
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::OnCalculatedSize	StoreFileTask::on_calculated_size
+chrome/browser/webshare/store_file_task.cc	145	StoreFileTask::OnComplete	StoreFileTask::on_complete
+chrome/renderer/accessibility/read_anything/read_anything_distiller.h	43	(file)	DistillationResult DistillationRequest ReadAnythingDistiller enums
+chrome/renderer/accessibility/read_anything/read_anything_distiller.h	43	ReadAnythingDistiller::Distill	ReadAnythingDistiller::distill
+chrome/renderer/accessibility/read_anything/read_anything_distiller.h	43	ReadAnythingDistiller::Reset	ReadAnythingDistiller::reset
+chrome/renderer/accessibility/read_anything/read_anything_distiller.h	43	ReadAnythingDistiller::IsDistillationInProgress	ReadAnythingDistiller::is_distillation_in_progress
+chrome/renderer/accessibility/read_anything/read_anything_distiller.h	43	ReadAnythingDistiller::GetDistillationMethod	ReadAnythingDistiller::get_distillation_method
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.h	40	(file)	ReadabilityDistiller ReadabilityResultCallback RequestDistillationCallback
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	(file)	ReadabilityDistiller and its reply state
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::ReadabilityDistiller	ReadabilityDistiller::new
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::Distill	ReadabilityDistiller::distill
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::Reset	ReadabilityDistiller::reset
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::IsDistillationInProgress	ReadabilityDistiller::is_distillation_in_progress
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::GetDistillationMethod	ReadabilityDistiller::get_distillation_method
+chrome/renderer/accessibility/read_anything/read_anything_readability_distiller.cc	49	ReadabilityDistiller::OnContentReceived	ReadabilityDistiller::on_content_received
+chrome/renderer/chromeos_delayed_callback_group.h	56	(file)	RunReason Callback DelayedCallbackGroup
+chrome/renderer/chromeos_delayed_callback_group.cc	96	(file)	CallbackEntry and DelayedCallbackGroup
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::CallbackEntry::CallbackEntry	builtin struct literal CallbackEntry
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::DelayedCallbackGroup	DelayedCallbackGroup::new
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::~DelayedCallbackGroup	DelayedCallbackGroup::drop
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::Add	DelayedCallbackGroup::add
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::StartExpirationTimer	DelayedCallbackGroup::start_expiration_timer
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::OnExpirationTimer	DelayedCallbackGroup::on_expiration_timer
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::RunAll	DelayedCallbackGroup::run_all
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::ProcessExpiredCallbacks	DelayedCallbackGroup::process_expired_callbacks
+chrome/renderer/chromeos_delayed_callback_group.cc	96	DelayedCallbackGroup::ExpireAllCallbacks	DelayedCallbackGroup::drop
+chrome/common/compose/type_conversions.h	16	(file)	InputMode StyleModifier UserFeedback
+chrome/common/compose/type_conversions.cc	87	(file)	ModelExecutionError alias and the test enums
+chrome/common/compose/type_conversions.cc	87	ComposeLength	compose_length
+chrome/common/compose/type_conversions.cc	87	ComposeTone	compose_tone
+chrome/common/compose/type_conversions.cc	87	ComposeStatusFromOptimizationGuideResult	compose_status_from_optimization_guide_result
+chrome/common/compose/type_conversions.cc	87	OptimizationFeedbackFromComposeFeedback	optimization_feedback_from_compose_feedback
+chrome/common/compose/type_conversions.cc	87	ComposeUpfrontInputMode	compose_upfront_input_mode
+chrome/common/extensions/glic_tab_picker_features.h	18	(file)	GlicTabPickerMode and the mode constants
+chrome/common/extensions/glic_tab_picker_features.cc	29	(file)	options and kGlicTabSharingPickerModeParam
+chrome/common/extensions/glic_tab_picker_features.cc	29	IsGlicTabPickerIframeModeEnabled	is_glic_tab_picker_iframe_mode_enabled
+chrome/common/extensions/glic_tab_picker_features.cc	29	IsGlicTabPickerWebModeEnabled	is_glic_tab_picker_web_mode_enabled
+chrome/common/ini_parser.h	30	(file)	IniHandler IniParser DictionaryValueIniParser
+chrome/common/ini_parser.h	30	INIParser::HandleTriplet	IniHandler::handle_triplet
+chrome/common/ini_parser.h	30	DictionaryValueINIParser::root	DictionaryValueIniParser::root
+chrome/common/ini_parser.cc	51	(file)	DictionaryHandler
+chrome/common/ini_parser.cc	51	INIParser::INIParser	IniParser::new
+chrome/common/ini_parser.cc	51	INIParser::Parse	IniParser::parse
+chrome/common/ini_parser.cc	51	DictionaryValueINIParser::HandleTriplet	DictionaryHandler::handle_triplet
+chrome/common/request_header_integrity/chrome_companero_loader.h	53	(file)	HeaderNameAndValue TOKEN_REFRESH_INTERVAL ChromeCompanero TokenCache ChromeCompaneroLoader
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	(file)	ChromeCompanero, HeaderKeyValuePair and the cache constants
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::GetInstance	shared_token_cache
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::ChromeCompaneroLoader	ChromeCompaneroLoader::new
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::~ChromeCompaneroLoader	ChromeCompaneroLoader::drop
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::SetMojoRemote	ChromeCompaneroLoader::set_mojo_remote
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::BrowserProcessUpdateCachedToken	ChromeCompaneroLoader::browser_process_update_cached_token
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::OnResume	ResumeObserver::on_resume
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::RefreshValue	ChromeCompaneroLoader::refresh_value
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::OnValueReceived	ChromeCompaneroLoader::on_value_received
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::SetCachedToken	TokenCache::set_cached_token
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::GetHeaderNameAndValue	ChromeCompaneroLoader::get_header_name_and_value
+chrome/common/request_header_integrity/chrome_companero_loader.cc	96	ChromeCompaneroLoader::SetCacheForTesting	ChromeCompaneroLoader::set_cache_for_testing

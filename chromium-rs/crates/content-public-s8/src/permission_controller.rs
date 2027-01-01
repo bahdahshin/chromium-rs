@@ -27,6 +27,11 @@ use url_s3::origin::Origin;
 /// The callback of `RequestPermissionsFromCurrentDocument`.
 pub type PermissionsCallback = Box<dyn FnOnce(&[PermissionResult])>;
 
+/// `PermissionController::SubscriptionId`: `base::IdType64<PermissionController>`.
+/// A signed 64-bit id whose null value is 0.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct SubscriptionId(pub i64);
+
 /// `PermissionController::PermissionSubscription`: an active subscription. It
 /// lasts while the object exists.
 pub trait PermissionSubscription {}

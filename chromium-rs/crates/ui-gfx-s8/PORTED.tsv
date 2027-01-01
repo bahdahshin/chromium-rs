@@ -1,0 +1,199 @@
+# C++ file	lines	function	in Rust
+ui/gfx/animation/animation_runner.h	30	(file)	AnimationRunner
+ui/gfx/animation/animation_runner.h	30	AnimationRunner::Stop	stop
+ui/gfx/animation/animation_runner.h	30	AnimationRunner::step_is_null_for_testing	step_is_null_for_testing
+ui/gfx/animation/animation_runner.h	30	AnimationRunner::OnStart	on_start
+ui/gfx/animation/animation_runner.cc	52	(file)	StepCallback
+ui/gfx/animation/animation_runner.cc	52	DefaultAnimationRunner::Stop	DefaultAnimationRunner::stop
+ui/gfx/animation/animation_runner.cc	52	DefaultAnimationRunner::OnStart	DefaultAnimationRunner::on_start
+ui/gfx/animation/animation_runner.cc	52	DefaultAnimationRunner::OnTimerTick	DefaultInner::on_timer_tick
+ui/gfx/animation/animation_runner.cc	52	AnimationRunner::CreateDefaultAnimationRunner	create_default_animation_runner
+ui/gfx/animation/animation_runner.cc	52	AnimationRunner::Start	start
+ui/gfx/animation/animation_runner.cc	52	AnimationRunner::Step	step
+ui/gfx/animation/animation_runner.cc	52	AnimationRunner::SetAnimationTimeForTesting	set_animation_time_for_testing
+ui/gfx/delegated_ink_metadata.h	72	(file)	MAXIMUM_NUMBER_OF_DELEGATED_INK_POINTS
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::DelegatedInkMetadata	DelegatedInkMetadata::new
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::DelegatedInkMetadata	DelegatedInkMetadata::with_frame_time
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::point	DelegatedInkMetadata::point
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::diameter	DelegatedInkMetadata::diameter
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::color	DelegatedInkMetadata::color
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::timestamp	DelegatedInkMetadata::timestamp
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::presentation_area	DelegatedInkMetadata::presentation_area
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::frame_time	DelegatedInkMetadata::frame_time
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::render_pass_id	DelegatedInkMetadata::render_pass_id
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::is_hovering	DelegatedInkMetadata::is_hovering
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::set_render_pass_id	DelegatedInkMetadata::set_render_pass_id
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::set_frame_time	DelegatedInkMetadata::set_frame_time
+ui/gfx/delegated_ink_metadata.h	72	DelegatedInkMetadata::trace_id	DelegatedInkMetadata::trace_id
+ui/gfx/delegated_ink_metadata.cc	15	(file)	DelegatedInkMetadata
+ui/gfx/delegated_ink_metadata.cc	15	DelegatedInkMetadata::ToString	DelegatedInkMetadata::to_string_cc
+ui/gfx/geometry/linear_gradient.h	45	(file)	MAX_STEP_SIZE
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::IsEmpty	LinearGradient::is_empty
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::steps	LinearGradient::steps
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::steps	LinearGradient::steps_mut
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::step_count	LinearGradient::step_count
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::angle	LinearGradient::angle
+ui/gfx/geometry/linear_gradient.h	45	LinearGradient::set_angle	LinearGradient::set_angle
+ui/gfx/geometry/linear_gradient.cc	67	(file)	LinearGradient
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::GetEmpty	LinearGradient::get_empty
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::LinearGradient	LinearGradient::with_angle
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::AddStep	LinearGradient::add_step
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::ReverseSteps	LinearGradient::reverse_steps
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::ApplyTransform	LinearGradient::apply_transform
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::ApplyTransform	LinearGradient::apply_axis_transform
+ui/gfx/geometry/linear_gradient.cc	67	LinearGradient::ToString	LinearGradient::to_string_cc
+ui/gfx/geometry/resize_utils.h	32	(file)	ResizeEdge
+ui/gfx/geometry/resize_utils.cc	125	(file)	clamp_round
+ui/gfx/geometry/resize_utils.cc	125	IsResizingHorizontally	is_resizing_horizontally
+ui/gfx/geometry/resize_utils.cc	125	SizeRectToAspectRatioWithExcludedMargin	size_rect_to_aspect_ratio_with_excluded_margin
+ui/gfx/geometry/resize_utils.cc	125	SizeRectToAspectRatio	size_rect_to_aspect_ratio
+ui/gfx/geometry/three_point_cubic_bezier.h	28	(file)	ThreePointCubicBezier
+ui/gfx/geometry/three_point_cubic_bezier.cc	38	(file)	ThreePointCubicBezier
+ui/gfx/geometry/three_point_cubic_bezier.cc	38	ThreePointCubicBezier::ThreePointCubicBezier	ThreePointCubicBezier::new
+ui/gfx/geometry/three_point_cubic_bezier.cc	38	ThreePointCubicBezier::Solve	ThreePointCubicBezier::solve
+ui/gfx/gpu_extra_info.h	35	(file)	GpuExtraInfo
+ui/gfx/gpu_extra_info.cc	15	(file)	AngleFeature
+ui/gfx/linux/dmabuf_uapi.h	34	(file)	DMA_BUF_BASE
+ui/gfx/mojom/buffer_types_mojom_traits.h	94	(file)	GpuMemoryBufferPlatformHandleTraits
+ui/gfx/mojom/buffer_types_mojom_traits.h	94	EnumTraits<gfx::mojom::BufferUsage, gfx::BufferUsage>::ToMojom	buffer_usage_to_mojom
+ui/gfx/mojom/buffer_types_mojom_traits.h	94	EnumTraits<gfx::mojom::BufferUsage, gfx::BufferUsage>::FromMojom	buffer_usage_from_mojom
+ui/gfx/mojom/buffer_types_mojom_traits.h	94	StructTraits<gfx::mojom::GpuMemoryBufferHandleDataView, gfx::GpuMemoryBufferHandle>::offset	gpu_memory_buffer_handle_offset
+ui/gfx/mojom/buffer_types_mojom_traits.h	94	StructTraits<gfx::mojom::GpuMemoryBufferHandleDataView, gfx::GpuMemoryBufferHandle>::stride	gpu_memory_buffer_handle_stride
+ui/gfx/mojom/buffer_types_mojom_traits.cc	22	(file)	read_gpu_memory_buffer_handle
+ui/gfx/mojom/buffer_types_mojom_traits.cc	22	StructTraits::platform_handle	gpu_memory_buffer_handle_platform_handle
+ui/gfx/mojom/buffer_types_mojom_traits.cc	22	StructTraits:: Read	read_gpu_memory_buffer_handle
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	(file)	delegated_ink_metadata_to_mojom
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::IsNull	is_null
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::SetToNull	set_to_null
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::point	point
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::diameter	diameter
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::color	color
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::timestamp	timestamp
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::presentation_area	presentation_area
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::frame_time	frame_time
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h	51	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>::is_hovering	is_hovering
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.cc	25	(file)	read_delegated_ink_metadata
+ui/gfx/mojom/delegated_ink_metadata_mojom_traits.cc	25	StructTraits<gfx::mojom::DelegatedInkMetadataDataView, std::unique_ptr<gfx::DelegatedInkMetadata>>:: Read	read_delegated_ink_metadata
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	(file)	gfx_rrect_f_type_to_mojo
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	GfxRRectFTypeToMojo	gfx_rrect_f_type_to_mojo
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	MojoRRectFTypeToGfx	mojo_rrect_f_type_to_gfx
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::type	r#type
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::rect	rect
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::upper_left	upper_left
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::upper_right	upper_right
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::lower_right	lower_right
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::lower_left	lower_left
+ui/gfx/mojom/rrect_f_mojom_traits.h	101	StructTraits<gfx::mojom::RRectFDataView, gfx::RRectF>::Read	read_rrect_f
+ui/gfx/selection_bound.h	64	(file)	SelectionBoundType
+ui/gfx/selection_bound.h	64	SelectionBound::type	SelectionBound::type_
+ui/gfx/selection_bound.h	64	SelectionBound::set_type	SelectionBound::set_type
+ui/gfx/selection_bound.h	64	SelectionBound::edge_start	SelectionBound::edge_start
+ui/gfx/selection_bound.h	64	SelectionBound::visible_edge_start	SelectionBound::visible_edge_start
+ui/gfx/selection_bound.h	64	SelectionBound::edge_start_rounded	SelectionBound::edge_start_rounded
+ui/gfx/selection_bound.h	64	SelectionBound::edge_end	SelectionBound::edge_end
+ui/gfx/selection_bound.h	64	SelectionBound::visible_edge_end	SelectionBound::visible_edge_end
+ui/gfx/selection_bound.h	64	SelectionBound::edge_end_rounded	SelectionBound::edge_end_rounded
+ui/gfx/selection_bound.h	64	SelectionBound::visible	SelectionBound::visible
+ui/gfx/selection_bound.h	64	SelectionBound::set_visible	SelectionBound::set_visible
+ui/gfx/selection_bound.h	64	SelectionBound::HasHandle	SelectionBound::has_handle
+ui/gfx/selection_bound.cc	89	(file)	SelectionBound
+ui/gfx/selection_bound.cc	89	SelectionBound::SelectionBound	SelectionBound::new
+ui/gfx/selection_bound.cc	89	SelectionBound::~SelectionBound	builtin Drop
+ui/gfx/selection_bound.cc	89	SelectionBound::SetEdgeStart	SelectionBound::set_edge_start
+ui/gfx/selection_bound.cc	89	SelectionBound::SetVisibleEdgeStart	SelectionBound::set_visible_edge_start
+ui/gfx/selection_bound.cc	89	SelectionBound::SetEdgeEnd	SelectionBound::set_edge_end
+ui/gfx/selection_bound.cc	89	SelectionBound::SetVisibleEdgeEnd	SelectionBound::set_visible_edge_end
+ui/gfx/selection_bound.cc	89	SelectionBound::SetEdge	SelectionBound::set_edge
+ui/gfx/selection_bound.cc	89	SelectionBound::SetVisibleEdge	SelectionBound::set_visible_edge
+ui/gfx/selection_bound.cc	89	SelectionBound::GetHeight	SelectionBound::get_height
+ui/gfx/selection_bound.cc	89	SelectionBound::ToString	SelectionBound::to_string_cc
+ui/gfx/selection_bound.cc	89	operator==	builtin PartialEq
+ui/gfx/selection_bound.cc	89	RectBetweenSelectionBounds	rect_between_selection_bounds
+ui/gfx/selection_bound.cc	89	RectFBetweenSelectionBounds	rect_f_between_selection_bounds
+ui/gfx/selection_bound.cc	89	RectFBetweenVisibleSelectionBounds	rect_f_between_visible_selection_bounds
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	(file)	selection_bound_type_to_mojom
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	EnumTraits<gfx::mojom::SelectionBoundType, gfx::SelectionBound::Type>::ToMojom	selection_bound_type_to_mojom
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	EnumTraits<gfx::mojom::SelectionBoundType, gfx::SelectionBound::Type>::FromMojom	selection_bound_type_from_mojom
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::type	r#type
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::edge_start	edge_start
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::edge_end	edge_end
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::visible_edge_start	visible_edge_start
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::visible_edge_end	visible_edge_end
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::visible	visible
+ui/gfx/mojom/selection_bound_mojom_traits.h	84	StructTraits<gfx::mojom::SelectionBoundDataView, gfx::SelectionBound>::Read	read_selection_bound
+ui/gfx/overlay_transform_utils.h	17	(file)	overlay_transform_to_transform
+ui/gfx/overlay_transform_utils.cc	127	(file)	invert_overlay_transform
+ui/gfx/overlay_transform_utils.cc	127	OverlayTransformToTransform	overlay_transform_to_transform
+ui/gfx/overlay_transform_utils.cc	127	InvertOverlayTransform	invert_overlay_transform
+ui/gfx/overlay_transform_utils.cc	127	OverlayTransformsConcat	overlay_transforms_concat
+ui/gfx/scoped_animation_duration_scale_mode.h	28	(file)	ScopedAnimationDurationScaleMode
+ui/gfx/scoped_animation_duration_scale_mode.h	28	ScopedAnimationDurationScaleMode::duration_multiplier	ScopedAnimationDurationScaleMode::duration_multiplier
+ui/gfx/scoped_animation_duration_scale_mode.h	28	ScopedAnimationDurationScaleMode::is_zero	ScopedAnimationDurationScaleMode::is_zero
+ui/gfx/scoped_animation_duration_scale_mode.cc	63	(file)	ScopedAnimationDurationScaleMode
+ui/gfx/scoped_animation_duration_scale_mode.cc	63	ComputeOldDurationMultiplier	compute_old_duration_multiplier
+ui/gfx/scoped_animation_duration_scale_mode.cc	63	ScopedAnimationDurationScaleMode::ScopedAnimationDurationScaleMode	ScopedAnimationDurationScaleMode::new
+ui/gfx/scoped_animation_duration_scale_mode.cc	63	ScopedAnimationDurationScaleMode::~ScopedAnimationDurationScaleMode	builtin Drop
+ui/gfx/utf16_indexing.h	14	(file)	is_valid_code_point_index
+ui/gfx/utf16_indexing.cc	34	(file)	utf16_index_to_offset
+ui/gfx/utf16_indexing.cc	34	IsValidCodePointIndex	is_valid_code_point_index
+ui/gfx/utf16_indexing.cc	34	UTF16IndexToOffset	utf16_index_to_offset
+ui/gfx/utf16_indexing.cc	34	UTF16OffsetToIndex	utf16_offset_to_index
+ui/gfx/x/error.h	27	(file)	ErrorType
+ui/gfx/x/error.h	27	Error::ToString	Error::to_string_cc
+ui/gfx/x/error.h	27	Error::As	Error::as_type
+ui/gfx/x/error.h	27	Error::As	Error::as_type_mut
+ui/gfx/x/error.cc	8	(file)	Error
+ui/gfx/x/error.cc	8	Error::GetTypeId	Error::get_type_id
+ui/gfx/x/ref_counted_fd.h	33	(file)	RefCountedFD
+ui/gfx/x/ref_counted_fd.h	33	RefCountedFD::Impl::fd	RefCountedFD::Impl::fd
+ui/gfx/x/ref_counted_fd.cc	22	(file)	RefCountedFD
+ui/gfx/x/ref_counted_fd.cc	22	RefCountedFD::RefCountedFD	missing the constructor from a raw int: owning a raw descriptor needs unsafe code
+ui/gfx/x/ref_counted_fd.cc	22	RefCountedFD::RefCountedFD	RefCountedFD::new
+ui/gfx/x/ref_counted_fd.cc	22	RefCountedFD::get	RefCountedFD::get
+ui/gfx/x/ref_counted_fd.cc	22	RefCountedFD::Impl::Impl	missing the Impl constructor from a raw int: owning a raw descriptor needs unsafe code
+ui/gfx/x/ref_counted_fd.cc	22	RefCountedFD::Impl::Impl	Impl::new
+ui/compositor/compositor_observer.h	50	(file)	CompositorObserver
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingDidCommit	on_compositing_did_commit
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingStarted	on_compositing_started
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingAckDeprecated	on_compositing_ack_deprecated
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingChildResizing	on_compositing_child_resizing
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingCompleteSwapWithNewSize	on_compositing_complete_swap_with_new_size
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositingShuttingDown	on_compositing_shutting_down
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnDidPresentCompositorFrame	on_did_present_compositor_frame
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnFirstAnimationStarted	on_first_animation_started
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnFirstNonAnimatedFrameStarted	on_first_non_animated_frame_started
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnFrameSinksToThrottleUpdated	on_frame_sinks_to_throttle_updated
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnDidBeginMainFrame	on_did_begin_main_frame
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositorVisibilityChanging	on_compositor_visibility_changing
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnCompositorVisibilityChanged	on_compositor_visibility_changed
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnSetPreferredRefreshRate	on_set_preferred_refresh_rate
+ui/compositor/compositor_observer.h	50	CompositorObserver::OnFirstSurfaceActivation	on_first_surface_activation
+ui/message_center/popup_timer.h	33	(file)	PopupTimer
+ui/message_center/popup_timer.h	33	PopupTimer::Delegate::TimerFinished	PopupTimerDelegate::timer_finished
+ui/message_center/popup_timer.h	33	PopupTimer::IsRunning	PopupTimer::is_running
+ui/message_center/popup_timer.cc	32	(file)	PopupTimer
+ui/message_center/popup_timer.cc	32	PopupTimer::PopupTimer	PopupTimer::new
+ui/message_center/popup_timer.cc	32	PopupTimer::~PopupTimer	builtin Drop
+ui/message_center/popup_timer.cc	32	PopupTimer::Start	PopupTimer::start
+ui/message_center/popup_timer.cc	32	PopupTimer::Pause	PopupTimer::pause
+ui/views/controls/button/button_controller_delegate.h	35	(file)	ButtonControllerDelegate
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::ButtonControllerDelegate	ButtonControllerDelegateBase::new
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::RequestFocusFromEvent	request_focus_from_event
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::NotifyClick	notify_click
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::OnClickCanceled	on_click_canceled
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::IsTriggerableEvent	is_triggerable_event
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::ShouldEnterPushedState	should_enter_pushed_state
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::ShouldEnterHoveredState	should_enter_hovered_state
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::GetInkDrop	get_ink_drop
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::GetDragOperations	get_drag_operations
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::InDrag	in_drag
+ui/views/controls/button/button_controller_delegate.h	35	ButtonControllerDelegate::button	button
+ui/views/corewm/tooltip.h	35	(file)	Tooltip
+ui/views/corewm/tooltip.h	35	Tooltip::AddObserver	add_observer
+ui/views/corewm/tooltip.h	35	Tooltip::RemoveObserver	remove_observer
+ui/views/corewm/tooltip.h	35	Tooltip::GetMaxWidth	get_max_width
+ui/views/corewm/tooltip.h	35	Tooltip::SetMaxWidth	set_max_width
+ui/views/corewm/tooltip.h	35	Tooltip::Update	update
+ui/views/corewm/tooltip.h	35	Tooltip::Show	show
+ui/views/corewm/tooltip.h	35	Tooltip::Hide	hide
+ui/views/corewm/tooltip.h	35	Tooltip::IsVisible	is_visible

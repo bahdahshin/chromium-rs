@@ -41,8 +41,10 @@ pub enum FormType {
 /// The largest value of [`FormType`] (`kMaxValue`).
 pub const FORM_TYPE_MAX_VALUE: FormType = FormType::XfaForeground;
 
-/// A document's language tag. The C++ `base::i18n::LanguageTag` is a large
-/// class that no slice contains, so only its BCP 47 text is kept here.
+/// A document's language tag, kept as its BCP 47 text only. This is not a port
+/// of `base::i18n::LanguageTag`: that class needs the BCP 47 parser of
+/// `base/i18n/internal` (about 2,000 lines) and the subtag and extension
+/// helpers, and no crate has them. The tag is not validated here.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct LanguageTag(String);
 

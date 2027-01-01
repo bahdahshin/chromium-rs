@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared it with
-//! the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -42,6 +42,9 @@
 //!   [`ttc_core_eval_audio_controller`].
 //! - `chrome/browser/ttc/core/voice_focused_contents_tracker.h` and `.cc`:
 //!   [`ttc_core_voice_focused_contents_tracker`].
+//! - `chrome/browser/ttc/core/voice_focused_contents_tracker_desktop.h` and
+//!   `.cc`, and the desktop `VoiceFocusedContentsTracker::Create()`:
+//!   [`ttc_core_voice_focused_contents_tracker_desktop`].
 //! - `chrome/browser/ui/download/download_display.h` and `.cc`:
 //!   [`ui_download_download_display`].
 //! - `chrome/browser/ui/find_bar/find_bar.h`: [`ui_find_bar_find_bar`].
@@ -52,24 +55,49 @@
 //!
 //! ## Not ported
 //!
-//! - `VoiceFocusedContentsTracker::Create()` is declared in
-//!   `voice_focused_contents_tracker.h` and defined in the desktop and Android
-//!   files, `voice_focused_contents_tracker_desktop.cc` and
-//!   `voice_focused_contents_tracker_android.cc`. Those files need the profile
-//!   and its browser window list, which no crate has. They are not in this
-//!   crate. The tracker base is [`ttc_core_voice_focused_contents_tracker`].
+//! - `voice_focused_contents_tracker_android.cc` defines the Android
+//!   `VoiceFocusedContentsTracker::Create()` and its Android subclass. It is
+//!   compiled only for Android, and uses the Android tab model, so it is not
+//!   ported. The desktop `Create()` is in
+//!   [`ttc_core_voice_focused_contents_tracker_desktop`].
 //!
 //! ## Tests not ported
 //!
-//! All tests of the ported files are ported: the four `TEST`s of
-//! `task_dependency_manager_unittest.cc`, the `TEST` of `subtree_set_unittest.cc`
-//! and `input_method_menu_item_unittest.cc`, which has no tests.
+//! Ported: the four `TEST`s of `task_dependency_manager_unittest.cc`, the
+//! `TEST` of `subtree_set_unittest.cc`, and the two `SearchEngineAllowlistTest`
+//! tests of `search_integrity_unittest.cc`, which test
+//! [`search_integrity_allowlist`]. `input_method_menu_item_unittest.cc` has no
+//! tests.
 //!
-//! The files added in this round have no C++ unit test of their own. They have
-//! the tests written here, whose expected values are read from the C++. The
-//! C++ tests in their folders are browser tests, and tests of other files, and
-//! `voice_focused_contents_tracker_android_unittest.cc`, which is compiled for
-//! Android only. None of them is ported.
+//! Not ported:
+//!
+//! - `BlockedTypeReturnsDeniedRegardlessOfDelegate` and
+//!   `DelegatedTypeForwardsToDelegateAndDefaultsDenied` in
+//!   `privileged_web_contents_unittest.cc`. They call
+//!   `PrivilegedWebContents::GetPermissionStatus`, which is in
+//!   `chrome/browser/pwc/privileged_web_contents.cc`. No crate has that class,
+//!   and its fixture and permission delegate are in another file. The
+//!   `AllWebPlatformPermissionsAreDelegated` test is ported in
+//!   [`pwc_content_settings_policy`]: `PermissionUtil::IsPermission` is not in a
+//!   crate, so its `case` labels are listed in the test, from
+//!   `components/permissions/permission_util.cc`.
+//! - The other tests of `search_integrity_unittest.cc` test
+//!   `search_integrity.h`, which is in another file.
+//! - `voice_focused_contents_tracker_android_unittest.cc` tests the Android
+//!   tracker only: its file name and its includes (`tab_android.h`, the Android
+//!   tab model) are Android only.
+//! - `voice_focused_contents_tracker_browsertest.cc` runs the desktop tracker
+//!   in a browser. The desktop tracker has no unit test in C++, and its tests
+//!   in [`ttc_core_voice_focused_contents_tracker_desktop`] use a fake browser
+//!   collection and fake browser windows.
+//!
+//! The desktop tracker and the contents collection in
+//! [`tab_contents_web_contents_collection`] have no C++ unit test. Their tests
+//! here use fakes: a fake browser collection and browser windows for the
+//! desktop tracker, and a fake contents and a fake navigation handle for the
+//! collection. [`ttc_core_speech_source`], [`ui_autofill_payments_payments_view_factory`]
+//! and [`ui_find_bar_find_bar`] are interfaces, with no test. The expected values
+//! of the other tests are read from the C++.
 //!
 //! ## Differences from the C++
 //!
@@ -84,6 +112,13 @@
 //!   first notification to, as the C++ uses the current sequence.
 //! - `ProgressInfo` has a `Default` with `progress_certain` true, as the C++
 //!   default member initializer has.
+//! - The contents collection is generic over the contents type, which needs
+//!   only `ObservableWebContents`, and over the termination status type, where
+//!   the C++ uses `content::WebContents` and `base::TerminationStatus`.
+//! - The desktop tracker takes `ProfileBrowserCollection`, `BrowserCollectionObserver`
+//!   and `DesktopBrowserWindow` as traits. The last is a blanket impl for
+//!   chrome-browser-s8's `BrowserWindowInterface`, with the three calls the
+//!   tracker makes.
 //! - The payments view factory, the download display, the find bar and the
 //!   bubble controller are traits. Their classes belong to other slices, and
 //!   are associated types.
@@ -95,6 +130,8 @@
 //!   as the C++ stream does.
 //! - `TaskDependencyManager` checks the C++ destructor conditions in `Drop`.
 //! - `Incident` is a trait, and the payload is held by `IncidentBase`.
+//!   `IncidentBase::new` takes the current time as a parameter, where the C++
+//!   constructor reads `base::Time::Now()`.
 //! - `ttc::SpeechSource`, `ttc::AudioController` and its observer are traits,
 //!   because their implementations are in other files.
 //! - The `static_assert` on `BUILDFLAG(ENABLE_EXTENSIONS_CORE)` in
@@ -118,6 +155,7 @@ pub mod ttc_core_features;
 pub mod ttc_core_speech_source;
 pub mod ttc_core_states;
 pub mod ttc_core_voice_focused_contents_tracker;
+pub mod ttc_core_voice_focused_contents_tracker_desktop;
 pub mod tts_extension_api_constants;
 pub mod ui_autofill_bubble_controller_base;
 pub mod ui_autofill_payments_payments_view_factory;

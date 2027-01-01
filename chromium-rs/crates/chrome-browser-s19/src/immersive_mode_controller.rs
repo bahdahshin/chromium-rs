@@ -169,6 +169,34 @@ pub trait ImmersiveModeController {
     }
 }
 
+/// The concrete controllers that `chrome::CreateImmersiveModeController` makes.
+/// They are classes of `chrome/browser/ui/views/frame` that no crate has yet.
+pub trait ImmersiveModeControllerFactory {
+    /// `std::make_unique<ImmersiveModeControllerChromeos>(host)`.
+    fn chromeos_controller(
+        &self,
+        host: Rc<UnownedUserDataHost>,
+    ) -> Box<dyn ImmersiveModeController>;
+    /// `std::make_unique<ImmersiveModeControllerStub>(host)`.
+    fn stub_controller(&self, host: Rc<UnownedUserDataHost>) -> Box<dyn ImmersiveModeController>;
+}
+
+/// `chrome::CreateImmersiveModeController`, for Linux and ChromeOS. The ChromeOS
+/// controller is made on ChromeOS, and the stub on Linux. The window feature
+/// controller is used only on Mac, so it is not a parameter here. The Mac branch
+/// is not ported.
+pub fn create_immersive_mode_controller(
+    factory: &dyn ImmersiveModeControllerFactory,
+    host: Rc<UnownedUserDataHost>,
+    is_chromeos: bool,
+) -> Box<dyn ImmersiveModeController> {
+    if is_chromeos {
+        factory.chromeos_controller(host)
+    } else {
+        factory.stub_controller(host)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -200,6 +228,75 @@ mod tests {
         base.remove_observer(&as_dyn);
         base.notify(|o| o.on_immersive_reveal_started());
         assert_eq!(*observer.started.borrow(), 1);
+    }
+
+    struct FakeFactory {
+        calls: Rc<RefCell<Vec<&'static str>>>,
+    }
+
+    struct FakeController;
+
+    impl ImmersiveModeController for FakeController {
+        fn base(&self) -> &ImmersiveModeControllerBase {
+            unreachable!("not used by the test")
+        }
+        fn init(&mut self, _browser_view: &dyn BrowserView) {}
+        fn set_enabled(&mut self, _enabled: bool) {}
+        fn is_enabled(&self) -> bool {
+            false
+        }
+        fn is_revealed(&self) -> bool {
+            false
+        }
+        fn get_top_container_vertical_offset(&self, _top_container_size: Size) -> i32 {
+            0
+        }
+        fn get_revealed_lock(
+            &mut self,
+            _animate_reveal: AnimateReveal,
+        ) -> Box<dyn ImmersiveRevealedLock> {
+            unreachable!("not used by the test")
+        }
+        fn on_find_bar_visible_bounds_changed(&mut self, _bounds: Rect) {}
+        fn should_stay_immersive_after_exiting_fullscreen(&mut self) -> bool {
+            true
+        }
+        fn get_minimum_content_offset(&self) -> i32 {
+            0
+        }
+        fn get_extra_infobar_offset(&self) -> i32 {
+            0
+        }
+        fn on_content_fullscreen_changed(&mut self, _is_content_fullscreen: bool) {}
+    }
+
+    impl ImmersiveModeControllerFactory for FakeFactory {
+        fn chromeos_controller(
+            &self,
+            _host: Rc<UnownedUserDataHost>,
+        ) -> Box<dyn ImmersiveModeController> {
+            self.calls.borrow_mut().push("chromeos");
+            Box::new(FakeController)
+        }
+        fn stub_controller(
+            &self,
+            _host: Rc<UnownedUserDataHost>,
+        ) -> Box<dyn ImmersiveModeController> {
+            self.calls.borrow_mut().push("stub");
+            Box::new(FakeController)
+        }
+    }
+
+    #[test]
+    fn the_platform_picks_the_controller() {
+        let calls = Rc::new(RefCell::new(Vec::new()));
+        let factory = FakeFactory {
+            calls: calls.clone(),
+        };
+        let host = Rc::new(UnownedUserDataHost::default());
+        let _chromeos = create_immersive_mode_controller(&factory, host.clone(), true);
+        let _linux = create_immersive_mode_controller(&factory, host, false);
+        assert_eq!(*calls.borrow(), vec!["chromeos", "stub"]);
     }
 
     #[test]

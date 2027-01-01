@@ -160,4 +160,66 @@ mod tests {
             assert!(!list.is_allowed("https://search.example/?q=%s"));
         });
     }
+
+    /// `SearchEngineAllowlistTest.LoadHistoricalUrls`.
+    #[test]
+    fn load_historical_urls() {
+        const HISTORICAL_JSON: &str = r#"{
+            "elements": {
+                "google": {
+                    "search_url": "https://www.google.com/search?q={searchTerms}",
+                    "alternate_urls": [
+                        "https://www.google.com/#q={searchTerms}",
+                        "https://www.google.com/search#q={searchTerms}"
+                    ]
+                },
+                "fake_engine": {
+                    "search_url": "https://example.com/search?q=%s",
+                    "alternate_urls": [
+                        "http://example.com/search?q=%s"
+                    ]
+                },
+                "historical_fake_engine": {
+                    "alternate_urls": [
+                        "http://search.fakehistorical.com/q=%s"
+                    ]
+                }
+            }
+        }"#;
+
+        with_instance(|allowlist| {
+            allowlist.reset_for_testing();
+            allowlist.initialize(SearchEngineAllowlist::build_allowlist(HISTORICAL_JSON));
+
+            // The Google search URL and its alternate URLs.
+            assert!(allowlist.is_allowed("https://www.google.com/search?q=%s"));
+            assert!(allowlist.is_allowed("https://www.google.com/search?q={searchTerms}"));
+            assert!(allowlist.is_allowed("https://www.google.com/#q=%s"));
+            assert!(allowlist.is_allowed("https://www.google.com/search#q=%s"));
+
+            // The fake engine.
+            assert!(allowlist.is_allowed("https://example.com/search?q=%s"));
+            assert!(allowlist.is_allowed("http://example.com/search?q=%s"));
+
+            // The alternate URL of the historical engine.
+            assert!(allowlist.is_allowed("http://search.fakehistorical.com/q=%s"));
+
+            // Disallowed URLs.
+            assert!(!allowlist.is_allowed("https://disallowed.com/search?q=%s"));
+            assert!(!allowlist.is_allowed("http://search.fakehistorical.com/other?q=%s"));
+            assert!(!allowlist.is_allowed("https://www.google.com/other?q=%s"));
+
+            allowlist.reset_for_testing();
+            assert!(!allowlist.is_allowed("https://www.google.com/search?q=%s"));
+        });
+    }
+
+    /// `SearchEngineAllowlistTest.EmptyAndMalformedJson`.
+    #[test]
+    fn empty_and_malformed_json() {
+        with_instance(|allowlist| allowlist.reset_for_testing());
+
+        assert!(SearchEngineAllowlist::build_allowlist("").is_empty());
+        assert!(SearchEngineAllowlist::build_allowlist("{ malformed json }").is_empty());
+    }
 }

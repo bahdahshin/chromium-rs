@@ -250,33 +250,60 @@ fn parse_failure_or_default_value_by_headers() {
             ParseErrorEnum::Ok,
         ),
         // Not a dictionary.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: \"a\"\r\n\r\n", ParseErrorEnum::NotDictionary),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: (a)\r\n\r\n", ParseErrorEnum::NotDictionary),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: \"a\"\r\n\r\n",
+            ParseErrorEnum::NotDictionary,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: (a)\r\n\r\n",
+            ParseErrorEnum::NotDictionary,
+        ),
         // When except is specified, params cannot be a list of strings.
         (
             "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"b\"),except=(\"a\")\r\n\r\n",
             ParseErrorEnum::ExceptWithoutTrueParams,
         ),
         // An unknown dictionary key behaves as if the key was not specified.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: unknown-key\r\n\r\n", ParseErrorEnum::DefaultValue),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: unknown-key\r\n\r\n",
+            ParseErrorEnum::DefaultValue,
+        ),
         // params not a boolean or a list of strings.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=\"a\"\r\n\r\n", ParseErrorEnum::ParamsNotStringList),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=a\r\n\r\n", ParseErrorEnum::ParamsNotStringList),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=\"a\"\r\n\r\n",
+            ParseErrorEnum::ParamsNotStringList,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=a\r\n\r\n",
+            ParseErrorEnum::ParamsNotStringList,
+        ),
         // params as an empty list behaves as if the header was not specified.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=()\r\n\r\n", ParseErrorEnum::DefaultValue),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" b)\r\n\r\n", ParseErrorEnum::ParamsNotStringList),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=()\r\n\r\n",
+            ParseErrorEnum::DefaultValue,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" b)\r\n\r\n",
+            ParseErrorEnum::ParamsNotStringList,
+        ),
         // params defaulting to ?0 which is the same as no header.
         (
             "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: params=?0\r\n\r\n",
             ParseErrorEnum::DefaultValue,
         ),
         // except without params.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: except=()\r\n\r\n", ParseErrorEnum::ExceptWithoutTrueParams),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: except=()\r\n\r\n",
+            ParseErrorEnum::ExceptWithoutTrueParams,
+        ),
         (
             "HTTP/1.1 200 OK\r\nNo-Vary-Search: except=()\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n",
             ParseErrorEnum::ExceptWithoutTrueParams,
         ),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\n\r\n", ParseErrorEnum::ExceptWithoutTrueParams),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\n\r\n",
+            ParseErrorEnum::ExceptWithoutTrueParams,
+        ),
         // except with params set to a list of strings is incorrect.
         (
             "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: except=()\r\n\r\n",
@@ -308,16 +335,40 @@ fn parse_failure_or_default_value_by_headers() {
             ParseErrorEnum::ExceptWithoutTrueParams,
         ),
         // key-order not a boolean.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=\"a\"\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=a\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=()\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(a)\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(\"a\")\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(?1)\r\n\r\n", ParseErrorEnum::NonBooleanKeyOrder),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=\"a\"\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=a\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=()\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(a)\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(\"a\")\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=(?1)\r\n\r\n",
+            ParseErrorEnum::NonBooleanKeyOrder,
+        ),
         // key-order set to false behaves as if the header was not specified.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=?0\r\n\r\n", ParseErrorEnum::DefaultValue),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=?0\r\n\r\n",
+            ParseErrorEnum::DefaultValue,
+        ),
         // params set to false behaves as if the header was not specified.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=?0\r\n\r\n", ParseErrorEnum::DefaultValue),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=?0\r\n\r\n",
+            ParseErrorEnum::DefaultValue,
+        ),
         (
             "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=?0\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n",
             ParseErrorEnum::ExceptWithoutTrueParams,
@@ -333,7 +384,10 @@ fn parse_failure_or_default_value_by_headers() {
             ParseErrorEnum::ExceptNotStringList,
         ),
         // Empty header value.
-        ("HTTP/1.1 200 OK\r\nNo-Vary-Search:", ParseErrorEnum::DefaultValue),
+        (
+            "HTTP/1.1 200 OK\r\nNo-Vary-Search:",
+            ParseErrorEnum::DefaultValue,
+        ),
     ];
 
     for (raw_headers, expected_error) in cases {
@@ -351,17 +405,47 @@ type SuccessCase = (&'static str, &'static [&'static str], bool, bool);
 
 const RESPONSE_HEADERS_TESTS: &[SuccessCase] = &[
     // params set to a list of strings with one element.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\n\r\n", &["a"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\n\r\n",
+        &["a"],
+        true,
+        true,
+    ),
     // params set to a list of strings with one non-ASCII character.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"%C2%A2\")\r\n\r\n", &["¢"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"%C2%A2\")\r\n\r\n",
+        &["¢"],
+        true,
+        true,
+    ),
     // params set to a list of strings with one ASCII and one non-ASCII character.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"c%C2%A2\")\r\n\r\n", &["c¢"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"c%C2%A2\")\r\n\r\n",
+        &["c¢"],
+        true,
+        true,
+    ),
     // params set to a list of strings with one space and one non-ASCII character.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"+%C2%A2\")\r\n\r\n", &[" ¢"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"+%C2%A2\")\r\n\r\n",
+        &[" ¢"],
+        true,
+        true,
+    ),
     // params set to true.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\n\r\n", &[], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\n\r\n",
+        &[],
+        true,
+        false,
+    ),
     // params set to true.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=?1\r\n\r\n", &[], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=?1\r\n\r\n",
+        &[],
+        true,
+        false,
+    ),
     // params overridden by a list of strings.
     (
         "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" b)\r\nNo-Vary-Search: params=(\"c\")\r\n\r\n",
@@ -370,15 +454,40 @@ const RESPONSE_HEADERS_TESTS: &[SuccessCase] = &[
         true,
     ),
     // Vary on all with one excepted search param.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=()\r\n\r\n", &[], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=()\r\n\r\n",
+        &[],
+        true,
+        false,
+    ),
     // Vary on all with one excepted search param.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n", &["a"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n",
+        &["a"],
+        true,
+        false,
+    ),
     // Vary on all with one excepted non-ASCII search param.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"%C2%A2\")\r\n\r\n", &["¢"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"%C2%A2\")\r\n\r\n",
+        &["¢"],
+        true,
+        false,
+    ),
     // Vary on all with one excepted search param that includes non-ASCII character.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"c+%C2%A2\")\r\n\r\n", &["c ¢"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"c+%C2%A2\")\r\n\r\n",
+        &["c ¢"],
+        true,
+        false,
+    ),
     // Vary on all with one excepted search param. Set params as part of the same header line.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(\"a\")\r\n\r\n", &["a"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(\"a\")\r\n\r\n",
+        &["a"],
+        true,
+        false,
+    ),
     // Vary on all with one excepted search param. Override except on different header line.
     (
         "HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(\"a\" b)\r\nNo-Vary-Search: except=(\"c\")\r\n\r\n",
@@ -387,23 +496,68 @@ const RESPONSE_HEADERS_TESTS: &[SuccessCase] = &[
         false,
     ),
     // Vary on all with more than one excepted search param.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\n\r\n", &["a", "b"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\n\r\n",
+        &["a", "b"],
+        true,
+        false,
+    ),
     // Vary on all with more than one excepted search param. params appears after except.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\nNo-Vary-Search: params\r\n\r\n", &["a", "b"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: except=(\"a\" \"b\")\r\nNo-Vary-Search: params\r\n\r\n",
+        &["a", "b"],
+        true,
+        false,
+    ),
     // Vary on all with more than one excepted search param. Set params on the same line.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(\"a\" \"b\")\r\n\r\n", &["a", "b"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(\"a\" \"b\")\r\n\r\n",
+        &["a", "b"],
+        true,
+        false,
+    ),
     // Don't vary on two search params.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\n\r\n", &["a", "b"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\n\r\n",
+        &["a", "b"],
+        true,
+        true,
+    ),
     // Don't vary on search params order.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order\r\n\r\n", &[], false, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order\r\n\r\n",
+        &[],
+        false,
+        true,
+    ),
     // Don't vary on search params order.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=?1\r\n\r\n", &[], false, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order=?1\r\n\r\n",
+        &[],
+        false,
+        true,
+    ),
     // Don't vary on search params order and on two specific search params.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order\r\n\r\n", &["a", "b"], false, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order\r\n\r\n",
+        &["a", "b"],
+        false,
+        true,
+    ),
     // Don't vary on search params order and on two specific search params.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order=?1\r\n\r\n", &["a", "b"], false, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order=?1\r\n\r\n",
+        &["a", "b"],
+        false,
+        true,
+    ),
     // Vary on search params order and do not vary on two specific search params.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order=?0\r\n\r\n", &["a", "b"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\" \"b\")\r\nNo-Vary-Search: key-order=?0\r\n\r\n",
+        &["a", "b"],
+        true,
+        true,
+    ),
     // Vary on all search params except one, and do not vary on search params order.
     (
         "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\")\r\nNo-Vary-Search: key-order\r\n\r\n",
@@ -440,9 +594,19 @@ const RESPONSE_HEADERS_TESTS: &[SuccessCase] = &[
         false,
     ),
     // Do not vary on one search params. Override params on a different header line.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: params=(\"b\")\r\n\r\n", &["b"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: params=(\"b\")\r\n\r\n",
+        &["b"],
+        true,
+        true,
+    ),
     // Do not vary on any search params. Override params on a different header line.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: params\r\n\r\n", &[], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\")\r\nNo-Vary-Search: params\r\n\r\n",
+        &[],
+        true,
+        false,
+    ),
     // Do not vary on any search params except one. Override except on a different header line.
     (
         "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\")\r\nNo-Vary-Search: except=(\"b\")\r\n\r\n",
@@ -451,19 +615,54 @@ const RESPONSE_HEADERS_TESTS: &[SuccessCase] = &[
         false,
     ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params;unknown\r\n\r\n", &[], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params;unknown\r\n\r\n",
+        &[],
+        true,
+        false,
+    ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\");unknown\r\n\r\n", &["a"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\");unknown\r\n\r\n",
+        &["a"],
+        true,
+        true,
+    ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params;unknown,except=(\"a\");unknown\r\n\r\n", &["a"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params;unknown,except=(\"a\");unknown\r\n\r\n",
+        &["a"],
+        true,
+        false,
+    ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order;unknown\r\n\r\n", &[], false, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: key-order;unknown\r\n\r\n",
+        &[],
+        false,
+        true,
+    ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\";unknown)\r\n\r\n", &["a"], true, true),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params=(\"a\";unknown)\r\n\r\n",
+        &["a"],
+        true,
+        true,
+    ),
     // Allow extension via parameters.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\";unknown)\r\n\r\n", &["a"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params\r\nNo-Vary-Search: except=(\"a\";unknown)\r\n\r\n",
+        &["a"],
+        true,
+        false,
+    ),
     // Vary on all search params except one. Override except on a different header line.
-    ("HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(a)\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n", &["a"], true, false),
+    (
+        "HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(a)\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n",
+        &["a"],
+        true,
+        false,
+    ),
     // Continue parsing if an unknown key is in the dictionary.
     (
         "HTTP/1.1 200 OK\r\nNo-Vary-Search: params,except=(a)\r\nNo-Vary-Search: unknown-key\r\nNo-Vary-Search: except=(\"a\")\r\n\r\n",
@@ -1068,6 +1267,11 @@ fn hash_is_consistent_with_equality() {
     assert_eq!(hash_of(&values[0]), hash_of(&values[2]));
     let distinct: std::collections::BTreeSet<&HttpNoVarySearchData> = values.iter().collect();
     assert_eq!(distinct.len(), 8);
+    // Objects that are not equal have different hashes, as the C++ check
+    // `VerifyTypeImplementsAbslHashCorrectly` expects.
+    let hashes: std::collections::BTreeSet<u64> =
+        distinct.iter().map(|data| hash_of(data)).collect();
+    assert_eq!(hashes.len(), 8);
 }
 
 #[test]

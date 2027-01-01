@@ -291,9 +291,10 @@ pub fn remove_unique_param_from_cache_url<D: UrlFunctions>(
 fn split_on_substring_non_empty<'a>(text: &'a [u8], delimiter: &[u8]) -> Vec<&'a [u8]> {
     let mut pieces = Vec::new();
     if delimiter.is_empty() {
-        if !text.is_empty() {
-            pieces.push(text);
-        }
+        // `SplitStringUsingSubstrT` returns the input as one piece when the
+        // delimiter is empty, even if the input is empty too: the non-empty
+        // filter is not applied on this path.
+        pieces.push(text);
         return pieces;
     }
     let mut start = 0usize;
@@ -354,6 +355,17 @@ mod tests {
         assert!(cache_url_round_trip("https://example.com/path1/path2"));
         assert!(cache_url_round_trip("https://example.com/path?a=b&c=d"));
         assert!(cache_url_round_trip("https://example.com/path/?a=b&c=d"));
+    }
+
+    #[test]
+    fn empty_unique_id_keeps_the_query_as_one_piece() {
+        // With an empty delimiter the query is one piece, so it is cleared.
+        let deps = Url::default();
+        let with_query = url("https://example.com?a=b");
+        assert_eq!(
+            remove_unique_param_from_cache_url(&deps, &with_query, b""),
+            url("https://example.com/")
+        );
     }
 
     #[test]

@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.h	29	(file)	(file) constants and enums in hid_preserving_bluetooth_metrics.rs
+ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.cc	23	(file)	(file) constants in hid_preserving_bluetooth_metrics.rs
+ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.cc	23	RecordHidPoweredStateDisableBehavior	record_hid_powered_state_disable_behavior
+ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.cc	23	RecordHidWarningUserAction	record_hid_warning_user_action
+ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.cc	23	RecordHidWarningDialogSource	record_hid_warning_dialog_source
+ash/system/diagnostics/keyboard_input_log.h	51	(file)	(file) KeyEvent and KeyPressData types in keyboard_input_log.rs
+ash/system/diagnostics/keyboard_input_log.h	51	KeyPressData::operator<	KeyPressData::less_than
+ash/system/diagnostics/keyboard_input_log.cc	86	(file)	(file) constants and traits in keyboard_input_log.rs
+ash/system/diagnostics/keyboard_input_log.cc	86	AddKeyboardNameToLog	KeyboardLogData::new
+ash/system/diagnostics/keyboard_input_log.cc	86	AddKeyPressToLog	KeyboardLogData::insert
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyPressData::KeyPressData	KeyPressData::new
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardLogData::KeyboardLogData	KeyboardLogData::new
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::KeyboardInputLog	KeyboardInputLog::new
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::AddKeyboard	KeyboardInputLog::add_keyboard
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::RecordKeyPressForKeyboard	KeyboardInputLog::record_key_press_for_keyboard
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::CreateLogAndRemoveKeyboard	KeyboardInputLog::create_log_and_remove_keyboard
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::KeyboardHasBeenAdded	KeyboardInputLog::keyboard_has_been_added
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::GetLogContents	KeyboardInputLog::get_log_contents
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::GetLogFilePath	KeyboardInputLog::get_log_file_path
+ash/system/diagnostics/keyboard_input_log.cc	86	KeyboardInputLog::Append	KeyboardInputLog::append
+ash/system/extended_updates/extended_updates_metrics.h	29	(file)	(file) constants and enums in extended_updates_metrics.rs
+ash/system/extended_updates/extended_updates_metrics.cc	12	(file)	(file) constants in extended_updates_metrics.rs
+ash/system/extended_updates/extended_updates_metrics.cc	12	RecordExtendedUpdatesDialogEvent	record_extended_updates_dialog_event
+ash/system/extended_updates/extended_updates_metrics.cc	12	RecordExtendedUpdatesEntryPointEvent	record_extended_updates_entry_point_event
+ash/system/focus_mode/focus_mode_retry_util.h	27	(file)	(file) constants in focus_mode_retry_util.rs
+ash/system/focus_mode/focus_mode_retry_util.cc	19	(file)	(file) constants and timer in focus_mode_retry_util.rs
+ash/system/focus_mode/focus_mode_retry_util.cc	19	FocusModeRetryState::Reset	FocusModeRetryState::reset
+ash/system/focus_mode/focus_mode_retry_util.cc	19	ShouldRetryHttpError	should_retry_http_error
+ash/system/focus_mode/focus_mode_retry_util.cc	19	GetExponentialBackoffRetryWaitTime	get_exponential_backoff_retry_wait_time
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.h	23	(file)	(file) PlaylistTracker struct in playlist_tracker.rs
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.cc	35	(file)	(file) items in playlist_tracker.rs
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.cc	35	PlaylistTracker::PlaylistTracker	PlaylistTracker::new
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.cc	35	PlaylistTracker::id	PlaylistTracker::id
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.cc	35	PlaylistTracker::playlist	PlaylistTracker::playlist
+ash/system/focus_mode/sounds/soundscape/playlist_tracker.cc	35	PlaylistTracker::NextTrack	PlaylistTracker::next_track
+ash/system/input_device_settings/settings_updated_metrics_info.h	47	(file)	(file) TimePeriod, Category and struct in settings_updated_metrics_info.rs
+ash/system/input_device_settings/settings_updated_metrics_info.h	47	SettingsUpdatedMetricsInfo::category	SettingsUpdatedMetricsInfo::category
+ash/system/input_device_settings/settings_updated_metrics_info.h	47	SettingsUpdatedMetricsInfo::initial_connection_time	SettingsUpdatedMetricsInfo::initial_connection_time
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	(file)	(file) constants in settings_updated_metrics_info.rs
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	IsValidCategory	Category::from_int
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	SettingsUpdatedMetricsInfo::SettingsUpdatedMetricsInfo	SettingsUpdatedMetricsInfo::new
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	SettingsUpdatedMetricsInfo::FromDict	SettingsUpdatedMetricsInfo::from_dict
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	SettingsUpdatedMetricsInfo::RecordSettingsUpdate	SettingsUpdatedMetricsInfo::record_settings_update
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	SettingsUpdatedMetricsInfo::ToDict	SettingsUpdatedMetricsInfo::to_dict
+ash/system/input_device_settings/settings_updated_metrics_info.cc	91	SettingsUpdatedMetricsInfo::GetCount	SettingsUpdatedMetricsInfo::get_count
+ash/system/power/power_button_menu_metrics_type.h	27	(file)	(file) enums in power_button_menu_metrics_type.rs
+ash/system/power/power_button_menu_metrics_type.cc	19	(file)	(file) constants in power_button_menu_metrics_type.rs
+ash/system/power/power_button_menu_metrics_type.cc	19	RecordMenuActionHistogram	record_menu_action_histogram
+ash/system/power/power_button_menu_metrics_type.cc	19	RecordPressInLaptopModeHistogram	record_press_in_laptop_mode_histogram
+ash/system/power/power_button_menu_metrics_type.cc	19	RecordPressInTabletModeHistogram	record_press_in_tablet_mode_histogram
+ash/system/time/local_time_converter.h	19	(file)	(file) LocalTimeConverter trait in local_time_converter.rs
+ash/system/time/local_time_converter.cc	18	(file)	(file) DefaultLocalTimeConverter in local_time_converter.rs
+ash/system/time/local_time_converter.cc	18	LocalTimeConverter::GetDefaultInstance	get_default_instance
+ash/system/time/local_time_converter.cc	18	LocalTimeConverter::FromLocalExploded	LocalTimeConverter::time_from_local_exploded
+ash/system/time/local_time_converter.cc	18	LocalTimeConverter::LocalExplode	LocalTimeConverter::local_explode
+ash/system/time/time_of_day.h	38	(file)	(file) TimeOfDay struct in time_of_day.rs
+ash/system/time/time_of_day.h	38	TimeOfDay::offset_minutes_from_zero_hour	TimeOfDay::offset_minutes_from_zero_hour
+ash/system/time/time_of_day.cc	62	(file)	(file) constants in time_of_day.rs
+ash/system/time/time_of_day.cc	62	TimeOfDay::TimeOfDay	TimeOfDay::new
+ash/system/time/time_of_day.cc	62	TimeOfDay::FromTime	TimeOfDay::from_time
+ash/system/time/time_of_day.cc	62	TimeOfDay::operator==	builtin PartialEq
+ash/system/time/time_of_day.cc	62	TimeOfDay::SetClock	TimeOfDay::set_clock
+ash/system/time/time_of_day.cc	62	TimeOfDay::SetLocalTimeConverter	TimeOfDay::set_local_time_converter
+ash/system/time/time_of_day.cc	62	TimeOfDay::ToTimeToday	TimeOfDay::to_time_today
+ash/system/time/time_of_day.cc	62	TimeOfDay::ToString	TimeOfDay::stream_text
+ash/system/time/time_of_day.cc	62	TimeOfDay::GetNow	TimeOfDay::get_now
+ash/system/time/time_of_day.cc	62	TimeOfDay::GetLocalTimeConverter	TimeOfDay::get_local_time_converter
+ash/system/time/time_of_day.cc	62	operator<<	builtin Display
+ash/system/video_conference/bubble/bubble_view_ids.h	30	(file)	(file) BubbleViewId enum in bubble_view_ids.rs
+ash/accessibility/switch_access/point_scan_layer_animation_info.h	18	(file)	(file) PointScanLayerAnimationInfo struct in point_scan_layer_animation_info.rs
+ash/accessibility/switch_access/point_scan_layer_animation_info.cc	38	(file)	(file) LINGER_DELAY constant in point_scan_layer_animation_info.rs
+ash/accessibility/switch_access/point_scan_layer_animation_info.cc	38	PointScanLayerAnimationInfo::Clear	PointScanLayerAnimationInfo::clear
+ash/accessibility/switch_access/point_scan_layer_animation_info.cc	38	ComputeOffset	PointScanLayerAnimationInfo::compute_offset
+ash/accessibility/ui/layer_animation_info.h	16	(file)	(file) LayerAnimationInfo struct in layer_animation_info.rs
+ash/accessibility/ui/layer_animation_info.cc	23	(file)	(file) constants in layer_animation_info.rs
+ash/accessibility/ui/layer_animation_info.cc	23	ComputeOpacity	compute_opacity
+ash/quick_pair/common/log_buffer.h	45	(file)	(file) LogBuffer, Observer and LogSeverity in log_buffer.rs
+ash/quick_pair/common/log_buffer.h	45	LogBuffer::Observer::OnLogMessageAdded	Observer::on_log_message_added
+ash/quick_pair/common/log_buffer.h	45	LogBuffer::Observer::OnLogBufferCleared	Observer::on_log_buffer_cleared
+ash/quick_pair/common/log_buffer.h	45	LogBuffer::logs	LogBuffer::logs
+ash/quick_pair/common/log_buffer.cc	40	(file)	(file) constants in log_buffer.rs
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::LogMessage::LogMessage	LogMessage::new
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::GetInstance	get_instance
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::LogBuffer	LogBuffer::new
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::~LogBuffer	builtin Drop
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::AddObserver	LogBuffer::add_observer
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::RemoveObserver	LogBuffer::remove_observer
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::AddLogMessage	LogBuffer::add_log_message
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::Clear	LogBuffer::clear
+ash/quick_pair/common/log_buffer.cc	40	LogBuffer::MaxBufferSize	LogBuffer::max_buffer_size
+ash/quick_pair/fast_pair_handshake/fast_pair_key_pair.h	25	(file)	(file) KeyPair constants in fast_pair_key_pair.rs
+ash/quick_pair/fast_pair_handshake/fast_pair_key_pair.cc	12	(file)	(file) constants in fast_pair_key_pair.rs
+ash/quick_pair/fast_pair_handshake/fast_pair_key_pair.cc	12	KeyPair::KeyPair	KeyPair::new
+ash/quick_pair/repository/fast_pair/device_metadata.h	29	(file)	(file) DeviceMetadata struct and traits in device_metadata.rs
+ash/quick_pair/repository/fast_pair/device_metadata.h	29	DeviceMetadata::image	DeviceMetadata::image
+ash/quick_pair/repository/fast_pair/device_metadata.h	29	DeviceMetadata::response	DeviceMetadata::response
+ash/quick_pair/repository/fast_pair/device_metadata.cc	21	(file)	(file) items in device_metadata.rs
+ash/quick_pair/repository/fast_pair/device_metadata.cc	21	DeviceMetadata::DeviceMetadata	DeviceMetadata::new
+ash/quick_pair/repository/fast_pair/device_metadata.cc	21	DeviceMetadata::GetDetails	DeviceMetadata::get_details
+ash/quick_pair/repository/fast_pair/device_metadata.cc	21	DeviceMetadata::InferFastPairVersion	DeviceMetadata::infer_fast_pair_version
+ash/quick_pair/repository/fast_pair/footprints_fetcher.h	31	(file)	(file) FootprintsFetcher and callback types in footprints_fetcher.rs
+ash/quick_pair/repository/fast_pair/footprints_fetcher.h	31	FootprintsFetcher::GetUserDevices	FootprintsFetcher::get_user_devices
+ash/quick_pair/repository/fast_pair/footprints_fetcher.h	31	FootprintsFetcher::AddUserFastPairInfo	FootprintsFetcher::add_user_fast_pair_info
+ash/quick_pair/repository/fast_pair/footprints_fetcher.h	31	FootprintsFetcher::DeleteUserDevice	FootprintsFetcher::delete_user_device
+ash/wm/desks/desks_constants.h	85	(file)	(file) constants in desks_constants.rs
+ash/wm/window_restore/informed_restore_contents_data.h	53	(file)	(file) types in informed_restore_contents_data.rs
+ash/wm/window_restore/informed_restore_contents_data.cc	27	(file)	(file) callback fields in informed_restore_contents_data.rs
+ash/wm/window_restore/informed_restore_contents_data.cc	27	InformedRestoreContentsData::TabInfo::TabInfo	TabInfo::new
+ash/wm/window_restore/informed_restore_contents_data.cc	27	InformedRestoreContentsData::TabInfo::TabInfo	TabInfo::with_virtual_url
+ash/wm/window_restore/informed_restore_contents_data.cc	27	InformedRestoreContentsData::AppInfo::AppInfo	AppInfo::new
+ash/wm/window_restore/informed_restore_contents_data.cc	27	InformedRestoreContentsData::AppInfo::AppInfo	AppInfo::with_tab_infos
+ash/wm/window_restore/window_restore_metrics.h	49	(file)	(file) constants and enums in window_restore_metrics.rs
+ash/wm/window_restore/window_restore_metrics.cc	48	(file)	(file) constants in window_restore_metrics.rs
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordDialogClosing	record_dialog_closing
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordScreenshotOnShutdownStatus	record_screenshot_on_shutdown_status
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordScreenshotDurations	record_screenshot_durations
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordDialogScreenshotVisibility	record_dialog_screenshot_visibility
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordScreenshotDecodeDuration	record_screenshot_decode_duration
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordTimeToAction	record_time_to_action
+ash/wm/window_restore/window_restore_metrics.cc	48	RecordOnboardingAction	record_onboarding_action
+ash/wm/window_state_delegate.h	22	(file)	(file) WindowStateDelegate trait in window_state_delegate.rs
+ash/wm/window_state_delegate.h	22	WindowStateDelegate::OnDragStarted	WindowStateDelegate::on_drag_started
+ash/wm/window_state_delegate.h	22	WindowStateDelegate::OnDragFinished	WindowStateDelegate::on_drag_finished
+ash/wm/window_state_delegate.h	22	WindowStateDelegate::OnWindowDestroying	WindowStateDelegate::on_window_destroying
+ash/wm/window_state_delegate.cc	9	(file)	(file) items in window_state_delegate.rs
+ash/wm/window_state_delegate.cc	9	WindowStateDelegate::ToggleFullscreen	WindowStateDelegate::toggle_fullscreen
+ash/wm/window_state_delegate.cc	9	WindowStateDelegate::ToggleTrustedPinned	WindowStateDelegate::toggle_trusted_pinned
+content/common/fetch/fetch_api_request_proto.h	12	(file)	(file) header items in fetch_api_request_proto.rs
+content/common/fetch/fetch_api_request_proto.cc	65	(file)	(file) messages in fetch_api_request_proto.rs
+content/common/fetch/fetch_api_request_proto.cc	65	SerializeFetchRequestToString	serialize_fetch_request_to_string
+content/common/fetch/fetch_api_request_proto.cc	65	DeserializeFetchRequestFromString	deserialize_fetch_request_from_string
+content/common/pseudonymization_salt.h	26	(file)	(file) salt and region items in pseudonymization_salt.rs
+content/common/pseudonymization_salt.cc	92	(file)	(file) statics in pseudonymization_salt.rs
+content/common/pseudonymization_salt.cc	92	GetPseudonymizationSalt	get_pseudonymization_salt
+content/common/pseudonymization_salt.cc	92	SetPseudonymizationSalt	set_pseudonymization_salt
+content/common/pseudonymization_salt.cc	92	ResetSaltForTesting	reset_salt_for_testing
+content/common/pseudonymization_salt.cc	92	IsSaltInitialized	is_salt_initialized
+content/common/pseudonymization_salt.cc	92	CreateSaltSharedMemoryRegion	create_salt_shared_memory_region
+content/common/pseudonymization_salt.cc	92	GetPseudonymizationSaltSharedMemoryRegion	get_pseudonymization_salt_shared_memory_region
+content/common/pseudonymization_salt.cc	92	InitializeSaltFromSharedMemory	initialize_salt_from_shared_memory
+content/common/pseudonymization_salt.cc	92	MaybeInitializePseudonymizationSaltFromSharedMemory	maybe_initialize_pseudonymization_salt_from_shared_memory
+content/common/service_worker/race_network_request_read_buffer_manager.h	34	(file)	(file) MojoResult and traits in race_network_request_read_buffer_manager.rs
+content/common/service_worker/race_network_request_read_buffer_manager.h	34	RaceNetworkRequestReadBufferManager::IsWatching	RaceNetworkRequestReadBufferManager::is_watching
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	(file)	(file) constants in race_network_request_read_buffer_manager.rs
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::RaceNetworkRequestReadBufferManager	RaceNetworkRequestReadBufferManager::new
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::Watch	RaceNetworkRequestReadBufferManager::watch
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::ArmOrNotify	RaceNetworkRequestReadBufferManager::arm_or_notify
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::CancelWatching	RaceNetworkRequestReadBufferManager::cancel_watching
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::ReadData	RaceNetworkRequestReadBufferManager::read_data
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::ConsumeData	RaceNetworkRequestReadBufferManager::consume_data
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::BytesRemaining	RaceNetworkRequestReadBufferManager::bytes_remaining
+content/common/service_worker/race_network_request_read_buffer_manager.cc	75	RaceNetworkRequestReadBufferManager::RemainingBuffer	RaceNetworkRequestReadBufferManager::remaining_buffer
+content/browser/xr/metrics/session_timer.h	20	(file)	(file) SessionTimer struct in session_timer.rs
+content/browser/xr/metrics/session_timer.cc	31	(file)	(file) constants in session_timer.rs
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::SessionTimer	SessionTimer::new
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::~SessionTimer	builtin Drop
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::GetTraceId	SessionTimer::get_trace_id
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::GetStartTime	SessionTimer::get_start_time
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::StartSession	SessionTimer::start_session
+content/browser/xr/metrics/session_timer.cc	31	SessionTimer::StopSession	SessionTimer::stop_session
+content/browser/xr/service/xr_permission_results.h	29	(file)	(file) XrSessionMode and XrSessionFeature in xr_permission_results.rs
+content/browser/xr/service/xr_permission_results.cc	73	(file)	(file) XrPermissionResults struct in xr_permission_results.rs
+content/browser/xr/service/xr_permission_results.cc	73	CreatePermissionTypeToStatusMap	XrPermissionResults::new
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::XrPermissionResults	XrPermissionResults::new
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::HasPermissionsFor	XrPermissionResults::has_permissions_for_mode
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::HasPermissionsFor	XrPermissionResults::has_permissions_for_feature
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::HasPermissionsFor	XrPermissionResults::has_permission_for_type
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::GetPermissionFor	XrPermissionResults::permission_for_mode
+content/browser/xr/service/xr_permission_results.cc	73	XrPermissionResults::GetPermissionFor	XrPermissionResults::permission_for_feature

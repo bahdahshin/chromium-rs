@@ -23,7 +23,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::rc::Rc;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, OnceLock, PoisonError, Weak};
 use std::thread::JoinHandle;
@@ -32,14 +33,15 @@ use std::time::Duration;
 use chromium_base::command_line::CommandLine;
 use chromium_base::task::{RemotePoster, TaskQueue};
 use chromium_base::token::{Random, UnguessableToken};
-use chromium_mojom::bindings::Handle;
+use chromium_mojom::bindings::{Handle, ReceiverSet};
 use chromium_mojom::chromeos::ash::components::mojo_service_manager::mojom::mojo_service_manager::{
     ProcessIdentity, ServiceProvider,
 };
+use services_service_manager_public_cpp_1::stand_ins::ScopedMessagePipeHandle;
 
 use crate::camera_mojo::{
-    CameraAutoFramingState, CameraHalClient, CameraPrivacySwitchState, CrosCameraService,
-    CrosCameraServiceObserver, PendingCameraModule, ServiceManagerProxy,
+    CameraAutoFramingState, CameraHalClient, CameraHalDispatcher, CameraPrivacySwitchState,
+    CrosCameraService, CrosCameraServiceObserver, PendingCameraModule, ServiceManagerProxy,
     VideoCaptureDeviceInfoMonitor, VideoCaptureDeviceInfoObserver,
 };
 use crate::effects_pipeline::{EffectsConfig, SetEffectResult};
@@ -292,9 +294,17 @@ impl<T: ?Sized> ObserverListThreadSafe<T> {
         lock(&self.0).clone()
     }
 
+    fn contains(&self, observer: &Arc<T>) -> bool {
+        lock(&self.0).iter().any(|o| Arc::ptr_eq(o, observer))
+    }
+
+    /// Calls the observers in the order of the list. As `NotifyWrapper` of the
+    /// C++ class, an observer that is removed before its turn is not called.
     fn notify(&self, mut call: impl FnMut(&T)) {
         for observer in self.snapshot() {
-            call(observer.as_ref());
+            if self.contains(&observer) {
+                call(observer.as_ref());
+            }
         }
     }
 }
@@ -328,6 +338,7 @@ impl CameraHalDispatcherImpl {
             camera_effect_observers: ObserverListThreadSafe::default(),
             mojo_service_manager_observer: Mutex::new(None),
             vcd_info_observer_impl: Mutex::new(None),
+            receiver_generation: AtomicU64::new(0),
         });
         Self { core }
     }
@@ -666,7 +677,6 @@ struct ProxyState {
     camera_service_observer: Option<Arc<dyn CrosCameraServiceObserver>>,
     client_observers: BTreeMap<usize, Arc<dyn CameraClientObserver>>,
     mojo_client_observers: BTreeMap<usize, Arc<dyn CameraClientObserver>>,
-    receiver_set: Vec<Handle>,
     current_auto_framing_state: CameraAutoFramingState,
     auto_framing_supported_callback: Option<Box<dyn FnOnce(bool) + Send>>,
     current_effects: Option<EffectsConfig>,
@@ -694,6 +704,85 @@ struct Core {
     camera_effect_observers: ObserverListThreadSafe<dyn CameraEffectObserver>,
     mojo_service_manager_observer: MojoObserverSlot,
     vcd_info_observer_impl: Mutex<Option<Arc<VcdInfoObserverImpl>>>,
+    /// Counts the stops of the proxy thread. A CameraHalDispatcher pipe that was
+    /// bound before a stop does not serve calls after it, as `receiver_set_` is
+    /// cleared by `StopOnProxyThread`.
+    receiver_generation: AtomicU64,
+}
+
+// The CameraHalDispatcher pipes that `ServiceProvider::Request` gave to a
+// thread. Pipe ends are `Rc`-based, so they are bound on the thread that takes
+// them out of the handle table, as `ServiceReceiver` does.
+thread_local! {
+    static CAMERA_HAL_DISPATCHER_RECEIVERS: ReceiverSet<dyn CameraHalDispatcher> =
+        ReceiverSet::default();
+}
+
+/// Serves the CameraHalDispatcher calls of one pipe. It holds a weak handle to
+/// the dispatcher, so that the pipe does not keep the dispatcher alive.
+struct CameraHalDispatcherTarget {
+    core: Weak<Core>,
+    /// The value of `Core::receiver_generation` when the pipe was bound.
+    generation: u64,
+}
+
+impl CameraHalDispatcherTarget {
+    /// The dispatcher, if it still exists and the pipe was not cleared.
+    fn live_core(&self) -> Option<Arc<Core>> {
+        let core = self.core.upgrade()?;
+        (core.receiver_generation.load(Ordering::SeqCst) == self.generation).then_some(core)
+    }
+}
+
+impl CameraHalDispatcher for CameraHalDispatcherTarget {
+    fn register_client_with_token(
+        &self,
+        client: Box<dyn CameraHalClient>,
+        client_type: CameraClientType,
+        auth_token: Option<UnguessableToken>,
+        callback: Box<dyn FnOnce(i32) + Send>,
+    ) {
+        // The reply runs on the proxy thread: the pipe has no queue of its own
+        // here to post it to.
+        if let Some(core) = self.live_core() {
+            core.register_client_with_token(client, client_type, auth_token, None, callback);
+        }
+    }
+
+    fn camera_device_activity_change(
+        &self,
+        camera_id: i32,
+        opened: bool,
+        client_type: CameraClientType,
+    ) {
+        if let Some(core) = self.live_core() {
+            core.camera_device_activity_change(camera_id, opened, client_type);
+        }
+    }
+
+    fn camera_privacy_switch_state_change(&self, state: CameraPrivacySwitchState, camera_id: i32) {
+        if let Some(core) = self.live_core() {
+            core.camera_privacy_switch_state_change(state, camera_id);
+        }
+    }
+
+    fn camera_sw_privacy_switch_state_change(&self, state: CameraPrivacySwitchState) {
+        if let Some(core) = self.live_core() {
+            core.camera_sw_privacy_switch_state_change(state);
+        }
+    }
+
+    fn camera_effect_change(&self, config: Option<EffectsConfig>) {
+        if let Some(core) = self.live_core() {
+            core.camera_effect_change(config);
+        }
+    }
+
+    fn auto_framing_state_change(&self, state: CameraAutoFramingState) {
+        if let Some(core) = self.live_core() {
+            core.auto_framing_state_change(state);
+        }
+    }
 }
 
 impl Core {
@@ -998,31 +1087,35 @@ impl Core {
         }
     }
 
-    /// `OnPeerConnected`: keeps the handle of a pipe that requested the
-    /// CameraHalDispatcher service. The calls on that pipe are not served; see
-    /// the "Not ported" section of the crate documentation.
-    fn on_peer_connected(&self, receiver: Handle) {
-        lock(&self.state).receiver_set.push(receiver);
-    }
-
     /// `OnCameraServiceConnectionError`.
     fn on_camera_service_connection_error(&self) {
-        {
+        // The observers are called after every lock is released, so that an
+        // observer can call back into the dispatcher.
+        let (inactive_clients, service, service_observer) = {
             let mut opened_camera_id_map = lock(&self.opened_camera_id_map);
-            {
+            let (service, service_observer) = {
                 let mut guard = lock(&self.state);
                 let state: &mut ProxyState = &mut guard;
-                state.camera_service = None;
-                state.camera_service_observer = None;
-            }
-            for (client_type, camera_ids) in opened_camera_id_map.iter() {
-                if !camera_ids.is_empty() {
-                    self.active_client_observers.notify(|observer| {
-                        observer.on_active_client_change(*client_type, false, &BTreeSet::new());
-                    });
-                }
-            }
+                (
+                    state.camera_service.take(),
+                    state.camera_service_observer.take(),
+                )
+            };
+            let inactive_clients: Vec<CameraClientType> = opened_camera_id_map
+                .iter()
+                .filter(|(_, camera_ids)| !camera_ids.is_empty())
+                .map(|(client_type, _)| *client_type)
+                .collect();
             opened_camera_id_map.clear();
+            (inactive_clients, service, service_observer)
+        };
+        // Dropping the service and its observer may run code of the caller.
+        drop(service);
+        drop(service_observer);
+        for client_type in inactive_clients {
+            self.active_client_observers.notify(|observer| {
+                observer.on_active_client_change(client_type, false, &BTreeSet::new());
+            });
         }
 
         lock(&self.device_id_to_hw_privacy_switch_state).clear();
@@ -1044,14 +1137,19 @@ impl Core {
     /// client observers that it is no longer active.
     fn cleanup_client_on_proxy_thread(&self, client_observer: &Arc<dyn CameraClientObserver>) {
         let client_type = client_observer.get_type();
-        let mut opened_camera_id_map = lock(&self.opened_camera_id_map);
-        if let Some(camera_ids) = opened_camera_id_map.get(&client_type) {
-            if !camera_ids.is_empty() {
-                self.active_client_observers.notify(|observer| {
-                    observer.on_active_client_change(client_type, false, &BTreeSet::new());
-                });
-            }
+        let was_active = {
+            let mut opened_camera_id_map = lock(&self.opened_camera_id_map);
+            let was_active = opened_camera_id_map
+                .get(&client_type)
+                .is_some_and(|camera_ids| !camera_ids.is_empty());
             opened_camera_id_map.remove(&client_type);
+            was_active
+        };
+        // The observers are called without the lock, so that they can call back.
+        if was_active {
+            self.active_client_observers.notify(|observer| {
+                observer.on_active_client_change(client_type, false, &BTreeSet::new());
+            });
         }
 
         let key = observer_key(client_observer);
@@ -1098,21 +1196,35 @@ impl Core {
             state.client_observers.clear();
             state.camera_service_observer = None;
             state.camera_service = None;
-            state.receiver_set.clear();
         }
+        self.receiver_generation.fetch_add(1, Ordering::SeqCst);
         lock(&self.device_id_to_hw_privacy_switch_state).clear();
     }
 
     /// `AddActiveClientObserver`.
     fn add_active_client_observer(&self, observer: Arc<dyn CameraActiveClientObserver>) {
-        let opened_camera_id_map = lock(&self.opened_camera_id_map);
-        for (client_type, camera_ids) in opened_camera_id_map.iter() {
-            if !camera_ids.is_empty() {
-                let device_ids = self.get_device_ids_from_camera_ids(camera_ids);
-                observer.on_active_client_change(*client_type, true, &device_ids);
-            }
+        // The observer is added under the lock, so that no change is missed. It
+        // is told the active clients after the lock is released, so that it can
+        // call back into the dispatcher.
+        let active_clients: Vec<(CameraClientType, BTreeSet<String>)> = {
+            let opened_camera_id_map = lock(&self.opened_camera_id_map);
+            let active_clients = opened_camera_id_map
+                .iter()
+                .filter(|(_, camera_ids)| !camera_ids.is_empty())
+                .map(|(client_type, camera_ids)| {
+                    (
+                        *client_type,
+                        self.get_device_ids_from_camera_ids(camera_ids),
+                    )
+                })
+                .collect();
+            self.active_client_observers
+                .add_observer(Arc::clone(&observer));
+            active_clients
+        };
+        for (client_type, device_ids) in active_clients {
+            observer.on_active_client_change(client_type, true, &device_ids);
         }
-        self.active_client_observers.add_observer(observer);
     }
 
     /// `GetCameraSWPrivacySwitchState`.
@@ -1219,19 +1331,23 @@ impl Core {
         opened: bool,
         client_type: CameraClientType,
     ) {
-        let mut opened_camera_id_map = lock(&self.opened_camera_id_map);
-        let camera_id_set = opened_camera_id_map.entry(client_type).or_default();
-        if opened {
-            if !camera_id_set.insert(camera_id) {
-                // A duplicated open notification.
+        let (is_new_active_client, device_ids) = {
+            let mut opened_camera_id_map = lock(&self.opened_camera_id_map);
+            let camera_id_set = opened_camera_id_map.entry(client_type).or_default();
+            if opened {
+                if !camera_id_set.insert(camera_id) {
+                    // A duplicated open notification.
+                    return;
+                }
+            } else if !camera_id_set.remove(&camera_id) {
+                // The camera was not open: the client lost both connections.
                 return;
             }
-        } else if !camera_id_set.remove(&camera_id) {
-            // The camera was not open: the client lost both connections.
-            return;
-        }
-        let is_new_active_client = camera_id_set.len() == 1 && opened;
-        let device_ids = self.get_device_ids_from_camera_ids(camera_id_set);
+            let is_new_active_client = camera_id_set.len() == 1 && opened;
+            let device_ids = self.get_device_ids_from_camera_ids(camera_id_set);
+            (is_new_active_client, device_ids)
+        };
+        // The observers are called without the lock, so that they can call back.
         self.active_client_observers.notify(|observer| {
             observer.on_active_client_change(client_type, is_new_active_client, &device_ids);
         });
@@ -1416,9 +1532,23 @@ impl Core {
             .collect()
     }
 
-    /// `Request`: the ServiceProvider call.
+    /// `ServiceProvider::Request` and `OnPeerConnected`: takes the pipe of the
+    /// CameraHalDispatcher service from the handle table of this thread, and
+    /// serves its calls. The pipe is bound on the calling thread, as the handle
+    /// table is per thread.
     fn request(&self, _identity: ProcessIdentity, receiver: Handle) {
-        let _ = self.post_to_proxy(move |core| core.on_peer_connected(receiver));
+        let Some(pending) = ScopedMessagePipeHandle::from_handle(receiver)
+            .into_receiver::<dyn CameraHalDispatcher>()
+        else {
+            return;
+        };
+        let target: Rc<dyn CameraHalDispatcher> = Rc::new(CameraHalDispatcherTarget {
+            core: self.weak.clone(),
+            generation: self.receiver_generation.load(Ordering::SeqCst),
+        });
+        CAMERA_HAL_DISPATCHER_RECEIVERS.with(|receivers| {
+            let _ = receivers.add(target, pending);
+        });
     }
 }
 

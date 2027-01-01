@@ -7,9 +7,9 @@
 //! permission prompts.
 //!
 //! The C++ types `Extension`, `CrxInstallError`, `PermissionSet`, `SkBitmap`
-//! and `content::BrowserContext` are not in any crate. They are associated
-//! types of [`ExtensionInstallPromptClient`], and the `Observer` interface is
-//! [`Observer`].
+//! and `content::BrowserContext` are associated types of
+//! [`ExtensionInstallPromptClient`], so this crate does not depend on the
+//! crates that hold some of them. The `Observer` interface is [`Observer`].
 //!
 //! The `static_assert` on `ENABLE_EXTENSIONS_CORE` is a build check and is not
 //! ported.

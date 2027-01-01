@@ -282,9 +282,62 @@ impl CryptAuthDevice {
 }
 
 impl CryptAuthDevice {
-    /// `operator<<`: the readable dictionary written as JSON.
+    /// `operator<<`: the readable dictionary as `DictValue::DebugString()`
+    /// gives it, which is pretty-printed JSON.
     pub fn readable_json(&self, formatter: &dyn TimeFormatter) -> String {
-        Value::Dict(self.as_readable_dictionary(formatter)).to_json()
+        dict_debug_string(&self.as_readable_dictionary(formatter))
+    }
+}
+
+/// `DictValue::DebugString()`: the dictionary as JSON written with
+/// `JSONWriter::OPTIONS_PRETTY_PRINT`. Each member is on its own line, indented
+/// by three spaces per level, and lists are written as `[ 1, 2 ]`. The text
+/// ends with a newline.
+pub fn dict_debug_string(dict: &Dict) -> String {
+    let mut out = String::new();
+    write_pretty_dict(dict, 0, &mut out);
+    out.push('\n');
+    out
+}
+
+fn write_indent(depth: usize, out: &mut String) {
+    for _ in 0..depth * 3 {
+        out.push(' ');
+    }
+}
+
+fn write_pretty_dict(dict: &Dict, depth: usize, out: &mut String) {
+    out.push_str("{\n");
+    for (index, (key, value)) in dict.iter().enumerate() {
+        if index > 0 {
+            out.push_str(",\n");
+        }
+        write_indent(depth + 1, out);
+        out.push_str(&Value::String(key.clone()).to_json());
+        out.push_str(": ");
+        write_pretty_value(value, depth + 1, out);
+    }
+    if !dict.is_empty() {
+        out.push('\n');
+    }
+    write_indent(depth, out);
+    out.push('}');
+}
+
+fn write_pretty_value(value: &Value, depth: usize, out: &mut String) {
+    match value {
+        Value::Dict(dict) => write_pretty_dict(dict, depth, out),
+        Value::List(list) => {
+            out.push_str("[ ");
+            for (index, item) in list.iter().enumerate() {
+                if index > 0 {
+                    out.push_str(", ");
+                }
+                write_pretty_value(item, depth, out);
+            }
+            out.push_str(" ]");
+        }
+        leaf => out.push_str(&leaf.to_json()),
     }
 }
 
@@ -423,6 +476,21 @@ mod tests {
         assert_eq!(
             dict.get("BetterTogether device metadata"),
             Some(&Value::String("[No decrypted metadata]".to_owned()))
+        );
+    }
+
+    #[test]
+    fn debug_string_is_pretty_printed_json() {
+        let dict = Dict::from([
+            (
+                "a".to_owned(),
+                Value::List(vec![Value::Int(1), Value::Int(2)]),
+            ),
+            ("b".to_owned(), Value::Dict(Dict::new())),
+        ]);
+        assert_eq!(
+            dict_debug_string(&dict),
+            "{\n   \"a\": [ 1, 2 ],\n   \"b\": {\n   }\n}\n"
         );
     }
 

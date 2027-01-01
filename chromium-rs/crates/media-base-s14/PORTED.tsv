@@ -1,0 +1,198 @@
+# C++ file	lines	function	in Rust
+media/base/audio_hash.h	24	(file)	AudioHash
+media/base/audio_hash.cc	49	(file)	AudioHash
+media/base/audio_hash.cc	49	AudioHash::AudioHash	AudioHash::new
+media/base/audio_hash.cc	49	AudioHash::Update	AudioHash::update
+media/base/audio_hash.cc	49	AudioHash::ToString	AudioHash::to_string_form
+media/base/audio_hash.cc	49	AudioHash::IsEquivalent	AudioHash::is_equivalent
+media/base/audio_renderer_sink.h	60	(file)	RenderCallback PauseReason AudioRendererSink RestartableAudioRendererSink SwitchableAudioRendererSink
+media/base/audio_renderer_sink.h	60	AudioRendererSink::RenderCallback::Render	RenderCallback::render
+media/base/audio_renderer_sink.h	60	AudioRendererSink::RenderCallback::OnRenderError	RenderCallback::on_render_error
+media/base/audio_renderer_sink.h	60	AudioRendererSink::RenderCallback::~RenderCallback	builtin Drop
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Initialize	AudioRendererSink::initialize
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Start	AudioRendererSink::start
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Stop	AudioRendererSink::stop
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Pause	AudioRendererSink::pause
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Play	AudioRendererSink::play
+media/base/audio_renderer_sink.h	60	AudioRendererSink::Flush	AudioRendererSink::flush
+media/base/audio_renderer_sink.h	60	AudioRendererSink::SetVolume	AudioRendererSink::set_volume
+media/base/audio_renderer_sink.h	60	AudioRendererSink::GetOutputDeviceInfo	AudioRendererSink::get_output_device_info
+media/base/audio_renderer_sink.h	60	AudioRendererSink::GetOutputDeviceInfoAsync	AudioRendererSink::get_output_device_info_async
+media/base/audio_renderer_sink.h	60	AudioRendererSink::IsOptimizedForHardwareParameters	AudioRendererSink::is_optimized_for_hardware_parameters
+media/base/audio_renderer_sink.h	60	AudioRendererSink::PrefersStreamChannelLayout	AudioRendererSink::prefers_stream_channel_layout
+media/base/audio_renderer_sink.h	60	AudioRendererSink::CurrentThreadIsRenderingThread	AudioRendererSink::current_thread_is_rendering_thread
+media/base/audio_renderer_sink.h	60	SwitchableAudioRendererSink::SwitchOutputDevice	SwitchableAudioRendererSink::switch_output_device
+media/base/async_destroy_video_encoder.h	50	(file)	AsyncDestroyVideoEncoder DestroyAsync
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::AsyncDestroyVideoEncoder	AsyncDestroyVideoEncoder::new
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::~AsyncDestroyVideoEncoder	builtin Drop
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::Initialize	AsyncDestroyVideoEncoder::initialize
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::Encode	AsyncDestroyVideoEncoder::encode
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::ChangeOptions	AsyncDestroyVideoEncoder::change_options
+media/base/async_destroy_video_encoder.h	50	AsyncDestroyVideoEncoder::Flush	AsyncDestroyVideoEncoder::flush
+media/base/audio_capturer_source.h	55	(file)	CaptureCallback ErrorCode AudioProcessingMetadata AudioProcessorControls AudioCapturerSource
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::OnCaptureStarted	CaptureCallback::on_capture_started
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::Capture	CaptureCallback::capture
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::OnCaptureError	CaptureCallback::on_capture_error
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::OnCaptureMuted	CaptureCallback::on_capture_muted
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::OnCaptureProcessorCreated	CaptureCallback::on_capture_processor_created
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::OnCaptureStoppedExternally	CaptureCallback::on_capture_stopped_externally
+media/base/audio_capturer_source.h	55	AudioCapturerSource::CaptureCallback::~CaptureCallback	builtin Drop
+media/base/audio_capturer_source.h	55	AudioCapturerSource::Initialize	AudioCapturerSource::initialize
+media/base/audio_capturer_source.h	55	AudioCapturerSource::Start	AudioCapturerSource::start
+media/base/audio_capturer_source.h	55	AudioCapturerSource::Stop	AudioCapturerSource::stop
+media/base/audio_capturer_source.h	55	AudioCapturerSource::SetVolume	AudioCapturerSource::set_volume
+media/base/audio_capturer_source.h	55	AudioCapturerSource::SetAutomaticGainControl	AudioCapturerSource::set_automatic_gain_control
+media/base/audio_capturer_source.h	55	AudioCapturerSource::SetOutputDeviceForAec	AudioCapturerSource::set_output_device_for_aec
+media/base/audio_capturer_source.cc	12	(file)	CaptureCallback::capture_with_metadata
+media/base/audio_capturer_source.cc	12	AudioCapturerSource::CaptureCallback::CaptureWithMetadata	CaptureCallback::capture_with_metadata
+media/base/audio_pull_fifo.h	26	(file)	ReadCb
+media/base/audio_pull_fifo.cc	55	(file)	AudioPullFifo
+media/base/audio_pull_fifo.cc	55	AudioPullFifo::AudioPullFifo	AudioPullFifo::new
+media/base/audio_pull_fifo.cc	55	AudioPullFifo::Consume	AudioPullFifo::consume
+media/base/audio_pull_fifo.cc	55	AudioPullFifo::Clear	AudioPullFifo::clear
+media/base/audio_pull_fifo.cc	55	AudioPullFifo::SizeInFrames	AudioPullFifo::size_in_frames
+media/base/audio_pull_fifo.cc	55	AudioPullFifo::ReadFromFifo	AudioPullFifo::read_from_fifo
+media/base/cdm_session_tracker.h	24	(file)	CdmSessionTracker
+media/base/cdm_session_tracker.cc	29	(file)	CdmSessionTracker
+media/base/cdm_session_tracker.cc	29	CdmSessionTracker::~CdmSessionTracker	builtin Drop
+media/base/cdm_session_tracker.cc	29	CdmSessionTracker::AddSession	CdmSessionTracker::add_session
+media/base/cdm_session_tracker.cc	29	CdmSessionTracker::RemoveSession	CdmSessionTracker::remove_session
+media/base/cdm_session_tracker.cc	29	CdmSessionTracker::CloseRemainingSessions	CdmSessionTracker::close_remaining_sessions
+media/base/cdm_session_tracker.cc	29	CdmSessionTracker::HasRemainingSessions	CdmSessionTracker::has_remaining_sessions
+media/base/decoder_factory.h	39	(file)	DecoderFactory
+media/base/decoder_factory.cc	18	(file)	DecoderFactory
+media/base/decoder_factory.cc	18	DecoderFactory::CreateAudioDecoders	DecoderFactory::create_audio_decoders
+media/base/decoder_factory.cc	18	DecoderFactory::CreateVideoDecoders	DecoderFactory::create_video_decoders
+media/base/frame_rate_estimator.h	24	(file)	FrameRateEstimator
+media/base/frame_rate_estimator.cc	49	(file)	FrameRateEstimator MovingMinMax MAX_SAMPLES MIN_SAMPLES
+media/base/frame_rate_estimator.cc	49	ToBucket	to_bucket
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::FrameRateEstimator	FrameRateEstimator::new
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::AddSample	FrameRateEstimator::add_sample
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::ComputeFPS	FrameRateEstimator::compute_fps
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::Reset	FrameRateEstimator::reset
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::GetRequiredSamplesForTesting	FrameRateEstimator::get_required_samples_for_testing
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::GetMinSamplesForTesting	FrameRateEstimator::get_min_samples_for_testing
+media/base/frame_rate_estimator.cc	49	FrameRateEstimator::GetMaxSamplesForTesting	FrameRateEstimator::get_max_samples_for_testing
+media/base/interval_map.h	172	(file)	Interval IntervalMap IntervalMapConstIterator NumericLimits
+media/base/interval_map.h	172	Interval::Interval	Interval::new
+media/base/interval_map.h	172	Interval::Intersect	Interval::intersect
+media/base/interval_map.h	172	Interval::Empty	Interval::empty
+media/base/interval_map.h	172	IntervalMapConstIterator::IntervalMapConstIterator	IntervalMapConstIterator::new
+media/base/interval_map.h	172	IntervalMapConstIterator::IntervalMapConstIterator	IntervalMapConstIterator::new
+media/base/interval_map.h	172	IntervalMapConstIterator::operator==	builtin PartialEq
+media/base/interval_map.h	172	IntervalMapConstIterator::interval_begin	IntervalMapConstIterator::interval_begin
+media/base/interval_map.h	172	IntervalMapConstIterator::interval_end	IntervalMapConstIterator::interval_end
+media/base/interval_map.h	172	IntervalMapConstIterator::interval	IntervalMapConstIterator::interval
+media/base/interval_map.h	172	IntervalMapConstIterator::value	IntervalMapConstIterator::value
+media/base/interval_map.h	172	IntervalMapConstIterator::operator*	IntervalMapConstIterator::item
+media/base/interval_map.h	172	IntervalMapConstIterator::operator++	IntervalMapConstIterator::increment
+media/base/interval_map.h	172	IntervalMapConstIterator::operator--	IntervalMapConstIterator::decrement
+media/base/interval_map.h	172	IntervalMap::IntervalMap	IntervalMap::new
+media/base/interval_map.h	172	IntervalMap::operator[]	IntervalMap::get
+media/base/interval_map.h	172	IntervalMap::IncrementInterval	IntervalMap::increment_interval
+media/base/interval_map.h	172	IntervalMap::SetInterval	IntervalMap::set_interval
+media/base/interval_map.h	172	IntervalMap::begin	IntervalMap::begin
+media/base/interval_map.h	172	IntervalMap::end	IntervalMap::end
+media/base/interval_map.h	172	IntervalMap::find	IntervalMap::find
+media/base/interval_map.h	172	IntervalMap::empty	IntervalMap::empty
+media/base/interval_map.h	172	IntervalMap::clear	IntervalMap::clear
+media/base/interval_map.h	172	IntervalMap::map	IntervalMap::map
+media/base/interval_map.h	172	IntervalMap::MakeEntry	IntervalMap::make_entry
+media/base/interval_map.h	172	IntervalMap::RemoveDuplicates	IntervalMap::remove_duplicates
+media/base/key_system_capability.h	23	(file)	KeySystemCapability
+media/base/key_system_capability.cc	20	(file)	KeySystemCapability
+media/base/key_system_capability.cc	20	KeySystemCapability::KeySystemCapability	KeySystemCapability::new
+media/base/key_system_capability.cc	20	KeySystemCapability::IsPending	KeySystemCapability::is_pending
+media/base/media_content_type.h	18	(file)	MediaContentType MEDIA_CONTENT_TYPE_MAX
+media/base/media_content_type.cc	13	(file)	MINIMUM_CONTENT_DURATION_SECS
+media/base/media_content_type.cc	13	DurationToMediaContentType	duration_to_media_content_type
+media/base/memory_dump_provider_proxy.h	29	(file)	MemoryDumpProviderProxy MemoryDumpRegistry
+media/base/memory_dump_provider_proxy.cc	26	(file)	MemoryDumpProviderProxy
+media/base/memory_dump_provider_proxy.cc	26	MemoryDumpProviderProxy::MemoryDumpProviderProxy	MemoryDumpProviderProxy::new
+media/base/memory_dump_provider_proxy.cc	26	MemoryDumpProviderProxy::~MemoryDumpProviderProxy	builtin Drop
+media/base/memory_dump_provider_proxy.cc	26	MemoryDumpProviderProxy::OnMemoryDump	MemoryDumpProviderProxy::on_memory_dump
+media/base/reentrancy_checker.h	27	(file)	ReentrancyChecker NonReentrantScope
+media/base/reentrancy_checker.cc	14	(file)	NonReentrantScope
+media/base/reentrancy_checker.cc	14	NonReentrantScope::NonReentrantScope	NonReentrantScope::new
+media/base/reentrancy_checker.cc	14	NonReentrantScope::~NonReentrantScope	builtin Drop
+media/base/seekable_buffer.h	52	(file)	SeekableBuffer
+media/base/seekable_buffer.h	52	SeekableBuffer::forward_bytes	SeekableBuffer::forward_bytes
+media/base/seekable_buffer.h	52	SeekableBuffer::backward_bytes	SeekableBuffer::backward_bytes
+media/base/seekable_buffer.h	52	SeekableBuffer::set_forward_capacity	SeekableBuffer::set_forward_capacity
+media/base/seekable_buffer.h	52	SeekableBuffer::forward_capacity	SeekableBuffer::forward_capacity
+media/base/seekable_buffer.h	52	SeekableBuffer::current_time	SeekableBuffer::current_time
+media/base/seekable_buffer.cc	170	(file)	SeekableBuffer
+media/base/seekable_buffer.cc	170	SeekableBuffer::SeekableBuffer	SeekableBuffer::new
+media/base/seekable_buffer.cc	170	SeekableBuffer::Clear	SeekableBuffer::clear
+media/base/seekable_buffer.cc	170	SeekableBuffer::Read	SeekableBuffer::read
+media/base/seekable_buffer.cc	170	SeekableBuffer::Peek	SeekableBuffer::peek
+media/base/seekable_buffer.cc	170	SeekableBuffer::GetCurrentChunk	SeekableBuffer::get_current_chunk
+media/base/seekable_buffer.cc	170	SeekableBuffer::Append	SeekableBuffer::append_buffer
+media/base/seekable_buffer.cc	170	SeekableBuffer::Append	SeekableBuffer::append
+media/base/seekable_buffer.cc	170	SeekableBuffer::Seek	SeekableBuffer::seek
+media/base/seekable_buffer.cc	170	SeekableBuffer::SeekForward	SeekableBuffer::seek_forward
+media/base/seekable_buffer.cc	170	SeekableBuffer::SeekBackward	SeekableBuffer::seek_backward
+media/base/seekable_buffer.cc	170	SeekableBuffer::EvictBackwardBuffers	SeekableBuffer::evict_backward_buffers
+media/base/seekable_buffer.cc	170	SeekableBuffer::InternalRead	SeekableBuffer::internal_read
+media/base/seekable_buffer.cc	170	SeekableBuffer::UpdateCurrentTime	SeekableBuffer::update_current_time
+media/base/simple_watch_timer.h	27	(file)	SimpleWatchTimer RepeatingTimer
+media/base/simple_watch_timer.cc	44	(file)	SimpleWatchTimer QUERY_INTERVAL
+media/base/simple_watch_timer.cc	44	SimpleWatchTimer::SimpleWatchTimer	SimpleWatchTimer::new
+media/base/simple_watch_timer.cc	44	SimpleWatchTimer::~SimpleWatchTimer	builtin Drop
+media/base/simple_watch_timer.cc	44	SimpleWatchTimer::Start	SimpleWatchTimer::start
+media/base/simple_watch_timer.cc	44	SimpleWatchTimer::Stop	SimpleWatchTimer::stop
+media/base/simple_watch_timer.cc	44	SimpleWatchTimer::Tick	SimpleWatchTimer::tick
+media/base/use_after_free_checker.h	40	(file)	UseAfterFreeChecker
+media/base/use_after_free_checker.h	40	crash_key_string	crash_key_string
+media/base/use_after_free_checker.h	40	UseAfterFreeChecker::~UseAfterFreeChecker	builtin Drop
+media/base/use_after_free_checker.h	40	UseAfterFreeChecker::check	UseAfterFreeChecker::check
+media/base/wait_and_replace_sync_token_client.h	32	(file)	WaitAndReplaceSyncTokenClient GetSyncTokenCallback
+media/base/wait_and_replace_sync_token_client.cc	37	(file)	WaitAndReplaceSyncTokenClient
+media/base/wait_and_replace_sync_token_client.cc	37	WaitAndReplaceSyncTokenClient::WaitAndReplaceSyncTokenClient	WaitAndReplaceSyncTokenClient::new
+media/base/wait_and_replace_sync_token_client.cc	37	WaitAndReplaceSyncTokenClient::WaitAndReplaceSyncTokenClient	WaitAndReplaceSyncTokenClient::with_raster_access
+media/base/wait_and_replace_sync_token_client.cc	37	WaitAndReplaceSyncTokenClient::WaitAndReplaceSyncTokenClient	WaitAndReplaceSyncTokenClient::with_sync_callback
+media/base/wait_and_replace_sync_token_client.cc	37	WaitAndReplaceSyncTokenClient::GenerateSyncToken	WaitAndReplaceSyncTokenClient::generate_sync_token
+media/base/wait_and_replace_sync_token_client.cc	37	WaitAndReplaceSyncTokenClient::WaitSyncToken	WaitAndReplaceSyncTokenClient::wait_sync_token
+media/webrtc/voice_isolation/voice_isolation_component.h	31	(file)	VoiceIsolationComponent VoiceIsolationCreationResult VOICE_ISOLATION_CREATION_RESULT_MAX
+media/webrtc/voice_isolation/voice_isolation_component.h	31	VoiceIsolationComponent::ProcessAudio	VoiceIsolationComponent::process_audio
+media/webrtc/voice_isolation/voice_isolation_component.h	31	VoiceIsolationComponent::FrameSize	VoiceIsolationComponent::frame_size
+media/webrtc/voice_isolation/voice_isolation_component.h	31	VoiceIsolationComponent::FramesPerSecond	VoiceIsolationComponent::frames_per_second
+media/webrtc/voice_isolation/voice_isolation_component.h	31	VoiceIsolationComponent::ClearBuffers	VoiceIsolationComponent::clear_buffers
+media/webrtc/voice_isolation/voice_isolation_component.h	31	VoiceIsolationComponent::AlgorithmicDelay	VoiceIsolationComponent::algorithmic_delay
+media/webrtc/voice_isolation/voice_isolation_component.cc	4	(file)	VoiceIsolationComponent
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	(file)	CaptureMetadataDispatcher ResultMetadataObserver
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::ResultMetadataObserver::~ResultMetadataObserver	builtin Drop
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::ResultMetadataObserver::OnResultMetadataAvailable	ResultMetadataObserver::on_result_metadata_available
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::~CaptureMetadataDispatcher	builtin Drop
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::AddResultMetadataObserver	CaptureMetadataDispatcher::add_result_metadata_observer
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::RemoveResultMetadataObserver	CaptureMetadataDispatcher::remove_result_metadata_observer
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::SetCaptureMetadata	CaptureMetadataDispatcher::set_capture_metadata
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::SetRepeatingCaptureMetadata	CaptureMetadataDispatcher::set_repeating_capture_metadata
+media/capture/video/chromeos/capture_metadata_dispatcher.h	31	CaptureMetadataDispatcher::UnsetRepeatingCaptureMetadata	CaptureMetadataDispatcher::unset_repeating_capture_metadata
+media/capture/video/chromeos/pixel_format_utils.h	19	(file)	ChromiumPixelFormat
+media/capture/video/chromeos/pixel_format_utils.cc	44	(file)	SUPPORTED_FORMATS DRM_FORMAT_NV12 DRM_FORMAT_R8
+media/capture/video/chromeos/pixel_format_utils.cc	44	HalPixelFormatToChromiumPixelFormat	hal_pixel_format_to_chromium_pixel_format
+media/capture/video/chromeos/pixel_format_utils.cc	44	PixFormatVideoToDrm	pix_format_video_to_drm
+media/capture/video/chromeos/pixel_format_utils.cc	44	VideoPixelFormatToVizSIFormat	video_pixel_format_to_viz_si_format
+media/gpu/chromeos/gpu_buffer_layout.h	41	(file)	GpuBufferLayout
+media/gpu/chromeos/gpu_buffer_layout.h	41	GpuBufferLayout::fourcc	GpuBufferLayout::fourcc
+media/gpu/chromeos/gpu_buffer_layout.h	41	GpuBufferLayout::size	GpuBufferLayout::size
+media/gpu/chromeos/gpu_buffer_layout.h	41	GpuBufferLayout::planes	GpuBufferLayout::planes
+media/gpu/chromeos/gpu_buffer_layout.h	41	GpuBufferLayout::modifier	GpuBufferLayout::modifier
+media/gpu/chromeos/gpu_buffer_layout.cc	53	(file)	GpuBufferLayout vector_to_string
+media/gpu/chromeos/gpu_buffer_layout.cc	53	VectorToString	vector_to_string
+media/gpu/chromeos/gpu_buffer_layout.cc	53	GpuBufferLayout::Create	GpuBufferLayout::create
+media/gpu/chromeos/gpu_buffer_layout.cc	53	GpuBufferLayout::GpuBufferLayout	builtin struct literal
+media/gpu/chromeos/gpu_buffer_layout.cc	53	operator<<	builtin Display
+media/remoting/receiver_controller.h	40	(file)	ReceiverController MainTaskRunner RpcMessenger
+media/remoting/receiver_controller.h	40	ReceiverController::rpc_messenger	ReceiverController::rpc_messenger
+media/remoting/receiver_controller.cc	85	(file)	ReceiverController ReceiverTarget
+media/remoting/receiver_controller.cc	85	ReceiverController::GetInstance	ReceiverController::get_instance
+media/remoting/receiver_controller.cc	85	ReceiverController::ReceiverController	ReceiverController::new
+media/remoting/receiver_controller.cc	85	ReceiverController::Initialize	ReceiverController::initialize
+media/remoting/receiver_controller.cc	85	ReceiverController::OnRendererFlush	ReceiverController::on_renderer_flush
+media/remoting/receiver_controller.cc	85	ReceiverController::OnVideoNaturalSizeChange	ReceiverController::on_video_natural_size_change
+media/remoting/receiver_controller.cc	85	ReceiverController::StartDataStreams	ReceiverController::start_data_streams
+media/remoting/receiver_controller.cc	85	ReceiverController::OnMessageFromSource	ReceiverController::on_message_from_source
+media/remoting/receiver_controller.cc	85	ReceiverController::OnSendRpc	ReceiverController::on_send_rpc
+media/remoting/triggers.h	51	(file)	StartTrigger StopTrigger START_TRIGGER_MAX STOP_TRIGGER_MAX

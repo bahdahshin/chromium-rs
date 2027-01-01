@@ -256,6 +256,99 @@ impl UserAgentOverride {
     }
 }
 
+/// The traits of `third_party/blink/common/user_agent/user_agent_mojom_traits.cc`:
+/// the conversions between these types and the generated mojom types of
+/// `chromium-mojom`. The wire encoding of the Mojo messages is not part of this
+/// crate, so a round trip here is a conversion to the mojom type and back.
+/// Every mojom string is UTF-8 text, so the conversions cannot fail.
+pub mod mojom_traits {
+    use super::{UserAgentBrandVersion, UserAgentMetadata, UserAgentOverride};
+    use chromium_mojom::third_party::blink::public::mojom::user_agent::user_agent_metadata as mojom;
+
+    /// `StructTraits<UserAgentBrandVersionDataView, UserAgentBrandVersion>`.
+    pub fn brand_version_to_mojom(value: &UserAgentBrandVersion) -> mojom::UserAgentBrandVersion {
+        mojom::UserAgentBrandVersion {
+            brand: value.brand.clone(),
+            version: value.version.clone(),
+        }
+    }
+
+    /// `StructTraits<UserAgentBrandVersionDataView, UserAgentBrandVersion>::Read`.
+    pub fn brand_version_from_mojom(value: &mojom::UserAgentBrandVersion) -> UserAgentBrandVersion {
+        UserAgentBrandVersion {
+            brand: value.brand.clone(),
+            version: value.version.clone(),
+        }
+    }
+
+    /// `StructTraits<UserAgentMetadataDataView, UserAgentMetadata>`, in the
+    /// field order of the mojom struct.
+    pub fn metadata_to_mojom(value: &UserAgentMetadata) -> mojom::UserAgentMetadata {
+        mojom::UserAgentMetadata {
+            brand_version_list: value
+                .brand_version_list
+                .iter()
+                .map(brand_version_to_mojom)
+                .collect(),
+            brand_full_version_list: value
+                .brand_full_version_list
+                .iter()
+                .map(brand_version_to_mojom)
+                .collect(),
+            full_version: value.full_version.clone(),
+            platform: value.platform.clone(),
+            platform_version: value.platform_version.clone(),
+            architecture: value.architecture.clone(),
+            model: value.model.clone(),
+            mobile: value.mobile,
+            bitness: value.bitness.clone(),
+            wow64: value.wow64,
+            form_factors: value.form_factors.clone(),
+        }
+    }
+
+    /// `StructTraits<UserAgentMetadataDataView, UserAgentMetadata>::Read`.
+    pub fn metadata_from_mojom(value: &mojom::UserAgentMetadata) -> UserAgentMetadata {
+        UserAgentMetadata {
+            brand_version_list: value
+                .brand_version_list
+                .iter()
+                .map(brand_version_from_mojom)
+                .collect(),
+            brand_full_version_list: value
+                .brand_full_version_list
+                .iter()
+                .map(brand_version_from_mojom)
+                .collect(),
+            full_version: value.full_version.clone(),
+            platform: value.platform.clone(),
+            platform_version: value.platform_version.clone(),
+            architecture: value.architecture.clone(),
+            model: value.model.clone(),
+            mobile: value.mobile,
+            bitness: value.bitness.clone(),
+            wow64: value.wow64,
+            form_factors: value.form_factors.clone(),
+        }
+    }
+
+    /// `StructTraits<UserAgentOverrideDataView, UserAgentOverride>`.
+    pub fn override_to_mojom(value: &UserAgentOverride) -> mojom::UserAgentOverride {
+        mojom::UserAgentOverride {
+            ua_string_override: value.ua_string_override.clone(),
+            ua_metadata_override: value.ua_metadata_override.as_ref().map(metadata_to_mojom),
+        }
+    }
+
+    /// `StructTraits<UserAgentOverrideDataView, UserAgentOverride>::Read`.
+    pub fn override_from_mojom(value: &mojom::UserAgentOverride) -> UserAgentOverride {
+        UserAgentOverride {
+            ua_string_override: value.ua_string_override.clone(),
+            ua_metadata_override: value.ua_metadata_override.as_ref().map(metadata_from_mojom),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -400,6 +493,21 @@ mod tests {
         let mut to_encode = make_to_encode();
         to_encode.form_factors = vec!["a".into(), "b".into()];
         assert_eq!(round_trip(&to_encode), Some(to_encode));
+    }
+
+    /// `UserAgentMetaDataTest.MojoTraits`, as a conversion to the mojom type and
+    /// back.
+    #[test]
+    fn mojo_traits() {
+        let mut to_encode = make_to_encode();
+        let copied =
+            mojom_traits::metadata_from_mojom(&mojom_traits::metadata_to_mojom(&to_encode));
+        assert_eq!(to_encode, copied);
+
+        to_encode.mobile = true;
+        let copied =
+            mojom_traits::metadata_from_mojom(&mojom_traits::metadata_to_mojom(&to_encode));
+        assert_eq!(to_encode, copied);
     }
 
     #[test]

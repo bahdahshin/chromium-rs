@@ -37,6 +37,9 @@ chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::
 chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::FromDictionary	TimeLimitOverride::from_dictionary
 chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::MostRecentFromList	TimeLimitOverride::most_recent_from_list
 chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::TimeLimitOverride	TimeLimitOverride::new
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::~TimeLimitOverride	builtin drop
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::TimeLimitOverride	builtin move
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::operator=	builtin move
 chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::IsLock	TimeLimitOverride::is_lock
 chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::ToDictionary	TimeLimitOverride::to_dictionary
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	(file)	PersistedAppInfo struct
@@ -54,6 +57,7 @@ chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	Persiste
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	PersistedAppInfo::new
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	builtin Clone
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	builtin move
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::~PersistedAppInfo	builtin drop
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::operator=	builtin Clone
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::operator=	builtin move
 chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::UpdateAppActivityPreference	PersistedAppInfo::update_app_activity_preference
@@ -84,6 +88,7 @@ chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	Persistent
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::Get	with_db
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::IsInitialized	is_initialized
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::PersistentDb	PersistentDb::new
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::~PersistentDb	builtin drop
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::GetValueFromKey	PersistentDbOps::get_value_from_key
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::SaveValueToKey	PersistentDbOps::save_value_to_key
 chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::DeleteKeyIfExists	PersistentDbOps::delete_key_if_exists

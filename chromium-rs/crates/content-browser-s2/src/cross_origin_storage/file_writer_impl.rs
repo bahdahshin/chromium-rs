@@ -331,7 +331,10 @@ impl FileSystemAccessFileWriter for CrossOriginStorageFileWriterImpl {
         }
         self.closed_or_aborted.set(true);
         self.cancelled.store(true, Ordering::Relaxed);
-        if let Some(write_callback) = self.active_write_callback.borrow_mut().take() {
+        // The borrows end before the callbacks run: a callback may call back
+        // into this writer.
+        let write_callback = self.active_write_callback.borrow_mut().take();
+        if let Some(write_callback) = write_callback {
             write_callback(
                 file_system_access_error::from_status(
                     FileSystemAccessStatus::kOperationAborted,
@@ -340,7 +343,8 @@ impl FileSystemAccessFileWriter for CrossOriginStorageFileWriterImpl {
                 0,
             );
         }
-        if let Some(truncate_callback) = self.active_truncate_callback.borrow_mut().take() {
+        let truncate_callback = self.active_truncate_callback.borrow_mut().take();
+        if let Some(truncate_callback) = truncate_callback {
             truncate_callback(file_system_access_error::from_status(
                 FileSystemAccessStatus::kOperationAborted,
                 "",

@@ -65,69 +65,68 @@ pub trait WebRtcDiagnosticsObserver {
 
 /// `content::WebRtcDiagnostics`.
 pub trait WebRtcDiagnostics {
+    /// `content::BrowserContext` of the calls that take one.
+    type Context: BrowserContext;
+
     /// `StartCaptureForClient`.
-    fn start_capture_for_client<C: BrowserContext>(
+    fn start_capture_for_client(
         &self,
-        context: &C,
+        context: &Self::Context,
         client_id: &str,
         origins: Vec<Origin>,
     ) -> StartCaptureResult;
 
     /// `StopCaptureForClient`.
-    fn stop_capture_for_client<C: BrowserContext>(
+    fn stop_capture_for_client(
         &self,
-        context: &C,
+        context: &Self::Context,
         client_id: &str,
     ) -> StopCaptureResult;
 
     /// `GetSnapshot`. The callback gets the snapshot when the result is
     /// `GetSnapshotResult::Success`.
-    fn get_snapshot<C: BrowserContext>(
+    fn get_snapshot(
         &self,
-        context: &C,
+        context: &Self::Context,
         client_id: &str,
         origins: &[Origin],
         callback: Box<dyn FnOnce(Dict)>,
     ) -> GetSnapshotResult;
 
     /// `IsCapturingForClient`.
-    fn is_capturing_for_client<C: BrowserContext>(&self, context: &C, client_id: &str) -> bool;
+    fn is_capturing_for_client(&self, context: &Self::Context, client_id: &str) -> bool;
 
     /// `GetCapturingClients`.
-    fn get_capturing_clients<C: BrowserContext>(&self, context: &C) -> Vec<String>;
+    fn get_capturing_clients(&self, context: &Self::Context) -> Vec<String>;
 
     /// `GetFilterOriginsForClient`: `None` if the client is not known.
-    fn get_filter_origins_for_client<C: BrowserContext>(
+    fn get_filter_origins_for_client(
         &self,
-        context: &C,
+        context: &Self::Context,
         client_id: &str,
     ) -> Option<Vec<Origin>>;
 
     /// `GetOriginForPeerConnection`.
-    fn get_origin_for_peer_connection<C: BrowserContext>(
+    fn get_origin_for_peer_connection(
         &self,
-        context: &C,
+        context: &Self::Context,
         pc_id: &str,
     ) -> Option<Origin>;
 
     /// `GetRenderProcessIdForPeerConnection`.
-    fn get_render_process_id_for_peer_connection<C: BrowserContext>(
+    fn get_render_process_id_for_peer_connection(
         &self,
-        context: &C,
+        context: &Self::Context,
         pc_id: &str,
     ) -> Option<ChildProcessId>;
 
     /// `AddObserver`. The observer is held weakly.
-    fn add_observer<C: BrowserContext>(
-        &self,
-        context: &C,
-        observer: Weak<dyn WebRtcDiagnosticsObserver>,
-    );
+    fn add_observer(&self, context: &Self::Context, observer: Weak<dyn WebRtcDiagnosticsObserver>);
 
     /// `RemoveObserver`.
-    fn remove_observer<C: BrowserContext>(
+    fn remove_observer(
         &self,
-        context: &C,
+        context: &Self::Context,
         observer: &Weak<dyn WebRtcDiagnosticsObserver>,
     );
 }

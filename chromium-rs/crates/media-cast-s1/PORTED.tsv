@@ -1,0 +1,114 @@
+# C++ file	lines	function	in Rust
+media/cast/constants.h	35	(file)	Specifications RTCP_REPORT_INTERVAL OperationalStatus CastStreamingFrameDropReason
+media/cast/encoding/frame_complexity_estimator.h	36	(file)	FrameComplexityEstimator
+media/cast/encoding/frame_complexity_estimator.cc	133	(file)	FRAME_SAMPLING_PERCENTAGE QUANTIZATION_HISTOGRAM_SIZE ENTROPY_AT_MAX_COMPLEXITY
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::Reset	reset
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::GetSampleCountAndSetupBuffer	get_sample_count_and_setup_buffer
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::PopulateHistogramForKeyFrame	populate_histogram_for_key_frame
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::PopulateHistogramForDeltaFrame	populate_histogram_for_delta_frame
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::EstimateForKeyFrame	estimate_for_key_frame
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::EstimateForDeltaFrame	estimate_for_delta_frame
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::CanExamineFrame	can_examine_frame
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::ComputeEntropyFromHistogram	compute_entropy_from_histogram
+media/cast/encoding/frame_complexity_estimator.cc	133	FrameComplexityEstimator::ToComplexityRatio	to_complexity_ratio
+media/cast/sender/performance_metrics_overlay.h	17	(file)	render_performance_metrics_overlay
+media/cast/sender/performance_metrics_overlay.cc	269	(file)	LINE_HEIGHT PLANE PIXELS_PER_CHAR glyph_for
+media/cast/sender/performance_metrics_overlay.cc	269	CopyVideoFrame	copy_video_frame
+media/cast/sender/performance_metrics_overlay.cc	269	DivergePixels	diverge_pixels
+media/cast/sender/performance_metrics_overlay.cc	269	RenderLineOfText	render_line_of_text
+media/cast/sender/performance_metrics_overlay.cc	269	RenderPerformanceMetricsOverlay	render_performance_metrics_overlay
+media/video/picture.h	32	(file)	PictureBuffer Picture
+media/video/picture.h	32	PictureBuffer::id	id
+media/video/picture.h	32	Picture::picture_buffer_id	picture_buffer_id
+media/video/picture.h	32	Picture::bitstream_buffer_id	bitstream_buffer_id
+media/video/picture.h	32	Picture::visible_rect	visible_rect
+media/video/picture.cc	16	(file)	PictureBuffer Picture
+media/video/picture.cc	16	PictureBuffer::PictureBuffer	new
+media/video/picture.cc	16	Picture::Picture	new
+media/video/video_decode_accelerator.h	132	(file)	VideoDecodeAccelerator Client SupportedProfile Capabilities Error Config capability_flags
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Config::is_encrypted	is_encrypted
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::ProvidePictureBuffersWithVisibleRect	provide_picture_buffers_with_visible_rect
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::DismissPictureBuffer	dismiss_picture_buffer
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::PictureReady	picture_ready
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::NotifyEndOfBitstreamBuffer	notify_end_of_bitstream_buffer
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::NotifyFlushDone	notify_flush_done
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::NotifyResetDone	notify_reset_done
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::NotifyError	notify_error
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Client::~Client	builtin Drop
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Initialize	initialize
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Decode	decode
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::AssignPictureBuffers	assign_picture_buffers
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::ReusePictureBuffer	reuse_picture_buffer
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Flush	flush
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Reset	reset
+media/video/video_decode_accelerator.h	132	VideoDecodeAccelerator::Destroy	destroy
+media/video/video_decode_accelerator.cc	68	(file)	VideoDecodeAccelerator
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Config::Config	new
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Config::AsHumanReadableString	as_human_readable_string
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Client::NotifyInitializationComplete	notify_initialization_complete
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Decode	decode_with_decoder_buffer
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::TryToSetupDecodeOnSeparateSequence	try_to_setup_decode_on_separate_sequence
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::ImportBufferForPicture	import_buffer_for_picture
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::SetOverlayInfo	set_overlay_info
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::SupportedProfile::SupportedProfile	default
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Capabilities::Capabilities	builtin Default
+media/video/video_decode_accelerator.cc	68	VideoDecodeAccelerator::Capabilities::AsHumanReadableString	as_human_readable_string
+media/video/video_decode_accelerator.cc	68	default_delete::operator()	destroy
+media/capabilities/video_decode_stats_db.h	63	(file)	VideoDecodeStatsDB InitializeCb AppendDecodeStatsCb GetDecodeStatsCb
+media/capabilities/video_decode_stats_db.h	63	VideoDecodeStatsDB::Initialize	initialize
+media/capabilities/video_decode_stats_db.h	63	VideoDecodeStatsDB::AppendDecodeStats	append_decode_stats
+media/capabilities/video_decode_stats_db.h	63	VideoDecodeStatsDB::GetDecodeStats	get_decode_stats
+media/capabilities/video_decode_stats_db.h	63	VideoDecodeStatsDB::ClearStats	clear_stats
+media/capabilities/video_decode_stats_db.cc	83	(file)	VideoDescKey DecodeStatsEntry
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::VideoDescKey::MakeBucketedKey	make_bucketed_key
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::VideoDescKey::VideoDescKey	new
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::VideoDescKey::Serialize	serialize
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::VideoDescKey::ToLogString	to_log_string
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::DecodeStatsEntry::DecodeStatsEntry	new
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::DecodeStatsEntry::ToLogString	to_log_string
+media/capabilities/video_decode_stats_db.cc	83	VideoDecodeStatsDB::DecodeStatsEntry:: operator+=	add_assign
+media/capabilities/in_memory_video_decode_stats_db_impl.h	31	(file)	InMemoryVideoDecodeStatsDBImpl
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	(file)	InMemoryVideoDecodeStatsDBImpl
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::InMemoryVideoDecodeStatsDBImpl	new
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::~InMemoryVideoDecodeStatsDBImpl	builtin Drop
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::Initialize	initialize
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::AppendDecodeStats	append_decode_stats
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::GetDecodeStats	get_decode_stats
+media/capabilities/in_memory_video_decode_stats_db_impl.cc	61	InMemoryVideoDecodeStatsDBImpl::ClearStats	clear_stats
+media/capabilities/pending_operations.h	47	(file)	PendingOperations Id
+media/capabilities/pending_operations.h	47	PendingOperations::get_pending_ops_for_test	get_pending_ops_for_test
+media/capabilities/pending_operations.cc	71	(file)	PENDING_OP_TIMEOUT
+media/capabilities/pending_operations.cc	71	PendingOperations::PendingOperation::PendingOperation	new
+media/capabilities/pending_operations.cc	71	PendingOperations::PendingOperation::~PendingOperation	builtin Drop
+media/capabilities/pending_operations.cc	71	PendingOperations::PendingOperation::UmaHistogramOpTime	uma_histogram_op_time
+media/capabilities/pending_operations.cc	71	PendingOperations::PendingOperation::OnTimeout	on_timeout
+media/capabilities/pending_operations.cc	71	PendingOperations::PendingOperations	new
+media/capabilities/pending_operations.cc	71	PendingOperations::~PendingOperations	builtin Drop
+media/capabilities/pending_operations.cc	71	PendingOperations::Start	start
+media/capabilities/pending_operations.cc	71	PendingOperations::Complete	complete
+media/capabilities/pending_operations.cc	71	PendingOperations::OnTimeout	on_timeout
+media/cdm/cdm_context_ref_impl.h	21	(file)	CdmContextRefImpl
+media/cdm/cdm_context_ref_impl.cc	16	(file)	CdmContextRefImpl
+media/cdm/cdm_context_ref_impl.cc	16	CdmContextRefImpl::CdmContextRefImpl	new
+media/cdm/cdm_context_ref_impl.cc	16	CdmContextRefImpl::~CdmContextRefImpl	builtin Drop
+media/cdm/cdm_context_ref_impl.cc	16	CdmContextRefImpl::GetCdmContext	get_cdm_context
+media/cdm/cdm_allocator.h	25	(file)	CdmAllocator CreationCb
+media/cdm/cdm_allocator.h	25	CdmAllocator::CreateCdmBuffer	create_cdm_buffer
+media/cdm/cdm_allocator.h	25	CdmAllocator::CreateCdmVideoFrame	create_cdm_video_frame
+media/cdm/cdm_allocator.cc	5	(file)	CdmAllocator
+media/cdm/json_web_key.h	35	(file)	KEYS_TAG KEY_TYPE_TAG KEY_TYPE_OCT KEY_TAG KEY_ID_TAG KEY_IDS_TAG TYPE_TAG TEMPORARY_SESSION PERSISTENT_LICENSE_SESSION KeyIdList KeyIdAndKeyPair KeyIdAndKeyPairs
+media/cdm/json_web_key.cc	307	(file)	KEYS_TAG KEY_TYPE_TAG KEY_TYPE_OCT KEY_TAG KEY_ID_TAG KEY_IDS_TAG TYPE_TAG TEMPORARY_SESSION PERSISTENT_LICENSE_SESSION
+media/cdm/json_web_key.cc	307	ShortenTo64Characters	shorten_to_64_characters
+media/cdm/json_web_key.cc	307	CreateJSONDictionary	create_json_dictionary
+media/cdm/json_web_key.cc	307	GenerateJWKSet	generate_jwk_set
+media/cdm/json_web_key.cc	307	GenerateJWKSet	generate_jwk_set_for_keys
+media/cdm/json_web_key.cc	307	ConvertJwkToKeyPair	convert_jwk_to_key_pair
+media/cdm/json_web_key.cc	307	ExtractKeysFromJWKSet	extract_keys_from_jwk_set
+media/cdm/json_web_key.cc	307	ASSIGN_OR_RETURN	extract_keys_from_jwk_set
+media/cdm/json_web_key.cc	307	MakeKeyIdsDictionary	make_key_ids_dictionary
+media/cdm/json_web_key.cc	307	SerializeDictionaryToVector	serialize_dictionary_to_vector
+media/cdm/json_web_key.cc	307	CreateKeyIdsInitData	create_key_ids_init_data
+media/cdm/json_web_key.cc	307	CreateLicenseReleaseMessage	create_license_release_message
+media/cdm/json_web_key.cc	307	ExtractFirstKeyIdFromLicenseRequest	extract_first_key_id_from_license_request
+media/cdm/json_web_key.cc	307	ExtractKeyIdsFromKeyIdsInitData	extract_key_ids_from_key_ids_init_data
+media/cdm/json_web_key.cc	307	CreateLicenseRequest	create_license_request

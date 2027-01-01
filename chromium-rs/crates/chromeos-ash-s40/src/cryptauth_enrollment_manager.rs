@@ -9,9 +9,9 @@
 
 use std::rc::Rc;
 
-use chromeos_ash_s37::cryptauth_v2::ClientMetadata_InvocationReason;
 use chromium_base::observers::ObserverList;
 use chromium_base::time::{Time, TimeDelta};
+use chromium_proto::chromeos::ash::services::device_sync::proto::cryptauth_api::InvocationReason;
 
 /// `CryptAuthEnrollmentManager::Observer`. The methods do nothing by default.
 pub trait EnrollmentManagerObserver {
@@ -73,7 +73,7 @@ pub trait CryptAuthEnrollmentManager {
     /// `ForceEnrollmentNow()`.
     fn force_enrollment_now(
         &mut self,
-        invocation_reason: ClientMetadata_InvocationReason,
+        invocation_reason: InvocationReason,
         session_id: Option<String>,
     );
 

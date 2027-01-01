@@ -125,8 +125,9 @@ pub fn create_from_content_type_header(
                     return None;
                 };
                 offset += b"boundary=".len();
-                // As in the C++ code, the count is the absolute position of
-                // the next ';', not its distance from `offset`.
+                // The count is the absolute position of the next ';', which is
+                // passed as the length. A parameter after the boundary is
+                // therefore kept in the boundary text.
                 boundary = substr(header, offset, find_byte_from(header, b';', offset)).to_vec();
                 if !boundary.is_empty() {
                     choice = ParserChoice::Multipart;
@@ -332,10 +333,12 @@ impl FormDataParserMultipart {
         if starts_with_pattern(self.source.rest(), |text| {
             get_patterns().match_closing_pattern(text)
         }) {
-            let closing = get_patterns()
-                .match_closing_pattern(self.source.rest())
-                .unwrap_or_default();
-            self.source.skip(closing);
+            let closing = get_patterns().match_closing_pattern(self.source.rest());
+            assert!(
+                closing.is_some(),
+                "CHECK failed: the closing pattern is next"
+            );
+            self.source.skip(closing.unwrap_or_default());
             if let Some(epilogue) = get_patterns().match_epilogue_pattern(self.source.rest()) {
                 self.source.skip(epilogue);
                 self.state = MultipartState::Finished;

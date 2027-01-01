@@ -528,6 +528,30 @@ fn camera_active_client_observer_test() {
 
 /// Tests that CameraHalDispatcherImpl correctly fires CameraEffectObserver when
 /// the mojom call is replied from camera hal server.
+/// As `ObserverListThreadSafe::NotifyWrapper` of the C++ class: an observer that
+/// an earlier observer of the same notification removes is not called.
+#[test]
+fn observer_removed_during_a_notification_is_not_called() {
+    let list = ObserverListThreadSafe::<FakeActiveClientObserver>::default();
+    let first = Arc::new(FakeActiveClientObserver::default());
+    let second = Arc::new(FakeActiveClientObserver::default());
+    list.add_observer(Arc::clone(&first));
+    list.add_observer(Arc::clone(&second));
+
+    let mut calls = 0;
+    list.notify(|observer| {
+        calls += 1;
+        if calls == 1 {
+            list.remove_observer(&second);
+        }
+        observer.on_active_client_change(CameraClientType::Testing, true, &BTreeSet::new());
+    });
+
+    assert_eq!(calls, 1);
+    assert_eq!(locked(&first.changes).len(), 1);
+    assert!(locked(&second.changes).is_empty());
+}
+
 #[test]
 fn camera_effect_observer() {
     let fixture = Fixture::new();
@@ -770,5 +794,203 @@ fn calls_without_a_started_dispatcher_answer_at_once() {
     assert_eq!(
         locked(&answers).pop_front(),
         Some(CameraPrivacySwitchState::Unknown)
+    );
+}
+
+/// A dispatcher with its thread running, and the device id of camera 0.
+fn started_dispatcher() -> CameraHalDispatcherImpl {
+    let dispatcher = CameraHalDispatcherImpl::new(CameraHalDispatcherDeps {
+        service_manager: Arc::new(UnboundServiceManager),
+        service_names: CameraServiceNames::default(),
+        file_system: Arc::new(FakeFileSystem::default()),
+        token_system: Arc::new(FakeTokenSystem::default()),
+        command_line: CommandLine::from_argv(["chrome"]),
+        video_conference_enabled: false,
+    });
+    dispatcher.add_camera_id_to_device_id_entry(0, "0");
+    assert!(dispatcher.core.start_threads());
+    dispatcher
+}
+
+/// Runs `task` on a thread of its own, and fails the test if it does not return
+/// within [`TIMEOUT`]. A lock that is held across an observer call makes the
+/// task wait forever.
+fn run_or_deadlock(what: &str, task: impl FnOnce() + Send + 'static) {
+    let (done_tx, done_rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        task();
+        let _ = done_tx.send(());
+    });
+    assert!(
+        done_rx.recv_timeout(TIMEOUT).is_ok(),
+        "{what} did not return: the dispatcher deadlocked"
+    );
+}
+
+/// An active client observer that calls back into the dispatcher from its
+/// callback. It holds a weak handle, so that it does not keep the dispatcher
+/// alive.
+struct ReentrantActiveObserver {
+    dispatcher: Weak<CameraHalDispatcherImpl>,
+    /// The observer that the callback adds to the dispatcher.
+    added: Arc<FakeActiveClientObserver>,
+    /// The privacy observer that the callback adds to the dispatcher.
+    added_privacy: Arc<FakePrivacySwitchObserver>,
+    calls: Mutex<u32>,
+}
+
+impl CameraActiveClientObserver for ReentrantActiveObserver {
+    fn on_active_client_change(
+        &self,
+        _client_type: CameraClientType,
+        _is_new_active_client: bool,
+        _active_device_ids: &BTreeSet<String>,
+    ) {
+        *locked(&self.calls) += 1;
+        if let Some(dispatcher) = self.dispatcher.upgrade() {
+            dispatcher.add_active_client_observer(self.added.clone());
+            let _ = dispatcher.add_camera_privacy_switch_observer(self.added_privacy.clone());
+        }
+    }
+}
+
+/// A privacy switch observer that calls back into the dispatcher from its
+/// callback.
+struct ReentrantPrivacyObserver {
+    dispatcher: Weak<CameraHalDispatcherImpl>,
+    added: Arc<FakePrivacySwitchObserver>,
+    calls: Mutex<u32>,
+}
+
+impl CameraPrivacySwitchObserver for ReentrantPrivacyObserver {
+    fn on_camera_hw_privacy_switch_state_changed(
+        &self,
+        _device_id: &str,
+        _state: CameraPrivacySwitchState,
+    ) {
+        *locked(&self.calls) += 1;
+        if let Some(dispatcher) = self.dispatcher.upgrade() {
+            let _ = dispatcher.add_camera_privacy_switch_observer(self.added.clone());
+        }
+    }
+
+    fn on_camera_sw_privacy_switch_state_changed(&self, _state: CameraPrivacySwitchState) {}
+}
+
+/// The active client observers are called without the lock of the opened cameras
+/// held, so an observer can add another one from its callback.
+#[test]
+fn active_client_observers_can_call_back_on_a_client_change() {
+    let dispatcher = Arc::new(started_dispatcher());
+    let reentrant = Arc::new(ReentrantActiveObserver {
+        dispatcher: Arc::downgrade(&dispatcher),
+        added: Arc::new(FakeActiveClientObserver::default()),
+        added_privacy: Arc::new(FakePrivacySwitchObserver::default()),
+        calls: Mutex::new(0),
+    });
+    dispatcher.add_active_client_observer(reentrant.clone());
+
+    let worker = Arc::clone(&dispatcher);
+    run_or_deadlock("the camera opening", move || {
+        worker.camera_device_activity_change(0, true, CameraClientType::Chrome);
+    });
+    assert_eq!(*locked(&reentrant.calls), 1);
+    // The observer that the callback added was told the active client at once,
+    // with the device id of the camera.
+    assert_eq!(
+        *locked(&reentrant.added.changes),
+        vec![(
+            CameraClientType::Chrome,
+            true,
+            BTreeSet::from(["0".to_owned()])
+        )]
+    );
+}
+
+/// The privacy switch observers are called without any lock held, so that an
+/// observer can add another one from its callback.
+#[test]
+fn privacy_switch_observers_can_call_back_on_a_hardware_change() {
+    let dispatcher = Arc::new(started_dispatcher());
+    let reentrant = Arc::new(ReentrantPrivacyObserver {
+        dispatcher: Arc::downgrade(&dispatcher),
+        added: Arc::new(FakePrivacySwitchObserver::default()),
+        calls: Mutex::new(0),
+    });
+    dispatcher.add_camera_privacy_switch_observer(reentrant.clone());
+
+    let worker = Arc::clone(&dispatcher);
+    run_or_deadlock("the privacy switch change", move || {
+        worker.camera_privacy_switch_state_change(CameraPrivacySwitchState::On, 0);
+    });
+    assert_eq!(*locked(&reentrant.calls), 1);
+
+    dispatcher.camera_sw_privacy_switch_state_change(CameraPrivacySwitchState::Off);
+    assert_eq!(
+        *locked(&reentrant.added.software),
+        vec![CameraPrivacySwitchState::Off]
+    );
+}
+
+/// A camera service that disconnects tells the active client observers that the
+/// clients are inactive. An observer that calls back from there does not
+/// deadlock either.
+#[test]
+fn active_client_observers_can_call_back_on_a_service_disconnect() {
+    let dispatcher = Arc::new(started_dispatcher());
+    let reentrant = Arc::new(ReentrantActiveObserver {
+        dispatcher: Arc::downgrade(&dispatcher),
+        added: Arc::new(FakeActiveClientObserver::default()),
+        added_privacy: Arc::new(FakePrivacySwitchObserver::default()),
+        calls: Mutex::new(0),
+    });
+    dispatcher.add_active_client_observer(reentrant.clone());
+    dispatcher.camera_device_activity_change(0, true, CameraClientType::Chrome);
+    assert_eq!(*locked(&reentrant.calls), 1);
+
+    let worker = Arc::clone(&dispatcher);
+    run_or_deadlock("the service disconnect", move || {
+        worker.core.on_camera_service_connection_error();
+    });
+    assert_eq!(*locked(&reentrant.calls), 2);
+    assert_eq!(
+        locked(&reentrant.added.changes).last(),
+        Some(&(CameraClientType::Chrome, false, BTreeSet::new()))
+    );
+}
+
+/// A camera HAL client calls the dispatcher through the pipe that
+/// `ServiceProvider::Request` gives it, and the calls reach the dispatcher.
+#[test]
+fn request_serves_camera_hal_dispatcher_calls_on_the_pipe() {
+    let fixture = Fixture::new();
+    let observer = Arc::new(FakePrivacySwitchObserver::default());
+    fixture
+        .dispatcher
+        .add_camera_privacy_switch_observer(observer.clone());
+
+    let queue = TaskQueue::default();
+    let (remote, receiver) = chromium_mojom::bindings::pipe::<dyn CameraHalDispatcher>(&queue);
+    let handle = ScopedMessagePipeHandle::from_receiver(receiver).into_handle();
+    fixture
+        .dispatcher
+        .request(ProcessIdentity::default(), handle);
+    let remote = remote.bind();
+
+    remote.call(|dispatcher| {
+        dispatcher.camera_sw_privacy_switch_state_change(CameraPrivacySwitchState::Off);
+    });
+    remote.call(|dispatcher| {
+        dispatcher.camera_privacy_switch_state_change(CameraPrivacySwitchState::On, 0);
+    });
+    queue.run_until_idle();
+
+    assert_eq!(
+        *locked(&observer.software),
+        vec![CameraPrivacySwitchState::Off]
+    );
+    assert_eq!(
+        *locked(&observer.hardware),
+        vec![("0".to_owned(), CameraPrivacySwitchState::On)]
     );
 }

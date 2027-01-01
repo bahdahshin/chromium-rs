@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the camera dispatcher calls its
-//! observers while it holds a lock, which the C++ does not do, and does not
-//! serve all its calls.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -42,14 +41,6 @@
 //!   `SetCameraEffectsControllerCallback` are declared in
 //!   `camera_hal_dispatcher_impl.h`, but have no definition in the `.cc`, so
 //!   there is nothing to port.
-//! - The `CameraHalDispatcher` pipe. `OnPeerConnected` keeps the handle that
-//!   `ServiceProvider::Request` gives. The calls that arrive on that pipe
-//!   (`RegisterClientWithToken`, `CameraDeviceActivityChange`, and the other
-//!   CameraHalDispatcher calls) are not decoded or served here. The
-//!   chromium-mojom crate has no conversion from a raw `Handle` to a typed
-//!   `PendingReceiver`, and the `CameraHalDispatcher` interface has no trait in
-//!   this crate. The public methods of `CameraHalDispatcherImpl` are the entry
-//!   points until then.
 //!
 //! ## Differences from the C++
 //!
@@ -78,11 +69,20 @@
 //!   the callers are posted to the caller's `RemotePoster` when one is given.
 //!   The Mojo calls are traits, so the dispatcher needs no Mojo runtime.
 //! - `ObserverListThreadSafe` notifications are synchronous: the observers are
-//!   called on the thread that makes the change. The C++ class posts them to
-//!   the sequence of each observer. Some notifications run while the lock of
-//!   the state that they report is still held (the opened-camera map and the
-//!   privacy switch states), so an observer must not call back into the
-//!   dispatcher from them.
+//!   called on the thread that makes the change, after every lock of the
+//!   dispatcher is released, so an observer may call back into the dispatcher.
+//!   The C++ class posts them to the sequence of each observer.
+//!   `AddActiveClientObserver` adds the observer under the lock of the opened
+//!   cameras, and tells it the active clients after that lock is released, so a
+//!   change made in between can reach the observer before that list.
+//! - The `CameraHalDispatcher` pipe. `ServiceProvider::Request` gives a handle
+//!   from the handle table of the calling thread, so the pipe is taken and bound
+//!   on that thread, not on the proxy thread. Its calls are delivered on the
+//!   queue of the client's pipe, and they reach the dispatcher through a target
+//!   that holds a `Weak` handle. `RegisterClientWithToken` replies on the proxy
+//!   thread, since the pipe has no queue of its own here. `StopOnProxyThread`
+//!   clears the pipes with a generation counter: a pipe bound before a stop
+//!   serves no calls after it, and its ends are released when the thread ends.
 //! - When the authentication fails, `AddClientObserverOnProxyThread` signals
 //!   `added` too, so that a waiting `AddClientObserver` returns. The callback
 //!   gets `-EPERM`.

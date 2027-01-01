@@ -1,0 +1,157 @@
+# C++ file	lines	function	in Rust
+chrome/browser/image_decoder/image_decoder.h	79	(file)	(file) ImageCodec, DecodeImageRequest, DataDecoder, IsolatedDataDecoder, ImageData, ImageRequestHandler
+chrome/browser/image_decoder/image_decoder.h	79	ImageDecoder::ImageRequest::OnImageDecoded	ImageRequestHandler::on_image_decoded
+chrome/browser/image_decoder/image_decoder.h	79	ImageDecoder::ImageRequest::OnDecodeImageFailed	ImageRequestHandler::on_decode_image_failed
+chrome/browser/image_decoder/image_decoder.h	79	ImageDecoder::ImageRequest::task_runner	ImageRequest::task_runner
+chrome/browser/image_decoder/image_decoder.h	79	ImageDecoder::ImageRequest::data_decoder	ImageRequest::data_decoder
+chrome/browser/image_decoder/image_decoder.cc	216	(file)	(file) internal DecoderShared, DecoderState, RequestCore, mojom_codec
+chrome/browser/image_decoder/image_decoder.cc	216	OnDecodeImageDone	on_decode_image_done
+chrome/browser/image_decoder/image_decoder.cc	216	RunDecodeCallbackOnTaskRunner	on_decode_image_done
+chrome/browser/image_decoder/image_decoder.cc	216	GetImageDataSpan	ImageData::as_bytes
+chrome/browser/image_decoder/image_decoder.cc	216	GetImageDataSpan	ImageData::as_bytes
+chrome/browser/image_decoder/image_decoder.cc	216	DecodeImage	DataDecoder::decode_image
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::ImageRequest::ImageRequest	ImageRequest::new
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::ImageRequest::ImageRequest	ImageRequest::on_current_task_runner
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::ImageRequest::ImageRequest	ImageRequest::with_data_decoder
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::ImageRequest::~ImageRequest	ImageRequest::drop
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::GetInstance	ImageDecoder::get_instance
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::Start	ImageDecoder::start
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::StartWithOptions	ImageDecoder::start_with_options
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::ImageDecoder	ImageDecoder::new
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::StartWithOptionsImpl	ImageDecoder::start_with_options
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::Cancel	ImageDecoder::cancel
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::CancelImpl	DecoderShared::cancel_impl
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::OnDecodeImageSucceeded	DecoderShared::on_decode_image_succeeded
+chrome/browser/image_decoder/image_decoder.cc	216	ImageDecoder::OnDecodeImageFailed	DecoderShared::on_decode_image_failed
+chrome/browser/launchpad/launchpad_task.h	100	(file)	(file) LocalTimeZone, UtcLocalTime, GmailReference, ChromeHistoryEntry, SourceReference, HumanAction, ViewReferencesAction, BrowserTaskAction, LaunchpadAction, ActionPayload, DeadlineDate, TaskDeadline, TaskSurface, TaskStatus, LaunchpadTask, TasksGenerationMetadata, TaskFeedback, MAX_TASK_ID_LENGTH
+chrome/browser/launchpad/launchpad_task.cc	132	(file)	(file) tz helpers in has_valid_values, weekday, second_sunday_utc
+chrome/browser/launchpad/launchpad_task.cc	132	IsValidDeadlineDate	is_valid_deadline_date
+chrome/browser/launchpad/launchpad_task.cc	132	IsValidTimestamp	is_valid_timestamp
+chrome/browser/launchpad/launchpad_task.cc	132	IsValidTaskId	is_valid_task_id
+chrome/browser/launchpad/launchpad_task.cc	132	IsTaskDeadlineExpired	is_task_deadline_expired
+chrome/browser/launchpad/launchpad_task.cc	132	GetTaskExpirationTime	get_task_expiration_time
+chrome/browser/launchpad/launchpad_task.cc	132	FilterExpiredTasks	filter_expired_tasks
+chrome/browser/launchpad/launchpad_task.cc	132	FilterTasksForSurface	filter_tasks_for_surface
+chrome/browser/launchpad/launchpad_task.cc	132	GetEarliestActiveDeadlineTime	get_earliest_active_deadline_time
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	(file)	(file) MojomTaskStatus, SourceReferenceTag, ActionPayloadTag, *DataView traits, read_* functions
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::GmailReferenceDataView, launchpad::GmailReference>::message_url	gmail_reference_message_url
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::GmailReferenceDataView, launchpad::GmailReference>::subject	gmail_reference_subject
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::ChromeHistoryEntryDataView, launchpad::ChromeHistoryEntry>::url	chrome_history_entry_url
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::ChromeHistoryEntryDataView, launchpad::ChromeHistoryEntry>::title	chrome_history_entry_title
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::ChromeHistoryEntryDataView, launchpad::ChromeHistoryEntry>::visit_timestamp	chrome_history_entry_visit_timestamp
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	UnionTraits<launchpad::mojom::SourceReferenceDataView, launchpad::SourceReference>::gmail	source_reference_gmail
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	UnionTraits<launchpad::mojom::SourceReferenceDataView, launchpad::SourceReference>::chrome_history_entry	source_reference_chrome_history_entry
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::HumanActionDataView, launchpad::HumanAction>::target_url	human_action_target_url
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::ViewReferencesActionDataView, launchpad::ViewReferencesAction>::references	view_references_action_references
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::BrowserTaskActionDataView, launchpad::BrowserTaskAction>::target_url	browser_task_action_target_url
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::BrowserTaskActionDataView, launchpad::BrowserTaskAction>::action_prompt	browser_task_action_action_prompt
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	UnionTraits<launchpad::mojom::ActionPayloadDataView, launchpad::LaunchpadAction::Payload>::human_action	action_payload_human_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	UnionTraits<launchpad::mojom::ActionPayloadDataView, launchpad::LaunchpadAction::Payload>::view_references_action	action_payload_view_references_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	UnionTraits<launchpad::mojom::ActionPayloadDataView, launchpad::LaunchpadAction::Payload>::browser_task_action	action_payload_browser_task_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadActionDataView, launchpad::LaunchpadAction>::label	launchpad_action_label
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadActionDataView, launchpad::LaunchpadAction>::payload	launchpad_action_payload
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::id	launchpad_task_id
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::title	launchpad_task_title
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::description	launchpad_task_description
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::status	launchpad_task_status
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::score	launchpad_task_score
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::source_references	launchpad_task_source_references
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::actions	launchpad_task_actions
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::LaunchpadTaskDataView, launchpad::LaunchpadTask>::deadline_label	launchpad_task_deadline_label
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::TasksGenerationMetadataDataView, launchpad::TasksGenerationMetadata>::is_generating	tasks_generation_metadata_is_generating
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::TasksGenerationMetadataDataView, launchpad::TasksGenerationMetadata>::last_generation_time	tasks_generation_metadata_last_generation_time
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::TasksGenerationMetadataDataView, launchpad::TasksGenerationMetadata>::has_error	tasks_generation_metadata_has_error
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::TaskFeedbackDataView, launchpad::TaskFeedback>::task_id	task_feedback_task_id
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.h	196	StructTraits<launchpad::mojom::TaskFeedbackDataView, launchpad::TaskFeedback>::liked	task_feedback_liked
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	(file)	(file) is_mojom_string, task_status_to_mojom, task_status_from_mojom
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	EnumTraits:: ToMojom	task_status_to_mojom
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	EnumTraits:: FromMojom	task_status_from_mojom
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_gmail_reference
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_chrome_history_entry
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	UnionTraits::GetTag	source_reference_tag
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	UnionTraits:: Read	read_source_reference
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits::Read	read_human_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_view_references_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_browser_task_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	UnionTraits:: GetTag	action_payload_tag
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	UnionTraits:: Read	read_action_payload
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_launchpad_action
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_launchpad_task
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits:: Read	read_tasks_generation_metadata
+chrome/browser/launchpad/mojom/launchpad_types_mojom_traits.cc	214	StructTraits::Read	read_task_feedback
+chrome/browser/media/router/discovery/dial/parsed_dial_device_description.h	20	(file)	(file) ParsedDialDeviceDescription
+chrome/browser/media/router/discovery/dial/parsed_dial_device_description.cc	21	(file)	(file) ParsedDialDeviceDescription fields
+chrome/browser/media/router/discovery/dial/parsed_dial_device_description.cc	21	ParsedDialDeviceDescription::operator=	builtin Clone
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.h	25	(file)	(file) SupportedImageTypeValidator, SupportsFileType constants
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	(file)	(file) extension list, MAX_IMAGE_FILE_SIZE, ImageDecoderDelegateAdapter
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	ReadOnFileThread	read_file
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	ImageDecoderDelegateAdapter::ImageDecoderDelegateAdapter	field callback
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	ImageDecoderDelegateAdapter::OnImageDecoded	ImageDecoderDelegateAdapter::on_image_decoded
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	ImageDecoderDelegateAdapter::OnDecodeImageFailed	ImageDecoderDelegateAdapter::on_decode_image_failed
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	SupportedImageTypeValidator::SupportsFileType	SupportedImageTypeValidator::supports_file_type
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	SupportedImageTypeValidator::StartPreWriteValidation	SupportedImageTypeValidator::start_pre_write_validation
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	SupportedImageTypeValidator::SupportedImageTypeValidator	SupportedImageTypeValidator::new
+chrome/browser/media_galleries/fileapi/supported_image_type_validator.cc	96	SupportedImageTypeValidator::OnFileOpen	SupportedImageTypeValidator::on_file_open
+chrome/browser/media_galleries/mtp_device_object_enumerator.h	29	(file)	(file) MtpDeviceObjectEnumerator
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	(file)	(file) MtpDeviceObjectEnumerator
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::MTPDeviceObjectEnumerator	MtpDeviceObjectEnumerator::new
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::Next	MtpDeviceObjectEnumerator::next_entry
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::Size	MtpDeviceObjectEnumerator::size
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::IsDirectory	MtpDeviceObjectEnumerator::is_directory
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::LastModifiedTime	MtpDeviceObjectEnumerator::last_modified_time
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::GetEntryId	MtpDeviceObjectEnumerator::entry_id
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::HasMoreEntries	MtpDeviceObjectEnumerator::has_more_entries
+chrome/browser/media_galleries/mtp_device_object_enumerator.cc	51	MTPDeviceObjectEnumerator::IsIndexReadyAndInRange	MtpDeviceObjectEnumerator::is_index_ready_and_in_range
+chrome/browser/metrics/pressure/pressure_metrics.h	24	(file)	(file) PressureMetrics, Sample, TraceCounter
+chrome/browser/metrics/pressure/pressure_metrics.cc	56	(file)	(file) TRACE_CATEGORY_FOR_PRESSURE_EVENTS, split and parse helpers
+chrome/browser/metrics/pressure/pressure_metrics.cc	56	PressureMetrics::PressureMetrics	PressureMetrics::new
+chrome/browser/metrics/pressure/pressure_metrics.cc	56	PressureMetrics::CollectCurrentPressure	PressureMetrics::collect_current_pressure
+chrome/browser/metrics/pressure/pressure_metrics.cc	56	PressureMetrics::EmitCounters	PressureMetrics::emit_counters
+chrome/browser/metrics/pressure/pressure_metrics.cc	56	PressureMetrics::ReportToUMA	PressureMetrics::report_to_uma
+chrome/browser/metrics/pressure/pressure_metrics_reporter.h	16	(file)	(file) PressureMetricsReporter, with the trait TraceSession and the SequenceBound and TaskQueueTimer
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	(file)	(file) default_pressure_metrics, sampling constants and histogram names
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsWorker::PressureMetricsWorker	PressureMetricsWorker::start
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsWorker::~PressureMetricsWorker	builtin TaskQueueTimer::drop stops the timers, and the observer list skips the dropped worker
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsWorker::OnStart	TraceSessionObserver::on_start
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsWorker::ReadAndEmitCounters	PressureMetricsWorker::read_and_emit_counters
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsWorker::ReadAndEmitUMA	PressureMetricsWorker::read_and_emit_uma
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsReporter::PressureMetricsReporter	PressureMetricsReporter::new
+chrome/browser/metrics/pressure/pressure_metrics_reporter.cc	89	PressureMetricsReporter::~PressureMetricsReporter	builtin SequenceBound::drop posts the destruction of the worker to its queue
+chrome/browser/navigation_predictor/navigation_predictor_features.h	10	(file)	(file) NavigationPredictorFeatures statics
+chrome/browser/navigation_predictor/navigation_predictor_features.cc	22	(file)	(file) NavigationPredictorFeatures statics
+chrome/browser/nearby_sharing/attachment.h	34	(file)	(file) Family, AttachmentKind, Attachment
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::id	Attachment::id
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::family	Attachment::family
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::size	Attachment::size
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::set_size	Attachment::set_size
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::MoveToShareTarget	AttachmentKind::move_to_share_target
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::GetDescription	AttachmentKind::get_description
+chrome/browser/nearby_sharing/attachment.h	34	Attachment::GetShareType	AttachmentKind::get_share_type
+chrome/browser/nearby_sharing/attachment.cc	18	(file)	(file) create_random_id
+chrome/browser/nearby_sharing/attachment.cc	18	CreateRandomId	create_random_id
+chrome/browser/nearby_sharing/attachment.cc	18	Attachment::Attachment	Attachment::new
+chrome/browser/nearby_sharing/attachment.cc	18	Attachment::Attachment	Attachment::with_id
+chrome/browser/nearby_sharing/power_client.h	22	(file)	(file) PowerObserver
+chrome/browser/nearby_sharing/power_client.h	22	PowerClient::Observer::SuspendImminent	PowerObserver::suspend_imminent
+chrome/browser/nearby_sharing/power_client.h	22	PowerClient::Observer::SuspendDone	PowerObserver::suspend_done
+chrome/browser/nearby_sharing/power_client.cc	21	(file)	(file) PowerClient
+chrome/browser/nearby_sharing/power_client.cc	21	PowerClient::AddObserver	PowerClient::add_observer
+chrome/browser/nearby_sharing/power_client.cc	21	PowerClient::RemoveObserver	PowerClient::remove_observer
+chrome/browser/nearby_sharing/power_client.cc	21	PowerClient::IsSuspended	PowerClient::is_suspended
+chrome/browser/nearby_sharing/power_client.cc	21	PowerClient::SetSuspended	PowerClient::set_suspended
+chrome/browser/nearby_sharing/webrtc_request_builder.h	16	(file)	(file) build_send_request, build_receive_request
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	(file)	(file) proto conversions
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	ToProto	to_proto
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	BuildLocationHint	build_location_hint
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	BuildId	build_id
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	BuildHeader	build_header
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	BuildSendRequest	build_send_request
+chrome/browser/nearby_sharing/webrtc_request_builder.cc	76	BuildReceiveRequest	build_receive_request
+chrome/browser/net/probe_message.h	44	(file)	(file) ProbeMessage, MAX_PROBE_PACKET_BYTES, ProbePacket model in probe_message_proto
+chrome/browser/net/probe_message.cc	96	(file)	(file) ENCODING_STRING, VERSION and limits
+chrome/browser/net/probe_message.cc	96	ProbeMessage::ParseInput	ProbeMessage::parse_input
+chrome/browser/net/probe_message.cc	96	ProbeMessage::Checksum	ProbeMessage::checksum
+chrome/browser/net/probe_message.cc	96	ProbeMessage::GenerateProbeRequest	ProbeMessage::generate_probe_request
+chrome/browser/net/probe_message.cc	96	ProbeMessage::SetPacketHeader	ProbeMessage::set_packet_header
+chrome/browser/net/probe_message.cc	96	ProbeMessage::Encode	ProbeMessage::encode
+chrome/browser/net/probe_message.cc	96	ProbeMessage::MakeEncodedPacket	ProbeMessage::make_encoded_packet

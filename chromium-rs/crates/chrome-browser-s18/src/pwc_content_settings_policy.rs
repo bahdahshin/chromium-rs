@@ -174,4 +174,89 @@ mod tests {
             PwcContentSettingPolicy::Blocked
         );
     }
+
+    /// `permissions::PermissionUtil::IsPermission(type)`, which is
+    /// `GetPermissionType(type, &permission)`. That function is in
+    /// `components/permissions/permission_util.cc`, which no crate ports, so
+    /// the types for which it maps to a `PermissionType` are listed here from
+    /// its `case` labels. The geolocation feature
+    /// `kApproximateGeolocationPermission` is disabled by default on Linux and
+    /// ChromeOS, so `GEOLOCATION` maps and `GEOLOCATION_WITH_OPTIONS` does not.
+    /// `PROTECTED_MEDIA_IDENTIFIER` has a case only on ChromeOS, Android,
+    /// Windows and Fuchsia, so `chromeos` selects it.
+    fn is_permission_reference(setting: ContentSettingsType, chromeos: bool) -> bool {
+        match setting {
+            ContentSettingsType::GEOLOCATION
+            | ContentSettingsType::NOTIFICATIONS
+            | ContentSettingsType::MIDI
+            | ContentSettingsType::MIDI_SYSEX
+            | ContentSettingsType::PERSISTENT_STORAGE
+            | ContentSettingsType::MEDIASTREAM_CAMERA
+            | ContentSettingsType::MEDIASTREAM_MIC
+            | ContentSettingsType::BACKGROUND_SYNC
+            | ContentSettingsType::SENSORS
+            | ContentSettingsType::CLIPBOARD_READ_WRITE
+            | ContentSettingsType::CLIPBOARD_SANITIZED_WRITE
+            | ContentSettingsType::PAYMENT_HANDLER
+            | ContentSettingsType::BACKGROUND_FETCH
+            | ContentSettingsType::PERIODIC_BACKGROUND_SYNC
+            | ContentSettingsType::WAKE_LOCK_SCREEN
+            | ContentSettingsType::WAKE_LOCK_SYSTEM
+            | ContentSettingsType::NFC
+            | ContentSettingsType::VR
+            | ContentSettingsType::AR
+            | ContentSettingsType::HAND_TRACKING
+            | ContentSettingsType::SMART_CARD_DATA
+            | ContentSettingsType::STORAGE_ACCESS
+            | ContentSettingsType::CAMERA_PAN_TILT_ZOOM
+            | ContentSettingsType::WINDOW_MANAGEMENT
+            | ContentSettingsType::LOCAL_FONTS
+            | ContentSettingsType::IDLE_DETECTION
+            | ContentSettingsType::DISPLAY_CAPTURE
+            | ContentSettingsType::CAPTURED_SURFACE_CONTROL
+            | ContentSettingsType::WEB_PRINTING
+            | ContentSettingsType::SPEAKER_SELECTION
+            | ContentSettingsType::KEYBOARD_LOCK
+            | ContentSettingsType::POINTER_LOCK
+            | ContentSettingsType::AUTOMATIC_FULLSCREEN
+            | ContentSettingsType::WEB_APP_INSTALLATION
+            | ContentSettingsType::LOCAL_NETWORK_ACCESS
+            | ContentSettingsType::LOCAL_NETWORK
+            | ContentSettingsType::LOOPBACK_NETWORK
+            | ContentSettingsType::PUBLIC_KEY_CREDENTIALS_REMOTE_CLIENT_DATA_JSON
+            | ContentSettingsType::GPU => true,
+            ContentSettingsType::PROTECTED_MEDIA_IDENTIFIER => chromeos,
+            _ => false,
+        }
+    }
+
+    /// `AllWebPlatformPermissionsAreDelegated`, in `privileged_web_contents_unittest.cc`.
+    #[test]
+    fn all_web_platform_permissions_are_delegated() {
+        for &setting in ContentSettingsType::ALL {
+            for chromeos in [false, true] {
+                if is_permission_reference(setting, chromeos) {
+                    assert_eq!(
+                        get_pwc_content_setting_policy(setting),
+                        PwcContentSettingPolicy::Delegated,
+                        "permission type {setting:?} must be delegated (chromeos: {chromeos})"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_reference_has_the_permission_types_of_the_c_plus_plus_switch() {
+        let permissions: Vec<ContentSettingsType> = ContentSettingsType::ALL
+            .iter()
+            .copied()
+            .filter(|&setting| is_permission_reference(setting, false))
+            .collect();
+        assert_eq!(permissions.len(), 39);
+        assert!(permissions.contains(&ContentSettingsType::GEOLOCATION));
+        assert!(!permissions.contains(&ContentSettingsType::GEOLOCATION_WITH_OPTIONS));
+        assert!(!permissions.contains(&ContentSettingsType::PROTECTED_MEDIA_IDENTIFIER));
+        assert!(permissions.contains(&ContentSettingsType::GPU));
+    }
 }

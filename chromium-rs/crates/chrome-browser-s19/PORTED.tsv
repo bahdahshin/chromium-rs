@@ -8,6 +8,7 @@ chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	Settings
 chrome/browser/ui/extensions/settings_overridden_dialog_controller.cc	27	(file)	ShowParams::new
 chrome/browser/ui/extensions/settings_overridden_dialog_controller.cc	27	SettingsOverriddenDialogController::ShowParams::ShowParams	ShowParams::new
 chrome/browser/ui/immersive/immersive_mode_controller.h	75	(file)	ImmersiveModeController trait, ImmersiveRevealedLock, AnimateReveal, ImmersiveModeObserver
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	chrome::CreateImmersiveModeController	create_immersive_mode_controller
 chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveRevealStarted	on_immersive_reveal_started
 chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveRevealEnded	on_immersive_reveal_ended
 chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveModeControllerDestroyed	on_immersive_mode_controller_destroyed
@@ -102,23 +103,23 @@ chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	
 chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::OnWebUiStateChanged	on_web_ui_state_changed
 chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::GetInfoForWebUIForTest	get_info_for_web_ui_for_test
 chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::GetInSessionHistogramNameForTest	get_in_session_histogram_name_for_test
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	(file)	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::ToMojom	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::FromMojom	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::preview_data_url	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::fields	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::Read	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::ToMojom	missing generated lobster::mojom bindings are not in chromium-mojom
-chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::FromMojom	missing generated lobster::mojom bindings are not in chromium-mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	(file)	mojom::StatusCode, mojom::WebUIMetricEvent and the trait functions below
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::ToMojom	status_code_to_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::FromMojom	status_code_from_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::preview_data_url	feedback_preview_data_url
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::fields	feedback_preview_fields
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::Read	feedback_preview_read
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::ToMojom	web_ui_metric_event_to_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::FromMojom	web_ui_metric_event_from_mojom
 chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.h	19	(file)	PARENT_ACCESS_*_HISTOGRAM_BASE, FlowType
 chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.cc	31	(file)	FlowType
 chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.cc	31	GetHistogramTitleForFlowType	get_histogram_title_for_flow_type
-chrome/browser/ui/webui/ash/settings/constants/constants_util.h	11	(file)	missing generated chromeos::settings::mojom enums are not in chromium-mojom
-chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	(file)	missing generated chromeos::settings::mojom enums are not in chromium-mojom
-chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	All	missing generated chromeos::settings::mojom enums are not in chromium-mojom
-chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSections	missing generated chromeos::settings::mojom enums are not in chromium-mojom
-chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSubpages	missing generated chromeos::settings::mojom enums are not in chromium-mojom
-chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSettings	missing generated chromeos::settings::mojom enums are not in chromium-mojom
+chrome/browser/ui/webui/ash/settings/constants/constants_util.h	11	(file)	all_sections, all_subpages, all_settings
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	(file)	ALL_SECTIONS, ALL_SUBPAGES, ALL_SETTINGS and the mojom enums
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	All	ALL_SECTIONS
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSections	all_sections
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSubpages	all_subpages
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSettings	all_settings
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	(file)	RequestType, Style, DrivePickerHostRequest
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::type	request_type
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::set_style	set_style
@@ -127,11 +128,11 @@ chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePi
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::TakeResultHandler	take_result_handler
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.cc	13	(file)	DrivePickerHostRequest
 chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.cc	13	DrivePickerHostRequest::DrivePickerHostRequest	new
-chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.h	34	(file)	missing generated search_engine_choice::mojom PageHandler and receiver are not in chromium-mojom
-chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	(file)	missing generated search_engine_choice::mojom PageHandler and receiver are not in chromium-mojom
-chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::SearchEngineChoiceHandler	missing generated search_engine_choice::mojom PageHandler and receiver are not in chromium-mojom
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.h	34	(file)	PageHandler trait, ScrollState, SearchEngineChoiceHandler
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	(file)	ChoiceSelectedCallback, ReceiverTarget
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::SearchEngineChoiceHandler	new
 chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::DisplayDialog	display_dialog
 chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleSearchEngineChoiceSelected	handle_search_engine_choice_selected
 chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleLearnMoreLinkClicked	handle_learn_more_link_clicked
 chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleMoreButtonClicked	handle_more_button_clicked
-chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::RecordScrollState	missing takes the generated PageHandler_ScrollState enum, not in chromium-mojom
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::RecordScrollState	record_scroll_state
