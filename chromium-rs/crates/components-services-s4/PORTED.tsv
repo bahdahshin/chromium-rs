@@ -20,12 +20,12 @@ components/services/heap_profiling/public/cpp/merge_samples.cc	29	MergeSamples	m
 components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	(file)	EnumTraitsZucchiniStatus
 components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	EnumTraits<patch::mojom::ZucchiniStatus, zucchini::status::Code>::ToMojom	EnumTraitsZucchiniStatus::to_mojom
 components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	EnumTraits<patch::mojom::ZucchiniStatus, zucchini::status::Code>::FromMojom	EnumTraitsZucchiniStatus::from_mojom
-components/services/storage/public/cpp/big_io_buffer.h	20	(file)	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
-components/services/storage/public/cpp/big_io_buffer.cc	16	(file)	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
-components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
-components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
-components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::~BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
-components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::TakeBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.h	20	(file)	big_io_buffer::BigIoBuffer big_io_buffer::BigBufferStorage
+components/services/storage/public/cpp/big_io_buffer.cc	16	(file)	big_io_buffer::BigIoBuffer
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	BigIoBuffer::new
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	BigIoBuffer::with_size
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::~BigIOBuffer	builtin Drop for BigIoBuffer
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::TakeBuffer	BigIoBuffer::take_buffer
 components/content_relationship_verification/digital_asset_links_handler.h	68	(file)	DIGITAL_ASSET_LINKS_CHECK_RESPONSE_KEY_LINKED RelationshipCheckResult RelationshipCheckResultCallback DigitalAssetLinksHandler
 components/content_relationship_verification/digital_asset_links_handler.cc	284	(file)	NUM_NETWORK_RETRIES ASSET_LINKS_ABSOLUTE_PATH TRAFFIC_ANNOTATION DownloadResult AssetLinksRequest SharedUrlLoaderFactory DevToolsConsole
 components/content_relationship_verification/digital_asset_links_handler.cc	284	GetUrlForAssetLinks	get_url_for_asset_links
@@ -47,20 +47,20 @@ components/enterprise/data_controls/core/browser/action_context.h	33	(file)	Acti
 components/enterprise/data_controls/core/browser/action_context.cc	16	(file)	ActionSource ActionDestination
 components/enterprise/data_controls/core/browser/action_context.cc	16	ActionSource::empty	ActionSource::empty
 components/enterprise/data_controls/core/browser/action_context.cc	16	ActionDestination::empty	ActionDestination::empty
-components/enterprise/net/core/proxy_bypass_url_loader_factory.h	47	(file)	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	(file)	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::PendingFactory	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::CreateFactory	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::ProxyBypassURLLoaderFactory	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::CreateLoaderAndStart	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	missing not ported yet; needs the network URL loader traits
-components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::BypassRedirectChecks	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.h	47	(file)	ProxyBypassURLLoaderFactory
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	(file)	ProxyBypassURLLoaderFactory PendingFactory
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::PendingFactory	PendingFactory::new
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::CreateFactory	PendingFactory::create_factory
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::ProxyBypassURLLoaderFactory	ProxyBypassURLLoaderFactory::new
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::CreateLoaderAndStart	ProxyBypassURLLoaderFactory::create_loader_and_start
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	ProxyBypassURLLoaderFactory::clone
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	ProxyBypassURLLoaderFactory::clone_pending
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::BypassRedirectChecks	ProxyBypassURLLoaderFactory::bypass_redirect_checks
 components/enterprise/network_header_injection/core/http_header_injection_rule.h	19	(file)	KEY_PATTERNS KEY_HEADERS KEY_HEADER_NAME KEY_HEADER_VALUE HttpHeaderInjectionRule
 components/enterprise/network_header_injection/core/http_header_injection_rule.cc	38	(file)	HttpHeaderInjectionRule
 components/enterprise/network_header_injection/core/http_header_injection_rule.cc	38	HttpHeaderInjectionRule::FromValue	http_header_injection_rule::HttpHeaderInjectionRule::from_value
-components/enterprise/platform_auth/url_session_url_loader.h	109	(file)	missing not ported yet; platform (Apple) URL session
-components/enterprise/platform_auth/url_session_url_loader.h	109	URLSessionURLLoader::SetAttachProtocolCallbackForTesting	missing not ported yet; platform (Apple) URL session
+components/enterprise/platform_auth/url_session_url_loader.h	109	(file)	other-system Apple components/enterprise/platform_auth/BUILD.gn asserts is_mac, so the directory is built only for Mac
+components/enterprise/platform_auth/url_session_url_loader.h	109	URLSessionURLLoader::SetAttachProtocolCallbackForTesting	other-system Apple components/enterprise/platform_auth/BUILD.gn asserts is_mac, so the directory is built only for Mac
 components/performance_manager/freezing/cannot_freeze_reason.cc	55	(file)	cannot_freeze_reason_to_string
 components/performance_manager/freezing/cannot_freeze_reason.cc	55	CannotFreezeReasonToString	cannot_freeze_reason_to_string
 components/performance_manager/owned_objects.h	58	(file)	OwnedObjectEvents OwnedObjects
@@ -70,21 +70,29 @@ components/performance_manager/owned_objects.h	58	OwnedObjects::TakeObject	Owned
 components/performance_manager/owned_objects.h	58	OwnedObjects::ReleaseObjects	OwnedObjects::release_objects
 components/performance_manager/owned_objects.h	58	OwnedObjects::size	OwnedObjects::size
 components/performance_manager/owned_objects.h	58	OwnedObjects::empty	OwnedObjects::is_empty
-components/performance_manager/persistence/site_data/site_data_cache_holder.h	17	(file)	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	(file)	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::SiteDataCacheUserData	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::cache	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	GetUserData	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Set	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Clear	missing not ported yet
-components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Get	missing not ported yet
-components/performance_manager/public/graph/graph_operations.h	32	(file)	missing not ported yet
-components/performance_manager/public/resource_attribution/frame_context.h	52	(file)	missing not ported yet
-components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator<=>	missing not ported yet
-components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator==	missing not ported yet
-components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::AbslHashValue	missing not ported yet
-components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	(file)	missing not ported yet
-components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	OriginInBrowsingInstanceContext::AbslHashValue	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.h	17	(file)	SiteDataCacheHolder SupportsSiteDataCache SiteDataCacheUserData
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	(file)	SiteDataCacheHolder SiteDataCacheUserData get_user_data
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::SiteDataCacheUserData	SiteDataCacheUserData::new
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::cache	SiteDataCacheUserData::cache
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	GetUserData	get_user_data
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Set	SiteDataCacheHolder::set
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Clear	SiteDataCacheHolder::clear
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Get	SiteDataCacheHolder::get
+components/performance_manager/public/graph/graph_operations.h	32	(file)	trait GraphOperations PageNode FrameNode ProcessNode WorkerNode
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::GetAssociatedPageNodes	GraphOperations::get_associated_page_nodes
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::GetAssociatedProcessNodes	GraphOperations::get_associated_process_nodes
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::GetFrameNodes	GraphOperations::get_frame_nodes
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::VisitFrameTreePreOrder	GraphOperations::visit_frame_tree_pre_order
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::VisitFrameTreePostOrder	GraphOperations::visit_frame_tree_post_order
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::HasFrame	GraphOperations::has_frame
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::GetActiveFrameForFrameTreeNodeId	GraphOperations::get_active_frame_for_frame_tree_node_id
+components/performance_manager/public/graph/graph_operations.h	32	GraphOperations::VisitAllWorkerClients	GraphOperations::visit_all_worker_clients
+components/performance_manager/public/resource_attribution/frame_context.h	52	(file)	FrameContext
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator<=>	FrameContext::cmp
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator==	FrameContext::eq
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::AbslHashValue	FrameContext::hash
+components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	(file)	OriginInBrowsingInstanceContext
+components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	OriginInBrowsingInstanceContext::AbslHashValue	OriginInBrowsingInstanceContext::hash
 components/performance_manager/registered_objects.h	70	(file)	Registered RegisteredObjects
 components/performance_manager/registered_objects.h	70	RegisteredObjects::~RegisteredObjects	builtin Drop for RegisteredObjects
 components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisterObject	RegisteredObjects::register_object
@@ -95,7 +103,7 @@ components/performance_manager/registered_objects.h	70	RegisteredObjects::empty	
 components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
 components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
 components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
-components/performance_manager/resource_attribution/graph_change.h	38	(file)	missing not ported yet
-components/performance_manager/resource_attribution/graph_change.h	38	GraphChangeUpdateProcessPriority::GraphChangeUpdateProcessPriority	missing not ported yet
-components/performance_manager/resource_attribution/graph_change.cc	16	(file)	missing not ported yet
-components/performance_manager/resource_attribution/graph_change.cc	16	GraphChangeUpdateOrigin::GraphChangeUpdateOrigin	missing not ported yet
+components/performance_manager/resource_attribution/graph_change.h	38	(file)	GraphChange NoGraphChange GraphChangeUpdateOrigin GraphChangeUpdateProcessPriority ProcessPriority
+components/performance_manager/resource_attribution/graph_change.h	38	GraphChangeUpdateProcessPriority::GraphChangeUpdateProcessPriority	GraphChangeUpdateProcessPriority::new
+components/performance_manager/resource_attribution/graph_change.cc	16	(file)	GraphChangeUpdateOrigin
+components/performance_manager/resource_attribution/graph_change.cc	16	GraphChangeUpdateOrigin::GraphChangeUpdateOrigin	GraphChangeUpdateOrigin::new

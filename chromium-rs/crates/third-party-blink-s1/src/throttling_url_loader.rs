@@ -740,7 +740,7 @@ impl Inner {
 
                 let original_url = this.st().original_url.clone();
                 if original_url != url_request.url {
-                    assert!(
+                    debug_assert!(
                         this.st().throttle_will_start_redirect_url.is_empty(),
                         "ThrottlingURLLoader doesn't support multiple throttles changing the URL."
                     );
@@ -1069,8 +1069,8 @@ impl Inner {
 
     /// `OnReceiveEarlyHints()`.
     fn on_receive_early_hints(this: &Rc<Self>, early_hints: EarlyHints) {
-        assert!(this.st().deferred_stage == DeferredStage::None);
-        assert!(!this.st().loader_completed);
+        debug_assert!(this.st().deferred_stage == DeferredStage::None);
+        debug_assert!(!this.st().loader_completed);
         if let Some(client) = this.forwarding_client.upgrade() {
             client.on_receive_early_hints(early_hints);
         }
@@ -1085,9 +1085,9 @@ impl Inner {
     ) {
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
-            assert!(st.deferring_throttles.is_empty());
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
+            debug_assert!(st.deferring_throttles.is_empty());
         }
         if let Some(delegate) = this
             .client_receiver_delegate
@@ -1207,9 +1207,9 @@ impl Inner {
     ) {
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
-            assert!(st.deferring_throttles.is_empty());
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
+            debug_assert!(st.deferring_throttles.is_empty());
         }
         let keepalive = this
             .st()
@@ -1262,7 +1262,7 @@ impl Inner {
 
                 if redirect_info_copy.new_url != redirect_info.new_url {
                     let mut st = this.st();
-                    assert!(
+                    debug_assert!(
                         st.throttle_will_redirect_redirect_url.is_empty(),
                         "ThrottlingURLLoader doesn't support multiple throttles changing the URL."
                     );
@@ -1349,8 +1349,8 @@ impl Inner {
     ) {
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
         }
         if let Some(client) = this.forwarding_client.upgrade() {
             client.on_upload_progress(current_position, total_size, ack_callback);
@@ -1361,8 +1361,8 @@ impl Inner {
     fn on_transfer_size_updated(this: &Rc<Self>, transfer_size_diff: i32) {
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
         }
         this.env.record_on_transfer_size_updated();
         if let Some(client) = this.forwarding_client.upgrade() {
@@ -1374,8 +1374,8 @@ impl Inner {
     fn on_complete(this: &Rc<Self>, status: URLLoaderCompletionStatus) {
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
         }
         if let Some(delegate) = this
             .client_receiver_delegate
@@ -1554,8 +1554,8 @@ impl Inner {
         body: DataPipeConsumer,
     ) {
         let mut st = this.st();
-        assert!(st.deferred_stage == DeferredStage::Response);
-        assert!(st.body.is_none());
+        debug_assert!(st.deferred_stage == DeferredStage::Response);
+        debug_assert!(st.body.is_none());
         let Some(response_info) = st.response_info.as_mut() else {
             panic!("UpdateDeferredResponseHead() without a deferred response");
         };
@@ -1746,7 +1746,6 @@ impl ThrottlingURLLoader {
 
     /// `CreateLoaderAndStart()`: creates a loader and starts it. The request
     /// may be deferred by the throttles.
-    #[allow(clippy::too_many_arguments)]
     pub fn create_loader_and_start(
         env: Rc<dyn ThrottlingUrlLoaderEnv>,
         throttles: Vec<Box<dyn URLLoaderThrottle>>,
@@ -1772,8 +1771,8 @@ impl ThrottlingURLLoader {
         let this = Rc::clone(&self.inner);
         {
             let st = this.st();
-            assert!(st.deferred_stage == DeferredStage::None);
-            assert!(!st.loader_completed);
+            debug_assert!(st.deferred_stage == DeferredStage::None);
+            debug_assert!(!st.loader_completed);
         }
         Inner::start(
             &this,
@@ -1906,7 +1905,7 @@ impl ThrottlingURLLoader {
                 if st.throttle_will_start_redirect_url.is_empty()
                     && st.throttle_will_redirect_redirect_url.is_empty()
                 {
-                    assert!(st.deferred_stage == DeferredStage::Start);
+                    debug_assert!(st.deferred_stage == DeferredStage::Start);
                 }
                 st.priority_info = Some(PriorityInfo {
                     priority,

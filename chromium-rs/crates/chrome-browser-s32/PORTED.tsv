@@ -52,26 +52,6 @@ chrome/browser/ash/file_suggest/file_suggestion_provider.h	20	FileSuggestionProv
 chrome/browser/ash/file_suggest/file_suggestion_provider.cc	10	(file)	builtin no code outside functions
 chrome/browser/ash/file_suggest/file_suggestion_provider.cc	10	FileSuggestionProvider::FileSuggestionProvider	FileSuggestionProvider::new
 chrome/browser/ash/file_suggest/file_suggestion_provider.cc	10	FileSuggestionProvider::NotifySuggestionUpdate	FileSuggestionProvider::notify_suggestion_update
-chrome/browser/ash/fusebox/fusebox_moniker.h	36	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::ExtractToken	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::GetFilename	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::CreateMoniker	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::DestroyMoniker	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::Resolve	missing not ported in this run: the file was left open
-chrome/browser/ash/fusebox/fusebox_moniker.cc	87	MonikerMap::GetDebugJSON	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.h	52	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.h	52	HatsFinchHelper::IsDeviceSelectedForCurrentCycle	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::GetTriggerID	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::GetHistogramName	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::GetCustomClientDataAsString	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::IsEnabledForGooglers	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::HatsFinchHelper	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::LoadFinchParamValues	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::HasPreviousCycleEnded	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::ComputeNextEndDate	missing not ported in this run: the file was left open
-chrome/browser/ash/hats/hats_finch_helper.cc	136	HatsFinchHelper::CheckForDeviceSelection	missing not ported in this run: the file was left open
 chrome/browser/ash/input_method/url_utils.h	15	(file)	builtin no code outside functions
 chrome/browser/ash/input_method/url_utils.cc	39	(file)	builtin no code outside functions
 chrome/browser/ash/input_method/url_utils.cc	39	IsSubDomain	is_sub_domain
@@ -89,21 +69,51 @@ chrome/browser/ui/ash/input_method/assistive_delegate.h	38	AssistiveDelegate::As
 chrome/browser/ui/ash/input_method/assistive_delegate.h	38	AssistiveDelegate::GetWeakPtr	AssistiveDelegate::get_weak_ptr
 chrome/browser/ash/input_method/assistive_window_properties.h	23	(file)	AssistiveWindowProperties
 chrome/browser/ash/input_method/assistive_window_properties.cc	13	(file)	builtin defaulted special members only
-chrome/browser/ash/login/login_wizard.h	56	(file)	missing not ported in this run: the file was left open
 chrome/browser/ash/login/oobe_quick_start/connectivity/fido_assertion_info.h	20	(file)	FidoAssertionInfo
 chrome/browser/ash/login/oobe_quick_start/connectivity/fido_assertion_info.cc	11	(file)	builtin defaulted special members only
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.h	34	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	(file)	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	EncryptPayload	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	DecryptPayload	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	ParseAuthMessage	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	ParseAuthPayload	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	BuildHandshakeMessage	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	VerifyHandshakeMessage	missing not ported in this run: the file was left open
-chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	155	MapHandshakeStatusToErrorCode	missing not ported in this run: the file was left open
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.h	13	(file)	RankerExample, Feature (the fields of the messages that these functions use)
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.h	13	assist_ranker::SafeGetFeature	safe_get_feature
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.h	13	assist_ranker::GetFeatureValueAsFloat	get_feature_value_as_float
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.cc	37	(file)	builtin no code outside functions
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.cc	37	assist_ranker::SafeGetFeature	safe_get_feature
 chrome/browser/ash/power/ml/smart_dim/ranker_example_util.cc	37	assist_ranker::GetFeatureValueAsFloat	get_feature_value_as_float
+chrome/browser/ash/fusebox/fusebox_moniker.h	139	(file)	Moniker, ResultType, ExtractTokenResult, FsUrlAndReadOnlyState, MonikerMap (struct and fields)
+chrome/browser/ash/fusebox/fusebox_moniker.h	139	MonikerMap::ExtractTokenResult::ResultType	ResultType
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	(file)	builtin no code outside functions; the prefix constants are the arguments of MonikerMap::new
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::ExtractToken	MonikerMap::extract_token
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::GetFilename	MonikerMap::get_filename
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::CreateMoniker	MonikerMap::create_moniker and MonikerMap::create_moniker_with_random
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::DestroyMoniker	MonikerMap::destroy_moniker
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::Resolve	MonikerMap::resolve
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::GetDebugJSON	MonikerMap::get_debug_json
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::MonikerMap	MonikerMap::new
+chrome/browser/ash/fusebox/fusebox_moniker.cc	108	MonikerMap::~MonikerMap	builtin Drop of the BTreeMap
+chrome/browser/ash/fusebox/fusebox_moniker.h	139	MonikerMap::operator=	builtin not Clone: the copy assignment is deleted
+chrome/browser/ash/hats/hats_finch_helper.h	120	(file)	HatsFinchHelper (struct with its fields); its constants are module-level consts of hats_finch_helper.rs
+chrome/browser/ash/hats/hats_finch_helper.h	120	HatsFinchHelper::IsDeviceSelectedForCurrentCycle	HatsFinchHelper::is_device_selected_for_current_cycle
+chrome/browser/ash/hats/hats_finch_helper.cc	209	(file)	constants: ENABLED_FOR_GOOGLERS_PARAM, CUSTOM_CLIENT_DATA_PARAM, PROBABILITY_PARAM, RESET_ALL_PARAM, RESET_SURVEY_CYCLE_PARAM, SURVEY_CYCLE_LENGTH_PARAM, SURVEY_START_DATE_MS_PARAM, TRIGGER_ID_PARAM, HISTOGRAM_NAME_PARAM
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::GetTriggerID	HatsFinchHelper::get_trigger_id
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::GetHistogramName	HatsFinchHelper::get_histogram_name
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::GetCustomClientDataAsString	HatsFinchHelper::get_custom_client_data_as_string
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::IsEnabledForGooglers	HatsFinchHelper::is_enabled_for_googlers
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::HatsFinchHelper	HatsFinchHelper::new
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::LoadFinchParamValues	HatsFinchHelper::load_finch_param_values
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::HasPreviousCycleEnded	HatsFinchHelper::has_previous_cycle_ended
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::ComputeNextEndDate	HatsFinchHelper::compute_next_end_date
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::CheckForDeviceSelection	HatsFinchHelper::check_for_device_selection
+chrome/browser/ash/hats/hats_finch_helper.cc	209	HatsFinchHelper::~HatsFinchHelper	builtin Drop: the C++ destructor is defaulted
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.h	60	(file)	DeviceRole, VerifyHandshakeMessageStatus; the handshake functions take the AES-256-GCM as the trait Aes256Gcm and the nonce source as SecureRandom
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.h	60	handshake::BuildHandshakeMessage	build_handshake_message
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.h	60	handshake::VerifyHandshakeMessage	verify_handshake_message
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.h	60	handshake::MapHandshakeStatusToErrorCode	map_handshake_status_to_error_code
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	(file)	trait Aes256Gcm; constant NONCE_LEN; the messages are in aes_gcm_authentication_message.rs
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	EncryptPayload	encrypt_payload
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	DecryptPayload	decrypt_payload
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	ParseAuthMessage	parse_auth_message
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	ParseAuthPayload	parse_auth_payload
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	handshake::BuildHandshakeMessage	build_handshake_message
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	handshake::VerifyHandshakeMessage	verify_handshake_message
+chrome/browser/ash/login/oobe_quick_start/connectivity/handshake_helpers.cc	181	handshake::MapHandshakeStatusToErrorCode	map_handshake_status_to_error_code
+chrome/browser/ash/login/login_wizard.h	89	(file)	LoginWizard, LoginWizardTypes, WizardObjects
+chrome/browser/ash/login/login_wizard.h	89	ash::ShowLoginWizard	LoginWizard::show_login_wizard
+chrome/browser/ash/login/login_wizard.h	89	ash::SwitchWebUItoMojo	LoginWizard::switch_web_ui_to_mojo

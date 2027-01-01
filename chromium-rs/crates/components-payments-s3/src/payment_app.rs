@@ -373,6 +373,9 @@ pub fn sort_apps(apps: &mut [&dyn PaymentApp]) {
 }
 
 #[cfg(test)]
+mod unittest;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 

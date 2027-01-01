@@ -100,8 +100,10 @@ struct Inner {
 
 impl Inner {
     fn get_feedback_context(&self, callback: GetFeedbackContextCallback) {
-        let email = self.feedback_delegate.get_signed_in_user_email();
+        // The delegate is asked in the order of the C++: page url, email, Wifi
+        // debug logs.
         let page_url = self.feedback_delegate.get_last_active_page_url();
+        let email = self.feedback_delegate.get_signed_in_user_email();
         let wifi_debug_logs_allowed = self.feedback_delegate.is_wifi_debug_logs_allowed();
         let feedback_context = FeedbackContext {
             is_internal_account: is_internal_account(email.as_deref()),

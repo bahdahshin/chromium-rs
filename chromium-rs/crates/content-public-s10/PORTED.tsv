@@ -27,7 +27,21 @@ content/public/browser/document_ref.h	26	DocumentRef::AsRenderFrameHost	Document
 content/public/browser/document_ref.cc	5	(file)	document_ref
 content/public/browser/document_ref.cc	5	DocumentRef::DocumentRef	DocumentRef::new
 content/public/browser/download_item_utils.h	33	(file)	download_item_utils
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::GetBrowserContext	DownloadItemUtils::get_browser_context
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::GetWebContents	DownloadItemUtils::get_web_contents
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::GetRenderFrameHost	DownloadItemUtils::get_render_frame_host
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::GetRenderFrameHostId	DownloadItemUtils::get_render_frame_host_id
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::GetOriginalWebContents	DownloadItemUtils::get_original_web_contents
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::AttachInfo	DownloadItemUtils::attach_info
+content/public/browser/download_item_utils.h	33	DownloadItemUtils::AttachInfoForTesting	DownloadItemUtils::attach_info_for_testing
 content/public/browser/manifest_icon_downloader.h	73	(file)	manifest_icon_downloader
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::Download	ManifestIconDownloader::download
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::PadIconToSquare	ManifestIconDownloader::pad_icon_to_square
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::IsUsableIconSize	ManifestIconDownloader::is_usable_icon_size
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::OnIconFetched	missing why: private helper defined in content/browser/manifest/manifest_icon_downloader.cc, outside this slice and not ported; it converts the fetched bitmaps of the embedder, which needs the image type of the embedder
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::ScaleIcon	missing why: private helper defined in content/browser/manifest/manifest_icon_downloader.cc, outside this slice and not ported; it scales a decoded bitmap
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::PadIcon	missing why: private helper defined in content/browser/manifest/manifest_icon_downloader.cc, outside this slice and not ported; it pads a decoded bitmap
+content/public/browser/manifest_icon_downloader.h	73	ManifestIconDownloader::FindClosestBitmapIndex	missing why: private helper defined in content/browser/manifest/manifest_icon_downloader.cc, outside this slice and not ported; it ranks the fetched bitmaps
 content/public/browser/origin_trial_status_change_details.h	41	(file)	OriginTrialStatusChangeDetails
 content/public/browser/origin_trial_status_change_details.h	41	OriginTrialStatusChangeDetails::operator<<	OriginTrialStatusChangeDetails::fmt
 content/public/browser/origin_trial_status_change_details.cc	22	(file)	OriginTrialStatusChangeDetails
@@ -78,6 +92,7 @@ content/public/browser/spare_render_process_host_manager.h	34	SpareRenderProcess
 content/public/browser/spare_render_process_host_manager.h	34	SpareRenderProcessHostManager::WarmupSpare	SpareRenderProcessHostManager::warmup_spare
 content/public/browser/spare_render_process_host_manager.h	34	SpareRenderProcessHostManager::CleanupSparesForTesting	SpareRenderProcessHostManager::cleanup_spares_for_testing
 content/public/browser/spare_render_process_host_manager.h	34	SpareRenderProcessHostManager::GetLastSpareRendererCreationInfo	SpareRenderProcessHostManager::get_last_spare_renderer_creation_info
+content/public/browser/spare_render_process_host_manager.h	34	SpareRenderProcessHostManager::Get	SpareRenderProcessHostManager::get
 content/public/browser/ssl_status.h	35	(file)	SSLStatus
 content/public/browser/ssl_status.cc	24	(file)	SSLStatus
 content/public/browser/ssl_status.cc	24	SSLStatus::SSLStatus	builtin Default
@@ -105,10 +120,44 @@ content/public/browser/surface_embed_connector.h	66	SurfaceEmbedConnector::SetPi
 content/public/browser/surface_embed_connector.h	66	SurfaceEmbedConnector::SetParentAccessibilityInfo	SurfaceEmbedConnector::set_parent_accessibility_info
 content/public/browser/surface_embed_connector.h	66	SurfaceEmbedConnector::GetParentAXTreeID	SurfaceEmbedConnector::get_parent_ax_tree_id
 content/public/browser/url_loader_throttles.h	34	(file)	url_loader_throttles
+content/public/browser/url_loader_throttles.h	34	CreateContentBrowserURLLoaderThrottles	ContentBrowserURLLoaderThrottles::create_content_browser_url_loader_throttles
+content/public/browser/url_loader_throttles.h	34	CreateContentBrowserURLLoaderThrottlesForKeepAlive	ContentBrowserURLLoaderThrottles::create_content_browser_url_loader_throttles_for_keep_alive
 content/public/browser/web_contents_based_canceller.h	53	(file)	web_contents_based_canceller
+content/browser/web_contents_based_canceller.cc	280	(file)	web_contents_based_canceller
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::GetTopLevelWindowSize	get_top_level_window_size
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::IsWindowTooSmall	is_window_too_small
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::Create	WebContentsBasedCanceller::create
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::WebContentsBasedCanceller	WebContentsBasedCanceller::new
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::~WebContentsBasedCanceller	builtin
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::CanShow	WebContentsBasedCanceller::can_show
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::CanShowForVisibility	WebContentsBasedCanceller::can_show_for_visibility
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::CanShowForRFHActiveState	WebContentsBasedCanceller::can_show_for_rfh_active_state
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::CanShowForTabState	WebContentsBasedCanceller::can_show_for_tab_state
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::CanShowForSize	WebContentsBasedCanceller::can_show_for_size
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::SetCancelCallback	WebContentsBasedCanceller::set_cancel_callback_for
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::OnVisibilityChanged	WebContentsBasedCanceller::on_visibility_changed
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::RenderFrameDeleted	WebContentsBasedCanceller::on_render_frame_deleted
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::RenderFrameHostStateChanged	WebContentsBasedCanceller::on_render_frame_host_state_changed
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::DidFinishNavigation	WebContentsBasedCanceller::on_did_finish_navigation
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::PrimaryMainFrameWasResized	WebContentsBasedCanceller::on_primary_main_frame_was_resized
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::FrameSizeChanged	WebContentsBasedCanceller::on_frame_size_changed
+content/browser/web_contents_based_canceller.cc	280	WebContentsBasedCanceller::WebContentsDestroyed	WebContentsBasedCanceller::on_web_contents_destroyed
+content/browser/web_contents_based_canceller.cc	280	IsExemptFromSizeCheck	is_exempt_from_size_check
 content/public/browser/webid/federated_embedder_login_request.h	53	(file)	federated_embedder_login_request
 content/public/browser/webid/federated_embedder_login_request.h	53	FederatedEmbedderLoginRequest::idp_origin	FederatedEmbedderLoginRequest::idp_origin
 content/public/browser/webid/federated_embedder_login_request.h	53	FederatedEmbedderLoginRequest::account_id	FederatedEmbedderLoginRequest::account_id
+content/browser/webid/federated_embedder_login_request.cc	121	(file)	REQUEST_TIMEOUT
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::FederatedEmbedderLoginRequest	FederatedEmbedderLoginRequest::new
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::~FederatedEmbedderLoginRequest	FederatedEmbedderLoginRequest::drop
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::OnFederatedResultReceived	FederatedEmbedderLoginRequests::on_federated_result_received
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::OnTimeout	FederatedEmbedderLoginRequests::on_timeout
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::WillBeDestroyed	FederatedEmbedderLoginRequest::will_be_destroyed
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::Set	FederatedEmbedderLoginRequests::set
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::Unset	FederatedEmbedderLoginRequests::unset
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::WebContentsDestroyed	FederatedEmbedderLoginRequests::web_contents_destroyed
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::Remove	FederatedEmbedderLoginRequests::remove
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::Get	FederatedEmbedderLoginRequests::get
+content/browser/webid/federated_embedder_login_request.cc	121	FederatedEmbedderLoginRequest::RegisterCompletion	FederatedEmbedderLoginRequest::register_completion
 content/public/common/child_process_id_util.h	16	(file)	child_process_id_util
 content/public/common/child_process_id_util.cc	24	(file)	child_process_id_util
 content/public/common/child_process_id_util.cc	24	ToOriginatingProcessId	to_originating_process_id
@@ -128,7 +177,7 @@ content/public/utility/utility_thread.cc	11	UtilityThread::Get	utility_thread::g
 content/public/utility/utility_thread.cc	11	UtilityThread::UtilityThread	UtilityThreadRegistration::new
 content/services/resource_broker/body_pump.h	53	(file)	body_pump
 content/services/resource_broker/body_pump.cc	190	(file)	body_pump
-content/services/resource_broker/body_pump.cc	190	ThreadCpuTimeNow	missing why: std has no per-thread CPU clock, so pump_cpu_time is always zero
+content/services/resource_broker/body_pump.cc	190	ThreadCpuTimeNow	ThreadCpuClock::now
 content/services/resource_broker/body_pump.cc	190	BodyPump::BodyPump	BodyPump::new
 content/services/resource_broker/body_pump.cc	190	BodyPump::~BodyPump	builtin
 content/services/resource_broker/body_pump.cc	190	BodyPump::Start	BodyPump::start

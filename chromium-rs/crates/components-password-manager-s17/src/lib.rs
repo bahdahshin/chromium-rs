@@ -10,8 +10,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because the two data type controllers of
-//! password sharing are not ported, and the password receiver service and its
-//! 26 tests have not been compared with the C++.
+//! password sharing are not fully ported, and 26 tests have not been compared
+//! with the C++.
 //!
 //! ## Ported
 //!
@@ -88,18 +88,20 @@
 //! The following C++ files are not ported yet, so this crate does not count
 //! them. Their parts are open work for this slice:
 //!
-//! - `components/password_manager/core/browser/sharing/incoming_password_sharing_invitation_data_type_controller.{h,cc}`
+//! - `components/password_manager/core/browser/sharing/incoming_password_sharing_invitation_data_type_controller.{h,cc}`:
+//!   the controller's own logic is in
+//!   [`incoming_password_sharing_invitation_data_type_controller`]. The sync
+//!   calls are the trait `ControllerSyncService`, which every `SyncService` has,
+//!   and the policy is the trait `PasswordSharingEnabledPolicy`. The base class
+//!   `syncer::DataTypeController` and its two delegates are not wired here. The
+//!   delegates of the receiver have the activation response `()`, while the base
+//!   of `components-sync-s9` needs `DataTypeActivationResponse<P>`, so the
+//!   embedder must adapt them. The constructor is therefore missing in
+//!   PORTED.tsv.
 //! - `components/password_manager/core/browser/sharing/outgoing_password_sharing_invitation_data_type_controller.{h,cc}`:
-//!   both override `GetPreconditionState` and `OnStateChanged` of the C++ base
-//!   class. The sync service calls they need, `DataTypePreconditionChanged` and
-//!   `GetDownloadStatusFor`, are in `components-sync-s6`. The controllers wrap
-//!   the `DataTypeController<P>` of `components-sync-s9`, whose delegates have
-//!   the activation response `DataTypeActivationResponse<P>`. The delegates of
-//!   the receiver and the sender are `DataTypeControllerDelegate` with the
-//!   activation response `()` (receiver bridge) and the marker trait of
-//!   `components-password-manager-s4` (sender bridge). Neither fits the base
-//!   without a change in the bridge crates, so the controllers cannot be typed
-//!   here yet.
+//!   the controller's own logic is in
+//!   [`outgoing_password_sharing_invitation_data_type_controller`]. The delegate
+//!   wiring is the same open part as for the incoming controller.
 //! - `components/password_manager/core/browser/sharing/password_sender_service_impl.{h,cc}`
 //!   needs one accessor that is not public yet: `OutgoingPasswordSharingInvitationSyncBridge`
 //!   of `components-password-manager-s10` keeps its change processor private.
@@ -169,6 +171,9 @@
 //!   be used through it.
 //! - `ProcessIncomingSharingInvitationTask::new` does not query the store. The
 //!   query is made by `start`, after the task is in the service's list.
+//! - The URLs of an invitation (origin, signon realm, avatar and sender profile
+//!   image, and the same-origin checks) are built with the IDNA support of the
+//!   environment, through `UrlEnv`, as the C++ `GURL` uses the global IDNA.
 //! - The task identifier replaces the `this` pointer of the done callback.
 //! - The password stores are held as `Rc`, and the sync bridge as
 //!   `Rc<RefCell<dyn IncomingSyncBridge>>`.
@@ -186,9 +191,11 @@
 //!
 pub mod cached_metrics_provider;
 pub mod date_changed_helper;
+pub mod incoming_password_sharing_invitation_data_type_controller;
 pub mod install_date_provider;
 pub mod key_data_file_delegate;
 pub mod metrics_data_validation;
+pub mod outgoing_password_sharing_invitation_data_type_controller;
 pub mod password_receiver_service_impl;
 pub mod password_sender_service_impl;
 pub mod policy_loader_command_line;

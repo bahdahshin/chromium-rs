@@ -589,7 +589,7 @@ copy_to_clipboard.plain_text: Hello\n",
 
     #[test]
     fn value_to_user_facing_string_returns_none_with_binary() {
-        let binary = [0x62u8, 0x69, 0x6e];
+        let binary = *b"binaryvalue";
         assert_eq!(
             value_to_user_facing_string(&ValueView::Binary(&binary), 20, 1000),
             None
@@ -599,7 +599,7 @@ copy_to_clipboard.plain_text: Hello\n",
     #[test]
     fn value_to_user_facing_string_returns_none_with_nested_binary() {
         // The dictionary `{ "a": { "b": [binary] } }`.
-        let binary = [0x62u8, 0x69, 0x6e];
+        let binary = *b"binaryvalue";
         let nested = ValueView::Dict(BTreeMap::from([(
             "a",
             ValueView::Dict(BTreeMap::from([(

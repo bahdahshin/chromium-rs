@@ -8,11 +8,12 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use chromium_base::task::TaskQueue;
+use chromium_base::time::TimeDelta;
 use crypto_s1::hash::sha256;
 use crypto_s1::reference::ReferencePrimitives;
 use net_base_s2::net_error_list::{ERR_ABORTED, OK};
 
-use crate::body_pump::{BodyPump, BodyPumpResult};
+use crate::body_pump::{BodyPump, BodyPumpResult, ThreadCpuClock};
 use crate::mojo_pipe::{
     ArmingPolicy, ConsumerHandle, MojoResult, ProducerHandle, Signal, SignalsState, SimpleWatcher,
 };
@@ -179,8 +180,23 @@ fn finish_writer(state: &Rc<WriterState>) {
     state.done.set(true);
 }
 
+/// A thread CPU clock that advances by one millisecond on each reading, so the
+/// pump sees CPU time pass whenever it samples the clock. Clones share the
+/// reading.
+#[derive(Clone, Default)]
+struct AdvancingCpuClock(Rc<Cell<i64>>);
+
+impl ThreadCpuClock for AdvancingCpuClock {
+    fn now(&self) -> Option<TimeDelta> {
+        let next = self.0.get() + 1_000;
+        self.0.set(next);
+        Some(TimeDelta::from_micros(next))
+    }
+}
+
 struct BodyPumpTest {
     queue: TaskQueue,
+    cpu_clock: AdvancingCpuClock,
     upstream_producer: Option<FakeProducer>,
     upstream_writer: Option<AsyncWriter>,
     upstream_consumer: Option<FakeConsumer>,
@@ -195,6 +211,7 @@ impl BodyPumpTest {
     fn new() -> Self {
         Self {
             queue: TaskQueue::default(),
+            cpu_clock: AdvancingCpuClock::default(),
             upstream_producer: None,
             upstream_writer: None,
             upstream_consumer: None,
@@ -244,11 +261,12 @@ impl BodyPumpTest {
             .downstream_producer
             .take()
             .expect("downstream producer");
-        BodyPump::new(
+        BodyPump::new_with_cpu_clock(
             Box::new(consumer),
             Box::new(producer),
             callback,
             &ReferencePrimitives,
+            Box::new(self.cpu_clock.clone()),
         )
     }
 
@@ -306,7 +324,8 @@ fn empty_body() {
     assert_eq!(result.net_error, OK);
     assert_eq!(result.body_size, 0);
     assert_eq!(result.body_hash, sha256(&ReferencePrimitives, b""));
-    assert_eq!(result.pump_cpu_time, chromium_base::time::TimeDelta::ZERO);
+    // The pump never samples the clock, since no byte was copied.
+    assert_eq!(result.pump_cpu_time, TimeDelta::ZERO);
 }
 
 /// A body larger than both pipes forces the pump to wait for the reader
@@ -332,6 +351,8 @@ fn body_larger_than_pipes() {
     assert_eq!(result.body_hash, sha256(&ReferencePrimitives, &body));
     assert!(result.duration > chromium_base::time::TimeDelta::ZERO);
     assert!(result.pump_cpu_time >= chromium_base::time::TimeDelta::ZERO);
+    // The clock advances while the pump copies, so the CPU time is positive.
+    assert!(result.pump_cpu_time > chromium_base::time::TimeDelta::ZERO);
     assert_eq!(drainer.data(), body);
 }
 

@@ -15,7 +15,7 @@ use url_s2::gurl::GURL;
 pub const TOPICS_FEEDBACK_REDACTED_VALUE: &str = "REDACTED";
 
 /// `kSecretQueryParams`: lowercase names of query parameters whose values are
-/// treated as secrets. Sorted, as the lookup needs.
+/// treated as secrets. `is_secret_query_param` scans the list linearly.
 const SECRET_QUERY_PARAMS: &[&[u8]] = &[
     b"access_token",
     b"api_key",

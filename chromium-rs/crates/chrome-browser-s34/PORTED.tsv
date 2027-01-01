@@ -1,45 +1,45 @@
 # C++ file	lines	function	in Rust
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.h	164	(file)	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.h	164	NearbyConnectionBrokerImpl::Factory::CreateInstance	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	(file)	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	RecordConnectionMediumMetric	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	RecordWebRtcUpgradeDuration	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	CreateTaskRunner	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	ConvertStatusToStepResult	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Factory::Create	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Factory::SetFactoryForTesting	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::NearbyConnectionBrokerImpl	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::TransitionToStatus	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Disconnect	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::TransitionToDisconnectedAndInvokeCallback	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnEndpointDiscovered	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDiscoveryFailure	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnRequestConnectionResult	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnAcceptConnectionResult	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnSendPayloadResult	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDisconnectFromEndpointResult	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionStatusChangeTimeout	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnMojoDisconnection	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::SendMessage	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::RegisterPayloadFile	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadFileRegistered	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnFilePayloadListenerDisconnect	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::CleanUpPendingFileTransfers	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionInitiated	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionAccepted	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionRejected	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDisconnected	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnBandwidthChanged	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadReceived	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	ConvertFileTransferStatus	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadTransferUpdate	missing nearby connection broker not ported yet, see lib.rs
-chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	operator<<	missing nearby connection broker not ported yet, see lib.rs
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.h	164	(file)	NearbyConnectionBrokerImpl, NearbyConnectionBrokerArgs, Factory, ConnectionStatus, OneShotTimer
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.h	164	NearbyConnectionBrokerImpl::Factory::CreateInstance	Factory::create_instance
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	(file)	CONNECTION_STATUS_CHANGE_TIMEOUT, WEBRTC_UPGRADE_DELAY, KEEP_ALIVE_INTERVAL, KEEP_ALIVE_TIMEOUT, MAX_RECEIVED_PAYLOAD_SIZE, ConnectionMedium, TEST_FACTORY
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	RecordConnectionMediumMetric	record_connection_medium_metric
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	RecordWebRtcUpgradeDuration	record_web_rtc_upgrade_duration
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	CreateTaskRunner	delete_soon
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	ConvertStatusToStepResult	convert_status_to_step_result
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Factory::Create	create
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Factory::SetFactoryForTesting	set_factory_for_testing
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::NearbyConnectionBrokerImpl	NearbyConnectionBrokerImpl::new
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::TransitionToStatus	NearbyConnectionBrokerImpl::transition_to_status
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::Disconnect	NearbyConnectionBrokerImpl::disconnect
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::TransitionToDisconnectedAndInvokeCallback	NearbyConnectionBrokerImpl::transition_to_disconnected_and_invoke_callback
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnEndpointDiscovered	NearbyConnectionBrokerImpl::on_endpoint_discovered
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDiscoveryFailure	NearbyConnectionBrokerImpl::on_discovery_failure
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnRequestConnectionResult	NearbyConnectionBrokerImpl::on_request_connection_result
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnAcceptConnectionResult	NearbyConnectionBrokerImpl::on_accept_connection_result
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnSendPayloadResult	NearbyConnectionBrokerImpl::on_send_payload_result
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDisconnectFromEndpointResult	NearbyConnectionBrokerImpl::on_disconnect_from_endpoint_result
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionStatusChangeTimeout	NearbyConnectionBrokerImpl::on_connection_status_change_timeout
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnMojoDisconnection	NearbyConnectionBrokerImpl::on_mojo_disconnection
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::SendMessage	NearbyConnectionBrokerImpl::send_message
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::RegisterPayloadFile	NearbyConnectionBrokerImpl::register_payload_file
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadFileRegistered	NearbyConnectionBrokerImpl::on_payload_file_registered
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnFilePayloadListenerDisconnect	NearbyConnectionBrokerImpl::on_file_payload_listener_disconnect
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::CleanUpPendingFileTransfers	NearbyConnectionBrokerImpl::clean_up_pending_file_transfers
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionInitiated	NearbyConnectionBrokerImpl::on_connection_initiated
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionAccepted	NearbyConnectionBrokerImpl::on_connection_accepted
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnConnectionRejected	NearbyConnectionBrokerImpl::on_connection_rejected
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnDisconnected	NearbyConnectionBrokerImpl::on_disconnected
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnBandwidthChanged	NearbyConnectionBrokerImpl::on_bandwidth_changed
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadReceived	NearbyConnectionBrokerImpl::on_payload_received
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	ConvertFileTransferStatus	convert_file_transfer_status
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	NearbyConnectionBrokerImpl::OnPayloadTransferUpdate	NearbyConnectionBrokerImpl::on_payload_transfer_update
+chrome/browser/ash/secure_channel/nearby_connection_broker_impl.cc	735	operator<<	ConnectionStatus::fmt
 chrome/browser/companion/text_finder/text_highlighter.h	32	(file)	TextHighlighter
 chrome/browser/companion/text_finder/text_highlighter.h	32	TextHighlighter::GetTextDirective	TextHighlighter::get_text_directive
 chrome/browser/companion/text_finder/text_highlighter.cc	36	(file)	TextHighlighter
 chrome/browser/companion/text_finder/text_highlighter.cc	36	TextHighlighter::TextHighlighter	TextHighlighter::new
 chrome/browser/companion/text_finder/text_highlighter.cc	36	TextHighlighter::InitializeAndBindToAnnotationAgent	TextHighlighter::initialize_and_bind_to_annotation_agent
-chrome/browser/companion/text_finder/text_highlighter.cc	36	TextHighlighter::DidFinishAttachment	missing AttachmentCallback without rect and AnnotationAgent without ScrollIntoView, both in chrome-browser-s33 (not ported), see lib.rs
+chrome/browser/companion/text_finder/text_highlighter.cc	36	TextHighlighter::DidFinishAttachment	TextHighlighter::did_finish_attachment
 chrome/browser/context_hub/memory_bank/in_memory_memory_bank.h	37	(file)	InMemoryMemoryBank
 chrome/browser/context_hub/memory_bank/in_memory_memory_bank.cc	124	(file)	MAX_ENTRIES
 chrome/browser/context_hub/memory_bank/in_memory_memory_bank.cc	124	InMemoryMemoryBank::InMemoryMemoryBank	InMemoryMemoryBank::new

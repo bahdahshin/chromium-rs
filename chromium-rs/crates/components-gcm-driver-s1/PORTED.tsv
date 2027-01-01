@@ -1,0 +1,134 @@
+# C++ file	lines	function	in Rust
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	(file)	GcmMessageCryptographer
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	GCMMessageCryptographer::EncryptionScheme::DerivePseudoRandomKey	EncryptionScheme::derive_pseudo_random_key
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	GCMMessageCryptographer::EncryptionScheme::GenerateInfoForContentEncoding	EncryptionScheme::generate_info_for_content_encoding
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	GCMMessageCryptographer::EncryptionScheme::CreateRecord	EncryptionScheme::create_record
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	GCMMessageCryptographer::EncryptionScheme::ValidateCiphertextSize	EncryptionScheme::validate_ciphertext_size
+components/gcm_driver/crypto/gcm_message_cryptographer.h	76	GCMMessageCryptographer::EncryptionScheme::ValidateAndRemovePadding	EncryptionScheme::validate_and_remove_padding
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	(file)	DEFAULT_RECORD_SIZE
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	HkdfSha256	hkdf_sha256
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft03::DerivePseudoRandomKey	WebPushEncryptionDraft03::derive_pseudo_random_key
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft03::GenerateInfoForContentEncoding	WebPushEncryptionDraft03::generate_info_for_content_encoding
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft03::CreateRecord	WebPushEncryptionDraft03::create_record
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft03::ValidateCiphertextSize	WebPushEncryptionDraft03::validate_ciphertext_size
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft03::ValidateAndRemovePadding	WebPushEncryptionDraft03::validate_and_remove_padding
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft08::DerivePseudoRandomKey	WebPushEncryptionDraft08::derive_pseudo_random_key
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft08::GenerateInfoForContentEncoding	WebPushEncryptionDraft08::generate_info_for_content_encoding
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft08::CreateRecord	WebPushEncryptionDraft08::create_record
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft08::ValidateCiphertextSize	WebPushEncryptionDraft08::validate_ciphertext_size
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	WebPushEncryptionDraft08::ValidateAndRemovePadding	WebPushEncryptionDraft08::validate_and_remove_padding
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::GCMMessageCryptographer	GcmMessageCryptographer::new
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::Encrypt	GcmMessageCryptographer::encrypt
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::Decrypt	GcmMessageCryptographer::decrypt
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::TransformRecord	GcmMessageCryptographer::transform_record
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::DeriveContentEncryptionKey	GcmMessageCryptographer::derive_content_encryption_key
+components/gcm_driver/crypto/gcm_message_cryptographer.cc	310	GCMMessageCryptographer::DeriveNonce	GcmMessageCryptographer::derive_nonce
+components/gcm_driver/crypto/message_payload_parser.h	47	(file)	MessagePayloadParser
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::IsValid	is_valid
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::GetFailureReason	failure_reason
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::salt	salt
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::record_size	record_size
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::public_key	public_key
+components/gcm_driver/crypto/message_payload_parser.h	47	MessagePayloadParser::ciphertext	ciphertext
+components/gcm_driver/crypto/message_payload_parser.cc	51	(file)	MINIMUM_MESSAGE_SIZE, SALT_SIZE, UNCOMPRESSED_POINT_SIZE, MINIMUM_RECORD_SIZE
+components/gcm_driver/crypto/message_payload_parser.cc	51	MessagePayloadParser::MessagePayloadParser	MessagePayloadParser::new
+components/gcm_driver/features.h	10	(file)	GCM_BLOCKING_TASK_RUNNER_USER_VISIBLE, GCM_MESSAGE_BUFFERING
+components/gcm_driver/features.cc	21	(file)	GCM_MESSAGE_BUFFERING_TTL_SECONDS, DEFAULT_GCM_MESSAGE_BUFFERING_TTL_SECONDS
+components/gcm_driver/features.cc	21	GetGCMMessageBufferingTTL	get_gcm_message_buffering_ttl
+components/media_router/common/media_sink.h	54	(file)	SinkIconType, Collator
+components/media_router/common/media_sink.h	54	MediaSink::set_sink_id	set_sink_id
+components/media_router/common/media_sink.h	54	MediaSink::id	id
+components/media_router/common/media_sink.h	54	MediaSink::set_name	set_name
+components/media_router/common/media_sink.h	54	MediaSink::name	name
+components/media_router/common/media_sink.h	54	MediaSink::set_icon_type	set_icon_type
+components/media_router/common/media_sink.h	54	MediaSink::icon_type	icon_type
+components/media_router/common/media_sink.h	54	MediaSink::set_provider_id	set_provider_id
+components/media_router/common/media_sink.h	54	MediaSink::provider_id	provider_id
+components/media_router/common/media_sink.cc	41	(file)	Collator
+components/media_router/common/media_sink.cc	41	MediaSink::MediaSink	MediaSink::new
+components/media_router/common/media_sink.cc	41	MediaSink::CompareUsingCollator	compare_using_collator
+components/speech/audio_encoder.h	32	(file)	AudioEncoder, FlacStreamEncoder
+components/speech/audio_encoder.h	32	FlacStreamEncoderDeleter::operator()	builtin Drop of the FlacStreamEncoder implementation, which frees the encoder
+components/speech/audio_encoder.cc	64	(file)	CONTENT_TYPE_FLAC, FLAC_COMPRESSION_LEVEL
+components/speech/audio_encoder.cc	64	WriteCallback	AudioEncoder::encode
+components/speech/audio_encoder.cc	64	AudioEncoder::AudioEncoder	AudioEncoder::new
+components/speech/audio_encoder.cc	64	AudioEncoder::Encode	AudioEncoder::encode
+components/speech/audio_encoder.cc	64	AudioEncoder::Flush	AudioEncoder::flush
+components/speech/audio_encoder.cc	64	AudioEncoder::GetEncodedDataAndClear	AudioEncoder::get_encoded_data_and_clear
+components/speech/audio_encoder.cc	64	AudioEncoder::GetMimeType	AudioEncoder::get_mime_type
+components/speech/audio_encoder.cc	64	AudioEncoder::GetBitsPerSample	AudioEncoder::get_bits_per_sample
+components/ownership/owner_key_util_impl.h	25	(file)	OwnerKeyUtilImpl
+components/ownership/owner_key_util_impl.cc	72	(file)	KEY_SIZE_IN_BITS
+components/ownership/owner_key_util_impl.cc	72	OwnerKeyUtilImpl::OwnerKeyUtilImpl	OwnerKeyUtilImpl::new
+components/ownership/owner_key_util_impl.cc	72	OwnerKeyUtilImpl::ImportPublicKey	OwnerKeyUtil::import_public_key
+components/ownership/owner_key_util_impl.cc	72	OwnerKeyUtilImpl::GenerateKeyPair	OwnerKeyUtil::generate_key_pair
+components/ownership/owner_key_util_impl.cc	72	OwnerKeyUtilImpl::FindPrivateKeyInSlot	OwnerKeyUtil::find_private_key_in_slot
+components/ownership/owner_key_util_impl.cc	72	OwnerKeyUtilImpl::IsPublicKeyPresent	OwnerKeyUtil::is_public_key_present
+components/encrypted_messages/message_encrypter.h	19	(file)	encrypt_serialized_message
+components/encrypted_messages/message_encrypter.cc	87	(file)	AEAD_ALGORITHM
+components/encrypted_messages/message_encrypter.cc	87	GetHkdfSubkeySecret	get_hkdf_subkey_secret
+components/encrypted_messages/message_encrypter.cc	87	EncryptSerializedMessage	encrypt_serialized_message
+components/encrypted_messages/message_encrypter.cc	87	DecryptMessageForTesting	decrypt_message_for_testing
+components/critical_actions/core/browser/critical_action_history_utils.h	17	(file)	CriticalActionsByVisitId, DEFAULT_CRITICAL_ACTION_DEDUP_TOLERANCE
+components/critical_actions/core/browser/critical_action_history_utils.cc	92	(file)	ActionGroupKey, GroupState, WEB_MCP_TOOL_NAME_KEY
+components/critical_actions/core/browser/critical_action_history_utils.cc	92	GetWebMcpToolKey	get_web_mcp_tool_key
+components/critical_actions/core/browser/critical_action_history_utils.cc	92	GroupCriticalActionsByVisitId	group_critical_actions_by_visit_id
+components/live_caption/greedy_text_stabilizer.h	25	(file)	GreedyTextStabilizer
+components/live_caption/greedy_text_stabilizer.h	25	GreedyTextStabilizer::GetStableTokenCount	GreedyTextStabilizer
+components/live_caption/greedy_text_stabilizer.cc	95	(file)	is_c_space, is_c_punct, split_with_delimiters, to_count
+components/live_caption/greedy_text_stabilizer.cc	95	RemoveTrailingSpace	remove_trailing_space
+components/live_caption/greedy_text_stabilizer.cc	95	GreedyTextStabilizer::GreedyTextStabilizer	GreedyTextStabilizer::new
+components/live_caption/greedy_text_stabilizer.cc	95	GreedyTextStabilizer::UpdateText	GreedyTextStabilizer::update_text
+components/live_caption/greedy_text_stabilizer.cc	95	GreedyTextStabilizer::Reset	GreedyTextStabilizer::reset
+components/live_caption/greedy_text_stabilizer.cc	95	GreedyTextStabilizer::Tokenize	tokenize
+components/live_caption/greedy_text_stabilizer.cc	95	GreedyTextStabilizer::IsMode	is_mode
+components/contextual_search/consent_kit/consent_kit_url_builder.h	37	(file)	ConsentKitUrlBuilder, LanguageTag, get_known_language_tag
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	(file)	CONSENT_KIT_BASE_URL, CONSENT_KIT_WEB_VIEW_BASE_URL
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetSessionIndex	ConsentKitUrlBuilder::set_session_index
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetLocale	ConsentKitUrlBuilder::set_locale
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetFlowId	ConsentKitUrlBuilder::set_flow_id
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetProductId	ConsentKitUrlBuilder::set_product_id
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetProductSurface	ConsentKitUrlBuilder::set_product_surface
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetEntrypointId	ConsentKitUrlBuilder::set_entrypoint_id
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetHostOrigins	ConsentKitUrlBuilder::set_host_origins
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetDarkMode	ConsentKitUrlBuilder::set_dark_mode
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::SetUseWebViewEndpoint	ConsentKitUrlBuilder::set_use_web_view_endpoint
+components/contextual_search/consent_kit/consent_kit_url_builder.cc	102	ConsentKitUrlBuilder::Build	ConsentKitUrlBuilder::build
+components/feature_engagement/internal/blocked_iph_features.h	46	(file)	PROPAGATE_IPH_FOR_TESTING_SWITCH, BlockedIphFeatures
+components/feature_engagement/internal/blocked_iph_features.h	46	BlockedIphFeatures::GetLock	missing no separate lock accessor: get_instance returns the MutexGuard that holds the lock
+components/feature_engagement/internal/blocked_iph_features.cc	98	(file)	INSTANCE, split_feature_list_string
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::IncrementGlobalBlockCount	increment_global_block_count
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::DecrementGlobalBlockCount	decrement_global_block_count
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::IncrementFeatureAllowedCount	increment_feature_allowed_count
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::DecrementFeatureAllowedCount	decrement_feature_allowed_count
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::AreAnyFeaturesBlocked	are_any_features_blocked
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::IsFeatureBlocked	is_feature_blocked
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::MaybeWriteToCommandLine	maybe_write_to_command_line
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::MaybeReadFromCommandLine	maybe_read_from_command_line
+components/feature_engagement/internal/blocked_iph_features.cc	98	BlockedIphFeatures::GetInstance	get_instance
+components/exo/wayland/wayland_protocol_logger.h	29	(file)	WaylandProtocolLogger
+components/exo/wayland/wayland_protocol_logger.cc	117	(file)	HANDLER
+components/exo/wayland/wayland_protocol_logger.cc	117	WaylandArrayAsSpan	wayland_array_as_span
+components/exo/wayland/wayland_protocol_logger.cc	117	StringifyWaylandArgument	stringify_argument
+components/exo/wayland/wayland_protocol_logger.cc	117	LogToPerfetto	missing tracing (TRACE_EVENT, perfetto) is not in the tree; the default handler does nothing
+components/exo/wayland/wayland_protocol_logger.cc	117	WaylandProtocolLogger::WaylandProtocolLogger	WaylandProtocolLogger::new
+components/exo/wayland/wayland_protocol_logger.cc	117	WaylandProtocolLogger::FormatMessage	format_message
+components/exo/wayland/wayland_protocol_logger.cc	117	WaylandProtocolLogger::SetHandlerFuncForTesting	set_handler_func_for_testing
+components/exo/wayland/wayland_protocol_logger.cc	117	WaylandProtocolLogger::Deleter::operator()	builtin Drop of WlDisplayLibrary::Logger, the caller type
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	(file)	FileHandles
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::db_file	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::journal_file	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::wal_file	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::wal_index_file	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::shared_lock	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadOnlyFileSetDataView, sqlite_vfs::PendingFileSet>::wal_mode	write_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::db_file	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::journal_file	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::wal_file	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::wal_index_file	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::wal_index_file_read_only	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::shared_lock	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.h	88	StructTraits<sqlite_vfs::mojom::PendingReadWriteFileSetDataView, sqlite_vfs::PendingFileSet>::wal_mode	write_pending_read_write_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.cc	58	(file)	read_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.cc	58	StructTraits:: Read	read_pending_read_only_file_set
+components/sqlite_vfs/mojom/sqlite_vfs_mojom_traits.cc	58	StructTraits:: Read	read_pending_read_write_file_set

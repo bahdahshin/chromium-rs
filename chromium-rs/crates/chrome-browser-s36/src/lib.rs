@@ -32,8 +32,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -62,13 +62,11 @@
 //!
 //! ## Tests not ported
 //!
-//! - `NearbyShareContactsSorter.US`, `NearbyShareContactsSorter.Sweden` and
-//!   `NearbyShareContactsSorter.China` (`nearby_share_contacts_sorter_unittest.cc`).
-//!   Their expected orders are the orders of the ICU collation of the locales
-//!   US, Sweden and China. The ICU collation is a third-party library that the
-//!   crate takes as a trait, so these tests have no crate logic to check. The
-//!   crate's own sorting logic is tested with a byte-order collator in
-//!   `nearby_share_contacts_sorter::tests`.
+//! The tests of `nearby_share_contacts_sorter_unittest.cc` are all ported:
+//! `NearbyShareContactsSorter.US`, `.Sweden` and `.China` use `RankCollator`, a
+//! collator in the test code. The crate has no ICU, so the order of the strings
+//! in each test is the order that the comments of the C++ test give for that
+//! locale.
 //!
 //! The one C++ test of `network_condition_service_unittest.cc` is ported as
 //! `network_condition_service::tests::successful_initialization_and_update_and_destroy`
@@ -81,10 +79,9 @@
 //! `TEST_P` runs over 16 combinations of its four flags, and the Rust tests loop
 //! over the same 16 combinations. The ChromeOS-only tests
 //! (`InvalidGenerationGuid`, `MissingGenerationGuidFailsWhenRequired`,
-//! `MissingGenerationGuidOkWhenNotRequired`) are ported as tests that run with
-//! `Platform::ChromeOs`. The C++ `SuccessfulUpload` and the other tests that
-//! check the generation GUID on Linux are ported with the `Platform::Linux`
-//! result, where the GUID is not read.
+//! `MissingGenerationGuidOkWhenNotRequired`) run with `Platform::ChromeOs`. The
+//! other tests run with both platforms, and the generation GUID is read only
+//! with `Platform::ChromeOs`, as the C++ `#if BUILDFLAG(IS_CHROMEOS)` does.
 //!
 //! ## Differences from the C++
 //!
@@ -97,14 +94,17 @@
 //!   `static Mutex<BTreeMap<..>>`, as the C++ keeps them in a static map. The
 //!   value of a feature ID is the one given at its first use.
 //! - `process_type_collector` reads the output of `ps` as bytes (`&[u8]`). The
-//!   C++ regular expressions are emulated by hand on bytes, with the same
-//!   `\s`, `\d` and `.` rules of RE2. A line that does not match the pattern
-//!   stops the parse, and the result is marked truncated. The C++ loops without
-//!   progress in that case.
+//!   C++ regular expressions are emulated by hand on bytes, with the `\s`, `\d`
+//!   and `.` rules of RE2 for ASCII. Bytes that are not UTF-8 are read here,
+//!   where RE2 in UTF-8 mode would not match them. A line that matches no
+//!   pattern is skipped, and the result is marked truncated. A line that starts
+//!   with a newline and matches no pattern ends the parse, and the result is
+//!   marked truncated.
 //! - `upload_response_parser`: an event config entry that is not a dictionary
 //!   is an `INVALID_ARGUMENT` error, and a missing destination is treated as an
-//!   empty string, which is a `NOT_FOUND` error. The C++ dereferences both
-//!   without a check. The sequencing id of the gap record is a wrapping `+ 1`.
+//!   empty string, which is a `NOT_FOUND` error. The sequencing id of the gap
+//!   record is computed with a wrapping `+ 1`. Status messages that print a
+//!   dictionary give its JSON text, not the `DebugString` of the C++.
 //!   The `Platform` argument selects the ChromeOS branch. `new` is the Linux
 //!   branch.
 //! - `random_selector`: `select` takes a `&dyn Random`, and `select_with` takes

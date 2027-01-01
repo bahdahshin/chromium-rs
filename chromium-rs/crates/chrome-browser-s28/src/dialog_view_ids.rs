@@ -1,6 +1,6 @@
 // Copyright 2026 The Chromium Authors
-// Use of this source code is governed by a Bsd-style license that can be
-// found in the License file.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 //! Port of `chrome/browser/ui/views/autofill/payments/dialog_view_ids.h`.
 

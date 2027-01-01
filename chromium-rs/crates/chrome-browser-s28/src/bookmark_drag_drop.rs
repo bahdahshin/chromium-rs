@@ -5,13 +5,20 @@
 //! Port of `chrome/browser/ui/bookmarks/bookmark_drag_drop.h` and `.cc`.
 //!
 //! `DragBookmarks()` and `DragBookmarksForTest()` are declared in the header,
-//! but defined in `bookmark_drag_drop.cc` of another slice, so they are not
-//! ported here.
+//! but defined in `chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc`,
+//! which is in another slice, so they are not ported here.
 //!
-//! The nodes, web contents and drag source are types of other crates, so they
-//! are type parameters here.
+//! The nodes, web contents, drag data and drag source are types of other
+//! crates, so they are type parameters here.
 
 use ui_gfx_s1::geometry::Point;
+
+/// `chrome::DoBookmarkDragCallback`: the callback that starts a system drag
+/// from the gathered bookmark drag data. It is used in testing. The arguments
+/// are the drag data, the native view, the drag source, the start point and the
+/// operation.
+pub type DoBookmarkDragCallback<DragData, NativeView, DragEventSource> =
+    Box<dyn FnOnce(Box<DragData>, NativeView, DragEventSource, Point, i32)>;
 
 /// `chrome::BookmarkDragParams`.
 #[derive(Clone, Debug, PartialEq)]

@@ -28,7 +28,8 @@ pub const ENABLE_LEAK_DETECTION_HEAP_SNAPSHOT: &str = "enable-leak-detection-hea
 pub const ENABLE_PREFER_COMPOSITING_TO_LCD_TEXT: &str = "enable-prefer-compositing-to-lcd-text";
 pub const ENABLE_RASTER_SIDE_DARK_MODE_FOR_IMAGES: &str = "enable-raster-side-dark-mode-for-images";
 pub const ENABLE_RGBA4444_TEXTURES: &str = "enable-rgba-4444-textures";
-/// The C++ constant exists only when `BUILDFLAG(IS_CHROMEOS)` is set.
+/// The C++ declares this constant only when `BUILDFLAG(IS_CHROMEOS)` is set. It
+/// is defined here on every platform, with the same value.
 pub const ENABLE_OVERLAYS_AND_LOW_LATENCY_USAGE_FOR_WEB_GL: &str = "enable-webgl-image-chromium";
 pub const ENABLE_ZERO_COPY: &str = "enable-zero-copy";
 pub const GPU_MEMORY_BUFFER_READBACK_FROM_TEXTURE_FORCE_DISABLED_FOR_DEBUGGING: &str =

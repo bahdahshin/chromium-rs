@@ -31,3 +31,8 @@ net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
 printing-backend-s1 = { path = "../printing-backend-s1" }
 ui-base-s4 = { path = "../ui-base-s4" }
 url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+third-party-api = { path = "../third-party-api" }
+url-4 = { path = "../url-4" }

@@ -64,27 +64,28 @@ content/browser/web_contents/web_contents_view.h	58	WebContentsView::FullscreenS
 content/browser/web_contents/web_contents_view.h	58	WebContentsView::GetBackForwardTransitionAnimationManager	get_back_forward_transition_animation_manager
 content/browser/web_contents/web_contents_view.h	58	WebContentsView::DestroyBackForwardTransitionAnimationManager	destroy_back_forward_transition_animation_manager
 content/browser/web_contents/web_contents_view.h	58	WebContentsView::CancelDrag	cancel_drag
-content/browser/webid/delegation/jwt_signer.h	26	(file)	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	(file)	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	SignJwtEs256	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	SignJwtRs256	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	SignJwtEdDsa	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	SignJwtMldsa	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKeyEs256	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKeyRsa256	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	ImportPublicKey	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	VerifyJwt	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKey	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	CreateJwtSigner	missing not ported yet
-content/browser/webid/delegation/jwt_signer.cc	229	CreateJwtVerifier	missing not ported yet
-content/browser/webid/delegation/http_message_signature.h	16	(file)	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	(file)	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	CreateContentDigestHeader	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	SerializeSigDictionary	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureKey	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureParams	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignature	missing not ported yet
-content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureHeaders	missing not ported yet
+content/browser/web_contents/web_contents_view.h	58	CreateWebContentsView	missing factory of WebContentsViewAura (web_contents_view_aura.cc) and of the Android view, which need WebContentsImpl (no crate)
+content/browser/webid/delegation/jwt_signer.h	26	(file)	jwt_signer.rs: the types and functions of the header (SignLibrary, Signer, Verifier)
+content/browser/webid/delegation/jwt_signer.cc	229	(file)	jwt_signer.rs: all functions of the file
+content/browser/webid/delegation/jwt_signer.cc	229	SignJwtEs256	sign_jwt_es256
+content/browser/webid/delegation/jwt_signer.cc	229	SignJwtRs256	sign_jwt_rs256
+content/browser/webid/delegation/jwt_signer.cc	229	SignJwtEdDsa	sign_jwt_eddsa
+content/browser/webid/delegation/jwt_signer.cc	229	SignJwtMldsa	sign_jwt_mldsa
+content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKeyEs256	export_public_key_es256
+content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKeyRsa256	export_public_key_rsa256
+content/browser/webid/delegation/jwt_signer.cc	229	ImportPublicKey	import_public_key
+content/browser/webid/delegation/jwt_signer.cc	229	VerifyJwt	verify_jwt
+content/browser/webid/delegation/jwt_signer.cc	229	ExportPublicKey	export_public_key
+content/browser/webid/delegation/jwt_signer.cc	229	CreateJwtSigner	create_jwt_signer
+content/browser/webid/delegation/jwt_signer.cc	229	CreateJwtVerifier	create_jwt_verifier
+content/browser/webid/delegation/http_message_signature.h	16	(file)	http_message_signature.rs: the function of the header and the trait MessageSignatureLibrary
+content/browser/webid/delegation/http_message_signature.cc	171	(file)	http_message_signature.rs: all functions of the file
+content/browser/webid/delegation/http_message_signature.cc	171	CreateContentDigestHeader	create_content_digest_header
+content/browser/webid/delegation/http_message_signature.cc	171	SerializeSigDictionary	serialize_sig_dictionary
+content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureKey	create_message_signature_key
+content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureParams	create_message_signature_params
+content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignature	create_message_signature
+content/browser/webid/delegation/http_message_signature.cc	171	CreateMessageSignatureHeaders	create_message_signature_headers
 content/renderer/client_navigation_throttler.h	23	(file)	constants and types
 content/renderer/client_navigation_throttler.cc	33	(file)	constants and free functions
 content/renderer/client_navigation_throttler.cc	33	ClientNavigationThrottler::~ClientNavigationThrottler	builtin Drop

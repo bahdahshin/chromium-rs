@@ -881,25 +881,45 @@ mod tests {
         }
     }
 
+    /// The guid that the ChromeOS build reads, and the Linux build does not.
+    fn expected_generation_guid(platform: Platform) -> Option<&'static str> {
+        match platform {
+            Platform::ChromeOs => Some(K_GENERATION_GUID),
+            Platform::Linux => None,
+        }
+    }
+
+    /// The tests that the C++ runs on both builds.
+    const BOTH_PLATFORMS: [Platform; 2] = [Platform::Linux, Platform::ChromeOs];
+
+    /// The tests that the C++ runs only on ChromeOS (`#if BUILDFLAG(IS_CHROMEOS)`).
+    const CHROME_OS_ONLY: [Platform; 1] = [Platform::ChromeOs];
+
     #[test]
     fn successful_upload() {
-        for_each_flags(|flags, features, mut builder| {
-            builder.set_last_successful_record(compose_sequencing_info(
-                Some(K_PRIORITY),
-                true,
-                Some(K_SEQUENCING_ID),
-                Some(K_GENERATION_ID),
-                Some(K_GENERATION_GUID),
-            ));
-            let response = UploadResponseParser::new(true, builder.build());
-            common_expectation(&response, flags, features);
-            let info = response
-                .last_successfully_uploaded_record_sequence_info()
-                .expect("sequence info");
-            assert_eq!(info.priority, Some(K_PRIORITY));
-            assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
-            assert_eq!(info.generation_id, Some(K_GENERATION_ID));
-        });
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                ));
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                let info = response
+                    .last_successfully_uploaded_record_sequence_info()
+                    .expect("sequence info");
+                assert_eq!(info.priority, Some(K_PRIORITY));
+                assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
+                assert_eq!(info.generation_id, Some(K_GENERATION_ID));
+                assert_eq!(
+                    info.generation_guid.as_deref(),
+                    expected_generation_guid(platform)
+                );
+            });
+        }
     }
 
     #[test]
@@ -926,239 +946,289 @@ mod tests {
 
     #[test]
     fn missing_priority_field() {
-        for_each_flags(|flags, features, mut builder| {
-            builder.set_last_successful_record(compose_sequencing_info(
-                None,
-                true,
-                Some(K_SEQUENCING_ID),
-                Some(K_GENERATION_ID),
-                Some(K_GENERATION_GUID),
-            ));
-            let response = UploadResponseParser::new(true, builder.build());
-            common_expectation(&response, flags, features);
-            assert_eq!(
-                response
-                    .last_successfully_uploaded_record_sequence_info()
-                    .unwrap_err()
-                    .error_code(),
-                error::INVALID_ARGUMENT
-            );
-        });
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    None,
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                ));
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                assert_eq!(
+                    response
+                        .last_successfully_uploaded_record_sequence_info()
+                        .unwrap_err()
+                        .error_code(),
+                    error::INVALID_ARGUMENT
+                );
+            });
+        }
     }
 
     #[test]
     fn invalid_priority_field() {
-        for_each_flags(|flags, features, mut builder| {
-            let mut seq_info = compose_sequencing_info(
-                Some(K_PRIORITY),
-                false,
-                Some(K_SEQUENCING_ID),
-                Some(K_GENERATION_ID),
-                Some(K_GENERATION_GUID),
-            );
-            seq_info.insert(
-                json_keys::PRIORITY.to_owned(),
-                Value::String("abc".to_owned()),
-            );
-            builder.set_last_successful_record(seq_info);
-            let response = UploadResponseParser::new(true, builder.build());
-            common_expectation(&response, flags, features);
-            assert_eq!(
-                response
-                    .last_successfully_uploaded_record_sequence_info()
-                    .unwrap_err()
-                    .error_code(),
-                error::INVALID_ARGUMENT
-            );
-        });
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|flags, features, mut builder| {
+                let mut seq_info = compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    false,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                );
+                seq_info.insert(
+                    json_keys::PRIORITY.to_owned(),
+                    Value::String("abc".to_owned()),
+                );
+                builder.set_last_successful_record(seq_info);
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                assert_eq!(
+                    response
+                        .last_successfully_uploaded_record_sequence_info()
+                        .unwrap_err()
+                        .error_code(),
+                    error::INVALID_ARGUMENT
+                );
+            });
+        }
     }
 
     #[test]
     fn missing_sequence_information() {
-        for_each_flags(|flags, features, mut builder| {
-            builder.set_last_successful_record(compose_sequencing_info(
-                Some(K_PRIORITY),
-                true,
-                None,
-                Some(K_GENERATION_ID),
-                Some(K_GENERATION_GUID),
-            ));
-            let response = UploadResponseParser::new(true, builder.build());
-            common_expectation(&response, flags, features);
-            assert_eq!(
-                response
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|flags, features, mut builder| {
+                let mut seq_info = compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    None,
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                );
+                seq_info.insert(
+                    json_keys::PRIORITY.to_owned(),
+                    Value::String("abc".to_owned()),
+                );
+                builder.set_last_successful_record(seq_info);
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                assert_eq!(
+                    response
+                        .last_successfully_uploaded_record_sequence_info()
+                        .unwrap_err()
+                        .error_code(),
+                    error::INVALID_ARGUMENT
+                );
+            });
+        }
+    }
+
+    #[test]
+    fn contains_generation_guid() {
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                ));
+                let dict = builder.build();
+                // The generation guid is in the response.
+                assert_eq!(
+                    dict::find_dict(&dict, json_keys::LAST_SUCCEED_UPLOADED_RECORD)
+                        .and_then(|info| dict::find_string(info, json_keys::GENERATION_GUID)),
+                    Some(K_GENERATION_GUID)
+                );
+                let response = UploadResponseParser::with_platform(platform, true, dict);
+                common_expectation(&response, flags, features);
+                let info = response
                     .last_successfully_uploaded_record_sequence_info()
-                    .unwrap_err()
-                    .error_code(),
-                error::INVALID_ARGUMENT
-            );
-        });
+                    .expect("sequence info");
+                assert_eq!(info.priority, Some(K_PRIORITY));
+                assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
+                assert_eq!(info.generation_id, Some(K_GENERATION_ID));
+                assert_eq!(
+                    info.generation_guid.as_deref(),
+                    expected_generation_guid(platform)
+                );
+            });
+        }
     }
 
     #[test]
-    fn generation_guid_is_not_read_on_linux() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            Some("invalid-generation-guid"),
-        ));
-        let response = UploadResponseParser::new(true, builder.build());
-        assert!(response
-            .last_successfully_uploaded_record_sequence_info()
-            .is_ok());
+    fn invalid_generation_guid() {
+        for platform in CHROME_OS_ONLY {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some("invalid-generation-guid"),
+                ));
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                assert_eq!(
+                    response
+                        .last_successfully_uploaded_record_sequence_info()
+                        .unwrap_err()
+                        .error_code(),
+                    error::INVALID_ARGUMENT
+                );
+            });
+        }
     }
 
     #[test]
-    fn contains_generation_guid_on_chromeos() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            Some(K_GENERATION_GUID),
-        ));
-        let response =
-            UploadResponseParser::with_platform(Platform::ChromeOs, true, builder.build());
-        let info = response
-            .last_successfully_uploaded_record_sequence_info()
-            .expect("sequence info");
-        assert_eq!(info.generation_guid.as_deref(), Some(K_GENERATION_GUID));
+    fn missing_generation_guid_fails_when_required() {
+        for platform in CHROME_OS_ONLY {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    None,
+                ));
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                common_expectation(&response, flags, features);
+                assert_eq!(
+                    response
+                        .last_successfully_uploaded_record_sequence_info()
+                        .unwrap_err()
+                        .error_code(),
+                    error::INVALID_ARGUMENT
+                );
+            });
+        }
     }
 
     #[test]
-    fn invalid_generation_guid_on_chromeos() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            Some("invalid-generation-guid"),
-        ));
-        let response =
-            UploadResponseParser::with_platform(Platform::ChromeOs, true, builder.build());
-        assert_eq!(
-            response
-                .last_successfully_uploaded_record_sequence_info()
-                .unwrap_err()
-                .error_code(),
-            error::INVALID_ARGUMENT
-        );
-    }
-
-    #[test]
-    fn missing_generation_guid_fails_when_required_on_chromeos() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            None,
-        ));
-        let response =
-            UploadResponseParser::with_platform(Platform::ChromeOs, true, builder.build());
-        assert_eq!(
-            response
-                .last_successfully_uploaded_record_sequence_info()
-                .unwrap_err()
-                .error_code(),
-            error::INVALID_ARGUMENT
-        );
-    }
-
-    #[test]
-    fn missing_generation_guid_ok_when_not_required_on_chromeos() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            None,
-        ));
-        let response =
-            UploadResponseParser::with_platform(Platform::ChromeOs, false, builder.build());
-        let info = response
-            .last_successfully_uploaded_record_sequence_info()
-            .expect("sequence info");
-        assert_eq!(info.generation_guid.as_deref(), Some(""));
+    fn missing_generation_guid_ok_when_not_required() {
+        for platform in CHROME_OS_ONLY {
+            for_each_flags(|flags, features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    None,
+                ));
+                let response =
+                    UploadResponseParser::with_platform(platform, false, builder.build());
+                common_expectation(&response, flags, features);
+                let info = response
+                    .last_successfully_uploaded_record_sequence_info()
+                    .expect("sequence info");
+                assert_eq!(info.priority, Some(K_PRIORITY));
+                assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
+                assert_eq!(info.generation_id, Some(K_GENERATION_ID));
+                assert_eq!(info.generation_guid.as_deref(), Some(""));
+            });
+        }
     }
 
     #[test]
     fn gap_upon_permanent_failure() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            None,
-        ));
-        builder.set_first_failed_record(
-            compose_sequencing_info(
-                Some(K_PRIORITY),
-                true,
-                Some(K_SEQUENCING_ID + 1),
-                Some(K_GENERATION_ID),
-                None,
-            ),
-            &Status::new(error::UNAUTHENTICATED, "Authentication failure"),
-        );
-        let response = UploadResponseParser::new(false, builder.build());
-        let histograms = Histograms::default();
-        let gap = response
-            .gap_record_for_permanent_failure(&histograms)
-            .expect("gap record");
-        let info = gap.sequence_information.expect("sequence information");
-        assert_eq!(info.priority, Some(K_PRIORITY));
-        assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID + 1));
-        assert_eq!(info.generation_id, Some(K_GENERATION_ID));
-        assert!(histograms
-            .samples(UMA_DATA_LOSS_ERROR_REASON_HISTOGRAM)
-            .is_empty());
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|_flags, _features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                ));
+                // A matching failure: the next sequencing id.
+                builder.set_first_failed_record(
+                    compose_sequencing_info(
+                        Some(K_PRIORITY),
+                        true,
+                        Some(K_SEQUENCING_ID + 1),
+                        Some(K_GENERATION_ID),
+                        Some(K_GENERATION_GUID),
+                    ),
+                    &Status::new(error::UNAUTHENTICATED, "Authentication failure"),
+                );
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                let info = response
+                    .last_successfully_uploaded_record_sequence_info()
+                    .expect("sequence info");
+                assert_eq!(info.priority, Some(K_PRIORITY));
+                assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
+                assert_eq!(
+                    info.generation_guid.as_deref(),
+                    expected_generation_guid(platform)
+                );
+                assert_eq!(info.generation_id, Some(K_GENERATION_ID));
+
+                let histograms = Histograms::default();
+                let gap = response
+                    .gap_record_for_permanent_failure(&histograms)
+                    .expect("gap record");
+                let gap_info = gap.sequence_information.expect("sequence information");
+                assert_eq!(gap_info.priority, Some(K_PRIORITY));
+                assert_eq!(gap_info.sequencing_id, Some(K_SEQUENCING_ID + 1));
+                assert_eq!(
+                    gap_info.generation_guid.as_deref(),
+                    expected_generation_guid(platform)
+                );
+                assert_eq!(gap_info.generation_id, Some(K_GENERATION_ID));
+                assert!(histograms
+                    .samples(UMA_DATA_LOSS_ERROR_REASON_HISTOGRAM)
+                    .is_empty());
+            });
+        }
     }
 
     #[test]
     fn gap_upon_permanent_failure_loss() {
-        let mut builder = ResponseBuilder::default();
-        builder.set_last_successful_record(compose_sequencing_info(
-            Some(K_PRIORITY),
-            true,
-            Some(K_SEQUENCING_ID),
-            Some(K_GENERATION_ID),
-            None,
-        ));
-        // A failure at the same sequencing id is a mismatch.
-        builder.set_first_failed_record(
-            compose_sequencing_info(
-                Some(K_PRIORITY),
-                true,
-                Some(K_SEQUENCING_ID),
-                Some(K_GENERATION_ID),
-                None,
-            ),
-            &Status::new(error::UNAUTHENTICATED, "Authentication failure"),
-        );
-        let response = UploadResponseParser::new(false, builder.build());
-        let histograms = Histograms::default();
-        assert_eq!(
-            response
-                .gap_record_for_permanent_failure(&histograms)
-                .unwrap_err()
-                .error_code(),
-            error::DATA_LOSS
-        );
-        assert_eq!(
-            histograms.count(
-                UMA_DATA_LOSS_ERROR_REASON_HISTOGRAM,
-                DataLossErrorReason::FailedUploadContainsInvalidSequenceInformation as i64
-            ),
-            1
-        );
+        for platform in BOTH_PLATFORMS {
+            for_each_flags(|_flags, _features, mut builder| {
+                builder.set_last_successful_record(compose_sequencing_info(
+                    Some(K_PRIORITY),
+                    true,
+                    Some(K_SEQUENCING_ID),
+                    Some(K_GENERATION_ID),
+                    Some(K_GENERATION_GUID),
+                ));
+                // A mismatching failure: the same sequencing id as the last success.
+                builder.set_first_failed_record(
+                    compose_sequencing_info(
+                        Some(K_PRIORITY),
+                        true,
+                        Some(K_SEQUENCING_ID),
+                        Some(K_GENERATION_ID),
+                        Some(K_GENERATION_GUID),
+                    ),
+                    &Status::new(error::UNAUTHENTICATED, "Authentication failure"),
+                );
+                let response = UploadResponseParser::with_platform(platform, true, builder.build());
+                let info = response
+                    .last_successfully_uploaded_record_sequence_info()
+                    .expect("sequence info");
+                assert_eq!(info.sequencing_id, Some(K_SEQUENCING_ID));
+                let histograms = Histograms::default();
+                assert_eq!(
+                    response
+                        .gap_record_for_permanent_failure(&histograms)
+                        .unwrap_err()
+                        .error_code(),
+                    error::DATA_LOSS
+                );
+                assert_eq!(
+                    histograms.count(
+                        UMA_DATA_LOSS_ERROR_REASON_HISTOGRAM,
+                        DataLossErrorReason::FailedUploadContainsInvalidSequenceInformation as i64
+                    ),
+                    1
+                );
+            });
+        }
     }
 }

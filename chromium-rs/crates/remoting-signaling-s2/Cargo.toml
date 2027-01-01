@@ -1,0 +1,41 @@
+[package]
+name = "remoting-signaling-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/signaling"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-components-s4 = { path = "../chromeos-components-s4" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-sync-s6 = { path = "../components-sync-s6" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-proxy-resolution-s3 = { path = "../net-proxy-resolution-s3" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-base-s6 = { path = "../remoting-base-s6" }
+remoting-base-s7 = { path = "../remoting-base-s7" }
+remoting-host-s17 = { path = "../remoting-host-s17" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-protocol-s6 = { path = "../remoting-protocol-s6" }
+remoting-protocol-s7 = { path = "../remoting-protocol-s7" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+remoting-signaling-s1 = { path = "../remoting-signaling-s1" }
+sandbox-linux-s6 = { path = "../sandbox-linux-s6" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -30,7 +30,7 @@ pub type KeyStatusCdmPromise = Box<dyn CdmPromiseTemplate<KeyStatus>>;
 pub type CdmKeysInfo = Vec<Box<CdmKeyInformation>>;
 
 /// `CdmSessionType`: the type of license of a session.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum CdmSessionType {
     Temporary,
     PersistentLicense,

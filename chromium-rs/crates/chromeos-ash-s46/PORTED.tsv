@@ -1,0 +1,157 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.h	22	(file)	nearby_metrics_recorder: the NearbyMetricsRecorder trait
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.h	22	NearbyMetricsRecorder::RecordConnectionDuration	record_connection_duration
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.h	22	NearbyMetricsRecorder::RecordConnectionLatency	record_connection_latency
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.h	22	NearbyMetricsRecorder::RecordConnectionResult	record_connection_result
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.h	22	NearbyMetricsRecorder::RecordConnectionFailureReason	record_connection_failure_reason
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.cc	15	(file)	nearby_metrics_recorder: the two public recording functions, as default methods
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.cc	15	NearbyMetricsRecorder::RecordConnectionSuccess	record_connection_success
+chromeos/ash/services/secure_channel/public/cpp/client/nearby_metrics_recorder.cc	15	NearbyMetricsRecorder::RecordConnectionFailure	record_connection_failure
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.h	49	(file)	caption_bubble_settings_impl: CaptionBubbleSettingsImpl, LanguageTag and LanguageTagParser, in caption_bubble_settings_impl.rs
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	(file)	caption_bubble_settings_impl: the class and its trait impl, in caption_bubble_settings_impl.rs
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::CaptionBubbleSettingsImpl	CaptionBubbleSettingsImpl::new
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetObserver	set_observer
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::RemoveObserver	remove_observer
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::IsLiveTranslateFeatureEnabled	is_live_translate_feature_enabled
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::GetLiveCaptionBubbleExpanded	get_live_caption_bubble_expanded
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::GetLiveTranslateEnabled	get_live_translate_enabled
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::GetLiveCaptionLanguageCode	get_live_caption_language_code
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::GetLiveTranslateTargetLanguageCode	get_live_translate_target_language_code
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetLiveCaptionEnabled	set_live_caption_enabled
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetLiveCaptionBubbleExpanded	set_live_caption_bubble_expanded
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetLiveTranslateTargetLanguageCode	set_live_translate_target_language_code
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::ShouldAdjustPositionOnExpand	should_adjust_position_on_expand
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetLiveTranslateEnabled	CaptionBubbleSettingsImpl::set_live_translate_enabled
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::SetTranslateAllowed	CaptionBubbleSettingsImpl::set_translate_allowed
+chromeos/ash/components/boca/babelorca/caption_bubble_settings_impl.cc	97	CaptionBubbleSettingsImpl::GetTranslateAllowed	CaptionBubbleSettingsImpl::get_translate_allowed
+chromeos/ash/components/file_manager/path_util.h	31	(file)	path_util: folder name constants, in path_util.rs
+chromeos/ash/components/file_manager/path_util.cc	110	(file)	path_util: the folder functions and the mount point names, in path_util.rs
+chromeos/ash/components/file_manager/path_util.cc	110	ShouldMountPrimaryUserDownloads	should_mount_primary_user_downloads
+chromeos/ash/components/file_manager/path_util.cc	110	GetUserDataDirectory	get_user_data_directory
+chromeos/ash/components/file_manager/path_util.cc	110	GetMountPointName	get_mount_point_name
+chromeos/ash/components/file_manager/path_util.cc	110	GetDefaultDownloadDirectoryForLinuxChromeOS	get_default_download_directory_for_linux_chromeos
+chromeos/ash/components/file_manager/path_util.cc	110	GetDownloadsFolder	get_downloads_folder
+chromeos/ash/components/file_manager/path_util.cc	110	GetMyFilesFolder	get_my_files_folder
+chromeos/ash/components/file_manager/path_util.cc	110	GetDownloadsMountPointName	get_downloads_mount_point_name
+chromeos/ash/components/file_manager/path_util.cc	110	GetShareCacheMountPointName	get_share_cache_mount_point_name
+chromeos/ash/components/file_manager/path_util.cc	110	GetOverriddenMyFilesFolder	get_overridden_my_files_folder
+chromeos/ash/components/file_manager/path_util.cc	110	GetOverriddenDownloadsFolder	get_overridden_downloads_folder
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.h	19	(file)	phone_hub_metrics_recorder: PhoneHubMetricsRecorder struct
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.cc	23	(file)	phone_hub_metrics_recorder: the four histograms
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.cc	23	PhoneHubMetricsRecorder::RecordConnectionResult	record_connection_result
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.cc	23	PhoneHubMetricsRecorder::RecordConnectionFailureReason	record_connection_failure_reason
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.cc	23	PhoneHubMetricsRecorder::RecordConnectionLatency	record_connection_latency
+chromeos/ash/components/phonehub/phone_hub_metrics_recorder.cc	23	PhoneHubMetricsRecorder::RecordConnectionDuration	record_connection_duration
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.h	33	(file)	arc_metrics_anr: ArcMetricsAnr struct, in arc_metrics_anr.rs
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.h	33	ArcMetricsAnr::set_uma_suffix	set_uma_suffix
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	(file)	arc_metrics_anr: histogram names and the timers, in arc_metrics_anr.rs
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	SourceToTableName	source_to_table_name
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	RecordUmaWithSuffix	record_uma_with_suffix
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::ArcMetricsAnr	ArcMetricsAnr::new
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::~ArcMetricsAnr	ArcMetricsAnr::drop
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::Report	ArcMetricsAnr::report
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::LogOnStart	log_on_start
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::UpdateRate	update_rate
+chromeos/ash/experiences/arc/metrics/arc_metrics_anr.cc	112	ArcMetricsAnr::SetLogOnStartPending	set_log_on_start_pending
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	(file)	chrome_browser_delegates: the two delegate traits, in chrome_browser_delegates.rs
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	QuickUnlockStorageDelegate::GetUserContext	QuickUnlockStorageDelegate::get_user_context
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	QuickUnlockStorageDelegate::SetUserContext	QuickUnlockStorageDelegate::set_user_context
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	QuickUnlockStorageDelegate::GetPrefService	QuickUnlockStorageDelegate::get_pref_service
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	PinBackendDelegate::Set	PinBackendDelegate::set
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	PinBackendDelegate::UpdateCryptohomePin	PinBackendDelegate::update_cryptohome_pin
+chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h	43	PinBackendDelegate::Remove	PinBackendDelegate::remove
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.h	37	(file)	proto_http_stream_parser: ProtoHttpStreamParser struct, in proto_http_stream_parser.rs
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	(file)	proto_http_stream_parser: the wire helpers and the parser, in proto_http_stream_parser.rs
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	IsValidWireType	is_valid_wire_type
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	GetWireType	get_wire_type
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	GetFieldNumber	get_field_number
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::ProtoHttpStreamParser	ProtoHttpStreamParser::new
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::~ProtoHttpStreamParser	builtin Drop, the parser has no resources
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::Append	ProtoHttpStreamParser::append
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::Parse	ProtoHttpStreamParser::parse
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::TakeParseResult	ProtoHttpStreamParser::take_parse_result
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::ParseOneField	ProtoHttpStreamParser::parse_one_field
+chromeos/ash/services/boca/babelorca/cpp/proto_http_stream_parser.cc	153	ProtoHttpStreamParser::SkipField	skip_field
+chromeos/ash/services/device_sync/device_sync_type_converters.h	14	(file)	device_sync_type_converters: the error conversion, in device_sync_type_converters.rs
+chromeos/ash/services/device_sync/device_sync_type_converters.cc	26	(file)	device_sync_type_converters: the error conversion, in device_sync_type_converters.rs
+chromeos/ash/services/device_sync/device_sync_type_converters.cc	26	TypeConverter:: Convert	convert_network_request_error
+chromeos/ash/services/multidevice_setup/privileged_host_device_setter_base.h	25	(file)	privileged_host_device_setter_base: PrivilegedHostDeviceSetterBase struct, in privileged_host_device_setter_base.rs
+chromeos/ash/services/multidevice_setup/privileged_host_device_setter_base.cc	11	(file)	privileged_host_device_setter_base: BindReceiver, in privileged_host_device_setter_base.rs
+chromeos/ash/services/multidevice_setup/privileged_host_device_setter_base.cc	11	PrivilegedHostDeviceSetterBase::BindReceiver	bind_receiver
+chromeos/ash/services/secure_channel/ble_synchronizer.h	82	(file)	ble_synchronizer: the adapter, advertisement and session traits, the error codes, the types and the factory trait, in ble_synchronizer.rs
+chromeos/ash/services/secure_channel/ble_synchronizer.h	82	BleSynchronizer::Factory::CreateInstance	BleSynchronizerFactory::create_instance
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	(file)	ble_synchronizer: the queue state, the timer and the callbacks, in ble_synchronizer.rs
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::Factory::Create	Factory::create
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::Factory::SetFactoryForTesting	Factory::set_factory_for_testing
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::BleSynchronizer	BleSynchronizer::new
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::ProcessQueue	process_queue
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::SetTestDoubles	BleSynchronizer::set_test_doubles
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnAdvertisementRegistered	on_advertisement_registered
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnErrorRegisteringAdvertisement	on_error_registering_advertisement
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnAdvertisementUnregistered	on_advertisement_unregistered
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnErrorUnregisteringAdvertisement	on_error_unregistering_advertisement
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnDiscoverySessionStarted	on_discovery_session_started
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnErrorStartingDiscoverySession	on_error_starting_discovery_session
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnDiscoverySessionStopped	on_discovery_session_stopped
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::OnDiscoverySessionStoppedError	on_discovery_session_stopped_error
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::ScheduleCommandCompletion	schedule_command_completion
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::CompleteCurrentCommand	complete_current_command
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::BluetoothAdvertisementErrorCodeToResult	bluetooth_advertisement_error_code_to_result
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::RecordDiscoverySessionStarted	record_discovery_session_started
+chromeos/ash/services/secure_channel/ble_synchronizer.cc	228	BleSynchronizer::RecordDiscoverySessionStopped	record_discovery_session_stopped
+chromeos/services/chromebox_for_meetings/public/cpp/appid_util.h	11	(file)	appid_util: the hashed app id constants, in appid_util.rs
+chromeos/services/chromebox_for_meetings/public/cpp/appid_util.cc	31	(file)	appid_util: the two id tables, in appid_util.rs
+chromeos/services/chromebox_for_meetings/public/cpp/appid_util.cc	31	IsInternalHotrodHashedAppId	is_internal_hotrod_hashed_app_id
+chromeos/services/chromebox_for_meetings/public/cpp/appid_util.cc	31	IsExternalHotrodHashedAppId	is_external_hotrod_hashed_app_id
+chromeos/services/chromebox_for_meetings/public/cpp/appid_util.cc	31	IsChromeboxForMeetingsHashedAppId	is_chromebox_for_meetings_hashed_app_id
+chromeos/dbus/init/dbus_thread_manager_base.h	28	(file)	dbus_thread_manager_base: DBusThreadManagerBase struct and the DBusConnector trait, in dbus_thread_manager_base.rs
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	(file)	dbus_thread_manager_base: the use of real clients and the manager, in dbus_thread_manager_base.rs
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	GetUseRealClients	get_use_real_clients
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	DBusThreadManagerBase::DBusThreadManagerBase	DBusThreadManagerBase::new
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	DBusThreadManagerBase::~DBusThreadManagerBase	DBusThreadManagerBase::drop
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	DBusThreadManagerBase::IsUsingFakes	is_using_fakes
+chromeos/dbus/init/dbus_thread_manager_base.cc	52	DBusThreadManagerBase::GetSystemBus	get_system_bus
+pdf/pdf_utils/dates.h	10	(file)	dates: ParsePdfDate declaration, in dates.rs
+pdf/pdf_utils/dates.cc	75	(file)	dates: the date deserializer and the offset, in dates.rs
+pdf/pdf_utils/dates.cc	75	DateDeserializer::DateDeserializer	DateDeserializer::new
+pdf/pdf_utils/dates.cc	75	DateDeserializer::PopDigits	DateDeserializer::pop_digits
+pdf/pdf_utils/dates.cc	75	DateDeserializer::TryPopNonDigit	DateDeserializer::try_pop_non_digit
+pdf/pdf_utils/dates.cc	75	DateDeserializer::unstop	DateDeserializer::unstop
+pdf/pdf_utils/dates.cc	75	ParseOffset	parse_offset
+pdf/pdf_utils/dates.cc	75	ParsePdfDate	parse_pdf_date
+pdf/pdfium/pdfium_mem_buffer_file_write.h	24	(file)	pdfium_mem_buffer_file_write: PDFiumMemBufferFileWrite struct, in pdfium_mem_buffer_file_write.rs
+pdf/pdfium/pdfium_mem_buffer_file_write.h	24	PDFiumMemBufferFileWrite::buffer	buffer
+pdf/pdfium/pdfium_mem_buffer_file_write.h	24	PDFiumMemBufferFileWrite::size	size
+pdf/pdfium/pdfium_mem_buffer_file_write.cc	26	(file)	pdfium_mem_buffer_file_write: the written blocks, in pdfium_mem_buffer_file_write.rs
+pdf/pdfium/pdfium_mem_buffer_file_write.cc	26	PDFiumMemBufferFileWrite::PDFiumMemBufferFileWrite	PDFiumMemBufferFileWrite::new
+pdf/pdfium/pdfium_mem_buffer_file_write.cc	26	PDFiumMemBufferFileWrite::TakeBuffer	take_buffer
+pdf/pdfium/pdfium_mem_buffer_file_write.cc	26	PDFiumMemBufferFileWrite::WriteBlockImpl	PDFiumMemBufferFileWrite::write_block_impl
+pdf/pdfium/pdfium_mem_buffer_file_write.cc	26	PDFiumMemBufferFileWrite::DoWriteBlock	do_write_block
+pdf/loader/data_document_loader.h	25	(file)	data_document_loader: DataDocumentLoader struct, in data_document_loader.rs
+pdf/loader/data_document_loader.cc	42	(file)	data_document_loader: the loader for data in memory, in data_document_loader.rs
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::DataDocumentLoader	DataDocumentLoader::new
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::Init	DataDocumentLoader::init
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::GetBlock	DataDocumentLoader::get_block
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::IsDataAvailable	DataDocumentLoader::is_data_available
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::RequestData	DataDocumentLoader::request_data
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::IsDocumentComplete	DataDocumentLoader::is_document_complete
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::GetDocumentSize	DataDocumentLoader::get_document_size
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::BytesReceived	DataDocumentLoader::bytes_received
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::ClearPendingRequests	DataDocumentLoader::clear_pending_requests
+pdf/loader/data_document_loader.cc	42	DataDocumentLoader::GetFileNameFromContentDisposition	DataDocumentLoader::get_file_name_from_content_disposition
+skia/ext/cicp.h	17	(file)	cicp: SkYUVColorSpace variants, in cicp.rs
+skia/ext/cicp.cc	92	(file)	cicp: the YUV mapping, in cicp.rs
+skia/ext/cicp.cc	92	CICPGetSkColorSpace	cicp_get_sk_color_space
+skia/ext/cicp.cc	92	CICPGetSkYUVColorSpace	cicp_get_sk_yuv_color_space
+gpu/ipc/common/gpu_peak_memory_mojom_traits.h	51	(file)	gpu_peak_memory_mojom_traits: the mojom enum and both conversions, in gpu_peak_memory_mojom_traits.rs
+gpu/ipc/common/gpu_peak_memory_mojom_traits.h	51	EnumTraits< gpu::mojom::GpuPeakMemoryAllocationSource, gpu::GpuPeakMemoryAllocationSource>::ToMojom	to_mojom
+gpu/ipc/common/gpu_peak_memory_mojom_traits.h	51	EnumTraits< gpu::mojom::GpuPeakMemoryAllocationSource, gpu::GpuPeakMemoryAllocationSource>::FromMojom	from_mojom
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	(file)	shared_image_metadata_mojom_traits: the getters and the checks of Read, in shared_image_metadata_mojom_traits.rs
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::format	format
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::size	size
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::color_space	color_space
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::surface_origin	surface_origin
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::alpha_type	alpha_type
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::usage	usage
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::array_layers	array_layers
+gpu/ipc/common/shared_image_metadata_mojom_traits.h	60	StructTraits< gpu::mojom::SharedImageMetadataDataView, gpu::SharedImageMetadata>::Read	read

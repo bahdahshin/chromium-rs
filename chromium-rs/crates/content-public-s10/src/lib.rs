@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because some functions are not ported,
-//! and no reviewer has compared its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -54,8 +54,10 @@
 //! - `content/public/browser/url_loader_throttles.h`, in [`url_loader_throttles`].
 //! - `content/public/browser/web_contents_based_canceller.h`, in
 //!   [`web_contents_based_canceller`].
-//! - `content/public/browser/webid/federated_embedder_login_request.h`, in
-//!   [`federated_embedder_login_request`].
+//! - `content/public/browser/webid/federated_embedder_login_request.h`, and the
+//!   functions of its `.cc` file in `content/browser/webid`, in
+//!   [`federated_embedder_login_request`]. The per-`WebContents` storage is
+//!   [`federated_embedder_login_request::FederatedEmbedderLoginRequests`].
 //!
 //! The headers of the browser classes that the crate has no types for are
 //! ported as traits (for example [`smart_card_delegate::SmartCardDelegate`]).
@@ -64,30 +66,51 @@
 //!
 //! ## Not ported
 //!
-//! - `content/public/browser/manifest_icon_downloader.cc` is outside this
-//!   slice. Its bodies of `Download`, `PadIconToSquare`, and `IsUsableIconSize`
-//!   are declared as trait methods only, and the private helpers are not
+//! - `content/browser/manifest/manifest_icon_downloader.cc` is outside this
+//!   slice. `IsUsableIconSize` is ported, with its body, as a default method of
+//!   [`manifest_icon_downloader::ManifestIconDownloader`]. `Download` and
+//!   `PadIconToSquare` are declared as trait methods only, since they need the
+//!   embedder's image download and Skia image operations. The private helpers
+//!   `OnIconFetched`, `ScaleIcon`, `PadIcon` and `FindClosestBitmapIndex` are not
 //!   ported.
-//! - `content/public/browser/webid/federated_embedder_login_request.h`:
-//!   `Set`, `Get`, `Remove`, the `WebContentsObserver` overrides,
-//!   `RegisterCompletion`, and the timeout timer are not ported. They need
-//!   `WebContentsUserData`, `WebContentsObserver`, and `OneShotTimer`, which are
-//!   not wired to this crate.
 //! - `content/public/browser/download_item_utils.h`: the functions are
 //!   declared as trait methods only, and `DownloadItem` is not ported.
-//! - `content/services/resource_broker/body_pump.cc`: `ThreadCpuTimeNow` is not
-//!   ported. The standard library has no per-thread CPU clock, so
-//!   `BodyPumpResult::pump_cpu_time` is always zero.
+//! - `content/services/resource_broker/body_pump.cc`: `ThreadCpuTimeNow` is a
+//!   trait, [`body_pump::ThreadCpuClock`], since the standard library has no
+//!   per-thread CPU clock. [`body_pump::BodyPump::new`] uses the unsupported
+//!   clock, so its `pump_cpu_time` is zero. [`body_pump::BodyPump::new_with_cpu_clock`]
+//!   takes the real clock.
 //! - `content/public/browser/cors_origin_pattern_setter.cc` and
 //!   `shared_cors_origin_access_list.h`: the factory `Create` is a trait of
 //!   its own, [`shared_cors_origin_access_list::SharedCorsOriginAccessListFactory`].
+//! - `content/browser/web_contents_based_canceller.cc`: the Android branches
+//!   are not ported. The Linux and ChromeOS functions are.
+//! - `content/public/browser/spare_render_process_host_manager.h`:
+//!   `SpareRenderProcessHostManager::Get` is a trait function,
+//!   [`spare_render_process_host_manager::SpareRenderProcessHostManager::get`],
+//!   that the embedder implements. The process-wide instance is created by the
+//!   browser, and no crate has it.
 //!
 //! ## Tests not ported
 //!
 //! - The unit tests of `body_pump_unittest.cc` and
 //!   `forwarded_race_network_request_url_loader_factory_unittest.cc` are ported
 //!   in [`body_pump_tests`] and [`service_worker_forwarded_race_tests`].
-//! - The C++ directories have no unit tests for the other headers above.
+//! - The unit tests of `content/browser/webid/federated_embedder_login_request_unittest.cc`
+//!   are ported in `federated_embedder_login_request_tests`, with fakes for the
+//!   openers and the timers.
+//! - `content/browser/web_contents_based_canceller_unittest.cc` is ported in the
+//!   test module of [`web_contents_based_canceller`], with a fake of the web
+//!   contents. Each of its 17 `TEST_P` cases runs the three conditions in one
+//!   Rust test, and each of its 6 `TEST_F` cases is one Rust test. The Android
+//!   branches are not ported. The tests that set up a real navigation, such as
+//!   the `chrome://` page, set the fake's committed URL instead.
+//! - `content/browser/manifest/manifest_icon_downloader_unittest.cc` is not
+//!   ported: 21 `TEST_P` and 2 `TEST` cases. They call `Download` with a fake
+//!   `WebContents`, and check the private helpers `OnIconFetched`, `ScaleIcon`,
+//!   `PadIcon` and `FindClosestBitmapIndex`, which are not ported. These tests
+//!   are not in the slice's test list.
+//! - The slice's other headers have no unit tests.
 //!
 //! ## Differences from the C++
 //!
@@ -101,6 +124,16 @@
 //!   for `scoped_refptr<net::X509Certificate>`. Its constructor from
 //!   `net::SSLInfo` is the function `SSLStatus::from_ssl_info`.
 //! - `ServiceWorkerRegistrationInformation` is not `Clone`, as in C++.
+//! - `OriginTrialsControllerDelegate::persist_trials_from_tokens` and
+//!   `persist_additional_trials_from_tokens` take the tokens as `&[Vec<u8>]`,
+//!   the bytes of the header values, not as text.
+//! - `CorsOriginPatternSetter` converts a `url::Origin` to the mojom origin with
+//!   the precursor scheme, host and port of an opaque origin, and its nonce. The
+//!   nonce is read with `get_nonce_for_testing` of `url-s3`, which does what
+//!   `GetNonceForSerialization` does; that name is the only accessor there.
+//! - `WebContentsBasedCanceller::set_cancel_callback` stores the callback without
+//!   the checks of `SetCancelCallback`. The checked function is
+//!   `set_cancel_callback_for`, which takes the state of the web contents.
 //! - The `ContentStatusFlags` values are associated constants of `SSLStatus`.
 //! - `BodyPump` takes the `Primitives` of `crypto-s1` for hashing, and its
 //!   handles are always valid, so the C++ `CHECK(is_valid)` calls are not
@@ -116,6 +149,15 @@
 //!   previous value on drop.
 //! - `TraceReturnReason` takes its sink as a `TraceEventSink` trait, and its drop
 //!   asserts that a return reason was set.
+//! - `WebContentsBasedCanceller` has no `WebContentsObserver`. Each observer
+//!   callback is a method that the embedder calls, and it takes the
+//!   [`web_contents_based_canceller::CancelState`] of the web contents. `Create`
+//!   takes that state in place of the `RenderFrameHost`, and `None` for a null
+//!   one. The Android callbacks are not ported.
+//! - The requests of the `WebContents` are kept in
+//!   [`federated_embedder_login_request::FederatedEmbedderLoginRequests`], keyed
+//!   by an identifier. The embedder calls `on_timeout` when the timer fires and
+//!   `web_contents_destroyed` for the destruction of a `WebContents`.
 
 pub mod attribution_data_model;
 pub mod body_pump;
@@ -127,6 +169,8 @@ pub mod cors_origin_pattern_setter;
 pub mod document_ref;
 pub mod download_item_utils;
 pub mod federated_embedder_login_request;
+#[cfg(test)]
+mod federated_embedder_login_request_tests;
 pub mod manifest_icon_downloader;
 pub mod mojo_pipe;
 #[cfg(test)]

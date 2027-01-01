@@ -48,6 +48,12 @@ pub fn parse_data_path(path: &str) -> Option<PrintPreviewIdAndPageIndex> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chromium_base::token::SystemRandom;
+
+    /// `base::UnguessableToken::Create()`.
+    fn random_token() -> UnguessableToken {
+        UnguessableToken::create(&SystemRandom)
+    }
 
     fn fixed_token() -> UnguessableToken {
         match UnguessableToken::deserialize(0x1234_5678_9abc_def0, 0x0fed_cba9_8765_4321) {
@@ -58,7 +64,7 @@ mod tests {
 
     #[test]
     fn parse_data_path() {
-        let token = UnguessableToken::deserialize(5, 6).expect("not zero");
+        let token = random_token();
         let parsed = super::parse_data_path(&format!("{token}/4/print.pdf"));
         assert_eq!(
             parsed,
@@ -83,7 +89,7 @@ mod tests {
 
     #[test]
     fn parse_data_path_valid() {
-        let token = UnguessableToken::deserialize(5, 6).expect("not zero");
+        let token = random_token();
         assert!(super::parse_data_path(&format!("{token}/2/print.pdf")).is_some());
     }
 
@@ -98,7 +104,7 @@ mod tests {
         // Invalid UI ID (too short).
         assert!(super::parse_data_path("1234567890abcdef1234567890abcde/0/print.pdf").is_none());
         // Non-integer page index.
-        let token = UnguessableToken::deserialize(5, 6).expect("not zero");
+        let token = random_token();
         assert!(super::parse_data_path(&format!("{token}/foo/print.pdf")).is_none());
     }
 }

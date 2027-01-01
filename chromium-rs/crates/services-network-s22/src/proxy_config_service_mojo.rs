@@ -20,7 +20,7 @@
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
-use chromium_base::feature::FeatureList;
+use chromium_base::feature::{Feature, FeatureList, ParamValue};
 use chromium_base::task::TaskQueue;
 use chromium_base::time::{Clock, TimeDelta, TimeTicks};
 use chromium_mojom::bindings::{PendingReceiver, PendingRemote, Receiver, Remote};
@@ -36,6 +36,33 @@ use services_network_s15::proxy_config_with_annotation_mojom_traits::proxy_confi
 use services_network_s6::features::{
     RATE_LIMIT_PROXY_CONFIG_POLLS, RATE_LIMIT_PROXY_CONFIG_POLLS_INTERVAL,
 };
+
+/// The feature lookups of the service. `FeatureList` implements it. In C++,
+/// `base::FeatureList::IsEnabled` also activates the field trial of the
+/// feature, so a lookup is the point where the trial becomes active.
+pub trait FeatureStates {
+    fn is_enabled(&self, feature: &Feature) -> bool;
+    fn param(&self, feature: &Feature, name: &str) -> Option<&str>;
+}
+
+impl FeatureStates for FeatureList {
+    fn is_enabled(&self, feature: &Feature) -> bool {
+        FeatureList::is_enabled(self, feature)
+    }
+    fn param(&self, feature: &Feature, name: &str) -> Option<&str> {
+        FeatureList::param(self, feature, name)
+    }
+}
+
+/// `RATE_LIMIT_PROXY_CONFIG_POLLS_INTERVAL.Get()`: the default when the
+/// feature is off, the parameter is not set, or its value does not parse.
+fn poll_interval(features: &dyn FeatureStates) -> TimeDelta {
+    let param = &RATE_LIMIT_PROXY_CONFIG_POLLS_INTERVAL;
+    features
+        .param(param.feature, param.name)
+        .and_then(TimeDelta::parse_param)
+        .unwrap_or(param.default)
+}
 
 /// The state that the service and its client receiver share.
 struct State {
@@ -117,7 +144,7 @@ impl ProxyConfigServiceMojo {
         receiver: Option<PendingReceiver<dyn ProxyConfigClient>>,
         initial_proxy_config: Option<ProxyConfigWithAnnotation>,
         proxy_poller_client: Option<PendingRemote<dyn ProxyConfigPollerClient>>,
-        feature_list: &FeatureList,
+        features: &dyn FeatureStates,
         clock: Rc<dyn Clock>,
         converters: Rc<dyn ProxyMojomConverters>,
     ) -> Self {
@@ -146,9 +173,8 @@ impl ProxyConfigServiceMojo {
                 let mut state_mut = state.borrow_mut();
                 state_mut.proxy_poller_client = Some(poller.bind());
                 // Cache the feature state and the minimum interval once.
-                if feature_list.is_enabled(&RATE_LIMIT_PROXY_CONFIG_POLLS) {
-                    state_mut.min_poll_interval =
-                        RATE_LIMIT_PROXY_CONFIG_POLLS_INTERVAL.get(feature_list);
+                if features.is_enabled(&RATE_LIMIT_PROXY_CONFIG_POLLS) {
+                    state_mut.min_poll_interval = poll_interval(features);
                 }
             }
         }
@@ -389,6 +415,8 @@ mod tests {
         converters: Rc<dyn ProxyMojomConverters>,
         changes: Cell<usize>,
         observed: RefCell<Option<ProxyConfigWithAnnotation>>,
+        /// The state of the service under test, set when the service is made.
+        service_state: RefCell<Option<Weak<RefCell<State>>>>,
     }
 
     impl ProxyConfigServiceObserver for ConfigObserver {
@@ -399,6 +427,19 @@ mod tests {
         ) {
             // The service only sends the availability of a valid configuration.
             assert_eq!(availability, ConfigAvailability::Valid);
+            // The latest configuration of the service is the one passed in.
+            // The service does not hold its state while it calls observers.
+            let state = self
+                .service_state
+                .borrow()
+                .as_ref()
+                .and_then(Weak::upgrade)
+                .expect("the service is alive");
+            {
+                let state = state.borrow();
+                assert!(!state.config_pending);
+                assert!(config.value().equals(state.config.value()));
+            }
             let wire = proxy_config_with_annotation_to_mojom(config, self.converters.as_ref())
                 .expect("the config is written");
             let copy = proxy_config_with_annotation_from_mojom(wire, self.converters.as_ref())
@@ -433,7 +474,7 @@ mod tests {
     }
 
     impl Fixture {
-        fn new(feature_list: &FeatureList) -> Self {
+        fn new(features: &dyn FeatureStates) -> Self {
             let mut fixture = Self {
                 queue: TaskQueue::default(),
                 clock: TestClock::default(),
@@ -446,15 +487,16 @@ mod tests {
                     converters: Rc::new(TestConverters),
                     changes: Cell::new(0),
                     observed: RefCell::new(None),
+                    service_state: RefCell::new(None),
                 }),
             };
-            fixture.create_proxy_config_service(feature_list, true);
+            fixture.create_proxy_config_service(features, true);
             fixture
         }
 
         /// `CreateProxyConfigService(bind_poller_client)`: replaces the service
         /// and its pipes. Only a poller that is bound is used.
-        fn create_proxy_config_service(&mut self, feature_list: &FeatureList, bind_poller: bool) {
+        fn create_proxy_config_service(&mut self, features: &dyn FeatureStates, bind_poller: bool) {
             let observer: Rc<dyn ProxyConfigServiceObserver> = self.observer.clone();
             if let Some(service) = self.service.as_mut() {
                 service.remove_observer(&observer);
@@ -481,10 +523,11 @@ mod tests {
                 Some(config_receiver),
                 None,
                 poller,
-                feature_list,
+                features,
                 clock,
                 Rc::clone(&self.converters),
             );
+            *self.observer.service_state.borrow_mut() = Some(Rc::downgrade(&service.state));
             service.add_observer(observer);
             self.service = Some(service);
         }
@@ -600,6 +643,27 @@ mod tests {
         );
     }
 
+    /// The feature lookups of a test. The lookups of the rate limit feature
+    /// are counted: in C++ a lookup is what activates its field trial.
+    struct CountingFeatures {
+        features: FeatureList,
+        rate_limit_lookups: Cell<usize>,
+    }
+
+    impl FeatureStates for CountingFeatures {
+        fn is_enabled(&self, feature: &Feature) -> bool {
+            if *feature == RATE_LIMIT_PROXY_CONFIG_POLLS {
+                self.rate_limit_lookups
+                    .set(self.rate_limit_lookups.get() + 1);
+            }
+            self.features.is_enabled(feature)
+        }
+
+        fn param(&self, feature: &Feature, name: &str) -> Option<&str> {
+            self.features.param(feature, name)
+        }
+    }
+
     /// Feature list with the rate limit set as given.
     fn rate_limit_feature_list(enabled: bool, interval: Option<&str>) -> FeatureList {
         let mut feature_list = FeatureList::default();
@@ -673,5 +737,30 @@ mod tests {
         fixture.clock.advance(delta);
         fixture.service().on_lazy_poll();
         assert_eq!(fixture.flush_and_count_polls(), 1);
+    }
+
+    /// Without a poller client the service does not look up the rate limit
+    /// feature, so its field trial stays inactive. With a poller client the
+    /// constructor looks it up once.
+    #[test]
+    fn non_polling_platform_does_not_activate_field_trial() {
+        // The fixture is made before the test starts, with the default state.
+        let mut fixture = Fixture::new(&FeatureList::default());
+        let mut overrides = FeatureList::default();
+        overrides.set_enabled(&RATE_LIMIT_PROXY_CONFIG_POLLS, true);
+        let features = CountingFeatures {
+            features: overrides,
+            rate_limit_lookups: Cell::new(0),
+        };
+        assert_eq!(features.rate_limit_lookups.get(), 0);
+
+        // Constructing without a poller client does not activate the trial.
+        fixture.create_proxy_config_service(&features, false);
+        fixture.service().on_lazy_poll();
+        assert_eq!(features.rate_limit_lookups.get(), 0);
+
+        // Constructing with a poller client activates it.
+        fixture.create_proxy_config_service(&features, true);
+        assert_eq!(features.rate_limit_lookups.get(), 1);
     }
 }

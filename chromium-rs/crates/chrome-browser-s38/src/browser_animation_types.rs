@@ -79,3 +79,50 @@ macro_rules! browser_animation_sequence {
         };
     };
 }
+
+/// `DECLARE_CLASS_BROWSER_ANIMATION_GROUP` and `DEFINE_CLASS_BROWSER_ANIMATION_GROUP`.
+/// The C++ declares a static member in the class and defines it outside. In Rust
+/// the associated constant is declared and defined in one place, inside an
+/// `impl` block of the class.
+#[macro_export]
+macro_rules! browser_animation_group_in_class {
+    ($vis:vis $name:ident) => {
+        $vis const $name: $crate::browser_animation_types::BrowserAnimationGroup = {
+            static PROVIDER: ::ui_base_s3::unique_identifier::UniqueIdentifierProvider =
+                ::ui_base_s3::unique_identifier::UniqueIdentifierProvider {
+                    name: stringify!($name),
+                };
+            $crate::browser_animation_types::BrowserAnimationGroup::new(&PROVIDER)
+        };
+    };
+}
+
+/// `DECLARE_CLASS_BROWSER_ANIMATION_MOTION` and `DEFINE_CLASS_BROWSER_ANIMATION_MOTION`.
+/// See [`browser_animation_group_in_class!`].
+#[macro_export]
+macro_rules! browser_animation_motion_in_class {
+    ($vis:vis $name:ident) => {
+        $vis const $name: $crate::browser_animation_types::BrowserAnimationMotion = {
+            static PROVIDER: ::ui_base_s3::unique_identifier::UniqueIdentifierProvider =
+                ::ui_base_s3::unique_identifier::UniqueIdentifierProvider {
+                    name: stringify!($name),
+                };
+            $crate::browser_animation_types::BrowserAnimationMotion::new(&PROVIDER)
+        };
+    };
+}
+
+/// `DECLARE_CLASS_BROWSER_ANIMATION_SEQUENCE` and `DEFINE_CLASS_BROWSER_ANIMATION_SEQUENCE`.
+/// See [`browser_animation_group_in_class!`].
+#[macro_export]
+macro_rules! browser_animation_sequence_in_class {
+    ($vis:vis $name:ident) => {
+        $vis const $name: $crate::browser_animation_types::BrowserAnimationSequence = {
+            static PROVIDER: ::ui_base_s3::unique_identifier::UniqueIdentifierProvider =
+                ::ui_base_s3::unique_identifier::UniqueIdentifierProvider {
+                    name: stringify!($name),
+                };
+            $crate::browser_animation_types::BrowserAnimationSequence::new(&PROVIDER)
+        };
+    };
+}

@@ -21,6 +21,7 @@ media/base/audio_block_fifo.cc	131	AudioBlockFifo::GetAvailableFrames	AudioBlock
 media/base/audio_block_fifo.cc	131	AudioBlockFifo::GetUnfilledFrames	AudioBlockFifo::get_unfilled_frames
 media/base/audio_block_fifo.cc	131	AudioBlockFifo::IncreaseCapacity	AudioBlockFifo::increase_capacity
 media/base/audio_block_fifo.cc	131	AudioBlockFifo::PushInternal	AudioBlockFifo::push_internal
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::~AudioBlockFifo	builtin Drop
 media/base/audio_fifo.h	27	(file)	module audio_fifo
 media/base/audio_fifo.h	27	AudioFifo::frames	AudioFifo::frames
 media/base/audio_fifo.h	27	AudioFifo::max_frames	AudioFifo::max_frames
@@ -55,6 +56,8 @@ media/base/audio_renderer.h	35	AudioRenderer::SetPreservesPitch	AudioRenderer::s
 media/base/audio_renderer.h	35	AudioRenderer::SetRenderMutedAudio	AudioRenderer::set_render_muted_audio
 media/base/audio_renderer.h	35	AudioRenderer::SetWasPlayedWithUserActivationAndHighMediaEngagement	AudioRenderer::set_was_played_with_user_activation_and_high_media_engagement
 media/base/audio_renderer.cc	5	(file)	module audio_renderer
+media/base/audio_renderer.cc	5	AudioRenderer::AudioRenderer	builtin default
+media/base/audio_renderer.cc	5	AudioRenderer::~AudioRenderer	builtin destructor
 media/base/callback_timeout_helpers.h	104	(file)	module callback_timeout_helpers
 media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::CallbackWithTimeoutHelper	CallbackWithTimeoutHelper::with_bound_args
 media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::CallbackWithTimeoutHelper	CallbackWithTimeoutHelper::new
@@ -116,6 +119,7 @@ media/base/tuneable.cc	52	GetParam	TuneableValue::get_param
 media/base/tuneable.cc	52	GetParam<int>	TuneableValue::get_param
 media/base/tuneable.cc	52	GetParam<base::TimeDelta>	TuneableValue::get_param
 media/base/tuneable.cc	52	Tuneable::Tuneable	Tuneable::new
+media/base/tuneable.cc	52	Tuneable::~Tuneable	builtin Drop
 media/cdm/output_protection.h	35	(file)	module output_protection
 media/cdm/output_protection.h	35	OutputProtection::QueryStatus	OutputProtection::query_status
 media/cdm/output_protection.h	35	OutputProtection::EnableProtection	OutputProtection::enable_protection
@@ -171,6 +175,8 @@ media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::ForwardTra
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::InverseTransform	WindowedFft::inverse_transform
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::Clear	WindowedFft::clear
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::DelayFrames	WindowedFft::delay_frames
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::~WindowedFft	builtin Drop
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::~StftVoiceIsolation	builtin Drop
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::StftVoiceIsolation	StftVoiceIsolation::new
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::ProcessAudio	StftVoiceIsolation::process_audio
 media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::FrameSize	StftVoiceIsolation::frame_size

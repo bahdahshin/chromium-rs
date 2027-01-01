@@ -39,8 +39,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the Wayland event watcher has no
-//! way to make a watcher that polls on a thread of its own.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -49,20 +49,21 @@
 //!   keys are written with `components-crash-s1`.
 //! - `WaylandEventWatcher::start_processing_events`, `stop_processing_events`
 //!   and `wl_display_dispatch_pending_queue` panic when `use_threaded_polling`
-//!   is on, because the display of that watcher is an `Rc`. Use
-//!   `ThreadedWaylandEventWatcher`, which takes a display that is `Send + Sync`.
+//!   is on, because the display of that watcher is an `Rc`. The entry point
+//!   `wayland_event_watcher_glib::create_wayland_event_watcher_for_mode` never
+//!   makes that case: it returns `AnyWaylandEventWatcher`, whose threaded arm
+//!   is `ThreadedWaylandEventWatcher`, which takes a display that is
+//!   `Send + Sync`. The threaded branch of those three functions is that type's
+//!   `start_processing_events`, `stop_processing_events` and
+//!   `wl_display_dispatch_pending_queue`.
 //! - The threaded watcher does not run a GLib main loop or a message pump on
 //!   its thread. The thread polls the fd with the trait `FdReadiness`, which
 //!   the caller supplies with `set_fd_readiness`, and then runs the steps of the
 //!   GLib watch source (prepare, poll, check, dispatch) in the order of the C++
-//!   code. `FdWatch::start_watching_fd` only records the watch there. A
-//!   `GlibWatch` used for threaded polling must not attach its source to a main
-//!   context that nothing runs. No std call polls a fd, so a real build needs a
+//!   code. The factory gives the threaded watcher `ThreadFdWatch`, which only
+//!   accepts the fd and attaches no GLib source, so no main context is used. No
+//!   std call polls a fd, so a real build needs a
 //!   `poll(2)` binding of `FdReadiness`, which no crate in the tree provides.
-//! - The single-type `WaylandEventWatcher` does not port the threaded branch.
-//!   Its rows for `start_processing_events`, `stop_processing_events`,
-//!   `wl_display_dispatch_pending_queue` and `create_wayland_event_watcher` are
-//!   `missing` in PORTED.tsv.
 //!
 //! ## Tests not ported
 //!
@@ -110,23 +111,28 @@
 //!   calls the `watch_source_*` methods, in the order prepare, check and
 //!   dispatch, and the GLib priority 190 is the one of the C++ code.
 //! - The threaded watcher is a second type, `ThreadedWaylandEventWatcher`. The C++
-//!   class has one type for both modes. Here the display and the watch state are
+//!   class has one type for both modes. `create_wayland_event_watcher_for_mode`
+//!   returns one of the two, as `AnyWaylandEventWatcher`, and the single thread
+//!   arm is the `Rc` display of `WaylandEventWatcherGlib`: an `Arc` display
+//!   implements `WaylandDisplay`, so both arms take one `SharedWaylandDisplay`.
+//!   Here the display and the watch state are
 //!   shared with the watch thread, so the display must be `Send + Sync`, and the
 //!   watch must be `Send`. The shutdown callback is not `Send`: it is kept per
 //!   thread, by watcher key, and runs on the UI thread. Its methods that the watch
 //!   thread calls take `&self`.
 //! - The destructor `CHECK(!watching_)` of `WaylandEventWatcher` is not written.
-//!   The only derived class stops watching before the base destructor runs, so
-//!   the check cannot fail. The Rust `Drop` does that stop itself.
+//!   The Rust `Drop` stops a watch that is still running, on the calling
+//!   thread, so `watching` is false after it. The threaded watcher has its own
+//!   `Drop`.
 //! - The `ui::KeyboardDevice` keeps the base `InputDevice` as the field
 //!   `input_device`, and derefs to it.
 //! - `PointerDetails::ToString()` is the `Display` trait. It writes the C++ stream
 //!   format of floating point numbers, which is `%g` with six digits.
 //! - `XkbModifierConverter` takes the modifiers of the keymap through the trait
 //!   `XkbKeymap`, because libxkbcommon is not in the tree. The test
-//!   `FromKeymap` uses a fake keymap with the modifier names in the order of the
-//!   X protocol, which is the order of the us layout. The real keymap is not
-//!   loaded. The names `XKB_MOD_NAME_*` are not compared with
+//!   `FromKeymap` uses a fake keymap with the modifier names in the bit order of
+//!   the X protocol. That order was not compared with libxkbcommon, and the real
+//!   keymap is not loaded. The names `XKB_MOD_NAME_*` are not compared with
 //!   `xkbcommon-names.h`, which is not on this machine or in the tree.
 //! - `KEY_MICMUTE` is 248. It was compared with `/usr/include/linux/
 //!   input-event-codes.h` of the system, not with a header of the tree.

@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+cc/base/delayed_unique_notifier.h	38	(file)	DelayedUniqueNotifier and its state in delayed_unique_notifier.rs
+cc/base/delayed_unique_notifier.cc	67	(file)	the task functions of DelayedUniqueNotifier in delayed_unique_notifier.rs
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::DelayedUniqueNotifier	DelayedUniqueNotifier::new
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::Schedule	DelayedUniqueNotifier::schedule
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::Cancel	DelayedUniqueNotifier::cancel
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::Shutdown	DelayedUniqueNotifier::shutdown
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::HasPendingNotification	DelayedUniqueNotifier::has_pending_notification
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::Now	now
+cc/base/delayed_unique_notifier.cc	67	DelayedUniqueNotifier::NotifyIfTime	notify_if_time
+cc/base/spiral_iterator.h	39	(file)	SpiralIterator, the spiral iterator; no constants
+cc/base/spiral_iterator.h	39	SpiralIterator::index_x	SpiralIterator::index_x
+cc/base/spiral_iterator.h	39	SpiralIterator::index_y	SpiralIterator::index_y
+cc/base/spiral_iterator.h	39	SpiralIterator::current_step_count	SpiralIterator::current_step_count
+cc/base/spiral_iterator.cc	129	(file)	SpiralIterator and its enum Direction in spiral_iterator.rs
+cc/base/spiral_iterator.cc	129	SpiralIterator::SpiralIterator	builtin Default
+cc/base/spiral_iterator.cc	129	SpiralIterator::SpiralIterator	SpiralIterator::new
+cc/base/spiral_iterator.cc	129	SpiralIterator::operator++	SpiralIterator::advance
+cc/base/spiral_iterator.cc	129	SpiralIterator::needs_direction_switch	SpiralIterator::needs_direction_switch
+cc/base/spiral_iterator.cc	129	SpiralIterator::switch_direction	SpiralIterator::switch_direction
+cc/base/tiling_data.h	133	(file)	TilingData, the iterators and the constant NON_POSITIVE_QUADRANT_INDEX_RECT in tiling_data.rs
+cc/base/tiling_data.h	133	TilingData::tiling_rect	TilingData::tiling_rect
+cc/base/tiling_data.h	133	TilingData::max_texture_size	TilingData::max_texture_size
+cc/base/tiling_data.h	133	TilingData::border_texels	TilingData::border_texels
+cc/base/tiling_data.h	133	TilingData::has_empty_bounds	TilingData::has_empty_bounds
+cc/base/tiling_data.h	133	TilingData::num_tiles_x	TilingData::num_tiles_x
+cc/base/tiling_data.h	133	TilingData::num_tiles_y	TilingData::num_tiles_y
+cc/base/tiling_data.h	133	TilingData::BaseIterator::index_x	BaseIterator::index_x
+cc/base/tiling_data.h	133	TilingData::BaseIterator::index_y	BaseIterator::index_y
+cc/base/tiling_data.h	133	TilingData::BaseIterator::index	BaseIterator::index
+cc/base/tiling_data.h	133	TilingData::BaseIterator::done	BaseIterator::done
+cc/base/tiling_data.h	133	TilingData::AssertTile	TilingData::assert_tile
+cc/base/tiling_data.cc	474	(file)	tiling_data.rs, with compute_num_tiles
+cc/base/tiling_data.cc	474	ComputeNumTiles	compute_num_tiles
+cc/base/tiling_data.cc	474	TilingData::TilingData	builtin Default
+cc/base/tiling_data.cc	474	TilingData::TilingData	TilingData::new
+cc/base/tiling_data.cc	474	TilingData::SetTilingRect	TilingData::set_tiling_rect
+cc/base/tiling_data.cc	474	TilingData::SetMaxTextureSize	TilingData::set_max_texture_size
+cc/base/tiling_data.cc	474	TilingData::TileXIndexFromSrcCoord	TilingData::tile_x_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::TileYIndexFromSrcCoord	TilingData::tile_y_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::FirstBorderTileXIndexFromSrcCoord	TilingData::first_border_tile_x_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::FirstBorderTileYIndexFromSrcCoord	TilingData::first_border_tile_y_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::LastBorderTileXIndexFromSrcCoord	TilingData::last_border_tile_x_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::LastBorderTileYIndexFromSrcCoord	TilingData::last_border_tile_y_index_from_src_coord
+cc/base/tiling_data.cc	474	TilingData::TileAroundIndexRect	TilingData::tile_around_index_rect
+cc/base/tiling_data.cc	474	TilingData::ExpandRectToTileBounds	TilingData::expand_rect_to_tile_bounds
+cc/base/tiling_data.cc	474	TilingData::TileBounds	TilingData::tile_bounds
+cc/base/tiling_data.cc	474	TilingData::TileBoundsWithBorder	TilingData::tile_bounds_with_border
+cc/base/tiling_data.cc	474	TilingData::TilePositionX	TilingData::tile_position_x
+cc/base/tiling_data.cc	474	TilingData::TilePositionY	TilingData::tile_position_y
+cc/base/tiling_data.cc	474	TilingData::TileSizeX	TilingData::tile_size_x
+cc/base/tiling_data.cc	474	TilingData::TileSizeY	TilingData::tile_size_y
+cc/base/tiling_data.cc	474	TilingData::TexelExtent	TilingData::texel_extent
+cc/base/tiling_data.cc	474	TilingData::TextureOffset	TilingData::texture_offset
+cc/base/tiling_data.cc	474	TilingData::RecomputeNumTiles	TilingData::recompute_num_tiles
+cc/base/tiling_data.cc	474	TilingData::BaseIterator::BaseIterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::Iterator::Iterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::Iterator::Iterator	TileIterator::new
+cc/base/tiling_data.cc	474	TilingData::Iterator::operator++	TileIterator::advance
+cc/base/tiling_data.cc	474	TilingData::BaseDifferenceIterator::BaseDifferenceIterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::BaseDifferenceIterator::BaseDifferenceIterator	BaseDifferenceIterator::new
+cc/base/tiling_data.cc	474	TilingData::BaseDifferenceIterator::HasConsiderRect	BaseDifferenceIterator::has_consider_rect
+cc/base/tiling_data.cc	474	TilingData::DifferenceIterator::DifferenceIterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::DifferenceIterator::operator++	DifferenceIterator::advance
+cc/base/tiling_data.cc	474	TilingData::SpiralDifferenceIterator::SpiralDifferenceIterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::SpiralDifferenceIterator::SpiralDifferenceIterator	SpiralDifferenceIterator::new
+cc/base/tiling_data.cc	474	TilingData::SpiralDifferenceIterator:: operator++	SpiralDifferenceIterator::advance
+cc/base/tiling_data.cc	474	TilingData::ReverseSpiralDifferenceIterator::ReverseSpiralDifferenceIterator	builtin Default
+cc/base/tiling_data.cc	474	TilingData::ReverseSpiralDifferenceIterator::ReverseSpiralDifferenceIterator	ReverseSpiralDifferenceIterator::new
+cc/base/tiling_data.cc	474	TilingData::ReverseSpiralDifferenceIterator:: operator++	ReverseSpiralDifferenceIterator::advance
+cc/benchmarks/benchmark_instrumentation.h	31	(file)	the constants and ScopedBeginFrameTask in benchmark_instrumentation.rs
+cc/benchmarks/benchmark_instrumentation.h	31	Category	CATEGORY
+cc/benchmarks/benchmark_instrumentation.h	31	ScopedBeginFrameTask::ScopedBeginFrameTask	ScopedBeginFrameTask::new
+cc/benchmarks/benchmark_instrumentation.h	31	ScopedBeginFrameTask::~ScopedBeginFrameTask	builtin nothing to release, so the struct has no Drop
+cc/benchmarks/benchmark_instrumentation.cc	11	(file)	the constants in benchmark_instrumentation.rs
+cc/benchmarks/benchmark_instrumentation.cc	11	IssueImplThreadRenderingStatsEvent	missing tracing only; the trace event is left out, as the porting rules allow
+cc/mojom/overscroll_behavior_mojom_traits.h	55	(file)	the wire types and conversions in overscroll_behavior_mojom_traits.rs
+cc/mojom/overscroll_behavior_mojom_traits.h	55	EnumTraits<cc::mojom::OverscrollBehaviorType, cc::OverscrollBehavior::Type>::ToMojom	enum_to_mojom
+cc/mojom/overscroll_behavior_mojom_traits.h	55	EnumTraits<cc::mojom::OverscrollBehaviorType, cc::OverscrollBehavior::Type>::FromMojom	enum_from_mojom
+cc/mojom/overscroll_behavior_mojom_traits.h	55	StructTraits<cc::mojom::OverscrollBehaviorDataView, cc::OverscrollBehavior>::x	x
+cc/mojom/overscroll_behavior_mojom_traits.h	55	StructTraits<cc::mojom::OverscrollBehaviorDataView, cc::OverscrollBehavior>::y	y
+cc/mojom/overscroll_behavior_mojom_traits.h	55	StructTraits<cc::mojom::OverscrollBehaviorDataView, cc::OverscrollBehavior>::Read	read
+cc/trees/sticky_position_constraint.h	46	(file)	StickyPositionConstraint and CanMergeResult in sticky_position_constraint.rs
+cc/trees/sticky_position_constraint.cc	169	(file)	the functions and the transition points in sticky_position_constraint.rs
+cc/trees/sticky_position_constraint.cc	169	StickyTransitionPoints::ClipByScrollRange	StickyTransitionPoints::clip_by_scroll_range
+cc/trees/sticky_position_constraint.cc	169	GetStickyTransitionPoints	get_sticky_transition_points
+cc/trees/sticky_position_constraint.cc	169	StickyPositionConstraint::CanMerge	StickyPositionConstraint::can_merge
+cc/trees/sticky_position_constraint.cc	169	StickyPositionConstraint::StickyPositionOffset	StickyPositionConstraint::sticky_position_offset
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	(file)	WebUIContentsPrerenderer, its traits and its parameters in webui_contents_prerenderer.rs
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::Delegate::CreateSpare	Delegate::create_spare
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::Delegate::IsSpareCurrent	Delegate::is_spare_current
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::has_spare	WebUIContentsPrerenderer::has_spare
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::spare_for_testing	WebUIContentsPrerenderer::spare_for_testing
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::is_refill_pending_for_testing	WebUIContentsPrerenderer::is_refill_pending_for_testing
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.h	89	WebUIContentsPrerenderer::set_paint_deadline_for_testing	WebUIContentsPrerenderer::set_paint_deadline_for_testing
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	(file)	the methods and free functions of WebUIContentsPrerenderer in webui_contents_prerenderer.rs
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::WebUIContentsPrerenderer	WebUIContentsPrerenderer::new
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::Take	WebUIContentsPrerenderer::take
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::ScheduleRefill	WebUIContentsPrerenderer::schedule_refill
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::ObservePendingRefill	WebUIContentsPrerenderer::observe_pending_refill
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::BuildSpareNow	WebUIContentsPrerenderer::build_spare_now
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::Reset	WebUIContentsPrerenderer::reset
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::DidFirstVisuallyNonEmptyPaint	WebUIContentsPrerenderer::did_first_visually_non_empty_paint
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::IsPassive	WebUIContentsPrerenderer::is_passive
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::OnReleaseMemory	on_release_memory
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::OnUpdateMemoryLimit	on_update_memory_limit
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::StartDelay	start_delay
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::Refill	refill
+chrome/browser/ui/webui/top_chrome/webui_contents_prerenderer.cc	160	WebUIContentsPrerenderer::CancelRefill	cancel_refill
+chrome/enterprise_companion/mojom/policy_fetch_reason_traits.h	17	(file)	the conversions in policy_fetch_reason_traits.rs
+chrome/enterprise_companion/mojom/policy_fetch_reason_traits.cc	35	(file)	the conversions in policy_fetch_reason_traits.rs
+chrome/enterprise_companion/mojom/policy_fetch_reason_traits.cc	35	EnumTraits::ToMojom	to_mojom
+chrome/enterprise_companion/mojom/policy_fetch_reason_traits.cc	35	EnumTraits:: FromMojom	from_mojom
+chrome/common/pref_names_util.h	10	(file)	WEBKIT_FONT_PREF_PREFIX (kWebKitFontPrefPrefix)
+chrome/common/pref_names_util.cc	22	(file)	WEBKIT_FONT_PREF_PREFIX value, in pref_names_util.rs
+chrome/common/pref_names_util.cc	22	ParseFontNamePrefPath	parse_font_name_pref_path
+chrome/common/safe_browsing/binary_feature_extractor.h	50	(file)	BinaryFeatureExtractor and ImageFeatureSource in binary_feature_extractor.rs
+chrome/common/safe_browsing/binary_feature_extractor.cc	89	(file)	BinaryFeatureExtractor and its functions in binary_feature_extractor.rs
+chrome/common/safe_browsing/binary_feature_extractor.cc	89	BinaryFeatureExtractor::ExtractImageFeatures	BinaryFeatureExtractor::extract_image_features
+chrome/common/safe_browsing/binary_feature_extractor.cc	89	BinaryFeatureExtractor::ExtractImageFeaturesFromFile	BinaryFeatureExtractor::extract_image_features_from_file
+chrome/common/safe_browsing/binary_feature_extractor.cc	89	BinaryFeatureExtractor::ExtractDigest	BinaryFeatureExtractor::extract_digest
+chrome/common/search/instant_types.h	61	(file)	InstantRestrictedID, ThemeBackgroundImageAlignment, ThemeBackgroundImageTiling, NtpTheme, InstantMostVisitedItem, InstantMostVisitedInfo, InstantMostVisitedItemIDPair in instant_types.rs
+chrome/common/search/instant_types.cc	13	(file)	the = default special members, as derives in instant_types.rs; NtpTheme::default sets the values

@@ -37,20 +37,31 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because one function is not ported, and
-//! some of its files and tests have not been compared with the C++.
+//! This crate has not been accepted, because the browser window capabilities
+//! are not fully ported.
 //!
 //! ## Not ported
 //!
-//! - `BrowserActiveStateManager::From` (both overloads). The C++ looks the manager
-//!   up in the user data of the window. The Rust manager is generic over the
-//!   window type and is not stored in the window host.
-//! - `EmailVerificationPopupView::Show`. Its definition is in the views code.
+//! - `EmailVerificationPopupView::Show`. Its definition is in the views code
+//!   (`chrome/browser/ui/views/autofill/popup/email_verifier`), which is not in
+//!   this slice. It is a static factory of a widget, so it has no trait method.
+//! - `DesktopBrowserWindowCapabilities::IsDocumentPictureInPicture` is ported as
+//!   the free function `desktop_browser_window_capabilities::is_document_picture_in_picture`.
+//!   `BrowserInitState` is in no crate, so it is the trait `BrowserInitState`
+//!   with `is_pip()`, and the trait `HasBrowserInitState` gives the init state
+//!   of a window.
+//! - `DesktopBrowserWindowCapabilities` constructor, destructor and the two
+//!   `From` functions, from `internal/desktop_browser_window_capabilities.cc`.
+//!   They need the user data host of the window, which the window trait hands
+//!   out only by reference (`ScopedUnownedUserData` needs an `Rc`).
+//! - The five methods of `DesktopBrowserWindowCapabilities` that the trait
+//!   `DesktopBrowserWindowCapabilities` declares (`is_visible_on_screen`,
+//!   `is_attempting_to_close_browser`, `get_contents_size`,
+//!   `set_web_contents_blocked` and `allow_keyboard_lock_for_inner_contents`)
+//!   have no implementation in this crate. No concrete class implements the
+//!   trait yet.
 //! - The Android branch of `CreditCardScannerView`. The Linux side is ported:
 //!   `can_show()` is false and `create()` returns `None`.
-//! - `DesktopBrowserWindowCapabilities`: the trait has the methods of the header.
-//!   Its `From` functions and its implementations depend on the browser window
-//!   types, which are not in this crate.
 //! - The `CHECK(!IsInObserverList())` of `DownloadBubbleInfoChangeObserver`.
 //! - `FindBarPlatformHelper` on macOS. `create()` returns `None`, as the C++ does
 //!   on the other platforms.
@@ -60,8 +71,8 @@
 //!
 //! ## Tests not ported
 //!
-//! - `BrowserActiveStateManagerTest.FromReturnsInstance`: it tests
-//!   `BrowserActiveStateManager::From`, which is not ported.
+//! None. Every `TEST` and `TEST_F` of the six unit test files is ported, and
+//! `BrowserActiveStateManagerTest.FromReturnsInstance` is among them.
 //!
 //! ## Differences from the C++
 //!
@@ -80,10 +91,27 @@
 //! - `BrowserAnimationCallback` is generic over the controller type, because the
 //!   animation controller is not in this tree. The `DECLARE_` and `DEFINE_` macros
 //!   are `browser_animation_group!`, `browser_animation_motion!` and
-//!   `browser_animation_sequence!`.
+//!   `browser_animation_sequence!`. The `DECLARE_CLASS_` and `DEFINE_CLASS_`
+//!   macros are `browser_animation_group_in_class!`, `browser_animation_motion_in_class!`
+//!   and `browser_animation_sequence_in_class!`: each declares and defines one
+//!   associated constant, inside an `impl` block of the class.
 //! - `BrowserActiveStateManager` borrows its window, takes the clock and the
 //!   histograms in its constructor, and records user actions through the
 //!   `UserActionRecorder` trait.
+//! - `BrowserActiveStateManager::From` (both overloads) is
+//!   `ActiveStateHandle::from_host`. The manager is generic over the window, so
+//!   the C++ user data key cannot be a type of the manager. Each manager created
+//!   with `new_registered` shares an `ActiveStateHandle`, which holds no window.
+//!   The handle is stored per thread under the address of the window's host, as
+//!   a `Weak` reference, and the manager removes it when it is dropped. `From`
+//!   therefore returns the handle, which answers `is_active()`, and not the
+//!   manager. The host is not changed: the C++ stores the manager in the host's
+//!   map, and `ScopedUnownedUserData` there needs an `Rc` host, which the window
+//!   trait does not give. `new` does not register: a manager that must be found
+//!   by `from_host` is created with `new_registered`.
+//! - The per-turn word counts of `SessionSpeechMonitor` are recorded as samples
+//!   in `Histograms`. The C++ exact-linear bucket layout with 20 buckets is not
+//!   modelled.
 //! - `DownloadBubbleInfo` holds its observers weakly, as `ObserverList` does.
 //!   Dropped observers are not called, and the destructor check is not made.
 //! - `CallToActionLock::from_host` takes the user data host instead of the window.
@@ -91,7 +119,9 @@
 //!   removed with `ui_gfx_s9::text_utils::remove_accelerator`.
 //! - The lens converter keeps the C++ mapping from proto to mojom enums by name.
 //!   The box coordinate type has its own mapping, `proto_to_mojo_box_coordinate_type`,
-//!   where the C++ converts the integer value. Its `NOTREACHED()` defaults are not
+//!   where the C++ converts the integer value. The stand-in `WritingDirection` of
+//!   the proto and of the mojom has only the left-to-right value that the tests
+//!   use, so other directions cannot be represented. Its `NOTREACHED()` defaults are not
 //!   needed, since a Rust `match` on the enums is exhaustive. The word type of the
 //!   lens text is not copied, as the C++ converter does not copy it.
 

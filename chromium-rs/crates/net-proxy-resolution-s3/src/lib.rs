@@ -15,7 +15,8 @@
 //! - `ipc/message_view.{h,cc}` in [`message_view`]
 //! - `services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h`
 //!   in [`region_capture_bounds_mojom_traits`]
-//! - `net/device_bound_sessions/jwk_utils.{h,cc}` in [`jwk_utils`]
+//! - `net/device_bound_sessions/jwk_utils.{h,cc}` in [`jwk_utils`], with the
+//!   tests of `jwk_utils_unittest.cc` in `jwk_utils_tests`
 //! - `net/proxy_resolution/proxy_config_service_linux.{h,cc}` in
 //!   [`proxy_config_service_linux`]
 //! - `base/nix/xdg_util.{h,cc}`: only `GetDesktopEnvironment` and the
@@ -23,38 +24,22 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the tests of the Linux proxy
-//! settings and of the key utilities are not ported, and a part has not been
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
 //! - `base/nix/xdg_util.{h,cc}`: the XDG directory functions, the app sandbox
 //!   detection and the activation token are not ported. Only the desktop
 //!   environment detection that the proxy service uses is.
-//! - `net/device_bound_sessions/jwk_utils.cc`: see the tests below.
 //!
 //! ## Tests not ported
 //!
-//! - `net/device_bound_sessions/jwk_utils_unittest.cc`: the eleven tests
-//!   `CreateJwkRS256`, `CreateJwkES256`, `CreateJwkES384`,
-//!   `CreateJwkUnsupportedKey`, `CreateJwkThumbprintRS256`,
-//!   `CreateJwkThumbprintES256`, `CreateJwkThumbprintES384`,
-//!   `CreateJwkThumbprintUnsupportedKey`, `GetJwkThumbprintES256`,
-//!   `GetJwkThumbprintKeyNotFound` and `GetJwkThumbprintInvalidSpki` are not
-//!   ported yet. They run the JWK functions on real SubjectPublicKeyInfo data
-//!   (and on the fixed keys of `crypto/test_support.cc` and
-//!   `net/device_bound_sessions/test_support.cc`). The crate has no
-//!   `KeyLibrary` that parses those keys, so the test needs one written
-//!   before the tests can run.
-//! - `net/proxy_resolution/proxy_config_service_linux_unittest.cc`: the eight
-//!   `TEST_F`s `BasicGSettingsTest`, `BasicEnvTest`, `GSettingsNotification`,
-//!   `KDEConfigParser`, `KDEHomePicker`, `KDEFileChanged`,
-//!   `KDEMultipleKioslaverc` and `UnsetDesktopMarksFromSystem` are not ported
-//!   yet. They use `ProxyRulesExpectation` from
-//!   `net/proxy_resolution/proxy_config_service_common_unittest.{h,cc}`, which
-//!   is not ported yet either. Only the helper tests of this crate exist.
-//!   The proxy service itself is ported completely.
+//! None of the tests of `proxy_config_service_linux_unittest.cc` are missing.
+//! The file-watch events of the KDE tests come from a fake inotify backend,
+//! which reports the events the kernel would send. `ProxyRulesExpectation`
+//! checks the single, HTTP, HTTPS and fallback proxies, but not the FTP proxy
+//! list, as in the C++ `proxy_config_service_common_unittest.cc`.
 //!
 //! ## Differences from the C++
 //!
@@ -67,8 +52,9 @@
 //! - `MessageView` is generic over the handle type, because
 //!   `mojo::native::SerializedHandlePtr` is not in any crate yet.
 //! - The region capture bounds conversions are functions, not
-//!   `StructTraits` specialisations. Reading cannot fail, as in the C++, since
-//!   the token and rectangle reads always return true.
+//!   `StructTraits` specialisations. They take the values that the mojom
+//!   decoder has already read. The C++ `Read` functions return false when a
+//!   nested value cannot be read; that check belongs to the mojom decoder here.
 //! - `jwk_utils` takes a `KeyLibrary` and a `Primitives` as parameters, where
 //!   C++ uses the global BoringSSL-backed functions.
 //! - `proxy_config_service_linux` is single threaded. The glib, notification
@@ -89,6 +75,9 @@
 //!   the rule trait has no `GenerateSuffixMatchingRule` method.
 //! - The bypass rule parser uses `FeatureList::default()`, not the process
 //!   feature list.
+//! - `SettingGetterImplGSettings::init` returns false if one of the four child
+//!   clients (`http`, `https`, `ftp`, `socks`) cannot be obtained. The C++
+//!   asserts that they exist and goes on with null clients in a release build.
 
 pub mod dhcp_pac_file_fetcher;
 pub mod jwk_utils;
@@ -100,4 +89,12 @@ pub mod static_http_user_agent_settings;
 pub mod xdg_util;
 
 #[cfg(test)]
+mod jwk_utils_tests;
+#[cfg(test)]
+mod proxy_config_service_common_unittest;
+#[cfg(test)]
+mod proxy_config_service_linux_kde_unittest;
+#[cfg(test)]
 mod proxy_config_service_linux_tests;
+#[cfg(test)]
+mod proxy_config_service_linux_unittest;

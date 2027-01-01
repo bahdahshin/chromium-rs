@@ -12,8 +12,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because its last changes, which close a
-//! decoder when it is dropped, have not been reviewed.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!

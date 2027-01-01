@@ -57,17 +57,15 @@
 //!
 //! ## Not ported
 //!
-//! - `page_state_serialization.cc` for versions 11 to 25: the legacy pickle
-//!   layouts, `LegacyEncodePageStateForTesting`, and the legacy frame reader with
-//!   its unique name replacements. Decoding one of these versions returns `None`,
-//!   as if the data were damaged. The legacy URL-only form (`-1`) is decoded, but
-//!   the URL is kept as it is, without GURL canonicalization.
-//! - `VerifyReferencedFilesInPageState` and the document-state parsing it uses
-//!   (`RecursivelyAppendReferencedFiles`). Not ported.
-//! - `ExplodedFrameState::did_save_scroll_or_scale_state`. It is not in the
-//!   mojom, so it is not encoded, and this crate keeps no copy of it.
-//! - The Android functions `EncodeResourceRequestBody`, `DecodeResourceRequestBody`
-//!   and `DecodePageStateWithDeviceScaleFactorForTesting`.
+//! - `page_state_serialization.cc`: every function is ported, except the Android
+//!   ones: `EncodeResourceRequestBody`, `DecodeResourceRequestBody`,
+//!   `DecodePageStateWithDeviceScaleFactorForTesting`, and the device scale factor
+//!   that version 11 needs on Android. Those exist only in `#if BUILDFLAG(IS_ANDROID)`.
+//! - `ExplodedFrameState::did_save_scroll_or_scale_state` is the presence of
+//!   `view_state` in this crate. Its C++ default is `true`, and a default frame
+//!   here has no view state. A frame without a view state decodes as not saved.
+//!   In C++ such a frame keeps the default `true`, and its view fields are kept
+//!   too, so the two differ for frames without a view state.
 //! - `kSuppressDebugUrlStackTraces` in `switches.h`, which is only for Windows.
 //! - The `ScrollRestorationType` of `blink::mojom`, which is not in
 //!   `chromium-mojom`. It is mirrored in `page_state_mojom` as a value with the
@@ -82,23 +80,32 @@
 //! - `third_party/blink/common/page/content_to_visible_time_request_unittest.cc`:
 //!   all ten tests are ported. `MojoRoundTrip` and `MojoRoundTripWithoutBrowserDispatchTime`
 //!   go through the in-crate mirror type and its conversions, not the wire codec.
-//! - `third_party/blink/common/unique_name/unique_name_helper_unittest.cc`: the
-//!   tests `Basic`, `Hashing`, `BasicGeneratedFramePath` and
-//!   `GeneratedFramePathHashing` are ported without their last step,
-//!   `VerifyPageStateForTargetUpdate`. That step encodes a legacy version 24 page
-//!   state and decodes it again, which needs the legacy versions. `UpdateName`
-//!   is ported in full.
+//! - `third_party/blink/common/unique_name/unique_name_helper_unittest.cc`: all
+//!   its tests are ported. `Basic`, `Hashing`, `BasicGeneratedFramePath` and
+//!   `GeneratedFramePathHashing` end with `VerifyPageStateForTargetUpdate`, which
+//!   encodes a legacy version 24 page state and decodes it with the digest of the
+//!   test. `UpdateName` is ported in full.
 //! - `third_party/blink/common/user_agent/user_agent_metadata_unittest.cc`: all
 //!   seven tests are ported. `MojoTraits` uses the mirror type and its conversions.
 //! - `third_party/blink/common/page_state/page_state_serialization_unittest.cc`:
-//!   the tests `BasicEmpty`, `BasicFrame`, `BasicFramePOST`, `BasicFrameSet`,
-//!   `BasicFrameSetPOST`, `InitiatorOriginAssign`, `BadMessagesTest1`,
-//!   `BadMessagesTest2`, `ScrollAnchorSelectorLengthLimited` and the version 26
-//!   part of `DeduplicateReferencedFiles` are ported in `page_state_serialization`.
-//!   The `BackwardsCompat_*` and `LegacyEncodePageStateFrozen` tests need the files
-//!   `test_data/serialized_*.dat`, which are not in the source tree, and the legacy
-//!   layouts. The legacy part (versions below 26) of `DeduplicateReferencedFiles`
-//!   needs the legacy layouts too. Not ported.
+//!   43 tests are compiled, and `DumpExpectedPageStateForBackwardsCompat` is
+//!   compiled only with `#if 0`. Ten of the 43 are ported in
+//!   `page_state_serialization`, with the names in snake case: `InitiatorOriginAssign`,
+//!   `BasicEmpty`, `BasicFrame`, `BasicFramePOST`, `BasicFrameSet`,
+//!   `BasicFrameSetPOST`, `BadMessagesTest1`, `BadMessagesTest2`,
+//!   `ScrollAnchorSelectorLengthLimited`, and `DeduplicateReferencedFiles`, which
+//!   is `deduplicate_referenced_files` (version 26 and later) and
+//!   `deduplicate_referenced_files_legacy` (version 25).
+//!   The two fixtures `PopulatePageStateForBackwardsCompatTest` and
+//!   `PopulateFrameStateForBackwardsCompatTest` are ported as
+//!   `populate_page_state_for_backwards_compat` and
+//!   `populate_frame_state_for_backwards_compat`.
+//!   The other 33 are left out, for one reason: `LegacyEncodePageStateFrozen`
+//!   and the 32 `BackwardsCompat_*` tests compare the encoding with the files
+//!   `test_data/serialized_*.dat`, and those files are not in the source tree.
+//!   No expected bytes are written in their place. The test
+//!   `legacy_round_trip_of_the_version_25_state` checks the legacy layout of version
+//!   25 by a round trip, without the bytes.
 //! - `third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits_unittest.cc`:
 //!   its tests are ported with the round-trip of the mirror types. The rule
 //!   `/test/*` is built from its literal parts, as noted above.
@@ -133,8 +140,28 @@
 //!   since `base::FeatureList` is global in C++.
 //! - Names in the unique name helper are `String`. Frame names are text here.
 //! - `ExplodedPageState::referenced_files` is a `base::flat_set` in C++, so the
-//!   crate sorts it and removes duplicates when it encodes and decodes a version 26
-//!   or later page state. Null entries sort first.
+//!   crate sorts it and removes duplicates when it encodes a page state and when
+//!   it decodes any version. Null entries sort first.
+//! - `decode_page_state` has no digest argument. A version 11 to 25 encoding with
+//!   a frame name of more than 80 bytes needs the digest to be rebuilt, so
+//!   `decode_page_state` treats it as damaged (`None`).
+//!   `decode_page_state_with_digest` takes the digest, and records the
+//!   `SessionRestore.PageStateOldVersions` histogram. `decode_page_state` does not
+//!   record it, because it has no histogram to write to.
+//! - `decode_page_state` returns `None` for the URL-only form (`-1`), since C++
+//!   `DecodePageState` returns false for it. `decode_page_state_for_testing` gives
+//!   the state and the version. The URL is read with `url_parse_s1::gurl`, so it
+//!   is canonicalised as in C++; bytes that are not UTF-8 are read with
+//!   replacement characters before that.
+//! - The empty input decodes to the empty state, as `DecodePageState` does.
+//! - The legacy reader refuses a frame nested deeper than `MAX_DEPTH`. The C++
+//!   reader has no limit, and would use the stack without one.
+//! - The size of a count is checked with the size of the Rust type of its
+//!   elements, where the C++ uses its own `sizeof`. The remaining-bytes check
+//!   limits the count as well.
+//! - `LegacyEncodePageStateForTesting` writes the same layout for every version,
+//!   as the C++ writer does. Blob elements have no legacy form, and are not
+//!   written.
 //! - `PageState::write_into_trace` takes a `TracedDictionary` trait in place of the
 //!   perfetto `TracedValue`.
 //! - `PageState` holds the encoded bytes as `Vec<u8>`, where the C++ uses

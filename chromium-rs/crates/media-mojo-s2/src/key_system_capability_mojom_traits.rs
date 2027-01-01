@@ -10,13 +10,27 @@
 //! hardware secure side. The data view holds the optional fields that the
 //! generated reader gives to `Read`. The wire encoding of mojo is not ported.
 
-use media_base_s12::cdm_capability::CdmCapability;
+use media_base_s12::cdm_capability::{CdmCapability, CdmCapabilityOrStatus};
 use media_base_s14::key_system_capability::KeySystemCapability;
 
 use crate::cdm_capability_mojom_traits::{
     mojom::{CdmCapabilityDataView, CdmCapabilityQueryStatus as MojomCdmCapabilityQueryStatus},
     CdmCapabilityQueryStatusEnumTraits, CdmCapabilityStructTraits,
 };
+
+/// One side of the `Read` of `KeySystemCapability`: the capability when it is
+/// set, or the query status when it is. When both or neither are set, the side
+/// does not read.
+fn read_side(
+    capability: Option<&CdmCapabilityDataView>,
+    status: Option<MojomCdmCapabilityQueryStatus>,
+) -> Option<CdmCapabilityOrStatus> {
+    match (capability, status) {
+        (Some(data), None) => CdmCapabilityStructTraits::read(data).map(Ok),
+        (None, Some(status)) => Some(Err(CdmCapabilityQueryStatusEnumTraits::from_mojom(status))),
+        _ => None,
+    }
+}
 
 /// The data view of `media.mojom.KeySystemCapability`.
 pub mod mojom {
@@ -71,9 +85,20 @@ impl KeySystemCapabilityStructTraits {
             .map(|status| CdmCapabilityQueryStatusEnumTraits::to_mojom(*status))
     }
 
-    // `Read` is not ported. Its checks are on the sides, but it returns the
-    // `CdmCapability` of each side, and `CdmCapability` cannot be read (see the
-    // crate documentation).
+    /// `Read`: builds the capability of each side. On each side exactly one of
+    /// the capability and the query status must be set: when both or neither
+    /// are, the read fails.
+    pub fn read(input: &KeySystemCapabilityDataView) -> Option<KeySystemCapability> {
+        let sw = read_side(
+            input.sw_secure_capability.as_ref(),
+            input.sw_secure_capability_query_status,
+        )?;
+        let hw = read_side(
+            input.hw_secure_capability.as_ref(),
+            input.hw_secure_capability_query_status,
+        )?;
+        Some(KeySystemCapability::new(sw, hw))
+    }
 
     /// The data view that the writer of the mojom struct sends for `input`.
     pub fn to_data_view(input: &KeySystemCapability) -> KeySystemCapabilityDataView {
@@ -143,5 +168,82 @@ mod tests {
             data.hw_secure_capability_query_status,
             Some(MojomCdmCapabilityQueryStatus::kUnsupportedKeySystem)
         );
+    }
+
+    fn sample_capability() -> CdmCapability {
+        CdmCapability::new(
+            BTreeSet::from([AudioCodec::Opus]),
+            BTreeMap::from([(
+                VideoCodec::VP9,
+                VideoCodecInfo::new(BTreeSet::from([VideoCodecProfile::Vp9Profile0])),
+            )]),
+            BTreeSet::new(),
+            BTreeSet::new(),
+            Version::new(vec![1, 0, 0, 0]),
+        )
+    }
+
+    #[test]
+    fn round_trip_with_a_capability_and_a_status() {
+        let input = KeySystemCapability {
+            sw_cdm_capability_or_status: Ok(sample_capability()),
+            hw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::NoMediaDrmSupport),
+        };
+        let data = KeySystemCapabilityStructTraits::to_data_view(&input);
+        let output = KeySystemCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(output, input);
+        let sw = output.sw_cdm_capability_or_status.expect("capability");
+        assert_eq!(sw.version, Version::new(vec![1, 0, 0, 0]));
+    }
+
+    #[test]
+    fn round_trip_with_two_statuses() {
+        let input = KeySystemCapability {
+            sw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Pending),
+            hw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::NoMediaDrmSupport),
+        };
+        let data = KeySystemCapabilityStructTraits::to_data_view(&input);
+        let output = KeySystemCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(output, input);
+    }
+
+    #[test]
+    fn a_side_with_both_a_capability_and_a_status_does_not_read() {
+        let mut data = KeySystemCapabilityStructTraits::to_data_view(&KeySystemCapability {
+            sw_cdm_capability_or_status: Ok(sample_capability()),
+            hw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Unknown),
+        });
+        data.sw_secure_capability_query_status = Some(MojomCdmCapabilityQueryStatus::kUnknown);
+        assert_eq!(KeySystemCapabilityStructTraits::read(&data), None);
+    }
+
+    #[test]
+    fn a_side_with_neither_a_capability_nor_a_status_does_not_read() {
+        let mut data = KeySystemCapabilityStructTraits::to_data_view(&KeySystemCapability {
+            sw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Unknown),
+            hw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Unknown),
+        });
+        data.sw_secure_capability_query_status = None;
+        assert_eq!(KeySystemCapabilityStructTraits::read(&data), None);
+    }
+
+    #[test]
+    fn the_hardware_side_is_checked_too() {
+        let mut data = KeySystemCapabilityStructTraits::to_data_view(&KeySystemCapability {
+            sw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Unknown),
+            hw_cdm_capability_or_status: Err(CdmCapabilityQueryStatus::Unknown),
+        });
+        data.hw_secure_capability_query_status = None;
+        assert_eq!(KeySystemCapabilityStructTraits::read(&data), None);
+
+        // Only the capability is set: the hardware side reads.
+        data.hw_secure_capability =
+            Some(CdmCapabilityStructTraits::to_data_view(&sample_capability()));
+        let output = KeySystemCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(output.hw_cdm_capability_or_status, Ok(sample_capability()));
+
+        // Both are set: the hardware side does not read.
+        data.hw_secure_capability_query_status = Some(MojomCdmCapabilityQueryStatus::kUnknown);
+        assert_eq!(KeySystemCapabilityStructTraits::read(&data), None);
     }
 }

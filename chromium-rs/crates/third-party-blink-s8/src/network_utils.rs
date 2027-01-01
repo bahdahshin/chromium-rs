@@ -159,4 +159,42 @@ mod tests {
     fn always_access_network_is_false_without_headers() {
         assert!(!always_access_network(None));
     }
+
+    /// `JxlImageAcceptHeaderTest.JxlInAcceptHeaderMatchesFeatureFlag`: with the
+    /// JXL decoder built in, `image/jxl` is in the header exactly when the
+    /// feature is on. Both decoder combinations are checked here, since the
+    /// C++ build flags are replaced by the config.
+    #[test]
+    fn jxl_in_accept_header_matches_feature_flag() {
+        for enabled in [false, true] {
+            for dav1d_decoder in [false, true] {
+                let config = ImageAcceptConfig {
+                    jxl_decoder: true,
+                    dav1d_decoder,
+                    jxl_feature_enabled: enabled,
+                };
+                assert_eq!(
+                    image_accept_header(config).contains("image/jxl"),
+                    enabled,
+                    "feature {enabled}, dav1d {dav1d_decoder}"
+                );
+            }
+        }
+    }
+
+    /// `NetworkUtilsTest.JxlNotInAcceptHeaderWhenDecoderDisabled`: without the
+    /// JXL decoder, `image/jxl` is never in the header, whatever the feature.
+    #[test]
+    fn jxl_not_in_accept_header_when_decoder_disabled() {
+        for enabled in [false, true] {
+            for dav1d_decoder in [false, true] {
+                let config = ImageAcceptConfig {
+                    jxl_decoder: false,
+                    dav1d_decoder,
+                    jxl_feature_enabled: enabled,
+                };
+                assert!(!image_accept_header(config).contains("image/jxl"));
+            }
+        }
+    }
 }

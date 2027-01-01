@@ -19,7 +19,7 @@ components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::was_canc
 components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::sent_bytes	FcpHttpRequestHandle::sent_bytes
 components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::received_bytes	FcpHttpRequestHandle::received_bytes
 components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::set_response	FcpHttpRequestHandle::set_response
-components/private_insights/fcp_http_client.cc	412	(file)	FcpHttpResponse, FCP_HTTP_CLIENT_*_HISTOGRAM, kTrafficAnnotation not ported (network traffic annotation tag, no crate)
+components/private_insights/fcp_http_client.cc	412	(file)	FcpHttpResponse, FCP_HTTP_CLIENT_*_HISTOGRAM, kTrafficAnnotation as traffic_annotation() with its unique id only (net_log_s1)
 components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::FcpHttpResponse	FcpHttpResponse::new
 components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::code	HttpResponse::code
 components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::headers	HttpResponse::headers
@@ -105,7 +105,7 @@ components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::Creat
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::FromMessagePort	MessagePortCast::from_message_port
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::OnMessage	MessagePortCast::on_message
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::MessagePortCast	MessagePortCast::new
-components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::OnPipeError	MessagePortCast::on_pipe_error
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::OnPipeError	MessagePortCast::deliver_pipe_error
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::TakePort	MessagePortCast::take_port
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::PostMessage	MessagePort::post_message
 components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::PostMessageWithTransferables	MessagePort::post_message_with_transferables

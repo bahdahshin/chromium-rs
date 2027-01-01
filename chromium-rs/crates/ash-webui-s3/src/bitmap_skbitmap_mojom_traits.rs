@@ -557,4 +557,457 @@ mod tests {
         let read = bitmap_with_arbitrary_bpp_from_mojom(&mojom).expect("read");
         assert_eq!(read.pixels(), &[9, 8]);
     }
+
+    /// `SK_ColorYELLOW` of an opaque N32 premultiplied pixel, in BGRA order.
+    const YELLOW_BGRA: [u8; 4] = [0x00, 0xFF, 0xFF, 0xFF];
+
+    /// The color space that the tests use. The named Skia gamuts and transfer
+    /// functions are not in the source tree, so the values are these.
+    fn test_color_space() -> sk::ColorSpace {
+        sk::ColorSpace {
+            transfer: sk::TransferFunction {
+                g: 2.2,
+                a: 1.0,
+                b: 0.0,
+                c: 0.0,
+                d: 0.0,
+                e: 0.0,
+                f: 0.0,
+            },
+            to_xyz_d50: sk::Matrix3x3([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]]),
+        }
+    }
+
+    /// `eraseColor(SK_ColorYELLOW)`.
+    fn erase_yellow(bitmap: &mut sk::Bitmap) {
+        for pixel in bitmap.pixels_mut().chunks_exact_mut(4) {
+            pixel.copy_from_slice(&YELLOW_BGRA);
+        }
+    }
+
+    /// `erase(SK_ColorTRANSPARENT, SkIRect::MakeXYWH(0, 1, 2, 3))` after the
+    /// yellow fill: columns 0 and 1 of rows 1 to 3 are cleared.
+    fn erase_transparent_corner(bitmap: &mut sk::Bitmap) {
+        let row_bytes = bitmap.row_bytes();
+        for y in 1..4 {
+            for x in 0..2 {
+                let offset = y * row_bytes + x * 4;
+                bitmap.pixels_mut()[offset..offset + 4].copy_from_slice(&[0; 4]);
+            }
+        }
+    }
+
+    /// The bitmap of the `Bitmap` test: a 10 by 5 N32 premultiplied bitmap.
+    fn bitmap_of_the_round_trip_test() -> sk::Bitmap {
+        let info = sk::ImageInfo {
+            width: 10,
+            height: 5,
+            color_type: sk::N32,
+            alpha_type: sk::AlphaType::Premul,
+            color_space: Some(test_color_space()),
+        };
+        let mut bitmap = sk::Bitmap::new(info).expect("bitmap");
+        erase_yellow(&mut bitmap);
+        erase_transparent_corner(&mut bitmap);
+        bitmap
+    }
+
+    fn assert_same_bitmap(output: &sk::Bitmap, input: &sk::Bitmap) {
+        assert_eq!(input.info(), output.info());
+        assert_eq!(input.row_bytes(), output.row_bytes());
+        assert_eq!(input.pixels(), output.pixels());
+    }
+
+    /// `ConstructBitmapN32`: the mojom value, without the checks of the traits.
+    fn mojom_bitmap_n32(width: u32, height: u32, pixel_data: Vec<u8>) -> BitmapN32 {
+        BitmapN32 {
+            image_info: n32_mojom_info(width, height),
+            pixel_data,
+        }
+    }
+
+    fn mojom_bitmap_with_arbitrary_bpp(
+        width: u32,
+        height: u32,
+        unused_row_bytes: u64,
+        pixel_data: Vec<u8>,
+    ) -> BitmapWithArbitraryBpp {
+        BitmapWithArbitraryBpp {
+            image_info: n32_mojom_image_info(width, height),
+            UNUSED_row_bytes: unused_row_bytes,
+            pixel_data,
+        }
+    }
+
+    fn mojom_bitmap_mapped(
+        width: u32,
+        height: u32,
+        unused_row_bytes: u64,
+        pixel_data: Vec<u8>,
+    ) -> BitmapMappedFromTrustedProcess {
+        BitmapMappedFromTrustedProcess {
+            image_info: n32_mojom_image_info(width, height),
+            UNUSED_row_bytes: unused_row_bytes,
+            pixel_data,
+        }
+    }
+
+    fn mojom_inline_bitmap(width: u32, height: u32, pixel_data: Vec<u8>) -> InlineBitmap {
+        InlineBitmap {
+            image_info: n32_mojom_info(width, height),
+            pixel_data,
+        }
+    }
+
+    fn n32_mojom_image_info(width: u32, height: u32) -> ImageInfo {
+        ImageInfo {
+            color_type: MojomColorType::BGRA_8888,
+            alpha_type: MojomAlphaType::PREMUL,
+            width,
+            height,
+            color_transfer_function: None,
+            color_to_xyz_matrix: None,
+        }
+    }
+
+    /// `StructTraitsTest.ImageInfo`, with a custom color space in place of the
+    /// named one of the C++ test, and the case without a color space.
+    #[test]
+    fn image_info_round_trips() {
+        let input = sk::ImageInfo {
+            width: 34,
+            height: 56,
+            color_type: sk::ColorType::Gray_8,
+            alpha_type: sk::AlphaType::Unpremul,
+            color_space: Some(test_color_space()),
+        };
+        let output = image_info_from_mojom(&image_info_to_mojom(&input)).expect("read");
+        assert_eq!(input, output);
+
+        let input = sk::ImageInfo {
+            width: 54,
+            height: 43,
+            color_type: sk::ColorType::RGBA_8888,
+            alpha_type: sk::AlphaType::Premul,
+            color_space: None,
+        };
+        let output = image_info_from_mojom(&image_info_to_mojom(&input)).expect("read");
+        assert!(output.color_space.is_none());
+        assert_eq!(input, output);
+    }
+
+    /// `StructTraitsTest.ImageInfoCustomColorSpace`.
+    #[test]
+    fn image_info_custom_color_space() {
+        let input = sk::ImageInfo {
+            width: 12,
+            height: 34,
+            color_type: sk::ColorType::RGBA_8888,
+            alpha_type: sk::AlphaType::Unpremul,
+            color_space: Some(sk::ColorSpace {
+                transfer: sk::TransferFunction {
+                    g: 0.1,
+                    a: 0.2,
+                    b: 0.3,
+                    c: 0.4,
+                    d: 0.5,
+                    e: 0.6,
+                    f: 0.7,
+                },
+                to_xyz_d50: sk::Matrix3x3([[0.1, 0.2, 0.3], [0.4, 0.5, 0.6], [0.7, 0.8, 0.9]]),
+            }),
+        };
+        let output = image_info_from_mojom(&image_info_to_mojom(&input)).expect("read");
+        assert!(output.color_space.is_some());
+        assert_eq!(input, output);
+    }
+
+    /// `StructTraitsTest.ImageInfoOverflowSizeWithoutStructTrait`: a width
+    /// that does not fit an `int` is rejected on the receiving side.
+    #[test]
+    fn image_info_overflow_size_is_rejected_when_read() {
+        let mojom = ImageInfo {
+            color_type: MojomColorType::GRAY_8,
+            alpha_type: MojomAlphaType::UNPREMUL,
+            width: u32::MAX,
+            height: u32::MAX,
+            color_transfer_function: None,
+            color_to_xyz_matrix: None,
+        };
+        assert!(image_info_from_mojom(&mojom).is_none());
+    }
+
+    /// `StructTraitsTest.ImageInfoOverflowSizeWithStructTrait`: a negative size
+    /// crashes when it is sent.
+    #[test]
+    #[should_panic(expected = "negative width is invalid")]
+    fn image_info_overflow_size_is_rejected_when_sent() {
+        let input = sk::ImageInfo {
+            width: -1,
+            height: -1,
+            color_type: sk::ColorType::Gray_8,
+            alpha_type: sk::AlphaType::Unpremul,
+            color_space: Some(test_color_space()),
+        };
+        image_info_to_mojom(&input);
+    }
+
+    /// `StructTraitsTest.Bitmap`: each of the four bitmap types keeps the
+    /// info, the row bytes and the pixels.
+    #[test]
+    fn bitmap_round_trips_through_all_four_types() {
+        let input = bitmap_of_the_round_trip_test();
+
+        let output = bitmap_n32_from_mojom(&bitmap_n32_to_mojom(&input)).expect("read");
+        assert_same_bitmap(&output, &input);
+
+        let output =
+            bitmap_with_arbitrary_bpp_from_mojom(&bitmap_with_arbitrary_bpp_to_mojom(&input))
+                .expect("read");
+        assert_same_bitmap(&output, &input);
+
+        let output = bitmap_mapped_from_trusted_process_from_mojom(
+            bitmap_mapped_from_trusted_process_to_mojom(&input),
+        )
+        .expect("read");
+        assert_same_bitmap(&output, &input);
+
+        let output = inline_bitmap_from_mojom(&inline_bitmap_to_mojom(&input)).expect("read");
+        assert_same_bitmap(&output, &input);
+    }
+
+    /// `StructTraitsTest.BitmapNull`. The C++ test sends a null `SkBitmap` as
+    /// a null pointer, which the Rust mojom types do not have. The test checks
+    /// `IsNull` and `SetToNull` instead.
+    #[test]
+    fn bitmap_null_is_null_and_resets_to_the_default_info() {
+        let input = sk::Bitmap::default();
+        assert!(bitmap_is_null(&input));
+
+        let mut output = bitmap_of_the_round_trip_test();
+        assert!(!bitmap_is_null(&output));
+        bitmap_set_to_null(&mut output);
+        assert!(bitmap_is_null(&output));
+        assert_eq!(output.info().alpha_type, sk::AlphaType::Unknown);
+        assert_eq!(output.info().color_type, sk::ColorType::Unknown);
+        assert_eq!(output.row_bytes(), 0);
+    }
+
+    /// `StructTraitsTest.InlineBitmapSerializeToString`. The wire encoding is
+    /// not in this crate: the test runs the conversion on the N32 bitmap.
+    #[test]
+    fn inline_bitmap_serialize_to_string() {
+        let mut input = sk::Bitmap::new(sk::ImageInfo::n32_premul(10, 5)).expect("bitmap");
+        erase_yellow(&mut input);
+        let output = inline_bitmap_from_mojom(&inline_bitmap_to_mojom(&input)).expect("read");
+        assert_same_bitmap(&output, &input);
+    }
+
+    /// `StructTraitsTest.VerifyMojomConstruction`.
+    #[test]
+    fn manually_constructed_mojom_values_are_read() {
+        let pixels = vec![1, 2, 3, 4];
+        assert!(bitmap_n32_from_mojom(&mojom_bitmap_n32(1, 1, pixels.clone())).is_some());
+        assert!(
+            bitmap_with_arbitrary_bpp_from_mojom(&mojom_bitmap_with_arbitrary_bpp(
+                1,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_some()
+        );
+        assert!(
+            bitmap_mapped_from_trusted_process_from_mojom(mojom_bitmap_mapped(
+                1,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_some()
+        );
+        assert!(inline_bitmap_from_mojom(&mojom_inline_bitmap(1, 1, pixels)).is_some());
+    }
+
+    /// `StructTraitsTest.BitmapTooWideToSerialize` and
+    /// `BitmapTooTallToSerialize`: a bitmap over 64 * 1024 in one size is not
+    /// read by any of the four types.
+    #[test]
+    fn bitmap_too_large_is_not_read() {
+        let check = |width: i32, height: i32| {
+            let info = sk::ImageInfo {
+                width,
+                height,
+                color_type: sk::N32,
+                alpha_type: sk::AlphaType::Unpremul,
+                color_space: None,
+            };
+            let mut input = sk::Bitmap::new(info).expect("bitmap");
+            erase_yellow(&mut input);
+            assert!(bitmap_n32_from_mojom(&bitmap_n32_to_mojom(&input)).is_none());
+            assert!(
+                bitmap_with_arbitrary_bpp_from_mojom(&bitmap_with_arbitrary_bpp_to_mojom(&input))
+                    .is_none()
+            );
+            assert!(bitmap_mapped_from_trusted_process_from_mojom(
+                bitmap_mapped_from_trusted_process_to_mojom(&input)
+            )
+            .is_none());
+            assert!(inline_bitmap_from_mojom(&inline_bitmap_to_mojom(&input)).is_none());
+        };
+        check(64 * 1024 + 1, 1);
+        check(1, 64 * 1024 + 1);
+    }
+
+    /// A 8 by 5 premultiplied N32 bitmap whose rows have 4 bytes of padding.
+    fn bitmap_with_padded_rows() -> sk::Bitmap {
+        let info = sk::ImageInfo {
+            width: 8,
+            height: 5,
+            color_type: sk::N32,
+            alpha_type: sk::AlphaType::Premul,
+            color_space: None,
+        };
+        let row_bytes = info.min_row_bytes().expect("row bytes") + 4;
+        let size = info.byte_size(row_bytes).expect("size");
+        sk::Bitmap::from_pixels(info, row_bytes, vec![0; size]).expect("bitmap")
+    }
+
+    /// `BitmapSerializeInvalidRowBytes_*`: rows with padding are not sent.
+    #[test]
+    #[should_panic(expected = "no padding")]
+    fn bitmap_serialize_invalid_row_bytes_bitmap_n32() {
+        bitmap_n32_to_mojom(&bitmap_with_padded_rows());
+    }
+
+    #[test]
+    #[should_panic(expected = "no padding")]
+    fn bitmap_serialize_invalid_row_bytes_bitmap_with_arbitrary_bpp() {
+        bitmap_with_arbitrary_bpp_to_mojom(&bitmap_with_padded_rows());
+    }
+
+    #[test]
+    #[should_panic(expected = "no padding")]
+    fn bitmap_serialize_invalid_row_bytes_bitmap_mapped_from_trusted_process() {
+        bitmap_mapped_from_trusted_process_to_mojom(&bitmap_with_padded_rows());
+    }
+
+    #[test]
+    #[should_panic(expected = "no padding")]
+    fn bitmap_serialize_invalid_row_bytes_inline_bitmap() {
+        inline_bitmap_to_mojom(&bitmap_with_padded_rows());
+    }
+
+    /// An A8 bitmap of 10 by 5 pixels.
+    fn a8_bitmap() -> sk::Bitmap {
+        let info = sk::ImageInfo {
+            width: 10,
+            height: 5,
+            color_type: sk::ColorType::Alpha_8,
+            alpha_type: sk::AlphaType::Premul,
+            color_space: None,
+        };
+        sk::Bitmap::new(info).expect("bitmap")
+    }
+
+    /// `BitmapSerializeInvalidColorType_BitmapN32` and `_InlineBitmap`: only
+    /// N32 bitmaps are sent as those types.
+    #[test]
+    #[should_panic(expected = "BitmapN32ImageInfo only allows N32")]
+    fn bitmap_serialize_invalid_color_type_bitmap_n32() {
+        bitmap_n32_to_mojom(&a8_bitmap());
+    }
+
+    #[test]
+    #[should_panic(expected = "BitmapN32ImageInfo only allows N32")]
+    fn bitmap_serialize_invalid_color_type_inline_bitmap() {
+        inline_bitmap_to_mojom(&a8_bitmap());
+    }
+
+    /// The arbitrary format types accept any color type.
+    #[test]
+    fn bitmap_serialize_any_color_type_with_arbitrary_bpp() {
+        let bitmap = a8_bitmap();
+        let mojom = bitmap_with_arbitrary_bpp_to_mojom(&bitmap);
+        assert_eq!(mojom.image_info.color_type, MojomColorType::ALPHA_8);
+        let mojom = bitmap_mapped_from_trusted_process_to_mojom(&bitmap);
+        assert_eq!(mojom.image_info.color_type, MojomColorType::ALPHA_8);
+    }
+
+    /// `StructTraitsTest.BitmapDeserializeIgnoresRowBytes`: the row bytes of
+    /// the mojom value are not used, and the minimum row bytes are taken.
+    #[test]
+    fn bitmap_deserialize_ignores_row_bytes() {
+        let output = bitmap_with_arbitrary_bpp_from_mojom(&mojom_bitmap_with_arbitrary_bpp(
+            1,
+            1,
+            8,
+            vec![1, 2, 3, 4],
+        ))
+        .expect("read");
+        assert_eq!(4, output.row_bytes());
+
+        let output = bitmap_mapped_from_trusted_process_from_mojom(mojom_bitmap_mapped(
+            1,
+            1,
+            8,
+            vec![1, 2, 3, 4],
+        ))
+        .expect("read");
+        assert_eq!(4, output.row_bytes());
+    }
+
+    /// `InlineBitmapDeserializeTooFewBytes`: the info claims 8 bytes, and the
+    /// pixels have 4. No type is read.
+    #[test]
+    fn inline_bitmap_deserialize_too_few_bytes() {
+        let pixels = vec![1, 2, 3, 4];
+        assert!(bitmap_n32_from_mojom(&mojom_bitmap_n32(2, 1, pixels.clone())).is_none());
+        assert!(
+            bitmap_with_arbitrary_bpp_from_mojom(&mojom_bitmap_with_arbitrary_bpp(
+                2,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_none()
+        );
+        assert!(
+            bitmap_mapped_from_trusted_process_from_mojom(mojom_bitmap_mapped(
+                2,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_none()
+        );
+        assert!(inline_bitmap_from_mojom(&mojom_inline_bitmap(2, 1, pixels)).is_none());
+    }
+
+    /// `InlineBitmapDeserializeTooManyBytes`: the info claims 4 bytes, and the
+    /// pixels have 8. No type is read.
+    #[test]
+    fn inline_bitmap_deserialize_too_many_bytes() {
+        let pixels = vec![1, 2, 3, 4, 5, 6, 7, 8];
+        assert!(bitmap_n32_from_mojom(&mojom_bitmap_n32(1, 1, pixels.clone())).is_none());
+        assert!(
+            bitmap_with_arbitrary_bpp_from_mojom(&mojom_bitmap_with_arbitrary_bpp(
+                1,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_none()
+        );
+        assert!(
+            bitmap_mapped_from_trusted_process_from_mojom(mojom_bitmap_mapped(
+                1,
+                1,
+                0,
+                pixels.clone()
+            ))
+            .is_none()
+        );
+        assert!(inline_bitmap_from_mojom(&mojom_inline_bitmap(1, 1, pixels)).is_none());
+    }
 }

@@ -16,8 +16,10 @@ use ui_gfx_s4::geometry::transform::Transform;
 
 use crate::managed_memory_policy::ManagedMemoryPolicy;
 
-/// `viz::BeginFrameSource`. It is in `components/viz`, which has no crate. The
-/// client only keeps the pointer, so the trait has no methods here.
+/// `viz::BeginFrameSource`, from `components/viz/common/frame_sinks/
+/// begin_frame_source.h`. That class is not ported: no crate has it
+/// (`components-viz-s2` only has `begin_frame_args`). The client only keeps a
+/// weak pointer to it, so the trait has no methods here. See `lib.rs`.
 pub trait BeginFrameSource {}
 
 /// `cc::LayerTreeFrameSinkClient`.

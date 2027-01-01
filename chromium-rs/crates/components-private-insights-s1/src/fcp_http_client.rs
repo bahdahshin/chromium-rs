@@ -32,6 +32,9 @@ use net_base_s2::load_flags::{LOAD_BYPASS_CACHE, LOAD_DISABLE_CACHE};
 use net_base_s2::net_error_list::Error;
 use net_http_s1::http_response_headers::HttpResponseHeaders;
 use net_http_s1::source_stream_type::SourceStreamType;
+use net_log_s1::network_traffic_annotation::{
+    define_network_traffic_annotation, NetworkTrafficAnnotationTag, StringLiteralToHash,
+};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
@@ -181,6 +184,15 @@ pub struct ResourceRequestSpec {
     pub load_flags: i32,
     pub allow_http_error_results: bool,
     pub upload: Option<UploadBody>,
+    /// `kTrafficAnnotation`: the annotation of the request. Only its unique ID
+    /// is kept: the C++ annotation text is not used by the port.
+    pub traffic_annotation: NetworkTrafficAnnotationTag,
+}
+
+/// The traffic annotation of the FCP requests, with the unique ID of the C++
+/// `DefineNetworkTrafficAnnotation("private_insights_fcp_http", ...)`.
+fn traffic_annotation() -> NetworkTrafficAnnotationTag {
+    define_network_traffic_annotation(StringLiteralToHash::new("private_insights_fcp_http"), "")
 }
 
 /// An event of a network request, in the order that the loader reports them.
@@ -414,6 +426,7 @@ impl FcpHttpRequestRunner {
                     data: upload_body.clone(),
                     content_type: processed.upload_content_type.clone(),
                 }),
+                traffic_annotation: traffic_annotation(),
             };
             (spec, has_explicit)
         };
@@ -2043,6 +2056,13 @@ mod tests {
         assert_eq!(
             None,
             spec.devtools_accepted_stream_types.as_ref().map(Vec::len)
+        );
+        assert_eq!(
+            define_network_traffic_annotation(
+                StringLiteralToHash::new("private_insights_fcp_http"),
+                "",
+            ),
+            spec.traffic_annotation
         );
         drop(runner);
     }

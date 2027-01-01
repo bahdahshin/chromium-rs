@@ -1,0 +1,109 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.h	20	(file)	constants and class in arc_app_metrics_data.rs (histogram bucket limits not recorded)
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.cc	36	(file)	constant kExclusiveMaxNumBuckets dropped: histograms keep samples only
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.cc	36	ArcAppMetricsData::ArcAppMetricsData	ArcAppMetricsData::new
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.cc	36	ArcAppMetricsData::recordAppInstallStartTime	ArcAppMetricsData::record_app_install_start_time
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.cc	36	ArcAppMetricsData::maybeReportInstallTimeDelta	ArcAppMetricsData::maybe_report_install_time_delta
+chrome/browser/ash/app_list/arc/arc_app_metrics_data.cc	36	ArcAppMetricsData::reportMetrics	ArcAppMetricsData::report_metrics
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.h	21	(file)	class ArcAppMetricsUtil in arc_app_metrics_util.rs
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.cc	41	(file)	histogram base constants in arc_app_metrics_util.rs
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.cc	41	ArcAppMetricsUtil::ArcAppMetricsUtil	ArcAppMetricsUtil::new
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.cc	41	ArcAppMetricsUtil::recordAppInstallStartTime	ArcAppMetricsUtil::record_app_install_start_time
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.cc	41	ArcAppMetricsUtil::maybeReportInstallTimeDelta	ArcAppMetricsUtil::maybe_report_install_time_delta
+chrome/browser/ash/app_list/arc/arc_app_metrics_util.cc	41	ArcAppMetricsUtil::reportMetrics	ArcAppMetricsUtil::report_metrics
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.h	23	(file)	class ArcAppSyncMetricsHelper in arc_app_sync_metrics_helper.rs
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.cc	50	(file)	histogram constants in arc_app_sync_metrics_helper.rs (bucket counts not recorded)
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.cc	50	ArcAppSyncMetricsHelper::SetTimeSyncStarted	ArcAppSyncMetricsHelper::set_time_sync_started
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.cc	50	ArcAppSyncMetricsHelper::OnAppInstalled	ArcAppSyncMetricsHelper::on_app_installed
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.cc	50	ArcAppSyncMetricsHelper::SetAndRecordNumExpectedApps	ArcAppSyncMetricsHelper::set_and_record_num_expected_apps
+chrome/browser/ash/app_list/arc/arc_app_sync_metrics_helper.cc	50	ArcAppSyncMetricsHelper::RecordMetrics	ArcAppSyncMetricsHelper::record_metrics
+chrome/browser/ash/app_list/search/common/string_util.h	12	(file)	namespace app_list functions in string_util.rs (byte strings)
+chrome/browser/ash/app_list/search/common/string_util.cc	34	(file)	the delimiter constants are inline in string_util.rs
+chrome/browser/ash/app_list/search/common/string_util.cc	34	NormalizeId	normalize_id
+chrome/browser/ash/app_list/search/common/string_util.cc	34	RemoveAppShortcutLabel	remove_app_shortcut_label
+chrome/browser/ash/app_list/search/common/string_util.cc	34	GetDriveId	get_drive_id
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	(file)	enum PositionType from chrome-browser-s1 input_overlay_constants; PositionProto in app_data_proto.rs
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::position_type	Position::position_type
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::anchor	Position::anchor
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::anchor_to_target	Position::anchor_to_target
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::set_anchor_to_target	Position::set_anchor_to_target
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::x_on_y	Position::x_on_y
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::y_on_x	Position::y_on_x
+chrome/browser/ash/arc/input_overlay/actions/position.h	52	Position::aspect_ratio	Position::aspect_ratio
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	(file)	constant JSON keys in position.rs
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	ParseTwoElementsArray	parse_two_elements_array
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	ParseIntValue	parse_int_value
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	CalculateDependent	calculate_dependent
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	ParsePositiveFraction	parse_positive_fraction
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::Position	Position::new
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::ConvertFromProto	Position::convert_from_proto
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::ParseFromJson	Position::parse_from_json
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::CalculatePosition	Position::calculate_position
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::ParseDefaultFromJson	Position::parse_default_from_json
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::ParseDependentFromJson	Position::parse_dependent_from_json
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::CalculateDefaultPosition	Position::calculate_default_position
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::CalculateDependentPosition	Position::calculate_dependent_position
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::Normalize	Position::normalize
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::ConvertToProto	Position::convert_to_proto
+chrome/browser/ash/arc/input_overlay/actions/position.cc	243	Position::operator==	Position::eq
+chrome/browser/ash/attestation/certificate_util.h	20	(file)	enum CertificateExpiryStatus and CertificateParser trait in certificate_util.rs
+chrome/browser/ash/attestation/certificate_util.cc	62	(file)	PEM and X.509 reading is the CertificateParser trait
+chrome/browser/ash/attestation/certificate_util.cc	62	CheckCertificateExpiry	check_certificate_expiry
+chrome/browser/ash/attestation/certificate_util.cc	62	CertificateExpiryStatusToString	certificate_expiry_status_to_string
+chrome/browser/ash/child_accounts/usage_time_limit_processor.h	209	(file)	constants, Weekday and the policy and state types in usage_time_limit_processor.rs and internal; the ICU time zone is the IcuTimeZone trait
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	(file)	constants and the helpers in a private section of usage_time_limit_processor.rs; the processor is the private struct UsageTimeLimitProcessor
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	ContainsTime	contains_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	IsBefore	is_before
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	Modulo	weekday_shift
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	WeekdayShift	weekday_shift
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetUsageLimitResetTime	get_usage_limit_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::UsageTimeLimitProcessor	UsageTimeLimitProcessor::new
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetExpectedResetTime	UsageTimeLimitProcessor::get_expected_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetRemainingTimeUsage	UsageTimeLimitProcessor::get_remaining_time_usage
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetState	UsageTimeLimitProcessor::get_state
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetConsecutiveTimeWindowLimitDuration	UsageTimeLimitProcessor::get_consecutive_time_window_limit_duration
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::IsWindowLimitOverridden	UsageTimeLimitProcessor::is_window_limit_overridden
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::IsUsageLimitOverridden	UsageTimeLimitProcessor::is_usage_limit_overridden
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::WasOverrideCanceledByUsageTimeLimit	UsageTimeLimitProcessor::was_override_canceled_by_usage_time_limit
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::WasOverrideCanceledByWindowLimit	UsageTimeLimitProcessor::was_override_canceled_by_window_limit
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::HasActiveOverrideWithDuration	UsageTimeLimitProcessor::has_active_override_with_duration
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetActiveTimeWindowLimit	UsageTimeLimitProcessor::get_active_time_window_limit
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetEnabledTimeUsageLimit	UsageTimeLimitProcessor::get_enabled_time_usage_limit
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetActiveTimeUsageLimit	UsageTimeLimitProcessor::get_active_time_usage_limit
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::IsOverrideDurationFinished	UsageTimeLimitProcessor::is_override_duration_finished
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::ShouldBeLockedByOverride	UsageTimeLimitProcessor::should_be_locked_by_override
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::HasActiveOverride	UsageTimeLimitProcessor::has_active_override
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::IsLocked	UsageTimeLimitProcessor::is_locked
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetActivePolicy	UsageTimeLimitProcessor::get_active_policy
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetActiveTimeLimitEndTime	UsageTimeLimitProcessor::get_active_time_limit_end_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetNextUsageLimitResetTime	UsageTimeLimitProcessor::get_next_usage_limit_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetCurrentOverrideEndTime	UsageTimeLimitProcessor::get_current_override_end_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetLockOverrideEndTime	UsageTimeLimitProcessor::get_lock_override_end_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetNextUnlockTime	UsageTimeLimitProcessor::get_next_unlock_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetNextStateChangeTime	UsageTimeLimitProcessor::get_next_state_change_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::IsTodayTimeWindowLimitActive	UsageTimeLimitProcessor::is_today_time_window_limit_active
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::UsageLimitResetTime	UsageTimeLimitProcessor::usage_limit_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::LockOverrideResetTime	UsageTimeLimitProcessor::lock_override_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::ConvertPolicyTime	UsageTimeLimitProcessor::convert_policy_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::LocalMidnight	UsageTimeLimitProcessor::local_midnight
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetCurrentWeekday	UsageTimeLimitProcessor::get_current_weekday
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UsageTimeLimitProcessor::GetTimeZoneOffset	UsageTimeLimitProcessor::get_time_zone_offset
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	DictToTimeDelta	dict_to_time_delta
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetWeekday	get_weekday
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeWindowLimitEntry::IsOvernight	TimeWindowLimitEntry::is_overnight
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeWindowLimitEntry::GetLimits	TimeWindowLimitEntry::get_limits
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeWindowLimit::TimeWindowLimit	TimeWindowLimit::new
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeUsageLimit::TimeUsageLimit	TimeUsageLimit::new
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeWindowLimitFromPolicy	time_window_limit_from_policy
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	TimeUsageLimitFromPolicy	time_usage_limit_from_policy
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	OverrideFromPolicy	override_from_policy
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetState	get_state
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetExpectedResetTime	get_expected_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetRemainingTimeUsage	get_remaining_time_usage
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetTimeUsageLimitResetTime	get_time_usage_limit_reset_time
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	UpdatedPolicyTypes	updated_policy_types
+chrome/browser/ash/child_accounts/usage_time_limit_processor.cc	1352	GetEnabledTimeLimitPolicies	get_enabled_time_limit_policies
+chrome/browser/ash/input_method/editor_client_connector.h	19	(file)	orca connector remote as trait EditorClientConnectorRemote
+chrome/browser/ash/input_method/editor_client_connector.cc	12	(file)	no constants in this file
+chrome/browser/ash/input_method/editor_client_connector.cc	12	EditorClientConnector::EditorClientConnector	EditorClientConnector::new
+chrome/browser/ash/input_method/editor_client_connector.cc	12	EditorClientConnector::BindEditorClient	EditorClientConnector::bind_editor_client

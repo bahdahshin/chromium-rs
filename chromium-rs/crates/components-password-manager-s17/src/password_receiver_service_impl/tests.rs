@@ -104,6 +104,20 @@ impl Idna for AsciiIdna {
     }
 }
 
+/// An `Idna` that converts one non-ASCII host to its punycode form, and keeps
+/// every other host. `AsciiIdna` cannot show a difference in the URLs of the
+/// service, because its hosts are already ASCII.
+struct PunycodeIdna;
+
+impl Idna for PunycodeIdna {
+    fn to_ascii(&self, host: &[u16]) -> Option<Vec<u16>> {
+        if host == to_u16("b\u{fc}cher.test").as_slice() {
+            return Some(to_u16("xn--bcher-kva.test"));
+        }
+        Some(host.to_vec())
+    }
+}
+
 /// `SyncService::IsSyncFeatureEnabled` and `IsAccountStorageActive` for the
 /// states that these tests set up. The rules are those of
 /// `features::IsAccountStorageActive`: an account storage user is signed in
@@ -436,13 +450,19 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
+        Self::with_idna(Rc::new(AsciiIdna))
+    }
+
+    /// The fixture with the given IDNA support, which the service uses for
+    /// every URL of an invitation.
+    fn with_idna(idna: Rc<dyn Idna>) -> Self {
         let scheduler = Rc::new(Scheduler::default());
         let sync = Rc::new(FakeSync::new());
         sync.set_signed_in(Consent::Sync);
         let profile_store = FakeStore::new(&scheduler);
         let account_store = FakeStore::new(&scheduler);
         let env = HandlerEnv {
-            idna: Rc::new(AsciiIdna),
+            idna,
             suffixes: Rc::new(RuleList::new(&["com"], &[])),
         };
         let clock: Rc<dyn Clock> = Rc::new(TestClock::default());
@@ -581,6 +601,18 @@ fn spec_of(form: &PasswordForm) -> String {
 
 fn utf16_to_string(text: &[u16]) -> String {
     String::from_utf16(text).expect("test text is valid UTF-16")
+}
+
+/// `mutable_sender_info()->mutable_user_display_info()->set_email(email)`: sets
+/// only the sender email, and leaves the other sender fields unset.
+fn set_sender_email(invitation: &mut IncomingPasswordSharingInvitationSpecifics, email: &str) {
+    invitation.sender_info = Some(UserInfo {
+        user_display_info: Some(UserDisplayInfo {
+            email: Some(email.to_string()),
+            ..Default::default()
+        }),
+        ..Default::default()
+    });
 }
 
 /// `PasswordFormToIncomingSharingInvitation`: an invitation for `form`, without
@@ -858,14 +890,7 @@ fn should_record_when_shared_password_already_exists_as_shared_from_sender() {
         } else {
             "another_user@example.com"
         };
-        let mut sender_info = create_incoming_sharing_invitation().sender_info;
-        if let Some(info) = sender_info
-            .as_mut()
-            .and_then(|info| info.user_display_info.as_mut())
-        {
-            info.email = Some(sender.to_string());
-        }
-        invitation.sender_info = sender_info;
+        set_sender_email(&mut invitation, sender);
         if !case.same_password {
             group_mut(&mut invitation).password_value = Some("another_password".to_string());
         }
@@ -891,14 +916,7 @@ fn should_ignore_password_updates_from_same_sender() {
     let mut invitation = password_form_to_incoming_sharing_invitation(&existing_password);
     let group = group_mut(&mut invitation);
     group.password_value = Some("new_password".to_string());
-    let mut sender_info = create_incoming_sharing_invitation().sender_info;
-    if let Some(info) = sender_info
-        .as_mut()
-        .and_then(|info| info.user_display_info.as_mut())
-    {
-        info.email = Some("user@example.com".to_string());
-    }
-    invitation.sender_info = sender_info;
+    set_sender_email(&mut invitation, "user@example.com");
     fixture.process(invitation.clone());
     fixture.run_until_idle();
 
@@ -1441,4 +1459,28 @@ fn sync_shutdown_removes_the_receiver_as_observer() {
     fixture.sync.shut_down();
     assert_eq!(fixture.sync.observer_count(), 0);
     assert!(fixture.service().borrow().sync_service.is_none());
+}
+
+/// The service converts the URLs of an invitation with the IDNA support of the
+/// environment, as the C++ `GURL` does. A host outside ASCII is accepted when
+/// it converts, so the stored origin is the punycode form.
+#[test]
+fn should_accept_invitation_with_internationalized_origin() {
+    let fixture = Fixture::with_idna(Rc::new(PunycodeIdna));
+    let histogram = HistogramCheck::new();
+    let mut invitation = create_incoming_sharing_invitation();
+    element_mut(&mut invitation, 0).origin = Some("https://b\u{fc}cher.test/".to_string());
+    element_mut(&mut invitation, 0).signon_realm = Some("https://b\u{fc}cher.test/".to_string());
+
+    fixture.process(invitation);
+    fixture.run_until_idle();
+
+    let logins = fixture.expected_store_for_syncing().all_logins();
+    let forms: Vec<&PasswordForm> = logins.values().flatten().collect();
+    assert_eq!(forms.len(), 1);
+    assert_eq!(spec_of(forms[0]), "https://xn--bcher-kva.test/");
+    histogram.expect_unique_sample(
+        ProcessIncomingPasswordSharingInvitationResult::InvitationAutoApproved,
+        1,
+    );
 }

@@ -1,0 +1,30 @@
+[package]
+name = "components-gcm-driver-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/gcm_driver/crypto"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-critical-actions-s1 = { path = "../components-critical-actions-s1" }
+components-device-event-log-s1 = { path = "../components-device-event-log-s1" }
+components-download-s1 = { path = "../components-download-s1" }
+components-page-content-annotations-s1 = { path = "../components-page-content-annotations-s1" }
+components-speech-s1 = { path = "../components-speech-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

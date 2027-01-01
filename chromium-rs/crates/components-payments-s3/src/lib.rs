@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the tests of the web payments
-//! table and some parts of the payment apps are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //! - `components/payments/core/payer_data.h` and `.cc`: [`payer_data`].
@@ -19,7 +19,18 @@
 //! - `components/payments/content/secure_payment_confirmation_model.h` and `.cc`:
 //!   [`secure_payment_confirmation_model`].
 //! - `components/payments/content/secure_payment_confirmation_view.h`:
-//!   [`secure_payment_confirmation_view`].
+//!   [`secure_payment_confirmation_view`], with the stub `Create` of
+//!   `secure_payment_confirmation_view_stub.cc` as
+//!   [`secure_payment_confirmation_view::create`].
+//! - `components/remote_cocoa/browser/application_host.h`: [`application_host`].
+//! - `components/payments/content/browser_binding/browser_bound_key_store_desktop.cc`:
+//!   ported in `browser_bound_key_store_desktop`. `crypto::UnexportableKeyProvider`
+//!   is in no crate, so the provider is the trait `UnexportableKeyProvider`
+//!   and the platform supplies the implementation. `GetBrowserBoundKeyStoreInstance`
+//!   takes the provider from the caller, not from `crypto::GetUnexportableKeyProvider`.
+//!   The Windows and macOS branches of `GetDeviceSupportsHardwareKeys` and the
+//!   macOS application tag are other-system. The Linux and ChromeOS value, false,
+//!   is the constant `HARDWARE_KEYS_ON_THIS_PLATFORM`.
 //! - `components/payments/content/browser_binding/browser_bound_key_store.h`:
 //!   [`browser_bound_key_store`].
 //! - `components/ttc/app/public/conversation.h`: [`ttc_conversation`].
@@ -53,27 +64,40 @@
 //! - `components/payments/content/payment_app.h` is ported with the mojom and
 //!   `PaymentHandlerHost` types written out where no crate has them: see
 //!   `PaymentEventResponseType` and the generic `set_app_specific_response_fields`.
-//! - `components/remote_cocoa/browser/application_host.h`: Apple only.
+//! - `components/remote_cocoa/browser/application_host.h`: the destructor and
+//!   the `GetForNativeView` lookup are in `application_host.mm`, which is not in
+//!   the tree. The destructor does not notify the observers, and the lookup is
+//!   the trait `NativeViewApplicationHosts`. The mojom `Application` is a type
+//!   parameter, and the caller binds it.
 //! - `components/payments/content/browser_binding/browser_bound_key_store.h`:
-//!   `GetBrowserBoundKeyStoreInstance` is defined in the desktop and Android
-//!   sources, which are not in this slice. Its key-store class needs
-//!   `crypto::UnexportableKeyProvider`, which no crate has.
+//!   the Android `GetBrowserBoundKeyStoreInstance` is not in this slice.
 //! - `components/payments/content/secure_payment_confirmation_view.h`: the
-//!   static `Create` factory is defined by the platform views, which are not in
-//!   this slice.
-//! - `components/payments/core/web_payments_table.cc`: `RazeForTest` needs
-//!   `sql::Database::Raze`, which the `sql` trait of `third_party_api` does not have.
+//!   static `Create` factory of the platform views is not in this slice. The
+//!   stub `Create` is ported and returns `None`, the null `WeakPtr`.
 //!
 //! ## Tests not ported
-//! - `components/payments/core/web_payments_table_unittest.cc` (833 lines):
-//!   the tests run the table on a real SQLite database. The workspace has no
-//!   SQLite engine behind the `sql::Database` trait.
-//! - `components/payments/content/payment_app_unittest.cc` (two tests,
-//!   `SortApps` and `SortAppsBasedOnSupportedDelegations`): they build
-//!   `ServiceWorkerPaymentApp` and `PaymentRequestSpec`, whose implementation
-//!   files `components/payments/content/service_worker_payment_app.cc` and
-//!   `payment_request_spec.cc` are in no slice. This slice has only the
-//!   `PaymentApp` interface.
+//! - `components/payments/core/web_payments_table_unittest.cc`: the C++ file
+//!   has 26 `TEST_F`, not the 28 the repair note gives. All 26 are in
+//!   `web_payments_table/unittest.rs`. They run on `sql_fake`, a test-only SQL
+//!   engine behind the `third_party_api` `sql::Database` trait and the
+//!   `WebSqlConnection` trait. It is not SQLite. It enforces primary keys and
+//!   `NOT NULL`, rolls back transactions, and implements only the statements
+//!   the table uses. `raze_for_test` drops every table listed in `sqlite_master`
+//!   instead of calling `sql::Database::Raze`.
+//! - `components/payments/content/browser_binding/browser_bound_key_store_desktop_unittest.cc`:
+//!   the 12 tests that run on Linux and ChromeOS are in
+//!   `browser_bound_key_store_desktop/unittest.rs`. Its fake provider records
+//!   each call and moves a test clock, in place of mock time. The two Windows
+//!   `SelectAlgorithm` tests and the macOS test are other-system.
+//! - `components/payments/content/payment_app_unittest.cc`: `SortApps` and
+//!   `SortAppsBasedOnSupportedDelegations`, each with five `RequiredPaymentOptions`
+//!   cases, are in `payment_app/unittest.rs` as ten tests. The C++ tests build
+//!   `ServiceWorkerPaymentApp` and `PaymentRequestSpec`, which are in no slice.
+//!   The fake `FakeServiceWorkerApp` stands in for `ServiceWorkerPaymentApp`.
+//!   It answers the type, `CanPreselect` and the four `Handles*` methods the
+//!   way `ServiceWorkerPaymentApp` does: a delegation is handled when the stored
+//!   app supports it and the spec requests it. The sort itself is called as
+//!   `sort_apps` on the fakes, unchanged.
 //! - Ported: `payment_address_unittest` (earlier pass), `url_util_unittest`
 //!   (all 12 tests), `secure_payment_confirmation_model_unittest` (its
 //!   `SmokeTest`), `article_entry_unittest`, `shared_types_unittest`.
@@ -101,8 +125,10 @@
 
 pub mod activity_reporter_features;
 pub mod actor_shared_types;
+pub mod application_host;
 pub mod article_entry;
 pub mod browser_bound_key_store;
+pub mod browser_bound_key_store_desktop;
 pub mod fetch_result;
 pub mod find_notification_details;
 pub mod flags_ui_constants;

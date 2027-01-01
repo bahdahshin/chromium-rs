@@ -108,9 +108,24 @@ pub const fn is_scrollbar_type_override_supported(
 
 // The getters of `StructTraits<blink::mojom::DeviceEmulationParamsDataView,
 // blink::DeviceEmulationParams>`: each returns the field of the same name.
-// The `Read` of the C++ traits is in the `.cc` file of another slice.
+// The `.cc` file of the traits is `device_emulation_params_mojom_traits.cc`.
 pub mod mojom_traits {
     use super::*;
+
+    /// `StructTraits<...DeviceEmulationParamsDataView, ...>::Read`. The C++
+    /// nested read of `viewport_offset` (a `gfx::PointF`) fails when x or y is
+    /// not finite, and the whole read fails then, so this returns `None`. The
+    /// sizes and rectangles are not checked here: `gfx::Size` and `gfx::Rect`
+    /// clamp a negative width or height to zero when they are made, in C++ and
+    /// in this port, so a negative size can not be held. The device posture is
+    /// an enum of this port and cannot hold another value. The other fields
+    /// are copied as they are.
+    pub fn read(data: &DeviceEmulationParams) -> Option<DeviceEmulationParams> {
+        if !data.viewport_offset.x().is_finite() || !data.viewport_offset.y().is_finite() {
+            return None;
+        }
+        Some(data.clone())
+    }
 
     pub fn screen_type(r: &DeviceEmulationParams) -> EmulatedScreenType {
         r.screen_type
@@ -199,6 +214,47 @@ mod tests {
             ScrollbarTypeOverride::Classic,
             false
         ));
+    }
+
+    #[test]
+    fn read_copies_every_field() {
+        let params = DeviceEmulationParams {
+            screen_type: EmulatedScreenType::Mobile,
+            view_position: Some(Point::new(3, 4)),
+            device_posture: DevicePostureType::Folded,
+            scrollbar_type_override: ScrollbarTypeOverride::Classic,
+            force_text_size_adjust: true,
+            ..Default::default()
+        };
+        assert_eq!(mojom_traits::read(&params), Some(params.clone()));
+    }
+
+    #[test]
+    fn read_rejects_a_viewport_offset_that_is_not_finite() {
+        // The C++ gfx::PointF read fails when x or y is not finite.
+        let params = DeviceEmulationParams {
+            viewport_offset: PointF::new(f32::NAN, 0.0),
+            ..Default::default()
+        };
+        assert_eq!(mojom_traits::read(&params), None);
+        let params = DeviceEmulationParams {
+            viewport_offset: PointF::new(0.0, f32::INFINITY),
+            ..Default::default()
+        };
+        assert_eq!(mojom_traits::read(&params), None);
+    }
+
+    #[test]
+    fn read_clamps_nothing_and_keeps_zero_sizes() {
+        // gfx::Size and gfx::Rect clamp a negative size to zero when made.
+        let params = DeviceEmulationParams {
+            screen_size: Size::new(-3, 0),
+            viewport_segments: vec![Rect::new(10, -1)],
+            ..Default::default()
+        };
+        assert_eq!(params.screen_size, Size::new(0, 0));
+        assert_eq!(params.viewport_segments[0].height(), 0);
+        assert_eq!(mojom_traits::read(&params), Some(params.clone()));
     }
 
     #[test]

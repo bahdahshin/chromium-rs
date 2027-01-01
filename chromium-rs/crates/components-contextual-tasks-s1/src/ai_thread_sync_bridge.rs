@@ -24,12 +24,11 @@
 //!   pending write to the old queue and are not processed.
 //! - The observers are `Weak` pointers to `RefCell`s. A dropped observer is
 //!   skipped, as an `ObserverList` does.
-//! - The data-type-store write of a record with data that cannot be parsed
-//!   reports `ModelErrorType::DataTypeStoreFailedToDeserializeEntityMetadata`.
-//!   The C++ passes the store error, which is empty on this path. No entry of
-//!   `ModelErrorType` names AI thread data.
-//! - A change for a store that has not been created yet returns a model error
-//!   of the same type. In C++ the store pointer is null here.
+//! - A record with data that cannot be parsed reports
+//!   `ModelErrorType::DataTypeStoreFailedToDeserializeEntityMetadata`. No entry
+//!   of `ModelErrorType` names AI thread data.
+//! - A change that arrives before the store exists returns a model error of the
+//!   same type, and `delete_thread` does nothing.
 //! - `CommitAttemptFailedBehavior`, the commit error and the failed commit
 //!   response are not used by this bridge. Their associated types are `()`.
 

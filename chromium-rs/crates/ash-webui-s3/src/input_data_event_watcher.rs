@@ -31,8 +31,8 @@ pub struct InputEvent {
 
 /// The codes of `<linux/input-event-codes.h>` that the watchers use.
 ///
-/// The values are the ones of the Linux kernel ABI, typed here because the
-/// header is not in the source tree.
+/// The header is not in the Chromium source tree. The values were compared
+/// with `linux/input-event-codes.h` of the Linux 6.12 kernel headers.
 pub mod codes {
     pub const EV_SYN: u16 = 0x00;
     pub const EV_KEY: u16 = 0x01;

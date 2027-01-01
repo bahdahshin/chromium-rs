@@ -1,0 +1,161 @@
+# C++ file	lines	function	in Rust
+components/signin/internal/identity_manager/account_capabilities_fetcher.h	47	(file)	AccountCapabilitiesFetcherBase, AccountCapabilitiesFetchImpl, FetchPriority and the callback types
+components/signin/internal/identity_manager/account_capabilities_fetcher.h	47	AccountCapabilitiesFetcher::account_info	AccountCapabilitiesFetcherBase::account_info
+components/signin/internal/identity_manager/account_capabilities_fetcher.h	47	AccountCapabilitiesFetcher::account_id	AccountCapabilitiesFetcherBase::account_id
+components/signin/internal/identity_manager/account_capabilities_fetcher.h	47	AccountCapabilitiesFetcher::StartImpl	AccountCapabilitiesFetchImpl::start_impl
+components/signin/internal/identity_manager/account_capabilities_fetcher.h	47	AccountCapabilitiesFetcher::fetch_priority	AccountCapabilitiesFetcherBase::fetch_priority
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	(file)	AccountCapabilitiesFetcher (the generic wrapper of the base and the implementation)
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::AccountCapabilitiesFetcher	AccountCapabilitiesFetcher::new
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::Start	AccountCapabilitiesFetcher::start
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::UpdateAndCompleteFetchAndMaybeDestroySelf	AccountCapabilitiesFetcherBase::update_and_complete_fetch_and_maybe_destroy_self
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::UpdateFetchedCapabilities	AccountCapabilitiesFetcherBase::update_fetched_capabilities
+components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::CompleteFetchAndMaybeDestroySelf	AccountCapabilitiesFetcherBase::complete_fetch_and_maybe_destroy_self
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.h	64	(file)	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	(file)	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	ToUmaToken	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	ToUmaToken	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::AccountCapabilitiesFetcherGaia	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::~AccountCapabilitiesFetcherGaia	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::StartImpl	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenSuccess	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenFailure	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetAccountCapabilitiesResponse	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnOAuthError	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnNetworkError	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::RecordFetchResultAndDuration	missing not ported yet: this file is still open in this slice
+components/signin/internal/identity_manager/oauth_multilogin_token_request.h	39	(file)	OAuthMultiloginTokenRequest
+components/signin/internal/identity_manager/oauth_multilogin_token_request.h	39	OAuthMultiloginTokenRequest::account_id	OAuthMultiloginTokenRequest::account_id
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	(file)	OAuthMultiloginTokenRequest
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::OAuthMultiloginTokenRequest	OAuthMultiloginTokenRequest::new
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::StartAccessTokenRequest	OAuthMultiloginTokenRequest::start_access_token_request
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::InvokeCallbackWithResult	OAuthMultiloginTokenRequest::invoke_callback_with_result
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::OnGetTokenSuccess	AccessTokenConsumer::on_get_token_success for OAuthMultiloginTokenRequest
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::OnGetTokenFailure	AccessTokenConsumer::on_get_token_failure for OAuthMultiloginTokenRequest
+components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	OAuthMultiloginTokenRequest::AsWeakPtr	OAuthMultiloginTokenRequest::as_weak_ptr
+components/prefs/default_pref_store.h	32	(file)	DefaultPrefStore
+components/prefs/default_pref_store.cc	42	(file)	DefaultPrefStore
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::GetValue	DefaultPrefStore::get_value
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::GetValues	DefaultPrefStore::get_values
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::AddObserver	DefaultPrefStore::add_observer
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::RemoveObserver	DefaultPrefStore::remove_observer
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::HasObservers	DefaultPrefStore::has_observers
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::SetDefaultValue	DefaultPrefStore::set_default_value
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::ReplaceDefaultValue	DefaultPrefStore::replace_default_value
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::begin	DefaultPrefStore::values (returns a copy of the whole map)
+components/prefs/default_pref_store.cc	42	DefaultPrefStore::end	builtin end of the map copy returned by DefaultPrefStore::values
+components/prefs/wrap_with_prefix_pref_store.h	56	(file)	WrapWithPrefixPrefStore
+components/prefs/wrap_with_prefix_pref_store.cc	130	(file)	WrapWithPrefixPrefStore
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::WrapWithPrefixPrefStore	WrapWithPrefixPrefStore::new
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::~WrapWithPrefixPrefStore	builtin Drop: the target holds only weak observers, so nothing is removed
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::GetValue	WrapWithPrefixPrefStore::get_value
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::GetValues	WrapWithPrefixPrefStore::get_values
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::GetMutableValue	WrapWithPrefixPrefStore::get_mutable_value
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::AddObserver	WrapWithPrefixPrefStore::add_observer
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::RemoveObserver	WrapWithPrefixPrefStore::remove_observer
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::HasObservers	WrapWithPrefixPrefStore::has_observers
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::IsInitializationComplete	WrapWithPrefixPrefStore::is_initialization_complete
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::SetValue	WrapWithPrefixPrefStore::set_value
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::SetValueSilently	WrapWithPrefixPrefStore::set_value_silently
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::RemoveValue	WrapWithPrefixPrefStore::remove_value
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::RemoveValuesByPrefixSilently	WrapWithPrefixPrefStore::remove_values_by_prefix_silently
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::ReadOnly	WrapWithPrefixPrefStore::read_only
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::GetReadError	WrapWithPrefixPrefStore::get_read_error
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::ReadPrefs	WrapWithPrefixPrefStore::read_prefs
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::ReadPrefsAsync	WrapWithPrefixPrefStore::read_prefs_async
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::SchedulePendingLossyWrites	WrapWithPrefixPrefStore::schedule_pending_lossy_writes
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::OnStoreDeletionFromDisk	WrapWithPrefixPrefStore::on_store_deletion_from_disk
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::ReportValueChanged	WrapWithPrefixPrefStore::report_value_changed
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::OnPrefValueChanged	WrapWithPrefixPrefStore::on_pref_value_changed
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::OnInitializationCompleted	WrapWithPrefixPrefStore::on_initialization_completed
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::AddDottedPrefix	WrapWithPrefixPrefStore::add_dotted_prefix
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::RemoveDottedPrefix	WrapWithPrefixPrefStore::remove_dotted_prefix
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::HasDottedPrefix	WrapWithPrefixPrefStore::has_dotted_prefix
+components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::HasReadErrorDelegate	WrapWithPrefixPrefStore::has_read_error_delegate
+components/private_ai/proto_utils/google_rpc_code.h	8	(file)	GoogleRpcCode
+components/private_ai/proto_utils/google_rpc_code.cc	27	(file)	GENERIC_ERROR_PREFIX
+components/private_ai/proto_utils/google_rpc_code.cc	27	ParseGoogleRpcCode	parse_google_rpc_code
+components/private_ai/tls_certificate_downloader.h	56	(file)	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	(file)	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	CreateLoader	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::TlsCertificateDownloader	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::SetURLLoaderFactoryForTesting	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Download	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::GetURLLoaderFactory	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnTcaDownloaded	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnOakCtDownloaded	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnDownloadsComplete	missing not ported yet: this file is still open in this slice
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Finish	missing not ported yet: this file is still open in this slice
+components/download/internal/background_service/debugging_client.h	34	(file)	DebuggingClient
+components/download/internal/background_service/debugging_client.cc	35	(file)	DebuggingClient
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnServiceInitialized	DebuggingClient::on_service_initialized
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnServiceUnavailable	DebuggingClient::on_service_unavailable
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnDownloadStarted	DebuggingClient::on_download_started
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnDownloadUpdated	DebuggingClient::on_download_updated
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnDownloadFailed	DebuggingClient::on_download_failed
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnDownloadSucceeded	DebuggingClient::on_download_succeeded
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::CanServiceRemoveDownloadedFile	DebuggingClient::can_service_remove_downloaded_file
+components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::GetUploadData	DebuggingClient::get_upload_data
+components/download/internal/background_service/client_set.h	19	(file)	ClientSet
+components/download/internal/background_service/client_set.cc	23	(file)	ClientSet
+components/download/internal/background_service/client_set.cc	23	ClientSet::ClientSet	ClientSet::new
+components/download/internal/background_service/client_set.cc	23	ClientSet::GetRegisteredClients	ClientSet::get_registered_clients
+components/download/internal/background_service/client_set.cc	23	ClientSet::GetClient	ClientSet::get_client
+components/download/internal/background_service/download_driver.h	66	(file)	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverReady	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverHardRecoverComplete	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadCreated	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadFailed	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadSucceeded	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadUpdated	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::IsTrackingDownload	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnUploadProgress	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Initialize	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::HardRecover	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::IsReady	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Start	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Remove	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Pause	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Resume	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::ResumeWithFactory	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Find	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::GetActiveDownloads	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::EstimateMemoryUsage	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
+components/download/internal/background_service/model.h	40	(file)	ModelClient
+components/download/internal/background_service/model.h	40	Model::Client::OnModelReady	ModelClient::on_model_ready
+components/download/internal/background_service/model.h	40	Model::Client::OnModelHardRecoverComplete	ModelClient::on_model_hard_recover_complete
+components/download/internal/background_service/model.h	40	Model::Client::OnItemAdded	ModelClient::on_item_added
+components/download/internal/background_service/model.h	40	Model::Client::OnItemUpdated	ModelClient::on_item_updated
+components/download/internal/background_service/model.h	40	Model::Client::OnItemRemoved	ModelClient::on_item_removed
+components/download/internal/background_service/model.h	40	Model::Initialize	Model::initialize
+components/download/internal/background_service/model.h	40	Model::HardRecover	Model::hard_recover
+components/download/internal/background_service/model.h	40	Model::Add	Model::add
+components/download/internal/background_service/model.h	40	Model::Update	Model::update
+components/download/internal/background_service/model.h	40	Model::Remove	Model::remove
+components/download/internal/background_service/model.h	40	Model::Get	Model::get
+components/download/internal/background_service/model.h	40	Model::PeekEntries	Model::peek_entries
+components/download/internal/background_service/model.h	40	Model::EstimateMemoryUsage	Model::estimate_memory_usage
+components/download/public/background_service/navigation_monitor.h	31	(file)	NavigationMonitor
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::Observer::OnNavigationEvent	NavigationMonitorObserver::on_navigation_event
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::Observer::OnNavigationCompleted	NavigationMonitorObserver::on_navigation_completed
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::SetObserver	NavigationMonitor::set_observer
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::OnNavigationEvent	NavigationMonitor::on_navigation_event
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::IsNavigationInProgress	NavigationMonitor::is_navigation_in_progress
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::Configure	NavigationMonitor::configure
+components/download/public/background_service/navigation_monitor.h	31	NavigationMonitor::GetWeakPtr	NavigationMonitor::get_weak_ptr
+components/download/public/common/download_interrupt_reason_values.h	30	(file)	DownloadInterruptReasonValue
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	(file)	TryGetTokensError, TryGetTokensResult, TryGetTokensCallback, and the class (private_verification_tokens_fetcher)
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::Create	PrivateVerificationTokensFetcher::create
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::CreateForProxy	PrivateVerificationTokensFetcher::create_for_proxy
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::~PrivateVerificationTokensFetcher	builtin Drop (the fields are dropped in order, and the callbacks hold a weak reference)
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::TryGetTokens	PrivateVerificationTokensFetcher::try_get_tokens
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::PrivateVerificationTokensFetcher	PrivateVerificationTokensFetcher::new
+components/private_verification_tokens/common/private_verification_tokens_fetcher.h	100	PrivateVerificationTokensFetcher::OnGetTokensCompleted	on_get_tokens_completed (a free function that takes the loader)
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	(file)	kTrafficAnnotation and kProxyTrafficAnnotation as traffic_annotation and proxy_traffic_annotation; kAccept, kContentType, kIssuerHostHeader, kIssuerPathHeader, kFetchTimeout as constants
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	CreateFetchRequest	create_fetch_request
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	CreateProxyFetchRequest	create_proxy_fetch_request
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::Create	PrivateVerificationTokensFetcher::create
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::CreateForProxy	PrivateVerificationTokensFetcher::create_for_proxy
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::PrivateVerificationTokensFetcher	PrivateVerificationTokensFetcher::new
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::~PrivateVerificationTokensFetcher	builtin Drop
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::TryGetTokens	PrivateVerificationTokensFetcher::try_get_tokens
+components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::OnGetTokensCompleted	on_get_tokens_completed

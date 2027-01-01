@@ -9,6 +9,8 @@
 //! The other functions of `xdg_util.cc` (XDG directories, the app sandbox and
 //! the activation token) are not ported in this crate.
 
+use std::ffi::OsString;
+
 /// `base::Environment`: reads the process environment variables.
 pub trait Environment {
     /// `GetVar`: the value of the variable, or `None` if it is not set.
@@ -29,7 +31,33 @@ pub struct ProcessEnvironment;
 
 impl Environment for ProcessEnvironment {
     fn get_var(&self, name: &str) -> Option<String> {
-        std::env::var(name).ok()
+        std::env::var_os(name).and_then(value_as_string)
+    }
+}
+
+/// The value of a variable as a `String`: a value that is not valid UTF-8 is
+/// reported as not set.
+fn value_as_string(value: OsString) -> Option<String> {
+    value.into_string().ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::ffi::OsStringExt;
+
+    #[test]
+    fn utf8_value_is_kept() {
+        assert_eq!(
+            value_as_string(OsString::from("proxy.example:3128")),
+            Some("proxy.example:3128".to_string())
+        );
+    }
+
+    #[test]
+    fn non_utf8_value_is_unset() {
+        let value = OsString::from_vec(b"http://proxy\xff.example:3128".to_vec());
+        assert_eq!(value_as_string(value), None);
     }
 }
 

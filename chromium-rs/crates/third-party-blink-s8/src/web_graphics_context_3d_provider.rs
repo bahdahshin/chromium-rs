@@ -46,8 +46,9 @@ impl Default for WebglPreferences {
     }
 }
 
-/// `base::RepeatingCallback<void(const char* msg, int32_t id)>`.
-pub type ErrorMessageCallback = Box<dyn FnMut(&str, i32)>;
+/// `base::RepeatingCallback<void(const char* msg, int32_t id)>`. The message
+/// is a C string in the C++, so it is kept as bytes here.
+pub type ErrorMessageCallback = Box<dyn FnMut(&[u8], i32)>;
 
 /// `blink::WebGraphicsContext3DProvider`.
 pub trait WebGraphicsContext3DProvider {

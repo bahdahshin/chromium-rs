@@ -23,8 +23,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -58,7 +58,7 @@
 //!   the ordered layout of pffft (FFTPACK order, with the Nyquist bin last),
 //!   and its backward transform is unscaled, as in pffft. The workspace buffer
 //!   of pffft is not kept. The C++ `AlignedHeapArray` buffers are `Vec`s. The
-//!   eight C++ tests are ported. They use a naive DFT in `f64` as the FFT.
+//!   seven C++ tests are ported. They use a naive DFT in `f64` as the FFT.
 //! - `gpu_video_accelerator_factories`: `GpuVideoAcceleratorFactories` is a
 //!   trait. Its `VideoEncodeAccelerator` is an associated type, and the
 //!   methods that return a C++ pointer or `unique_ptr` which may be null

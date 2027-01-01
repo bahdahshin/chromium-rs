@@ -137,11 +137,12 @@ pub fn force_google_safe_search(env: &GoogleEnv, url: &GURL, new_url: &mut GURL)
     *new_url = url.replace_components(&env.url.url(), &replacements);
 }
 
-/// Does nothing if `url` is not a url to YouTube. Otherwise, if `mode` is
-/// not [`YouTubeRestrictMode::Off`], enforces a minimum YouTube Restrict mode
-/// by setting the YouTube Restrict header. Setting
-/// [`YouTubeRestrictMode::Off`] is not supported, and does nothing, as the
-/// header says for production.
+/// Does nothing if `url` is not a url to YouTube. Otherwise, enforces a minimum
+/// YouTube Restrict mode by setting the YouTube Restrict header. For a YouTube
+/// url, `mode` must be [`YouTubeRestrictMode::Moderate`] or
+/// [`YouTubeRestrictMode::Strict`]: for [`YouTubeRestrictMode::Off`] and
+/// [`YouTubeRestrictMode::Count`] the function panics, as the C++ `NOTREACHED()`
+/// does.
 pub fn force_youtube_restrict(
     env: &GoogleEnv,
     url: &GURL,
@@ -158,7 +159,10 @@ pub fn force_youtube_restrict(
     }
 
     let value = match mode {
-        YouTubeRestrictMode::Off | YouTubeRestrictMode::Count => return,
+        // `case YOUTUBE_RESTRICT_OFF: case YOUTUBE_RESTRICT_COUNT: NOTREACHED();`
+        YouTubeRestrictMode::Off | YouTubeRestrictMode::Count => {
+            unreachable!("NOTREACHED: YouTube Restrict mode {mode:?} is not a minimum mode")
+        }
         YouTubeRestrictMode::Moderate => YOUTUBE_RESTRICT_HEADER_VALUE_MODERATE,
         YouTubeRestrictMode::Strict => YOUTUBE_RESTRICT_HEADER_VALUE_STRICT,
     };
@@ -492,20 +496,6 @@ mod tests {
     }
 
     #[test]
-    fn off_mode_does_not_change_headers() {
-        let fixture = Fixture::new();
-        let env = fixture.env();
-        let mut headers = HttpRequestHeaders::default();
-        force_youtube_restrict(
-            &env,
-            &gurl("http://www.youtube.com"),
-            &mut headers,
-            YouTubeRestrictMode::Off,
-        );
-        assert_eq!(None, headers.get_header(b"Youtube-Restrict"));
-    }
-
-    #[test]
     fn doesnt_touch_non_youtube_url() {
         let fixture = Fixture::new();
         let env = fixture.env();
@@ -533,6 +523,34 @@ mod tests {
         expected.extend_from_slice(b"&");
         expected.extend_from_slice(SAFE_SEARCH_SSUI_PARAMETER.as_bytes());
         assert_eq!(expected, result);
+    }
+
+    #[test]
+    #[should_panic(expected = "NOTREACHED")]
+    fn off_mode_on_a_youtube_url_is_not_reached() {
+        let fixture = Fixture::new();
+        let env = fixture.env();
+        let mut headers = HttpRequestHeaders::default();
+        force_youtube_restrict(
+            &env,
+            &gurl("http://www.youtube.com"),
+            &mut headers,
+            YouTubeRestrictMode::Off,
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "NOTREACHED")]
+    fn count_mode_on_a_youtube_url_is_not_reached() {
+        let fixture = Fixture::new();
+        let env = fixture.env();
+        let mut headers = HttpRequestHeaders::default();
+        force_youtube_restrict(
+            &env,
+            &gurl("http://www.youtube.com"),
+            &mut headers,
+            YouTubeRestrictMode::Count,
+        );
     }
 
     #[test]

@@ -105,7 +105,8 @@ impl MetricsHandlerCore {
     }
 
     /// `HandleRecordInHistogram()`: records into an exact linear histogram. The
-    /// maximum is exclusive.
+    /// maximum is exclusive. It is checked, but not stored: [`Histograms`] keeps
+    /// only the samples, not the bucket layout that C++ sets from the maximum.
     pub fn handle_record_in_histogram(&self, args: &List) {
         let histogram_name = get_string(arg(args, 0));
         // static_cast<int>() of a double: the Rust cast saturates instead.

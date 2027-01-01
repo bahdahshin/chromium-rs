@@ -188,51 +188,111 @@ pub fn sort_nearby_share_contact_records_default_locale<C: ContactRecord>(
 mod tests {
     use super::*;
 
-    #[derive(Clone, Debug, Default, PartialEq)]
+    /// One identifier of a test contact.
+    #[derive(Clone, Copy, Debug)]
+    enum Identifier {
+        Account(&'static str),
+        Phone(&'static str),
+        NotSet,
+    }
+
+    /// A contact of the C++ test. `index` is its position in `contacts()`
+    /// there, so that the sorted order can be checked by position.
+    #[derive(Clone, Debug)]
     struct Contact {
-        id: String,
-        person_name: String,
-        identifiers: Vec<(Option<&'static str>, Option<&'static str>)>,
+        index: usize,
+        id: &'static str,
+        person_name: &'static str,
+        identifiers: Vec<Identifier>,
     }
 
     impl ContactRecord for Contact {
         fn id(&self) -> &str {
-            &self.id
+            self.id
         }
         fn person_name(&self) -> &str {
-            &self.person_name
+            self.person_name
         }
         fn identifiers(&self) -> Vec<ContactIdentifier<'_>> {
             self.identifiers
                 .iter()
-                .map(|(account, phone)| match (account, phone) {
-                    (Some(account), _) => ContactIdentifier::AccountName(account),
-                    (None, Some(phone)) => ContactIdentifier::PhoneNumber(phone),
-                    (None, None) => ContactIdentifier::IdentifierNotSet,
+                .map(|identifier| match *identifier {
+                    Identifier::Account(account) => ContactIdentifier::AccountName(account),
+                    Identifier::Phone(phone) => ContactIdentifier::PhoneNumber(phone),
+                    Identifier::NotSet => ContactIdentifier::IdentifierNotSet,
                 })
                 .collect()
         }
     }
 
-    fn contact(
-        person_name: &str,
-        id: &str,
-        identifiers: &[(Option<&'static str>, Option<&'static str>)],
-    ) -> Contact {
-        Contact {
-            id: id.to_owned(),
-            person_name: person_name.to_owned(),
-            identifiers: identifiers.to_vec(),
-        }
+    /// The contacts of `contacts()` in `nearby_share_contacts_sorter_unittest.cc`.
+    fn contacts() -> Vec<Contact> {
+        use Identifier::{Account, Phone};
+        let contact = |index: usize,
+                       person_name: &'static str,
+                       id: &'static str,
+                       identifiers: Vec<Identifier>| Contact {
+            index,
+            id,
+            person_name,
+            identifiers,
+        };
+        vec![
+            contact(0, "Claire", "", vec![]),
+            contact(1, "Alice", "", vec![Account("y@gmail.com")]),
+            contact(2, "Alice", "", vec![Account("x@gmail.com")]),
+            contact(3, "", "", vec![Account("bob@gmail.com")]),
+            contact(4, "", "", vec![Phone("222-222-2222")]),
+            contact(5, "", "", vec![Phone("111-111-1111")]),
+            contact(
+                6,
+                "David",
+                "",
+                vec![Account("z@gmail.com"), Phone("222-222-2222")],
+            ),
+            contact(
+                7,
+                "David",
+                "2",
+                vec![Account("z@gmail.com"), Phone("111-111-1111")],
+            ),
+            contact(
+                8,
+                "David",
+                "1",
+                vec![Account("z@gmail.com"), Phone("111-111-1111")],
+            ),
+            contact(9, "中村光", "", vec![]),
+            contact(10, "王皓", "", vec![]),
+            contact(11, "中村俊輔", "", vec![]),
+            contact(12, "丁立人", "", vec![]),
+            contact(13, "Á", "", vec![]),
+            contact(14, "Ñ", "", vec![]),
+            contact(15, "å", "5", vec![]),
+            contact(16, "Å", "3", vec![]),
+            contact(17, "åz", "4", vec![]),
+            contact(18, "Opus", "", vec![]),
+        ]
     }
 
-    /// A collator that compares the bytes, as a locale collator would do for
-    /// ASCII letters of one case.
-    struct ByteCollator;
+    /// Stands in for the ICU collator of one locale. `order` lists the strings
+    /// of the test in the order that ICU gives them in that locale, as the
+    /// comments of `nearby_share_contacts_sorter_unittest.cc` show. A string
+    /// that is not listed fails the test. The e-mail addresses are only
+    /// compared with each other.
+    struct RankCollator {
+        order: &'static [&'static str],
+    }
 
-    impl Collator for ByteCollator {
+    impl Collator for RankCollator {
         fn compare(&self, a: &str, b: &str) -> CollationResult {
-            match a.to_lowercase().cmp(&b.to_lowercase()) {
+            let rank = |s: &str| {
+                self.order
+                    .iter()
+                    .position(|listed| *listed == s)
+                    .unwrap_or_else(|| panic!("{s:?} is not in the collation order of the test"))
+            };
+            match rank(a).cmp(&rank(b)) {
                 Ordering::Equal => CollationResult::Equal,
                 Ordering::Less => CollationResult::Less,
                 Ordering::Greater => CollationResult::Greater,
@@ -240,38 +300,152 @@ mod tests {
         }
     }
 
-    /// Makes `ByteCollator` for every locale, or none.
-    struct Provider {
-        has_collator: bool,
+    /// Makes a `RankCollator` for `locale` only. Other locales have no collator.
+    struct LocaleProvider {
+        locale: &'static str,
+        order: &'static [&'static str],
     }
 
-    impl CollatorProvider for Provider {
-        fn collator_for_language_tag(&self, _locale: &str) -> Option<Box<dyn Collator>> {
-            self.has_collator
-                .then(|| Box::new(ByteCollator) as Box<dyn Collator>)
+    impl CollatorProvider for LocaleProvider {
+        fn collator_for_language_tag(&self, locale: &str) -> Option<Box<dyn Collator>> {
+            (locale == self.locale)
+                .then(|| Box::new(RankCollator { order: self.order }) as Box<dyn Collator>)
         }
     }
 
-    fn names(contacts: &[Contact]) -> Vec<String> {
-        contacts
-            .iter()
-            .map(|c| format!("{}|{}", c.person_name, c.id))
-            .collect()
+    /// Order of the strings of the test in `en-US`.
+    const US_ORDER: &[&str] = &[
+        "Á",
+        "å",
+        "Å",
+        "Alice",
+        "åz",
+        "bob@gmail.com",
+        "Claire",
+        "David",
+        "Ñ",
+        "Opus",
+        "丁立人",
+        "中村俊輔",
+        "中村光",
+        "王皓",
+        "x@gmail.com",
+        "y@gmail.com",
+        "z@gmail.com",
+    ];
+
+    /// Order of the strings of the test in `sv-SE`: `å`, `Å` and `åz` come after
+    /// `Z`, as in the Swedish alphabet.
+    const SWEDEN_ORDER: &[&str] = &[
+        "Á",
+        "Alice",
+        "bob@gmail.com",
+        "Claire",
+        "David",
+        "Ñ",
+        "Opus",
+        "å",
+        "Å",
+        "åz",
+        "丁立人",
+        "中村俊輔",
+        "中村光",
+        "王皓",
+        "x@gmail.com",
+        "y@gmail.com",
+        "z@gmail.com",
+    ];
+
+    /// Order of the strings of the test in `zh-CN`.
+    const CHINA_ORDER: &[&str] = &[
+        "丁立人",
+        "王皓",
+        "中村光",
+        "中村俊輔",
+        "Á",
+        "å",
+        "Å",
+        "Alice",
+        "åz",
+        "bob@gmail.com",
+        "Claire",
+        "David",
+        "Ñ",
+        "Opus",
+        "x@gmail.com",
+        "y@gmail.com",
+        "z@gmail.com",
+    ];
+
+    /// Sorts `contacts()` in several orders and checks the indexes of the
+    /// result against `expected`.
+    fn verify_sort(expected: &[usize], locale: &'static str, order: &'static [&'static str]) {
+        let provider = LocaleProvider { locale, order };
+        let base = contacts();
+        let mut unsorted_orders = vec![base.iter().rev().cloned().collect::<Vec<_>>()];
+        for shift in 0..base.len() {
+            let mut rotated = base.clone();
+            rotated.rotate_left(shift);
+            unsorted_orders.push(rotated);
+        }
+        for mut unsorted in unsorted_orders {
+            sort_nearby_share_contact_records(&mut unsorted, &provider, locale);
+            let got: Vec<usize> = unsorted.iter().map(|contact| contact.index).collect();
+            assert_eq!(expected, got.as_slice());
+        }
+    }
+
+    #[test]
+    fn us() {
+        // Expected ordering, from the C++ test:
+        //  Á, å (ID 5), Å (ID 3), Alice x, Alice y, åz (ID 4), bob, Claire,
+        //  David (ID 1), David (ID 2), David 222, Ñ, Opus, 丁立人, 中村俊輔,
+        //  中村光, 王皓, then the phone numbers 111 and 222.
+        verify_sort(
+            &[
+                13, 15, 16, 2, 1, 17, 3, 0, 8, 7, 6, 14, 18, 12, 11, 9, 10, 5, 4,
+            ],
+            "en-US",
+            US_ORDER,
+        );
+    }
+
+    #[test]
+    fn sweden() {
+        verify_sort(
+            &[
+                13, 2, 1, 3, 0, 8, 7, 6, 14, 18, 15, 16, 17, 12, 11, 9, 10, 5, 4,
+            ],
+            "sv-SE",
+            SWEDEN_ORDER,
+        );
+    }
+
+    #[test]
+    fn china() {
+        verify_sort(
+            &[
+                12, 10, 9, 11, 13, 15, 16, 2, 1, 17, 3, 0, 8, 7, 6, 14, 18, 5, 4,
+            ],
+            "zh-CN",
+            CHINA_ORDER,
+        );
     }
 
     #[test]
     fn fields_take_the_first_email_and_phone() {
-        let c = contact(
-            "",
-            "7",
-            &[
-                (Some("a@x"), None),
-                (Some("b@x"), None),
-                (None, Some("111")),
-                (None, Some("222")),
-                (None, None),
+        let c = Contact {
+            index: 0,
+            id: "7",
+            person_name: "",
+            identifiers: vec![
+                Identifier::Account("a@x"),
+                Identifier::Account("b@x"),
+                Identifier::Phone("111"),
+                Identifier::Phone("222"),
+                Identifier::NotSet,
             ],
-        );
+        };
         let fields = get_contact_sorting_fields(&c);
         assert_eq!(fields.email.as_deref(), Some("a@x"));
         assert_eq!(fields.phone_number.as_deref(), Some("111"));
@@ -280,56 +454,28 @@ mod tests {
     }
 
     #[test]
-    fn sorts_by_name_then_email_then_phone_then_id() {
+    fn without_a_collator_the_bytes_decide() {
+        let provider = LocaleProvider {
+            locale: "en-US",
+            order: US_ORDER,
+        };
+        // `sv-SE` has no collator in this provider, so "Z" sorts before "a".
         let mut contacts = vec![
-            contact("", "3", &[(None, Some("222"))]),
-            contact("David", "2", &[(Some("z@x"), Some("111"))]),
-            contact("David", "1", &[(Some("z@x"), Some("111"))]),
-            contact("David", "4", &[(Some("z@x"), Some("222"))]),
-            contact("", "5", &[(None, Some("111"))]),
-            contact("Alice", "6", &[(Some("y@x"), None)]),
-            contact("Alice", "7", &[(Some("x@x"), None)]),
-            contact("", "8", &[]),
-        ];
-        sort_nearby_share_contact_records(
-            &mut contacts,
-            &Provider {
-                has_collator: false,
+            Contact {
+                index: 0,
+                id: "1",
+                person_name: "a",
+                identifiers: vec![],
             },
-            "en-US",
-        );
-        assert_eq!(
-            names(&contacts),
-            vec!["Alice|7", "Alice|6", "David|1", "David|2", "David|4", "|5", "|3", "|8",]
-                .into_iter()
-                .map(String::from)
-                .collect::<Vec<_>>()
-        );
-    }
-
-    #[test]
-    fn collator_decides_the_order_when_present() {
-        let mut contacts = vec![
-            contact("b", "1", &[]),
-            contact("A", "2", &[]),
-            contact("a", "3", &[]),
-        ];
-        sort_nearby_share_contact_records(&mut contacts, &Provider { has_collator: true }, "en-US");
-        // The byte collator compares "A" and "a" as equal, so the phone and ID
-        // decide: both have no phone, so the IDs do.
-        assert_eq!(names(&contacts), ["A|2", "a|3", "b|1"]);
-    }
-
-    #[test]
-    fn default_locale_uses_the_given_locale() {
-        let mut contacts = vec![contact("Z", "1", &[]), contact("a", "2", &[])];
-        sort_nearby_share_contact_records_default_locale(
-            &mut contacts,
-            &Provider {
-                has_collator: false,
+            Contact {
+                index: 1,
+                id: "2",
+                person_name: "Z",
+                identifiers: vec![],
             },
-            "sv-SE",
-        );
-        assert_eq!(names(&contacts), ["Z|1", "a|2"]);
+        ];
+        sort_nearby_share_contact_records(&mut contacts, &provider, "sv-SE");
+        let got: Vec<usize> = contacts.iter().map(|contact| contact.index).collect();
+        assert_eq!(vec![1, 0], got);
     }
 }

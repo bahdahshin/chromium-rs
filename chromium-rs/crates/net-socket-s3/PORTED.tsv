@@ -36,8 +36,8 @@ net/socket/stream_attempt.h	90	StreamAttempt::params	StreamAttempt::params
 net/socket/stream_attempt.h	90	StreamAttempt::mutable_connect_timing	StreamAttempt::mutable_connect_timing
 net/socket/stream_attempt.h	90	StreamAttempt::track	StreamAttempt::track
 net/socket/stream_attempt.cc	92	(file)	StreamAttempt
-net/socket/stream_attempt.cc	92	StreamAttemptParams::FromHttpNetworkSession	missing ssl_client_context, socket_performance_watcher_factory and network_quality_estimator are not kept by HttpNetworkSession; from_http_network_session takes the client socket factory and NetLog only
-net/socket/stream_attempt.cc	92	StreamAttemptParams::StreamAttemptParams	missing the ssl_client_context, socket_performance_watcher_factory and network_quality_estimator parameters; new takes the client socket factory and NetLog only
+net/socket/stream_attempt.cc	92	StreamAttemptParams::FromHttpNetworkSession	missing ssl_client_context, socket_performance_watcher_factory and network_quality_estimator: the HttpNetworkSession of this port holds none of them, so from_http_network_session gives None for each; it takes the client socket factory and NetLog of the session
+net/socket/stream_attempt.cc	92	StreamAttemptParams::StreamAttemptParams	StreamAttemptParams::new
 net/socket/stream_attempt.cc	92	StreamAttempt::StreamAttempt	StreamAttempt::new
 net/socket/stream_attempt.cc	92	StreamAttempt::~StreamAttempt	StreamAttempt::drop
 net/socket/stream_attempt.cc	92	StreamAttempt::Start	StreamAttemptImpl::start

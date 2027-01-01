@@ -335,3 +335,608 @@ impl InputDeviceSettingsPolicyHandler {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ash_constants_s2::ash_pref_names as prefs;
+    use chromium_base::observers::ObserverList;
+    use chromium_base::value::Dict;
+    use components_prefs_s1::dotted_path::{
+        find_by_dotted_path, find_by_dotted_path_mut, remove_by_dotted_path, set_by_dotted_path,
+    };
+    use components_prefs_s1::persistent_pref_store::{
+        PersistentPrefStore, PrefReadError, ReadErrorDelegate,
+    };
+    use components_prefs_s1::pref_registry::{
+        PrefRegistry, RegisteredPrefType, NO_REGISTRATION_FLAGS,
+    };
+    use components_prefs_s1::pref_store::{PrefStore, PrefStoreObserver};
+    use components_prefs_s1::writeable_pref_store::WriteablePrefStore;
+    use components_prefs_s2::pref_service_factory::PrefServiceFactory;
+    use std::cell::{Cell, RefCell};
+
+    // `ui::mojom::ExtendedFkeysModifier`, from
+    // `ui/events/ash/mojom/extended_fkeys_modifier.mojom`.
+    const FKEY_DISABLED: i32 = 0;
+    const FKEY_ALT: i32 = 1;
+    const FKEY_CTRL_SHIFT: i32 = 3;
+
+    // `ui::mojom::SixPackShortcutModifier`, from
+    // `ui/events/ash/mojom/six_pack_shortcut_modifier.mojom`.
+    const SIX_PACK_NONE: i32 = 0;
+    const SIX_PACK_ALT: i32 = 1;
+    const SIX_PACK_SEARCH: i32 = 2;
+
+    /// An in-memory pref store. It serves as the managed, recommended and user
+    /// store of a test service. `set` notifies the observers, as the C++
+    /// `TestingPrefServiceSimple::SetManagedPref` does.
+    #[derive(Default)]
+    struct FakePrefStore {
+        values: RefCell<Dict>,
+        observers: ObserverList<dyn PrefStoreObserver>,
+    }
+
+    impl FakePrefStore {
+        fn set(&self, key: &str, value: Value) {
+            set_by_dotted_path(&mut self.values.borrow_mut(), key, value);
+            self.observers
+                .notify(|observer| observer.on_pref_value_changed(key));
+        }
+    }
+
+    impl PrefStore for FakePrefStore {
+        fn add_observer(&self, observer: &Rc<dyn PrefStoreObserver>) {
+            self.observers.add(observer);
+        }
+
+        fn remove_observer(&self, observer: &Rc<dyn PrefStoreObserver>) {
+            self.observers.remove(observer);
+        }
+
+        fn has_observers(&self) -> bool {
+            !self.observers.is_empty()
+        }
+
+        fn get_value(&self, key: &str) -> Option<Value> {
+            find_by_dotted_path(&self.values.borrow(), key).cloned()
+        }
+
+        fn get_values(&self) -> Dict {
+            self.values.borrow().clone()
+        }
+    }
+
+    impl WriteablePrefStore for FakePrefStore {
+        fn set_value(&self, key: &str, value: Value, flags: u32) {
+            self.set_value_silently(key, value, flags);
+            self.report_value_changed(key, flags);
+        }
+
+        fn remove_value(&self, key: &str, flags: u32) {
+            if remove_by_dotted_path(&mut self.values.borrow_mut(), key) {
+                self.report_value_changed(key, flags);
+            }
+        }
+
+        fn get_mutable_value(&self, key: &str, visit: &mut dyn FnMut(&mut Value)) -> bool {
+            match find_by_dotted_path_mut(&mut self.values.borrow_mut(), key) {
+                Some(value) => {
+                    visit(value);
+                    true
+                }
+                None => false,
+            }
+        }
+
+        fn report_value_changed(&self, key: &str, _flags: u32) {
+            self.observers
+                .notify(|observer| observer.on_pref_value_changed(key));
+        }
+
+        fn set_value_silently(&self, key: &str, value: Value, _flags: u32) {
+            set_by_dotted_path(&mut self.values.borrow_mut(), key, value);
+        }
+
+        fn remove_values_by_prefix_silently(&self, prefix: &str) {
+            let dotted = format!("{prefix}.");
+            self.values
+                .borrow_mut()
+                .retain(|key, _| key != prefix && !key.starts_with(&dotted));
+        }
+    }
+
+    impl PersistentPrefStore for FakePrefStore {
+        fn read_only(&self) -> bool {
+            false
+        }
+
+        fn get_read_error(&self) -> PrefReadError {
+            PrefReadError::None
+        }
+
+        fn read_prefs(&self) -> PrefReadError {
+            PrefReadError::None
+        }
+
+        fn read_prefs_async(&self, _error_delegate: Option<Box<dyn ReadErrorDelegate>>) {}
+
+        fn schedule_pending_lossy_writes(&self) {}
+
+        fn on_store_deletion_from_disk(&self) {}
+
+        fn has_read_error_delegate(&self) -> bool {
+            false
+        }
+    }
+
+    /// A pref service with its managed and recommended stores.
+    struct TestService {
+        service: Rc<PrefService>,
+        managed: Rc<FakePrefStore>,
+        recommended: Rc<FakePrefStore>,
+    }
+
+    /// `TestingPrefServiceSimple`: registers `defaults` with their default
+    /// values, and builds the service from in-memory stores.
+    fn make_service(defaults: &[(&str, Value)]) -> TestService {
+        let registry = PrefRegistry::new();
+        for (name, default_value) in defaults {
+            registry.register_preference(
+                name,
+                default_value.clone(),
+                NO_REGISTRATION_FLAGS,
+                RegisteredPrefType::Other,
+            );
+        }
+        let managed = Rc::new(FakePrefStore::default());
+        let recommended = Rc::new(FakePrefStore::default());
+        let user: Rc<dyn PersistentPrefStore> = Rc::new(FakePrefStore::default());
+        let managed_store: Rc<dyn PrefStore> = managed.clone();
+        let recommended_store: Rc<dyn PrefStore> = recommended.clone();
+        let mut factory = PrefServiceFactory::default();
+        factory.set_managed_prefs(Some(managed_store));
+        factory.set_recommended_prefs(Some(recommended_store));
+        factory.set_user_prefs(Some(user));
+        TestService {
+            service: factory.create(Rc::new(registry)),
+            managed,
+            recommended,
+        }
+    }
+
+    /// The test fixture of `InputDeviceSettingsPolicyHandlerTest`.
+    struct Fixture {
+        local_state: TestService,
+        pref_service: TestService,
+        handler: Rc<InputDeviceSettingsPolicyHandler>,
+        keyboard_changes: Rc<Cell<u32>>,
+        mouse_changes: Rc<Cell<u32>>,
+    }
+
+    impl Fixture {
+        /// `SetUp()`.
+        fn new() -> Self {
+            let local_state = make_service(&[
+                (prefs::OWNER_PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(false)),
+                (
+                    prefs::DEVICE_SWITCH_FUNCTION_KEYS_BEHAVIOR_ENABLED,
+                    Value::Bool(false),
+                ),
+            ]);
+            let pref_service = make_service(&[
+                (prefs::SEND_FUNCTION_KEYS, Value::Bool(false)),
+                (prefs::PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(false)),
+                (prefs::F11_KEY_MODIFIER, Value::Int(FKEY_DISABLED)),
+                (prefs::F12_KEY_MODIFIER, Value::Int(FKEY_DISABLED)),
+                (prefs::HOME_AND_END_KEYS_MODIFIER, Value::Int(SIX_PACK_NONE)),
+                (
+                    prefs::PAGE_UP_AND_PAGE_DOWN_KEYS_MODIFIER,
+                    Value::Int(SIX_PACK_NONE),
+                ),
+                (prefs::DELETE_KEY_MODIFIER, Value::Int(SIX_PACK_NONE)),
+                (prefs::INSERT_KEY_MODIFIER, Value::Int(SIX_PACK_NONE)),
+            ]);
+            let keyboard_changes = Rc::new(Cell::new(0));
+            let mouse_changes = Rc::new(Cell::new(0));
+            let keyboard_counter = keyboard_changes.clone();
+            let mouse_counter = mouse_changes.clone();
+            let keyboard_callback: EnterprisePolicyCallback =
+                Rc::new(move || keyboard_counter.set(keyboard_counter.get() + 1));
+            let mouse_callback: EnterprisePolicyCallback =
+                Rc::new(move || mouse_counter.set(mouse_counter.get() + 1));
+            let handler = InputDeviceSettingsPolicyHandler::new(keyboard_callback, mouse_callback);
+            Self {
+                local_state,
+                pref_service,
+                handler,
+                keyboard_changes,
+                mouse_changes,
+            }
+        }
+
+        /// `Initialize(local_state, pref_service)`.
+        fn initialize(&self) {
+            self.handler.initialize(
+                Some(&self.local_state.service),
+                Some(&self.pref_service.service),
+            );
+        }
+
+        fn keyboard_changes(&self) -> u32 {
+            self.keyboard_changes.get()
+        }
+
+        fn mouse_changes(&self) -> u32 {
+            self.mouse_changes.get()
+        }
+    }
+
+    /// The policy of a test that expects one. A null policy fails the test.
+    fn present<T>(policy: &Option<T>) -> &T {
+        match policy {
+            Some(policy) => policy,
+            None => panic!("the policy is null"),
+        }
+    }
+
+    #[test]
+    fn keyboard_no_policy() {
+        let fx = Fixture::new();
+        fx.initialize();
+        let policies = fx.handler.keyboard_policies();
+        assert!(policies.top_row_are_fkeys_policy.is_none());
+        assert!(policies.enable_meta_fkey_rewrites_policy.is_none());
+        assert!(policies.f11_key_policy.is_none());
+        assert!(policies.f12_key_policy.is_none());
+        assert!(policies.home_and_end_keys_policy.is_none());
+        assert!(policies.page_up_and_page_down_keys_policy.is_none());
+        assert!(policies.delete_key_policy.is_none());
+        assert!(policies.insert_key_policy.is_none());
+    }
+
+    #[test]
+    fn keyboard_managed_policy() {
+        let fx = Fixture::new();
+        fx.pref_service
+            .managed
+            .set(prefs::SEND_FUNCTION_KEYS, Value::Bool(false));
+        fx.local_state.managed.set(
+            prefs::DEVICE_SWITCH_FUNCTION_KEYS_BEHAVIOR_ENABLED,
+            Value::Bool(false),
+        );
+        fx.pref_service
+            .managed
+            .set(prefs::F11_KEY_MODIFIER, Value::Int(FKEY_CTRL_SHIFT));
+        fx.pref_service
+            .managed
+            .set(prefs::F12_KEY_MODIFIER, Value::Int(FKEY_ALT));
+        fx.pref_service
+            .managed
+            .set(prefs::HOME_AND_END_KEYS_MODIFIER, Value::Int(SIX_PACK_ALT));
+        fx.pref_service.managed.set(
+            prefs::PAGE_UP_AND_PAGE_DOWN_KEYS_MODIFIER,
+            Value::Int(SIX_PACK_ALT),
+        );
+        fx.pref_service
+            .managed
+            .set(prefs::DELETE_KEY_MODIFIER, Value::Int(SIX_PACK_ALT));
+        fx.pref_service
+            .managed
+            .set(prefs::INSERT_KEY_MODIFIER, Value::Int(SIX_PACK_SEARCH));
+        fx.initialize();
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let top_row = present(&policies.top_row_are_fkeys_policy);
+            assert_eq!(top_row.policy_status, PolicyStatus::Managed);
+            assert!(!top_row.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 0);
+
+        fx.pref_service
+            .managed
+            .set(prefs::SEND_FUNCTION_KEYS, Value::Bool(true));
+        {
+            let policies = fx.handler.keyboard_policies();
+            let top_row = present(&policies.top_row_are_fkeys_policy);
+            assert_eq!(top_row.policy_status, PolicyStatus::Managed);
+            assert!(top_row.value);
+            assert_eq!(fx.keyboard_changes(), 1);
+            let meta = present(&policies.enable_meta_fkey_rewrites_policy);
+            assert_eq!(meta.policy_status, PolicyStatus::Managed);
+            assert!(!meta.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 1);
+
+        fx.local_state.managed.set(
+            prefs::DEVICE_SWITCH_FUNCTION_KEYS_BEHAVIOR_ENABLED,
+            Value::Bool(true),
+        );
+        {
+            let policies = fx.handler.keyboard_policies();
+            let meta = present(&policies.enable_meta_fkey_rewrites_policy);
+            assert_eq!(meta.policy_status, PolicyStatus::Managed);
+            assert!(meta.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 2);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let f11 = present(&policies.f11_key_policy);
+            assert_eq!(f11.policy_status, PolicyStatus::Managed);
+            assert_eq!(f11.value, FKEY_CTRL_SHIFT);
+        }
+        fx.pref_service
+            .managed
+            .set(prefs::F11_KEY_MODIFIER, Value::Int(FKEY_ALT));
+        assert_eq!(
+            present(&fx.handler.keyboard_policies().f11_key_policy).value,
+            FKEY_ALT
+        );
+        assert_eq!(fx.keyboard_changes(), 3);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let f12 = present(&policies.f12_key_policy);
+            assert_eq!(f12.policy_status, PolicyStatus::Managed);
+            assert_eq!(f12.value, FKEY_ALT);
+        }
+        fx.pref_service
+            .managed
+            .set(prefs::F12_KEY_MODIFIER, Value::Int(FKEY_CTRL_SHIFT));
+        assert_eq!(
+            present(&fx.handler.keyboard_policies().f12_key_policy).value,
+            FKEY_CTRL_SHIFT
+        );
+        assert_eq!(fx.keyboard_changes(), 4);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let home = present(&policies.home_and_end_keys_policy);
+            assert_eq!(home.policy_status, PolicyStatus::Managed);
+            assert_eq!(home.value, SIX_PACK_ALT);
+        }
+        fx.pref_service.managed.set(
+            prefs::HOME_AND_END_KEYS_MODIFIER,
+            Value::Int(SIX_PACK_SEARCH),
+        );
+        assert_eq!(
+            present(&fx.handler.keyboard_policies().home_and_end_keys_policy).value,
+            SIX_PACK_SEARCH
+        );
+        assert_eq!(fx.keyboard_changes(), 5);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let page = present(&policies.page_up_and_page_down_keys_policy);
+            assert_eq!(page.policy_status, PolicyStatus::Managed);
+            assert_eq!(page.value, SIX_PACK_ALT);
+        }
+        fx.pref_service.managed.set(
+            prefs::PAGE_UP_AND_PAGE_DOWN_KEYS_MODIFIER,
+            Value::Int(SIX_PACK_SEARCH),
+        );
+        assert_eq!(
+            present(
+                &fx.handler
+                    .keyboard_policies()
+                    .page_up_and_page_down_keys_policy
+            )
+            .value,
+            SIX_PACK_SEARCH
+        );
+        assert_eq!(fx.keyboard_changes(), 6);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let delete = present(&policies.delete_key_policy);
+            assert_eq!(delete.policy_status, PolicyStatus::Managed);
+            assert_eq!(delete.value, SIX_PACK_ALT);
+        }
+        fx.pref_service
+            .managed
+            .set(prefs::DELETE_KEY_MODIFIER, Value::Int(SIX_PACK_SEARCH));
+        assert_eq!(
+            present(&fx.handler.keyboard_policies().delete_key_policy).value,
+            SIX_PACK_SEARCH
+        );
+        assert_eq!(fx.keyboard_changes(), 7);
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let insert = present(&policies.insert_key_policy);
+            assert_eq!(insert.policy_status, PolicyStatus::Managed);
+            assert_eq!(insert.value, SIX_PACK_SEARCH);
+        }
+        fx.pref_service
+            .managed
+            .set(prefs::INSERT_KEY_MODIFIER, Value::Int(SIX_PACK_NONE));
+        assert_eq!(
+            present(&fx.handler.keyboard_policies().insert_key_policy).value,
+            SIX_PACK_NONE
+        );
+        assert_eq!(fx.keyboard_changes(), 8);
+    }
+
+    #[test]
+    fn keyboard_recommended_policy() {
+        let fx = Fixture::new();
+        fx.pref_service
+            .recommended
+            .set(prefs::SEND_FUNCTION_KEYS, Value::Bool(false));
+        fx.pref_service
+            .recommended
+            .set(prefs::HOME_AND_END_KEYS_MODIFIER, Value::Int(SIX_PACK_ALT));
+        fx.pref_service.recommended.set(
+            prefs::PAGE_UP_AND_PAGE_DOWN_KEYS_MODIFIER,
+            Value::Int(SIX_PACK_ALT),
+        );
+        fx.pref_service
+            .recommended
+            .set(prefs::DELETE_KEY_MODIFIER, Value::Int(SIX_PACK_ALT));
+        fx.pref_service
+            .recommended
+            .set(prefs::INSERT_KEY_MODIFIER, Value::Int(SIX_PACK_NONE));
+        fx.local_state.recommended.set(
+            prefs::DEVICE_SWITCH_FUNCTION_KEYS_BEHAVIOR_ENABLED,
+            Value::Bool(false),
+        );
+        fx.pref_service
+            .recommended
+            .set(prefs::F11_KEY_MODIFIER, Value::Int(FKEY_ALT));
+        fx.pref_service
+            .recommended
+            .set(prefs::F12_KEY_MODIFIER, Value::Int(FKEY_ALT));
+        fx.initialize();
+
+        {
+            let policies = fx.handler.keyboard_policies();
+            let top_row = present(&policies.top_row_are_fkeys_policy);
+            assert_eq!(top_row.policy_status, PolicyStatus::Recommended);
+            assert!(!top_row.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 0);
+
+        fx.pref_service
+            .recommended
+            .set(prefs::SEND_FUNCTION_KEYS, Value::Bool(true));
+        {
+            let policies = fx.handler.keyboard_policies();
+            let top_row = present(&policies.top_row_are_fkeys_policy);
+            assert_eq!(top_row.policy_status, PolicyStatus::Recommended);
+            assert!(top_row.value);
+            assert_eq!(
+                present(&policies.f11_key_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            assert_eq!(
+                present(&policies.f12_key_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            assert_eq!(
+                present(&policies.home_and_end_keys_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            assert_eq!(
+                present(&policies.delete_key_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            assert_eq!(
+                present(&policies.insert_key_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            assert_eq!(
+                present(&policies.page_up_and_page_down_keys_policy).policy_status,
+                PolicyStatus::Recommended
+            );
+            let meta = present(&policies.enable_meta_fkey_rewrites_policy);
+            assert_eq!(meta.policy_status, PolicyStatus::Recommended);
+            assert!(!meta.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 1);
+
+        fx.local_state.recommended.set(
+            prefs::DEVICE_SWITCH_FUNCTION_KEYS_BEHAVIOR_ENABLED,
+            Value::Bool(true),
+        );
+        {
+            let policies = fx.handler.keyboard_policies();
+            let meta = present(&policies.enable_meta_fkey_rewrites_policy);
+            assert_eq!(meta.policy_status, PolicyStatus::Recommended);
+            assert!(meta.value);
+        }
+        assert_eq!(fx.keyboard_changes(), 2);
+    }
+
+    #[test]
+    fn mouse_no_policy() {
+        let fx = Fixture::new();
+        fx.initialize();
+        assert!(fx.handler.mouse_policies().swap_right_policy.is_none());
+    }
+
+    #[test]
+    fn mouse_managed_policy() {
+        let fx = Fixture::new();
+        fx.pref_service
+            .managed
+            .set(prefs::PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(false));
+        fx.initialize();
+
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Managed);
+            assert!(!swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 0);
+
+        fx.pref_service
+            .managed
+            .set(prefs::PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(true));
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Managed);
+            assert!(swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 1);
+    }
+
+    #[test]
+    fn mouse_recommended_policy() {
+        let fx = Fixture::new();
+        fx.pref_service
+            .recommended
+            .set(prefs::PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(false));
+        fx.initialize();
+
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Recommended);
+            assert!(!swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 0);
+
+        fx.pref_service
+            .recommended
+            .set(prefs::PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(true));
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Recommended);
+            assert!(swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 1);
+    }
+
+    #[test]
+    fn mouse_login_screen_policy() {
+        let fx = Fixture::new();
+        fx.local_state
+            .managed
+            .set(prefs::OWNER_PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(false));
+        fx.handler.initialize(Some(&fx.local_state.service), None);
+
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Managed);
+            assert!(!swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 0);
+
+        fx.local_state
+            .managed
+            .set(prefs::OWNER_PRIMARY_MOUSE_BUTTON_RIGHT, Value::Bool(true));
+        {
+            let policies = fx.handler.mouse_policies();
+            let swap = present(&policies.swap_right_policy);
+            assert_eq!(swap.policy_status, PolicyStatus::Managed);
+            assert!(swap.value);
+        }
+        assert_eq!(fx.mouse_changes(), 1);
+    }
+}

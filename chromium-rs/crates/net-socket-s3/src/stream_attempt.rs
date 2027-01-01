@@ -17,6 +17,7 @@ use std::time::Instant;
 
 use chromium_base::time::{TimeDelta, TimeTicks};
 use chromium_base::value::{Dict, Value};
+use net_base_s1::ip_address::IPAddress;
 use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s2::load_timing_info::ConnectTiming;
 use net_base_s2::net_error_list::{ERR_ABORTED, ERR_IO_PENDING};
@@ -28,6 +29,7 @@ use net_base_s7::stream_socket_close_reason::{
     stream_socket_close_reason_to_string, StreamSocketCloseReason,
 };
 use net_cert_s1::cert_verifier::CertVerifier;
+use net_cert_s2::cert_verify_result::CertVerifyResult;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
 use net_http_s6::http_network_session::HttpNetworkSession;
 use net_log_s1::net_log::NetLog;
@@ -35,6 +37,8 @@ use net_log_s1::net_log_event_type::NetLogEventType;
 use net_log_s1::net_log_source_type::NetLogSourceType;
 use net_socket_s1::client_socket_factory::ClientSocketFactory;
 use net_socket_s1::proxy_resolution_service::ProxyResolutionService;
+use net_socket_s1::socket_performance_watcher_factory::SocketPerformanceWatcherFactory;
+use net_socket_s1::ssl_client_socket::SSLClientContext;
 use net_socket_s1::stream_socket::StreamSocket;
 use net_ssl_s1::ssl_cert_request_info::SSLCertRequestInfo;
 
@@ -66,38 +70,60 @@ fn time_ticks_now() -> TimeTicks {
     TimeTicks::from_origin(TimeDelta::from_micros(micros))
 }
 
+/// The `NetworkQualityEstimator` of the C++ code. That class is not ported yet,
+/// so this trait is the handle that [`StreamAttemptParams`] holds. Its methods
+/// are added with the class.
+pub trait NetworkQualityEstimator {}
+
 /// Common parameters for the StreamAttempt classes.
 ///
-/// The C++ struct has five pointers. This port has the two that the base class
-/// needs. See the module documentation for the three that are left out.
+/// The fields are the five pointers of the C++ struct. The three that may be
+/// null in C++ are `Option`s here.
 #[derive(Clone, Copy)]
 pub struct StreamAttemptParams<'a> {
     /// The factory of the sockets. Never null.
     pub client_socket_factory: &'a dyn ClientSocketFactory,
+    /// The SSL client context. `None` if there is none.
+    pub ssl_client_context:
+        Option<&'a SSLClientContext<'a, dyn CertVerifier<VerifyResult = CertVerifyResult> + 'a>>,
+    /// The factory of the socket performance watchers. `None` if there is none.
+    pub socket_performance_watcher_factory:
+        Option<&'a dyn SocketPerformanceWatcherFactory<IPAddress>>,
+    /// The network quality estimator. `None` if there is none.
+    pub network_quality_estimator: Option<&'a dyn NetworkQualityEstimator>,
     /// The NetLog. `None` if there is none.
     pub net_log: Option<&'a NetLog>,
 }
 
 impl<'a> StreamAttemptParams<'a> {
-    /// `StreamAttemptParams::StreamAttemptParams`, with the two parameters that
-    /// the base class uses.
+    /// `StreamAttemptParams::StreamAttemptParams`, with the five parameters of
+    /// the C++ constructor in the same order.
     pub fn new(
         client_socket_factory: &'a dyn ClientSocketFactory,
+        ssl_client_context: Option<
+            &'a SSLClientContext<'a, dyn CertVerifier<VerifyResult = CertVerifyResult> + 'a>,
+        >,
+        socket_performance_watcher_factory: Option<
+            &'a dyn SocketPerformanceWatcherFactory<IPAddress>,
+        >,
+        network_quality_estimator: Option<&'a dyn NetworkQualityEstimator>,
         net_log: Option<&'a NetLog>,
     ) -> Self {
         Self {
             client_socket_factory,
+            ssl_client_context,
+            socket_performance_watcher_factory,
+            network_quality_estimator,
             net_log,
         }
     }
 
-    /// `StreamAttemptParams::FromHttpNetworkSession`, with the two parameters
-    /// that the base class uses: the client socket factory and the NetLog of the
-    /// session.
+    /// `StreamAttemptParams::FromHttpNetworkSession`.
     ///
-    /// The C++ also takes the SSL client context, the socket performance watcher
-    /// factory and the network quality estimator of the session. `HttpNetworkSession`
-    /// does not keep them, so they are not in these params.
+    /// The C++ reads the SSL client context, the socket performance watcher
+    /// factory and the network quality estimator of the session too.
+    /// `HttpNetworkSession` of this port has none of them, so those three are
+    /// `None` here. The client socket factory and the NetLog come from the session.
     pub fn from_http_network_session<CV, PRS, PD>(
         session: &'a HttpNetworkSession<'a, CV, PRS, PD>,
     ) -> Self
@@ -106,7 +132,13 @@ impl<'a> StreamAttemptParams<'a> {
         PRS: ProxyResolutionService + ?Sized,
         PD: ProxyDelegate + ?Sized,
     {
-        Self::new(session.context().client_socket_factory, session.net_log())
+        Self::new(
+            session.context().client_socket_factory,
+            None,
+            None,
+            None,
+            session.net_log(),
+        )
     }
 }
 
@@ -353,9 +385,20 @@ pub trait StreamAttemptImpl {
 
 #[cfg(test)]
 mod tests {
-    use super::{StreamAttempt, StreamAttemptParams, TraceTrack};
+    use super::{NetworkQualityEstimator, StreamAttempt, StreamAttemptParams, TraceTrack};
+    use chromium_base::value::Value;
+    use net_base_s1::ip_address::IPAddress;
     use net_base_s2::ip_endpoint::IPEndPoint;
+    use net_base_s2::net_error_list::ERR_FAILED;
+    use net_base_s3::completion_once_callback::CompletionOnceCallback;
     use net_base_s3::network_handle::NetworkHandle;
+    use net_cert_s1::cert_verifier::{
+        CertVerifier, Config, Observer as CertVerifierObserver, Request, RequestParams,
+        VerifiedCertCallback,
+    };
+    use net_cert_s2::cert_verify_result::CertVerifyResult;
+    use net_extras_s1::net_log_with_source::NetLogWithSource;
+    use net_http_s2::transport_security_state::TransportSecurityState;
     use net_log_s1::net_log::NetLog;
     use net_log_s1::net_log_event_type::NetLogEventType;
     use net_log_s1::net_log_source::NetLogSource;
@@ -363,6 +406,91 @@ mod tests {
     use net_socket_s1::client_socket_factory::ClientSocketFactory;
     use net_socket_s1::datagram_client_socket::DatagramClientSocket;
     use net_socket_s1::datagram_socket::BindType;
+    use net_socket_s1::socket_performance_watcher::SocketPerformanceWatcher;
+    use net_socket_s1::socket_performance_watcher_factory::{
+        Protocol, SocketPerformanceWatcherFactory,
+    };
+    use net_socket_s1::ssl_client_socket::SSLClientContext;
+    use std::sync::Arc;
+    use third_party_api::crypto::{Digest, HashKind};
+
+    /// A watcher factory that makes no watchers. The tests here do not connect.
+    struct NoWatchers;
+
+    impl SocketPerformanceWatcherFactory<IPAddress> for NoWatchers {
+        fn create_socket_performance_watcher(
+            &self,
+            _protocol: Protocol,
+            _ip_address: &IPAddress,
+        ) -> Box<dyn SocketPerformanceWatcher> {
+            panic!("no test makes a watcher")
+        }
+    }
+
+    /// A network quality estimator with no methods yet.
+    struct FakeEstimator;
+
+    impl NetworkQualityEstimator for FakeEstimator {}
+
+    /// A cert verifier that the SSL client context never calls in these tests.
+    /// The context only stores its configuration here.
+    struct UnusedCertVerifier;
+
+    impl CertVerifier for UnusedCertVerifier {
+        type VerifyResult = CertVerifyResult;
+
+        fn verify(
+            &self,
+            _params: &RequestParams,
+            _verify_result: &mut CertVerifyResult,
+            _callback: CompletionOnceCallback,
+            _out_req: &mut Option<Box<dyn Request>>,
+            _net_log: &NetLogWithSource<'_>,
+        ) -> i32 {
+            ERR_FAILED
+        }
+
+        fn verify_2qwac_binding(
+            &self,
+            _binding: &str,
+            _hostname: &str,
+            _tls_cert: &Arc<dyn net_ssl_s1::x509_certificate::X509Certificate>,
+            callback: VerifiedCertCallback,
+            _net_log: &NetLogWithSource<'_>,
+        ) {
+            callback(None);
+        }
+
+        fn set_config(&self, _config: &Config) {}
+
+        fn add_observer(&self, _observer: &Arc<dyn CertVerifierObserver>) {}
+
+        fn remove_observer(&self, _observer: &Arc<dyn CertVerifierObserver>) {}
+    }
+
+    /// A digest that the transport security state does not use in these tests.
+    struct UnusedDigest;
+
+    impl Digest for UnusedDigest {
+        fn hash(&self, _kind: HashKind, _data: &[u8]) -> Vec<u8> {
+            Vec::new()
+        }
+
+        fn hmac(&self, _kind: HashKind, _key: &[u8], _data: &[u8]) -> Vec<u8> {
+            Vec::new()
+        }
+
+        fn hkdf(
+            &self,
+            _kind: HashKind,
+            _secret: &[u8],
+            _salt: &[u8],
+            _info: &[u8],
+            _len: usize,
+        ) -> Vec<u8> {
+            Vec::new()
+        }
+    }
 
     /// A factory that makes no sockets. The tests here do not start an attempt.
     struct NoSockets;
@@ -390,7 +518,7 @@ mod tests {
     #[test]
     fn attempt_from_new_has_no_track() {
         let factory = NoSockets;
-        let params = StreamAttemptParams::new(&factory, None);
+        let params = StreamAttemptParams::new(&factory, None, None, None, None);
         let attempt = StreamAttempt::new(
             &params,
             IPEndPoint::default(),
@@ -405,7 +533,7 @@ mod tests {
     #[test]
     fn attempt_with_track_keeps_the_track() {
         let factory = NoSockets;
-        let params = StreamAttemptParams::new(&factory, None);
+        let params = StreamAttemptParams::new(&factory, None, None, None, None);
         let attempt = StreamAttempt::new_with_track(
             &params,
             IPEndPoint::default(),
@@ -418,5 +546,58 @@ mod tests {
         assert_eq!(attempt.track(), Some(TraceTrack::new(42)));
         assert_eq!(attempt.target_network(), 0);
         assert!(attempt.stream_socket().is_none());
+    }
+    #[test]
+    fn params_keep_every_field() {
+        let factory = NoSockets;
+        // The context is generic over the verifier. It is used as a trait object,
+        // the type that the params hold.
+        let verifier: &dyn CertVerifier<VerifyResult = CertVerifyResult> = &UnusedCertVerifier;
+        let transport_security_state = TransportSecurityState::new(Arc::new(UnusedDigest));
+        let context = SSLClientContext::new(
+            None,
+            verifier,
+            &transport_security_state,
+            None,
+            None,
+            |_| Value::List(Vec::new()),
+        );
+        let watchers = NoWatchers;
+        let estimator = FakeEstimator;
+        let net_log = NetLog::new();
+
+        let params = StreamAttemptParams::new(
+            &factory,
+            Some(&context),
+            Some(&watchers),
+            Some(&estimator),
+            Some(&net_log),
+        );
+        assert!(std::ptr::addr_eq(params.client_socket_factory, &factory));
+        let stored_context = params.ssl_client_context.expect("the context is stored");
+        assert!(std::ptr::addr_eq(stored_context, &context));
+        let stored_watchers = params
+            .socket_performance_watcher_factory
+            .expect("the watcher factory is stored");
+        assert!(std::ptr::addr_eq(stored_watchers, &watchers));
+        let stored_estimator = params
+            .network_quality_estimator
+            .expect("the estimator is stored");
+        assert!(std::ptr::addr_eq(stored_estimator, &estimator));
+        assert!(std::ptr::eq(
+            params.net_log.expect("the NetLog is stored"),
+            &net_log
+        ));
+    }
+
+    #[test]
+    fn params_without_optional_fields_store_none() {
+        let factory = NoSockets;
+        let params = StreamAttemptParams::new(&factory, None, None, None, None);
+        assert!(std::ptr::addr_eq(params.client_socket_factory, &factory));
+        assert!(params.ssl_client_context.is_none());
+        assert!(params.socket_performance_watcher_factory.is_none());
+        assert!(params.network_quality_estimator.is_none());
+        assert!(params.net_log.is_none());
     }
 }

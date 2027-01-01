@@ -265,7 +265,8 @@ pub mod mojom {
     #[derive(Clone, Debug, Default, PartialEq)]
     pub struct Word {
         pub plain_text: String,
-        pub text_separator: String,
+        /// `string? text_separator`: unset when the proto has no separator.
+        pub text_separator: Option<String>,
         pub geometry: Option<Geometry>,
         pub formula_metadata: Option<FormulaMetadata>,
         pub writing_direction: Option<WritingDirection>,
@@ -411,7 +412,7 @@ fn create_word_mojom_from_proto(
 ) -> mojom::Word {
     mojom::Word {
         plain_text: proto_word.plain_text.clone(),
-        text_separator: proto_word.text_separator.clone().unwrap_or_default(),
+        text_separator: proto_word.text_separator.clone(),
         geometry: proto_word
             .geometry
             .as_ref()

@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two readers of the capability
-//! traits and their tests are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -30,36 +30,23 @@
 //! - `media/mojo/mojom/cdm_key_information_mojom_traits.h` and `.cc`: module
 //!   [`cdm_key_information_mojom_traits`].
 //! - `media/mojo/mojom/cdm_capability_mojom_traits.h` and `.cc`: module
-//!   [`cdm_capability_mojom_traits`], except the `Read` of `CdmCapability`,
-//!   which is not ported (see below).
+//!   [`cdm_capability_mojom_traits`], with the `Read` of `CdmCapability`.
 //! - `media/mojo/mojom/key_system_capability_mojom_traits.h` and `.cc`: module
-//!   [`key_system_capability_mojom_traits`], except its `Read`, which is not
-//!   ported (see below).
+//!   [`key_system_capability_mojom_traits`], with its `Read`.
 //!
 //! ## Not ported
 //!
-//! - `media/mojo/mojom/cdm_capability_mojom_traits.cc`: `StructTraits<
-//!   CdmCapabilityDataView, CdmCapability>::Read`, except its encryption-scheme
-//!   loop, which is `read_encryption_schemes`. `Read` builds a
-//!   `BTreeSet<CdmSessionType>`, and
-//!   `media_base_s11::content_decryption_module::CdmSessionType` has no `Ord`
-//!   in its crate. This crate cannot add it, and cannot implement `Ord` for
-//!   that foreign type. `missing_from_dependencies`: `PartialOrd` and `Ord`
-//!   on `media_base_s11::content_decryption_module::CdmSessionType`, derived
-//!   in `media-base-s11`. The helper `AreUnique` is ported as `are_unique`.
-//! - `media/mojo/mojom/key_system_capability_mojom_traits.cc`: `Read`. It
-//!   returns the `CdmCapability` of each side, so it waits for the same
-//!   `CdmCapability` read. Its both-or-neither checks on each side wait too.
-//! - `media/mojo/services/deferred_destroy_unique_receiver_set.h`:
-//!   `Deleter::operator()`. The C++ deleter hands the implementation to the set
-//!   when its receiver is removed, and deletes it at once when the callback is
-//!   cancelled. Here `on_receiver_removed` does the first part, and
-//!   `close_all_receivers` and `Drop` do the second. No deleter object exists.
+//! - `media/mojo/mojom/cdm_capability_mojom_traits.cc`: the `Read` of
+//!   `CdmCapability` builds a `BTreeSet<CdmSessionType>`. `CdmSessionType` has
+//!   `PartialOrd` and `Ord` in `media-base-s11`, so it is ported. The helper
+//!   `AreUnique` is ported as `are_unique`.
 //! - The wire encoding of mojo, for every `*_mojom_traits` file. The traits
 //!   work on data views, which hold the fields that the generated reader gives
 //!   to `Read`. The reader's checks of the wire data are not here.
-//! - `mojo::ReportBadMessage` in `mojo_audio_encoder_service.cc`. No
-//!   counterpart exists: the bad buffer is answered with its status and dropped.
+//! - `mojo::ReportBadMessage` in `mojo_audio_encoder_service.cc`. The bindings
+//!   have no such call, so the caller supplies it as the trait
+//!   `BadMessageReporter`. The bad buffer is answered with its status, then
+//!   reported.
 //! - `AudioRendererSink` is not implemented for `ClocklessAudioSink`. See the
 //!   differences below.
 //! - `perfetto::Flow` and `perfetto::TerminatingFlow` are not in any crate.
@@ -67,14 +54,11 @@
 //!
 //! ## Tests not ported
 //!
-//! - `media/mojo/mojom/cdm_capability_mojom_traits_unittest.cc`: `RoundTrip`
-//!   needs the `CdmCapability` read above, and is not ported.
-//!   `EmptyEncryptionSchemes`, `AllEncryptionSchemes` and
-//!   `DuplicateEncryptionSchemes` are ported only for their encryption-scheme
-//!   part, through `read_encryption_schemes`. They do not go through `Read`.
-//! - The other C++ tests of this slice are ported, with the same inputs and
-//!   expected values. Where the C++ round trips through `Serialize` and
-//!   `Deserialize`, the Rust test round trips through the data view instead:
+//! - The C++ tests of this slice are ported, with the same inputs and expected
+//!   values. Where the C++ round trips through `Serialize` and `Deserialize`,
+//!   the Rust test round trips through the data view instead:
+//!   - `cdm_capability_mojom_traits_unittest.cc`: all four tests, through
+//!     `to_data_view` and `read`.
 //!   - `speech_recognition_result_mojom_traits_unittest.cc`: all seven tests.
 //!   - `cdm_key_information_mojom_traits_unittest.cc`: one test.
 //!   - `picture_in_picture_events_info_mojom_traits_unittest.cc`: two tests.
@@ -126,6 +110,10 @@
 //! - `SpeechRecognitionResult` and the other speech types are read from data
 //!   views whose nested structs are themselves data views, so that the read of
 //!   a nested struct that fails makes the outer read fail, as in C++.
+//! - The C++ `Deleter` of `DeferredDestroyUniqueReceiverSet` is the private type
+//!   `Deleter` of its module. The disconnect handler of the receiver set takes the
+//!   implementation of the removed receiver out of the state and gives it to
+//!   `Deleter::delete`.
 //! - The enum fields of the data views are typed values. The reader has
 //!   already checked the wire numbers, so `Read` does not check them again.
 

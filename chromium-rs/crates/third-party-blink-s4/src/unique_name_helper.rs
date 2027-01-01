@@ -119,6 +119,20 @@ impl FrameAdapter for PendingChildFrameAdapter<'_> {
     }
 }
 
+/// Replaces the unique names of the ancestors in a legacy frame path. A frame
+/// path can embed the unique names of the ancestors, which were replaced already,
+/// since the walk starts at the root.
+fn replace_ancestor_names(mut legacy_name: String, replacements: &[Replacement]) -> String {
+    for replacement in replacements.iter() {
+        // As in C++, the search starts at the beginning of the name.
+        if let Some(next_index) = legacy_name.find(&replacement.old_name) {
+            let end = next_index + replacement.old_name.len();
+            legacy_name.replace_range(next_index..end, &replacement.new_name);
+        }
+    }
+    legacy_name
+}
+
 /// Whether `name` is a frame path: `<!--framePath /...-->`.
 fn is_name_with_frame_path(name: &str) -> bool {
     name.starts_with(FRAME_PATH_PREFIX)
@@ -297,22 +311,38 @@ impl<'a> UniqueNameHelper<'a> {
     /// Updates a legacy name of PageState v24 and earlier. Call it from the root
     /// of the tree downwards, with one `replacements` list per frame tree.
     pub fn update_legacy_name_from_v24(
-        mut legacy_name: String,
+        legacy_name: String,
         replacements: &mut Vec<Replacement>,
         digest: &dyn Digest,
     ) -> String {
         if is_name_with_frame_path(&legacy_name) {
-            // A frame path can embed the unique names of the ancestors, which
-            // were replaced already, since the walk starts at the root.
-            for replacement in replacements.iter() {
-                // As in C++, the search starts at the beginning of the name.
-                if let Some(next_index) = legacy_name.find(&replacement.old_name) {
-                    let end = next_index + replacement.old_name.len();
-                    legacy_name.replace_range(next_index..end, &replacement.new_name);
-                }
-            }
-            return legacy_name;
+            return replace_ancestor_names(legacy_name, replacements);
         }
+        Self::hash_long_legacy_name(legacy_name, replacements, digest)
+    }
+
+    /// `UpdateLegacyNameFromV24` for a name that needs no digest. A frame path is
+    /// updated as above. A long name needs the digest to be hashed, so `None` is
+    /// returned for it, and the caller must decide what to do. Other names are
+    /// returned as they are.
+    pub fn update_legacy_name_from_v24_without_digest(
+        legacy_name: String,
+        replacements: &[Replacement],
+    ) -> Option<String> {
+        if is_name_with_frame_path(&legacy_name) {
+            return Some(replace_ancestor_names(legacy_name, replacements));
+        }
+        if legacy_name.len() > MAX_REQUESTED_NAME_SIZE {
+            return None;
+        }
+        Some(legacy_name)
+    }
+
+    fn hash_long_legacy_name(
+        legacy_name: String,
+        replacements: &mut Vec<Replacement>,
+        digest: &dyn Digest,
+    ) -> String {
         if legacy_name.len() > MAX_REQUESTED_NAME_SIZE {
             let hashed_name = calculate_frame_hash(&legacy_name, digest);
             // The search and replacement strings are wrapped in `/`, to match the
@@ -351,6 +381,11 @@ impl<'a> UniqueNameHelper<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::page_state_mojom::FrameStateData;
+    use crate::page_state_serialization::{
+        decode_page_state_with_digest, legacy_encode_page_state_for_testing, ExplodedPageState,
+    };
+    use chromium_base::metrics::Histograms;
     use chromium_base::token::Random as RandomTrait;
     use std::cell::RefCell;
     use std::collections::HashSet;
@@ -756,6 +791,48 @@ mod tests {
         c.to_string().repeat(n)
     }
 
+    /// `PopulateLegacyFrameState` of the C++ test: the legacy name of each frame is
+    /// its target, and the children follow the frames of the tree.
+    fn legacy_frame_state(t: &Tree, index: usize) -> FrameStateData {
+        FrameStateData {
+            target: Some(t.legacy(index).encode_utf16().collect()),
+            children: t.nodes[index]
+                .children
+                .iter()
+                .map(|&child| legacy_frame_state(t, child))
+                .collect(),
+            ..Default::default()
+        }
+    }
+
+    /// `VerifyUpdatedFrameState` of the C++ test: the target of each frame of the
+    /// decoded state is the unique name of the frame.
+    fn verify_updated_frame_state(t: &Tree, index: usize, frame: &FrameStateData) {
+        let target = frame.target.clone().unwrap_or_default();
+        assert_eq!(t.unique(index), String::from_utf16_lossy(&target));
+        assert_eq!(t.nodes[index].children.len(), frame.children.len());
+        for (&child, frame_child) in t.nodes[index].children.iter().zip(&frame.children) {
+            verify_updated_frame_state(t, child, frame_child);
+        }
+    }
+
+    /// `VerifyPageStateForTargetUpdate` of the C++ test. The legacy names of the
+    /// frames are written as a version 24 page state, and decoded, which rebuilds
+    /// the long names with the digest. The decoded targets must be the unique
+    /// names.
+    fn verify_page_state_for_target_update(t: &Tree, root: usize) {
+        let in_state = ExplodedPageState {
+            referenced_files: Vec::new(),
+            top: legacy_frame_state(t, root),
+        };
+        // Version 24 is the last version with unlimited size unique names.
+        let encoded = legacy_encode_page_state_for_testing(&in_state, 24).expect("encodes");
+        let histograms = Histograms::default();
+        let out_state =
+            decode_page_state_with_digest(&encoded, &RealDigest, &histograms).expect("decodes");
+        verify_updated_frame_state(t, root, &out_state.top);
+    }
+
     #[test]
     fn basic() {
         let mut t = Tree::default();
@@ -804,9 +881,7 @@ mod tests {
             t.legacy(frame_2b),
             "<!--framePath //<!--frame2-->--><!--framePosition-2/1-->"
         );
-        // The C++ `VerifyPageStateForTargetUpdate` step is not ported: it encodes
-        // a legacy version 24 page state, which this crate does not encode (see
-        // lib.rs, "Tests not ported").
+        verify_page_state_for_target_update(&t, main_frame);
     }
 
     #[test]
@@ -861,6 +936,7 @@ mod tests {
             t.legacy(frame_2b),
             "<!--framePath //<!--frame2-->--><!--framePosition-2/1-->"
         );
+        verify_page_state_for_target_update(&t, main_frame);
     }
 
     #[test]
@@ -887,6 +963,7 @@ mod tests {
             t.legacy(frame_2_3_5),
             "<!--framePath //<!--frame2-->/named grandchild/<!--frame5-->-->"
         );
+        verify_page_state_for_target_update(&t, main_frame);
     }
 
     #[test]
@@ -963,6 +1040,7 @@ mod tests {
                 "<!--framePath //<!--frame0-->/{too_long_name}/{too_long_name3}/{too_long_name4}/<!--frame0-->-->"
             )
         );
+        verify_page_state_for_target_update(&t, main_frame);
     }
 
     #[test]

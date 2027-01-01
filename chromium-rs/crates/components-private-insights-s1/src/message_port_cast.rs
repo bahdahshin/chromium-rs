@@ -23,20 +23,24 @@
 //! - The C++ `static_cast` of `FromMessagePort` is a lookup of the ports made
 //!   on this thread, by their address. A port that was not made by this module
 //!   is not found.
-//! - A port that is used while one of its own calls is running, for example a
-//!   receiver that posts to the port it is receiving on, is refused: the call
-//!   returns `false` where the C++ would post. The Rust port cannot borrow the
-//!   `WebMessagePort` twice.
+//! - A receiver runs with no borrow of the `WebMessagePort` held, so it may
+//!   post, close or check `can_post_message` on its own port while a message
+//!   or a pipe error is delivered, as in C++.
+//! - Incoming messages are read with the steps of
+//!   `WebMessagePort::accept_incoming`, without its `&mut` borrow, because that
+//!   method calls the receiver while it holds the borrow. A pipe error is
+//!   recorded here, in `errored`, for the same reason.
 
 use chromium_base::task::RemotePoster;
 use components_viz_s4::message_port::{MessagePort, MessagePortReceiver, Port};
 use services_service_manager_public_cpp_1::stand_ins::ScopedMessagePipeHandle;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::rc::{Rc, Weak};
 use third_party_blink_s1::message_port_descriptor::MessagePortDescriptor;
 use third_party_blink_s4::web_message_port::{
-    Connector, Message, MessageCodec, MessageReceiver, WebMessagePort, WireMessage,
+    Connector, Message, MessageCodec, MessageReceiver, WebMessagePayload, WebMessagePort,
+    WireMessage,
 };
 
 /// Makes the Mojo connector of a port from its pipe. It is the
@@ -61,6 +65,10 @@ pub struct MessagePortCast {
     task_runner: RemotePoster,
     /// `receiver_`: not owned, as in C++.
     receiver: RefCell<Option<Weak<dyn MessagePortReceiver>>>,
+    /// `is_errored_`: set by [`MessagePortCast::deliver_pipe_error`], which
+    /// does not go through the `WebMessagePort`, so that no borrow of it is
+    /// held while the receiver runs.
+    errored: Cell<bool>,
     /// The `WebMessagePort::MessageReceiver` of this port. It holds only a
     /// `Weak` reference to the port, so the port owns it without a cycle.
     receiver_target: Rc<ReceiverTarget>,
@@ -79,7 +87,7 @@ impl MessageReceiver for ReceiverTarget {
 
     fn on_pipe_error(&self) {
         if let Some(port) = self.0.upgrade() {
-            port.on_pipe_error();
+            port.deliver_pipe_error();
         }
     }
 }
@@ -99,6 +107,7 @@ impl MessagePortCast {
             connector_factory,
             task_runner,
             receiver: RefCell::new(None),
+            errored: Cell::new(false),
             receiver_target: Rc::new(ReceiverTarget(weak.clone())),
         });
         PORTS.with(|ports| {
@@ -171,19 +180,43 @@ impl MessagePortCast {
 
     /// Delivers a message that arrived on the pipe. The owner of the connector
     /// calls it on the sequence of the receiver. Returns false if the message is
-    /// malformed, or if the port is in use.
+    /// malformed, if the port has no receiver, or if the port is in use.
+    ///
+    /// The port is borrowed only to read its receiver. The steps are those of
+    /// `WebMessagePort::accept_incoming`, which is not called, because it runs
+    /// the receiver while it holds `&mut` of the port.
     pub fn deliver_incoming_message(&self, message: WireMessage) -> bool {
-        match self.port.try_borrow_mut() {
-            Ok(mut port) => port.accept_incoming(message, &*self.codec),
-            Err(_) => false,
+        let Some((payload, ports)) = self.codec.deserialize(message) else {
+            return false;
+        };
+        let data = match payload {
+            WebMessagePayload::String(data) => data,
+            WebMessagePayload::Other => return false,
+        };
+        let receiver = match self.port.try_borrow() {
+            Ok(port) => port.receiver(),
+            Err(_) => return false,
+        };
+        // The ports of a message are fresh, and each one is a `WebMessagePort`
+        // of its own, as in `accept_incoming`.
+        let ports = ports.into_iter().map(WebMessagePort::create).collect();
+        let message = Message { data, ports };
+        match receiver {
+            Some(receiver) => receiver.on_message(message),
+            None => false,
         }
     }
 
     /// Reports an error of the pipe. The owner of the connector calls it on the
-    /// sequence of the receiver. The receiver is told once.
+    /// sequence of the receiver. The receiver is told once, and no borrow of the
+    /// port is held while it runs.
     pub fn deliver_pipe_error(&self) {
-        if let Ok(mut port) = self.port.try_borrow_mut() {
-            port.on_pipe_error();
+        if self.errored.replace(true) {
+            return;
+        }
+        let receiver = self.receiver.borrow().as_ref().and_then(Weak::upgrade);
+        if let Some(receiver) = receiver {
+            receiver.on_pipe_error();
         }
     }
 
@@ -211,14 +244,6 @@ impl MessagePortCast {
             Some(receiver) => receiver.on_message(text.as_bytes(), transferables),
             // `DCHECK(receiver_)` in C++: a message needs a receiver.
             None => false,
-        }
-    }
-
-    /// `WebMessagePort::MessageReceiver::OnPipeError`.
-    fn on_pipe_error(&self) {
-        let receiver = self.receiver.borrow().as_ref().and_then(Weak::upgrade);
-        if let Some(receiver) = receiver {
-            receiver.on_pipe_error();
         }
     }
 }
@@ -252,6 +277,9 @@ impl MessagePort for MessagePortCast {
         // `UTF8ToUTF16`: invalid bytes become U+FFFD.
         let data: Vec<u16> = String::from_utf8_lossy(message).encode_utf16().collect();
         let web_message = Message::with_data_and_ports(data, transferables);
+        if self.errored.get() {
+            return false;
+        }
         match self.port.try_borrow_mut() {
             Ok(mut port) => {
                 debug_assert!(port.is_valid());
@@ -266,11 +294,13 @@ impl MessagePort for MessagePortCast {
         *self.receiver.borrow_mut() = Some(receiver);
         let target: Rc<dyn MessageReceiver> = self.receiver_target.clone();
         let factory = Rc::clone(&self.connector_factory);
-        self.port
-            .borrow_mut()
-            .set_receiver(&target, self.task_runner.clone(), move |pipe| {
-                factory.bind(pipe)
-            });
+        // The port is taken out of its cell while the caller's factory binds
+        // the connector, so that no borrow is held during that call.
+        let mut port = std::mem::take(&mut *self.port.borrow_mut());
+        port.set_receiver(&target, self.task_runner.clone(), move |pipe| {
+            factory.bind(pipe)
+        });
+        *self.port.borrow_mut() = port;
     }
 
     fn close(&self) {
@@ -280,6 +310,9 @@ impl MessagePort for MessagePortCast {
     }
 
     fn can_post_message(&self) -> bool {
+        if self.errored.get() {
+            return false;
+        }
         match self.port.try_borrow() {
             Ok(port) => port.can_post_message(),
             Err(_) => false,
@@ -590,5 +623,156 @@ mod tests {
             *pair.server_receiver.messages.borrow(),
             vec![(b"with port".to_vec(), 1)]
         );
+    }
+
+    /// A receiver that answers each message on the port it is receiving on,
+    /// and records what its port reported during the call.
+    struct ReplyingReceiver {
+        port: Port,
+        seen: RefCell<Vec<Vec<u8>>>,
+        can_post_in_callback: Cell<bool>,
+        reply_accepted: Cell<bool>,
+    }
+
+    impl MessagePortReceiver for ReplyingReceiver {
+        fn on_message(&self, message: &[u8], _ports: Vec<Port>) -> bool {
+            self.seen.borrow_mut().push(message.to_vec());
+            self.can_post_in_callback.set(self.port.can_post_message());
+            self.reply_accepted.set(self.port.post_message(b"pong"));
+            true
+        }
+
+        fn on_pipe_error(&self) {}
+    }
+
+    /// A receiver that records each pipe error, what its port reports during
+    /// the call, and closes the port during the call.
+    struct ErrorReceiver {
+        port: Port,
+        errors: Cell<usize>,
+        can_post_in_error: Cell<bool>,
+    }
+
+    impl MessagePortReceiver for ErrorReceiver {
+        fn on_message(&self, _message: &[u8], _ports: Vec<Port>) -> bool {
+            true
+        }
+
+        fn on_pipe_error(&self) {
+            self.errors.set(self.errors.get() + 1);
+            self.can_post_in_error.set(self.port.can_post_message());
+            self.port.close();
+        }
+    }
+
+    /// A channel whose server end gets the receiver that `make` builds from the
+    /// server port. The client end records the messages it gets.
+    fn channel_with_server_receiver<R: MessagePortReceiver + 'static>(
+        make: impl FnOnce(Port) -> Rc<R>,
+    ) -> (Rc<Wire>, Port, Port, Rc<R>, Rc<RecordingReceiver>) {
+        let queue = TaskQueue::default();
+        let wire = Rc::new(Wire::default());
+        let factory: Rc<dyn ConnectorFactory> = Rc::new(TestConnectorFactory {
+            wire: Rc::clone(&wire),
+            next_side: RefCell::new(0),
+        });
+        let (client, server) =
+            MessagePortCast::create_pair(Rc::new(TestCodec), factory, queue.remote_poster());
+        let client_receiver = Rc::new(RecordingReceiver::default());
+        let client_dyn: Rc<dyn MessagePortReceiver> = client_receiver.clone();
+        client.set_receiver(Rc::downgrade(&client_dyn));
+        let server_receiver = make(server.clone());
+        let server_dyn: Rc<dyn MessagePortReceiver> = server_receiver.clone();
+        server.set_receiver(Rc::downgrade(&server_dyn));
+        (wire, client, server, server_receiver, client_receiver)
+    }
+
+    #[test]
+    fn receiver_can_reply_on_the_port_it_receives_on() {
+        let (wire, client, server, server_receiver, client_receiver) =
+            channel_with_server_receiver(|port| {
+                Rc::new(ReplyingReceiver {
+                    port,
+                    seen: RefCell::new(Vec::new()),
+                    can_post_in_callback: Cell::new(false),
+                    reply_accepted: Cell::new(false),
+                })
+            });
+        let client_cast = cast(&client);
+        let server_cast = cast(&server);
+
+        assert!(client.post_message(b"ping"));
+        deliver_all(&wire, &[&client_cast, &server_cast]);
+
+        assert_eq!(*server_receiver.seen.borrow(), vec![b"ping".to_vec()]);
+        assert!(server_receiver.can_post_in_callback.get());
+        assert!(server_receiver.reply_accepted.get());
+        assert_eq!(
+            *client_receiver.messages.borrow(),
+            vec![(b"pong".to_vec(), 0)]
+        );
+    }
+
+    #[test]
+    fn pipe_error_reaches_the_receiver_once_and_the_receiver_may_close() {
+        let (_wire, _client, server, server_receiver, _client_receiver) =
+            channel_with_server_receiver(|port| {
+                Rc::new(ErrorReceiver {
+                    port,
+                    errors: Cell::new(0),
+                    can_post_in_error: Cell::new(true),
+                })
+            });
+        let server_cast = cast(&server);
+
+        server_cast.deliver_pipe_error();
+        server_cast.deliver_pipe_error();
+
+        assert_eq!(server_receiver.errors.get(), 1);
+        assert!(!server_receiver.can_post_in_error.get());
+        assert!(!server.can_post_message());
+        assert!(!server.post_message(b"after error"));
+    }
+
+    /// A factory that looks at the port while it binds the connector, as a
+    /// caller-supplied factory may do.
+    struct ProbeFactory {
+        wire: Rc<Wire>,
+        target: RefCell<Weak<MessagePortCast>>,
+        port_was_free: Cell<Option<bool>>,
+    }
+
+    impl ConnectorFactory for ProbeFactory {
+        fn bind(&self, _pipe: ScopedMessagePipeHandle) -> Box<dyn Connector> {
+            if let Some(cast) = self.target.borrow().upgrade() {
+                self.port_was_free
+                    .set(Some(cast.port.try_borrow_mut().is_ok()));
+            }
+            Box::new(TestConnector {
+                side: 0,
+                wire: Rc::clone(&self.wire),
+            })
+        }
+    }
+
+    #[test]
+    fn set_receiver_holds_no_borrow_of_the_port_while_the_connector_is_bound() {
+        let queue = TaskQueue::default();
+        let probe = Rc::new(ProbeFactory {
+            wire: Rc::new(Wire::default()),
+            target: RefCell::new(Weak::new()),
+            port_was_free: Cell::new(None),
+        });
+        let factory: Rc<dyn ConnectorFactory> = probe.clone();
+        let (client, _server) =
+            MessagePortCast::create_pair(Rc::new(TestCodec), factory, queue.remote_poster());
+        let client_cast = cast(&client);
+        *probe.target.borrow_mut() = Rc::downgrade(&client_cast);
+
+        let receiver: Rc<dyn MessagePortReceiver> = Rc::new(RecordingReceiver::default());
+        client.set_receiver(Rc::downgrade(&receiver));
+
+        assert_eq!(probe.port_was_free.get(), Some(true));
+        assert!(client.can_post_message());
     }
 }

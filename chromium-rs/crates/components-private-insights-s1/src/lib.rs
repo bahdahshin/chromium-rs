@@ -27,8 +27,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the message port holds a borrow
-//! while the receiver of the caller runs.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -62,9 +62,9 @@
 //!   and the suffix list passed to each call. The C++ uses the built-in list.
 //! - `about_this_site_validation` reads the messages through traits, since the
 //!   `about_this_site_metadata` messages are not generated in `chromium-proto`.
-//! - `YouTubeRestrictMode::Off` and `Count` do nothing in
-//!   [`safe_search_util::force_youtube_restrict`]. The C++ reaches `NOTREACHED`
-//!   for them, and the header says that setting `Off` does nothing in production.
+//! - For a YouTube url, `YouTubeRestrictMode::Off` and `Count` panic in
+//!   [`safe_search_util::force_youtube_restrict`], as the C++ `NOTREACHED()` of
+//!   that switch does. The header's comment says that `Off` is not supported.
 //! - `InMemoryPrefStore` uses `RefCell`. Observers are copied before each
 //!   notification. An observer that an earlier call of the same notification
 //!   removed is skipped, as `ObserverList` does; an observer added during a
@@ -82,7 +82,8 @@
 //!   released. The histograms go to a [`fcp_http_client::HistogramRecorder`].
 //!   The debug checks of sequences (`DCHECK_CALLED_ON_VALID_SEQUENCE`),
 //!   `DETACH_FROM_SEQUENCE` and the `VLOG` lines are not ported. The traffic
-//!   annotation tag is not ported, as no crate has the annotation type.
+//!   annotation is a [`net_log_s1`] tag with the unique ID of the C++ annotation;
+//!   its text is not kept.
 //! - `fcp_http_client`: the loader does not wait for `resume` between chunks:
 //!   each chunk is handled in its own task, in order.
 //! - `payload`: the protocol buffer `allocation_recorder.Payload` is written as
@@ -92,8 +93,14 @@
 //!   in place of the C++ build flag.
 //! - `message_port_cast`: the message codec and the Mojo connector are passed in,
 //!   since the C++ uses process-wide ones. A port is found in the ports made on
-//!   the same thread. A port that is used while one of its own calls runs (for
-//!   example by its receiver) is refused, where the C++ would post.
+//!   the same thread. A receiver runs with no borrow of its port held, so it may
+//!   post, close or check `can_post_message` on that port during a message or a
+//!   pipe error, as in C++. The connector factory is called with no borrow of
+//!   the port held, since `set_receiver` takes the port out while it binds.
+//!   Incoming messages are read with the steps of
+//!   `WebMessagePort::accept_incoming` of `third_party_blink_s4`, which is not
+//!   called because it runs the receiver inside its `&mut` borrow. A pipe error
+//!   is recorded in the port object of this module, not in the `WebMessagePort`.
 //! - `tab_handle_factory`: `SessionMappedTabHandleFactory::get_instance` keeps one
 //!   factory per object type for each thread, since an `Rc` cannot be a process
 //!   static. It is generic over the object type, as no crate has `TabInterface`.

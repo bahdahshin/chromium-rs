@@ -469,7 +469,7 @@ fn segment_reset_clears_detector_and_audio_clock() {
 }
 
 #[test]
-#[should_panic]
+#[should_panic(expected = "unsupported locale for deictic words")]
 fn unsupported_locale_is_not_allowed() {
     let mut fx = Fixture::new();
     fx.create_monitor("fr-FR", ms(400));

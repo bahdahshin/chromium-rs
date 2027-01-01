@@ -16,8 +16,9 @@
 //!
 //! Differences from the C++:
 //!
-//! - `mojo::ReportBadMessage` has no counterpart: the call replies with the
-//!   status, and the bad buffer is dropped.
+//! - `mojo::ReportBadMessage` is the [`BadMessageReporter`] that the caller
+//!   supplies. The call replies with the status, then reports the bad buffer,
+//!   as the C++ does.
 //! - The callbacks hold a `Weak` to the service, as the C++ callbacks hold a
 //!   `WeakPtr`. When the service is gone, they are dropped without running.
 //! - The client is a `Remote`, in place of an `AssociatedRemote`.
@@ -41,6 +42,14 @@ use media_base_s3::audio_buffer::AudioBuffer;
 use media_base_s5::encoder_status::{EncoderStatus, EncoderStatusCodes};
 use media_mojo_s1::media_type_converters::audio_buffer_from_mojom;
 
+/// `mojo::ReportBadMessage(message)`: the reaction to a message that a peer must
+/// not send. In Chromium it ends the connection with that peer. The bindings of
+/// `chromium-mojom` have no such call, so the caller supplies the reaction.
+pub trait BadMessageReporter {
+    /// `mojo::ReportBadMessage(message)`.
+    fn report_bad_message(&self, message: &str);
+}
+
 /// The conversions between the mojom values and the `media` values.
 pub trait EncoderConversions {
     /// `TypeConverter` of `EncoderStatus` to the mojom struct.
@@ -63,17 +72,23 @@ pub struct MojoAudioEncoderService<C: EncoderConversions + 'static> {
     encoder: RefCell<Box<dyn AudioEncoder>>,
     client: RefCell<Option<Rc<Remote<dyn MojomAudioEncoderClient>>>>,
     conversions: C,
+    bad_message: Box<dyn BadMessageReporter>,
     weak_this: Weak<Self>,
 }
 
 impl<C: EncoderConversions + 'static> MojoAudioEncoderService<C> {
     /// Wraps `encoder`. The service is shared, because its callbacks refer to
     /// it weakly.
-    pub fn new(encoder: Box<dyn AudioEncoder>, conversions: C) -> Rc<Self> {
+    pub fn new(
+        encoder: Box<dyn AudioEncoder>,
+        conversions: C,
+        bad_message: Box<dyn BadMessageReporter>,
+    ) -> Rc<Self> {
         Rc::new_cyclic(|weak| Self {
             encoder: RefCell::new(encoder),
             client: RefCell::new(None),
             conversions,
+            bad_message,
             weak_this: weak.clone(),
         })
     }
@@ -165,7 +180,8 @@ impl<C: EncoderConversions + 'static> MojomAudioEncoder for MojoAudioEncoderServ
 
     /// `Encode`: encodes one buffer. Without an initialized client, it replies
     /// with `kEncoderInitializeNeverCompleted`. A buffer that is not PCM, or
-    /// that ends the stream, replies with `kInvalidInputFrame`.
+    /// that ends the stream, replies with `kInvalidInputFrame` and is reported
+    /// as a bad message.
     fn encode(&self, buffer: MojomAudioBuffer, callback: Box<dyn FnOnce(MojomEncoderStatus)>) {
         if !self.client_is_connected() {
             callback(
@@ -190,6 +206,8 @@ impl<C: EncoderConversions + 'static> MojomAudioEncoder for MojoAudioEncoderServ
                             EncoderStatusCodes::InvalidInputFrame,
                         )),
                 );
+                self.bad_message
+                    .report_bad_message("Invalid audio buffer passed to Encode().");
                 return;
             }
         };
@@ -222,7 +240,9 @@ impl<C: EncoderConversions + 'static> MojomAudioEncoder for MojoAudioEncoderServ
 mod tests {
     use super::*;
     use chromium_base::task::TaskQueue;
+    use chromium_base::time::TimeDelta;
     use chromium_mojom::bindings::{pipe, PendingReceiver};
+    use chromium_mojom::media::mojo::mojom::media_types::SampleFormat;
     use media_base_s1::audio_bus::AudioBus;
     use media_base_s12::audio_encoder::AudioEncoderBase;
     use media_base_s5::encoder_status::EncoderStatusCodes as Codes;
@@ -294,9 +314,21 @@ mod tests {
         }
     }
 
+    /// Records the messages of the bad-message reports.
+    struct RecordingReporter {
+        reports: Rc<RefCell<Vec<String>>>,
+    }
+
+    impl BadMessageReporter for RecordingReporter {
+        fn report_bad_message(&self, message: &str) {
+            self.reports.borrow_mut().push(message.to_string());
+        }
+    }
+
     struct Fixture {
         service: Rc<MojoAudioEncoderService<RecordingConversions>>,
         codes: Rc<RefCell<Vec<Option<Codes>>>>,
+        reports: Rc<RefCell<Vec<String>>>,
         encoder_calls: Rc<Cell<u32>>,
         queue: TaskQueue,
     }
@@ -304,6 +336,7 @@ mod tests {
     fn fixture(config_converts: bool) -> Fixture {
         let queue = TaskQueue::default();
         let codes = Rc::new(RefCell::new(Vec::new()));
+        let reports = Rc::new(RefCell::new(Vec::new()));
         let encoder_calls = Rc::new(Cell::new(0));
         let encoder = CountingEncoder {
             base: AudioEncoderBase::new(queue.clone()),
@@ -315,10 +348,14 @@ mod tests {
                 codes: Rc::clone(&codes),
                 config_converts,
             },
+            Box::new(RecordingReporter {
+                reports: Rc::clone(&reports),
+            }),
         );
         Fixture {
             service,
             codes,
+            reports,
             encoder_calls,
             queue,
         }
@@ -381,6 +418,40 @@ mod tests {
             *fixture.codes.borrow(),
             vec![Some(Codes::EncoderInitializeTwice)]
         );
+        assert_eq!(fixture.encoder_calls.get(), 1);
+    }
+
+    #[test]
+    fn an_end_of_stream_buffer_is_refused_and_reported() {
+        let fixture = fixture(true);
+        let (remote, _receiver) = client(&fixture.queue);
+        fixture.service.initialize(
+            remote,
+            MojomAudioEncoderConfig::default(),
+            Box::new(|_status| {}),
+        );
+        fixture.service.encode(
+            MojomAudioBuffer {
+                sample_format: SampleFormat(0),
+                channel_layout_config:
+                    chromium_mojom::media::mojo::mojom::channel_layout::ChannelLayoutConfig::DiscreteChannels(2),
+                sample_rate: 48_000,
+                frame_count: 0,
+                end_of_stream: true,
+                timestamp: TimeDelta::default(),
+                data: Vec::new(),
+            },
+            Box::new(|_status| {}),
+        );
+        assert_eq!(
+            *fixture.codes.borrow(),
+            vec![Some(Codes::InvalidInputFrame)]
+        );
+        assert_eq!(
+            *fixture.reports.borrow(),
+            vec!["Invalid audio buffer passed to Encode().".to_string()]
+        );
+        // The encoder is not called for the refused buffer.
         assert_eq!(fixture.encoder_calls.get(), 1);
     }
 

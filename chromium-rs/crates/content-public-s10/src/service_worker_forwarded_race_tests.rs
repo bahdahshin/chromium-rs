@@ -13,6 +13,7 @@ use chromium_base::task::TaskQueue;
 use chromium_mojom::bindings::{pipe, PendingReceiver, PendingRemote, Receiver, Remote};
 use chromium_mojom::services::network::public::mojom::early_hints::EarlyHints;
 use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeadersUpdateParams;
+use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
 use chromium_mojom::services::network::public::mojom::mutable_network_traffic_annotation_tag::MutableNetworkTrafficAnnotationTag;
 use chromium_mojom::services::network::public::mojom::request_priority::RequestPriority;
 use chromium_mojom::services::network::public::mojom::url_loader::{URLLoader, URLLoaderClient};
@@ -445,7 +446,16 @@ fn disconnect_after_fuse_leaves_fused_client_connected() {
     env.run();
 
     client_remote.call(|client| {
-        client.on_receive_response(URLResponseHead::default(), None, None);
+        // `network::CreateURLResponseHead(net::HTTP_OK)`: the status line and the
+        // `Content-type` header, as `AssembleRawHeaders` writes them, with a NUL
+        // byte at the end of each line and one more at the end of the block.
+        let head = URLResponseHead {
+            headers: Some(HttpResponseHeaders {
+                headers: b"HTTP/1.1 200 OK\0Content-type: text/html\0\0".to_vec(),
+            }),
+            ..Default::default()
+        };
+        client.on_receive_response(head, None, None);
     });
     env.run();
 

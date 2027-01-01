@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because some of its files have not been
-//! compared with the C++ after a repair.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -24,6 +24,8 @@
 //! - `safety_hub/safety_hub_result`, with its unit test (1 C++ test).
 //! - `toolbar/chrome_labs/chrome_labs_model`, with its unit test file (2 C++
 //!   tests), and `chrome_labs_prefs`, which has no unit test file.
+//! - `side_panel/side_panel_content_proxy`, with its key
+//!   `SIDE_PANEL_CONTENT_PROXY_KEY` as an owned class property of `ui-base-s1`.
 //! - `webui/ash/enterprise_reporting/enterprise_reporting_page_handler`, the
 //!   mojom structs in `enterprise_reporting_mojom`, and the other small files
 //!   listed in PORTED.tsv as fully ported. None of them has a C++ unit test.
@@ -33,15 +35,13 @@
 //! - `search/omnibox_mojo_utils.h`: the icon resource names are defined in a
 //!   `.cc` that is not in the source tree, and the functions need the search
 //!   mojom types and `BookmarkModel`.
-//! - `side_panel/side_panel_content_proxy`: the `kSidePanelContentProxyKey`
-//!   `ui::ClassProperty` is not ported, because the property system is not in
-//!   this tree.
 //! - The mojo receivers and remotes of the page handlers (`foo_handler`,
 //!   `office_fallback_page_handler`, `logs_page_handler`,
 //!   `enterprise_reporting_page_handler`). The handler methods are ported, and
 //!   the caller's mojo dispatch calls them.
-//! - `ClearLogBuffer` of `multidevice_internals_logs_handler`: the C++ declares
-//!   it, but `RegisterMessages()` never registers it.
+//! - `ClearLogBuffer` of `multidevice_internals_logs_handler`: the C++ header
+//!   declares it, but the `.cc` has no definition and `RegisterMessages()` never
+//!   registers it, so there is nothing to port.
 //! - Trace events (`TRACE_EVENT`) are omitted, since tracing is not in this tree.
 //! - The rows that PORTED.tsv still marks `missing` in the other files.
 //!
@@ -60,8 +60,6 @@
 //!   at `i32::MAX`.
 //! - `StartupTab::Type` is `StartupTabType`. The `StartupTab(GURL, bool)`
 //!   constructor is `StartupTab::with_untrusted_launch`.
-//! - `ParseDataPath` test fixtures use fixed tokens, where the C++ tests
-//!   create random ones for the round trip.
 //! - `ProgressDelay` takes `is_test_type` instead of reading
 //!   `CommandLine::ForCurrentProcess()`.
 //! - `SafetyHubResult` takes the timestamp from the caller, where the C++

@@ -9,6 +9,18 @@ use std::collections::VecDeque;
 use chromium_base::time::{TimeDelta, TimeTicks};
 use ui_gfx_s1::geometry::vector2d_f::Vector2dF;
 
+/// `TimeDelta::InMillisecondsF()`: an infinite delta is an infinite number of
+/// milliseconds, so `TimeDelta::MAX` gives `f64::INFINITY`.
+fn in_millis_f(delta: TimeDelta) -> f64 {
+    if delta == TimeDelta::MAX {
+        f64::INFINITY
+    } else if delta == TimeDelta::MIN {
+        f64::NEG_INFINITY
+    } else {
+        delta.in_micros() as f64 / 1000.0
+    }
+}
+
 /// Tracks scroll deltas over a time window, to estimate the scroll velocity.
 pub struct ScrollVelocityTracker {
     samples: VecDeque<Sample>,
@@ -45,11 +57,10 @@ impl ScrollVelocityTracker {
 
         // Find the smallest duration encompassing all samples. If there is
         // only one sample, use the window delta as an approximation.
-        let mut duration_ms = self.window_delta.in_micros() as f64 / 1000.0;
+        let mut duration_ms = in_millis_f(self.window_delta);
         if self.samples.len() > 1 {
             if let Some(oldest_sample) = self.samples.front() {
-                duration_ms =
-                    (latest_sample.timestamp - oldest_sample.timestamp).in_micros() as f64 / 1000.0;
+                duration_ms = in_millis_f(latest_sample.timestamp - oldest_sample.timestamp);
             }
         }
         let duration_ms = duration_ms as f32;

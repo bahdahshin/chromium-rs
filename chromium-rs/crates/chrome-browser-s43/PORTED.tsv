@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+chrome/browser/context_hub/record_replay/record_replay_mes_client.h	55	(file)	RecordReplayMesClient constants as MAX_* module constants, RecordReplayMesClient, GenerateSkillCallback
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	(file)	record_replay_mes_client (anonymous namespace: kMesExecutionTimeout as MES_EXECUTION_TIMEOUT_SECS; RecordedEvent)
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	CollectSortedRecordedEvents	collect_sorted_recorded_events
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	FormatActionScreenshotFilename	format_action_screenshot_filename
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	AppendFormattedActionMetadata	append_formatted_action_metadata
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	AppendFormattedTranscript	append_formatted_transcript
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	BuildSkillPromptPreviewText	build_skill_prompt_preview_text
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	ToProtoActionType	to_proto_action_type
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	MaybeAttachRecordReplayScreenshot	maybe_attach_record_replay_screenshot
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	BuildRecordReplayMesRequest	build_record_replay_mes_request
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	ParseRecordReplayMesResponse	parse_record_replay_mes_response
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::BuildPromptPreview	RecordReplayMesClient::build_prompt_preview
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::RecordReplayMesClient	RecordReplayMesClient::new
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::~RecordReplayMesClient	builtin Drop for RecordReplayMesClient (calls cancel_pending_request)
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::GenerateSkillFromRecording	RecordReplayMesClient::generate_skill_from_recording
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::CancelPendingRequest	RecordReplayMesClient::cancel_pending_request
+chrome/browser/context_hub/record_replay/record_replay_mes_client.cc	374	RecordReplayMesClient::OnModelExecutionComplete	generate_skill_from_recording (the closure it is bound to)
+chrome/browser/devtools/serialize_host_descriptions.h	15	(file)	HostDescriptionNode
+chrome/browser/devtools/serialize_host_descriptions.cc	62	(file)	(anonymous namespace has no constants)
+chrome/browser/devtools/serialize_host_descriptions.cc	62	Serialize	serialize
+chrome/browser/devtools/serialize_host_descriptions.cc	62	CreateDictionaryForest	serialize_host_descriptions (inlined)
+chrome/browser/devtools/serialize_host_descriptions.cc	62	SerializeHostDescriptions	serialize_host_descriptions
+chrome/browser/dino/dino_metrics.h	50	(file)	DinoImpressionSource, DinoVisitIphState, DINO_*_HISTOGRAM constants
+chrome/browser/dino/dino_metrics.cc	54	(file)	DAYS_SINCE_SAVE_EXCLUSIVE_MAX
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoBookmarkPromptEligible	record_dino_bookmark_prompt_eligible
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoHasBookmark	record_dino_has_bookmark
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoImpressionSource	record_dino_impression_source
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoGameStartEntryPoint	record_dino_game_start_entry_point
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoVisitIphState	record_dino_visit_iph_state
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoSaverDaysSinceSave	record_dino_saver_days_since_save
+chrome/browser/dino/dino_metrics.cc	54	RecordDinoSaverBookmarkRetained28d	record_dino_saver_bookmark_retained_28d
+chrome/browser/dino/dino_metrics.cc	54	GetDinoImpressionSourceFromTransition	get_dino_impression_source_from_transition
+chrome/browser/extensions/api/image_writer_private/zip_extractor.h	29	(file)	missing ExtractionProperties (image_writer_utils.h) and zip::ZipReader are not in the crates, so only is_zip_file is ported
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	(file)	zip_extractor: is_zip_file, EXPECTED_MAGIC
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::IsZipFile	is_zip_file
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::Extract	missing needs ExtractionProperties and zip::ZipReader, which are not in the crates
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ZipExtractor	missing the object exists only for the asynchronous extraction, which needs zip::ZipReader
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ExtractImpl	missing needs zip::ZipReader and its asynchronous extraction to a file
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnError	missing it runs the failure callback of ExtractionProperties, which is not in the crates
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnComplete	missing it runs the complete callback of ExtractionProperties, which is not in the crates
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.h	34	(file)	PasswordAccessAuthTimeoutHandler, TimeoutCallback (the timer is RetainingOneShotTimer, a private type)
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.h	34	PasswordAccessAuthTimeoutHandler::start_auth_timer	PasswordAccessAuthTimeoutHandler::start_auth_timer
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.cc	26	(file)	password_access_auth_timeout_handler (RetainingOneShotTimer, private)
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.cc	26	PasswordAccessAuthTimeoutHandler::Init	PasswordAccessAuthTimeoutHandler::init
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.cc	26	PasswordAccessAuthTimeoutHandler::RestartAuthTimer	PasswordAccessAuthTimeoutHandler::restart_auth_timer
+chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.cc	26	PasswordAccessAuthTimeoutHandler::OnUserReauthenticationResult	PasswordAccessAuthTimeoutHandler::on_user_reauthentication_result
+chrome/browser/font_pref_change_notifier.h	41	(file)	font_pref_change_notifier: FontPrefChangeNotifier, Registrar
+chrome/browser/font_pref_change_notifier.h	41	FontPrefChangeNotifier::Registrar::is_registered	Registrar::is_registered
+chrome/browser/font_pref_change_notifier.cc	57	(file)	font_pref_change_notifier: Callback, FontPrefChangeNotifier, Registrar
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::Registrar::~Registrar	builtin Drop for Registrar (unregisters when registered)
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::Registrar::Register	Registrar::register
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::Registrar::Unregister	Registrar::unregister
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::FontPrefChangeNotifier	FontPrefChangeNotifier::new
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::~FontPrefChangeNotifier	builtin Drop for FontPrefChangeNotifier
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::AddRegistrar	Registrar::register
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::RemoveRegistrar	Registrar::unregister
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::OnServiceDestroyed	FontPrefObserver::on_service_destroyed
+chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::OnPreferenceChanged	FontPrefObserver::on_preference_changed
+chrome/browser/glic/glic_net_log.h	7	(file)	glic_net_log: log_dummy_network_request_for_traffic_annotation
+chrome/browser/glic/glic_net_log.cc	69	(file)	glic_net_log: GLIC_WEB_UI_ANNOTATION_PROTO, GLIC_WEB_UI_TRAFFIC_ANNOTATION
+chrome/browser/glic/glic_net_log.cc	69	LogDummyNetworkRequestForTrafficAnnotation	log_dummy_network_request_for_traffic_annotation
+chrome/browser/glic/host/guest_util_internal.h	34	(file)	missing declarations only: BlockedGuestNavigation, GetLastWorkforceAuthPortalUrl, ClassifyBlockedGuestNavigation, GetGuestOriginBlockedReason, ClassifyBlockedGoogleDomain, RegisterGlicSignInCompletedCallback, StartGlicSignIn. Their parameters are content::NavigationHandle, content::WebContents, content::BrowserContext, Profile and the mojom GuestPageType, none of which is in the crates, and there is no .cc in scope
+chrome/browser/glic/service/glic_instance_limit_calculator.h	17	(file)	glic_instance_limit_calculator: calculate_awake_instances_limit
+chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	(file)	glic_instance_limit_calculator: GLIC_MAX_AWAKE_INSTANCES, GLIC_MAX_AWAKE_INSTANCES_LIMIT, GLIC_MAX_AWAKE_INSTANCES_MODERATE_PRESSURE_LIMIT, GLIC_MAX_AWAKE_INSTANCES_CRITICAL_PRESSURE_LIMIT
+chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	LerpBetweenThresholds	lerp_between_thresholds
+chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	CalculateAwakeInstancesLimit	calculate_awake_instances_limit
+chrome/browser/lookalikes/safety_tip_ui.h	30	(file)	SafetyTipInteraction (ShowSafetyTipDialog missing: it takes content::WebContents, security_state::SafetyTipStatus and a close callback, and is implemented by platform UI that is not in the crates)
+chrome/browser/metrics/thread_watcher_report_hang.h	10	(file)	missing ShutdownHang is declared only for non-Android builds, and it only calls the crash-dump and debugger functions, which have no Rust counterpart
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	(file)	missing the file only holds the hang reporter, which calls the crash-dump and debugger functions
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	ReportThreadHang	missing it only calls base::debug::DumpWithoutCrashing or BreakDebugger, which have no Rust counterpart
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	ShutdownHang	missing it only calls ReportThreadHang, which is missing
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.h	102	(file)	nearby_connections_tcp_socket_factory: NearbyConnectionsTcpSocketFactory, ConnectTask, TcpSocketNetworkContext, TIME_TO_CONNECT_HISTOGRAM
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	(file)	nearby_connections_tcp_socket_factory (anonymous namespace has no constants)
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::ConnectTask	ConnectTask::new
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::~ConnectTask	builtin Drop for ConnectTask (the sequence check only)
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::Run	ConnectTask::run
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::OnFinished	ConnectTask::on_finished
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::OnTimeout	ConnectTask::on_timeout
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::NearbyConnectionsTcpSocketFactory	NearbyConnectionsTcpSocketFactory::new
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::CreateTCPServerSocket	NearbyConnectionsTcpSocketFactory::create_tcp_server_socket
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::CreateTCPConnectedSocket	NearbyConnectionsTcpSocketFactory::create_tcp_connected_socket
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::OnTcpServerSocketCreated	NearbyConnectionsTcpSocketFactory::wrap_tcp_server_socket_callback
+chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::OnTcpConnectedSocketCreated	NearbyConnectionsTcpSocketFactory::wrap_tcp_connected_socket_callback
+chrome/browser/notifications/scheduler/public/schedule_params.h	27	(file)	Priority, ScheduleParams
+chrome/browser/notifications/scheduler/public/schedule_params.cc	11	(file)	(no constants or free functions)
+chrome/browser/notifications/scheduler/public/schedule_params.cc	11	ScheduleParams::ScheduleParams	builtin Default
+chrome/browser/performance_manager/policies/background_tab_loading_policy_helpers.h	13	(file)	(no constants; declarations only)
+chrome/browser/performance_manager/policies/background_tab_loading_policy_helpers.cc	48	(file)	(no constants or free functions)
+chrome/browser/performance_manager/policies/background_tab_loading_policy_helpers.cc	48	CalculateMaxSimultaneousTabLoads	calculate_max_simultaneous_tab_loads
+chrome/browser/performance_manager/policies/background_tab_loading_policy_helpers.cc	48	CalculateAgeScore	calculate_age_score
+chrome/browser/permissions/one_time_permissions_condition_tracker.h	44	(file)	one_time_permissions_condition_tracker: OneTimePermissionsConditionTracker, Factory, FactoryHandle
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	(file)	one_time_permissions_condition_tracker (no constants)
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::Factory::Factory	Factory::new
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::Factory::New	Factory::new_tracker
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::Factory::OnTrackerDestroyed	on_tracker_destroyed
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::Factory::EraseTimer	erase_timer
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::Factory::SetTaskRunnerForTesting	Factory::set_task_runner_for_testing
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::OneTimePermissionsConditionTracker	OneTimePermissionsConditionTracker::new
+chrome/browser/permissions/one_time_permissions_condition_tracker.cc	59	OneTimePermissionsConditionTracker::~OneTimePermissionsConditionTracker	builtin Drop for OneTimePermissionsConditionTracker
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.h	25	(file)	StatusChangedObserver, AdvancedProtectionStatus, AdvancedProtectionStatusManagerBase
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.h	25	AdvancedProtectionStatusManager::StatusChangedObserver::OnAdvancedProtectionStatusChanged	StatusChangedObserver::on_advanced_protection_status_changed
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.h	25	AdvancedProtectionStatusManager::SetAdvancedProtectionStatusForTesting	AdvancedProtectionStatus::set_advanced_protection_status_for_testing
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.h	25	AdvancedProtectionStatusManager::IsUnderAdvancedProtection	AdvancedProtectionStatus::is_under_advanced_protection
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.cc	19	(file)	(no constants or free functions)
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.cc	19	AdvancedProtectionStatusManager::AddObserver	AdvancedProtectionStatusManagerBase::add_observer
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.cc	19	AdvancedProtectionStatusManager::RemoveObserver	AdvancedProtectionStatusManagerBase::remove_observer
+chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager.cc	19	AdvancedProtectionStatusManager::NotifyObserversStatusChanged	AdvancedProtectionStatusManagerBase::notify_observers_status_changed
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.h	21	(file)	RateLimitingKeyManager::TIME_TO_LIVE
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	(file)	RANDOM_NONCE_LENGTH
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::RateLimitingKey::RateLimitingKey	RateLimitingKey::new
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::RateLimitingKey::value	RateLimitingKey::value
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::RateLimitingKey::is_expired	RateLimitingKey::is_expired
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::RateLimitingKey::GenerateNewValue	generate_new_value
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::RateLimitingKeyManager	RateLimitingKeyManager::new
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::GetCurrentRateLimitingKey	RateLimitingKeyManager::get_current_rate_limiting_key
+chrome/browser/safe_browsing/download_protection/rate_limiting_key_manager.cc	56	RateLimitingKeyManager::GarbageCollectExpired	RateLimitingKeyManager::garbage_collect_expired
+chrome/browser/ttc/core/transcript_tracker.h	27	(file)	Speaker, TranscriptTracker
+chrome/browser/ttc/core/transcript_tracker.h	27	TranscriptTracker::user_transcript	TranscriptTracker::user_transcript
+chrome/browser/ttc/core/transcript_tracker.h	27	TranscriptTracker::model_transcript	TranscriptTracker::model_transcript
+chrome/browser/ttc/core/transcript_tracker.cc	20	(file)	(no constants or free functions)
+chrome/browser/ttc/core/transcript_tracker.cc	20	TranscriptTracker::AddUserTranscription	TranscriptTracker::add_user_transcription
+chrome/browser/ttc/core/transcript_tracker.cc	20	TranscriptTracker::AddModelTranscription	TranscriptTracker::add_model_transcription
+chrome/browser/ttc/core/transcript_tracker.cc	20	TranscriptTracker::OnModelTurnComplete	TranscriptTracker::on_model_turn_complete

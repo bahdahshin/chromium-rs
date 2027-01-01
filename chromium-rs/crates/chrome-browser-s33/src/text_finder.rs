@@ -33,10 +33,14 @@ pub enum AnnotationType {
     ScrollOnly,
 }
 
-/// `blink::mojom::Selector`. Only the serialized selector is used here.
+/// `blink::mojom::Selector`, in the order of the union. The node id is the
+/// `DOMNodeId` of a node, whose `value` is an `int32`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Selector {
+    /// A text fragment selector, in the syntax of the scroll-to-text fragment.
     SerializedSelector(Vec<u8>),
+    /// A node, which is converted to a range around its subtree.
+    NodeId(i32),
 }
 
 /// The agent in the renderer, as this file uses it.
@@ -142,8 +146,12 @@ impl TextFinder {
 
     /// `SetAgentDisconnectHandler`. Does nothing if there is no agent.
     fn set_agent_disconnect_handler(this: &Rc<RefCell<Self>>, handler: AgentDisconnectHandler) {
-        if let Some(agent) = this.borrow_mut().agent.as_mut() {
+        // The agent is taken out while the trait method runs, so no borrow of the
+        // finder is held during the call.
+        let agent = this.borrow_mut().agent.take();
+        if let Some(mut agent) = agent {
             agent.set_disconnect_handler(handler);
+            this.borrow_mut().agent = Some(agent);
         }
     }
 

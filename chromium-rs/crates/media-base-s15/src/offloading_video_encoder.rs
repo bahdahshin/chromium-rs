@@ -176,7 +176,7 @@ mod tests {
     use media_base_s4::video_types::VideoPixelFormat;
     use media_base_s5::encoder_status::EncoderStatus;
     use media_base_s8::video_encoder::{
-        EncodeOptions as VideoEncodeOptions, VideoEncoderBase as Base,
+        EncodeOptions as VideoEncodeOptions, VideoEncoderBase as Base, VideoEncoderOutput,
     };
     use ui_gfx_s1::geometry::size::Size;
     use ui_gfx_s2::geometry::rect::Rect;
@@ -206,12 +206,14 @@ mod tests {
             _profile: VideoCodecProfile,
             _options: &Options,
             info_cb: EncoderInfoCb<()>,
-            _output_cb: OutputCb,
+            output_cb: OutputCb,
             done_cb: EncoderStatusCb,
         ) {
             self.log.borrow_mut().push("initialize");
             info_cb(&());
             done_cb(EncoderStatus::default());
+            // The C++ test runs the output callback from here, too.
+            output_cb(VideoEncoderOutput::default(), None);
         }
 
         fn encode(
@@ -316,9 +318,14 @@ mod tests {
         let mut f = Fixture::new();
         let called_info = Rc::new(Cell::new(false));
         let called_done = Rc::new(Cell::new(false));
+        let called_output = Rc::new(Cell::new(false));
         let info_cb: EncoderInfoCb<()> = {
             let called_info = Rc::clone(&called_info);
             Rc::new(move |_info| called_info.set(true))
+        };
+        let output_cb: OutputCb = {
+            let called_output = Rc::clone(&called_output);
+            Rc::new(move |_output, _description| called_output.set(true))
         };
         let done_cb: EncoderStatusCb = {
             let called_done = Rc::clone(&called_done);
@@ -328,12 +335,13 @@ mod tests {
             VideoCodecProfile::default(),
             &Options::default(),
             info_cb,
-            output_cb(),
+            output_cb,
             done_cb,
         );
         f.run_loop();
         assert!(called_info.get());
         assert!(called_done.get());
+        assert!(called_output.get());
         assert_eq!(*f.log.borrow(), vec!["initialize"]);
     }
 

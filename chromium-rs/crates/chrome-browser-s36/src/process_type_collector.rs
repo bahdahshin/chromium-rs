@@ -6,8 +6,8 @@
 //! `chrome/browser/metrics/perf/process_type_collector.{h,cc}`.
 //!
 //! The C++ uses RE2 patterns. Their matching is written out here by hand for
-//! the patterns of the file, with RE2's meaning of `\s` (`[\t\n\f\r ]`), `\d`,
-//! `.` (any byte but `\n`) and greedy matching.
+//! the patterns of the file, with RE2's meaning of `\s` (`[\t\n\f\r ]`), `\d`
+//! and greedy matching. Here `.` is any byte but `\n`; see `lib.rs`.
 
 use chromium_base::metrics::Histograms;
 use chromium_proto::third_party::metrics_proto::execution_context::{Process, Thread};

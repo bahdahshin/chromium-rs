@@ -315,7 +315,9 @@ mod tests {
 
     type Connector = ServiceWorkerSyntheticResponseDataPipeConnector;
 
-    /// The default capacity of `mojo::CreateDataPipe(nullptr, ...)`.
+    /// The default capacity of `mojo::CreateDataPipe(nullptr, ...)`: 64 KiB,
+    /// as `kDefaultCapacity` in `MojoCreateDataPipeIpcz`
+    /// (`mojo/core/core_ipcz.cc`, in the source tree).
     const DEFAULT_CAPACITY: usize = 64 * 1024;
     /// How often the loops of the tests run before they are considered stuck.
     const MAX_SPINS: usize = 10_000;

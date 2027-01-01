@@ -1,0 +1,162 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.h	96	(file)	ported in src/floating_sso_sync_bridge.rs (FloatingSsoSyncBridge and FloatingSsoSyncBridgeObserver)
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.h	96	FloatingSsoSyncBridge::Observer::OnCookiesAddedOrUpdatedRemotely	FloatingSsoSyncBridgeObserver::on_cookies_added_or_updated_remotely
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.h	96	FloatingSsoSyncBridge::Observer::OnCookiesRemovedRemotely	FloatingSsoSyncBridgeObserver::on_cookies_removed_remotely
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	(file)	ported in src/floating_sso_sync_bridge.rs
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	CreateEntityData	create_entity_data
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::FloatingSsoSyncBridge	FloatingSsoSyncBridge::new (returns Rc<RefCell<Self>>)
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::~FloatingSsoSyncBridge	builtin the destructor only logs a DVLOG about a non-empty queue; Rust drops the bridge and its state
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::MergeFullSyncData	DataTypeSyncBridge::merge_full_sync_data
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::ApplyIncrementalSyncChanges	DataTypeSyncBridge::apply_incremental_sync_changes
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::GetStorageKey	DataTypeSyncBridge::get_storage_key
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::GetClientTag	DataTypeSyncBridge::get_client_tag
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::TrimAllSupportedFieldsFromRemoteSpecifics	DataTypeSyncBridge::trim_all_supported_fields_from_remote_specifics
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::IsEntityDataValid	DataTypeSyncBridge::is_entity_data_valid
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::GetDataForCommit	DataTypeSyncBridge::get_data_for_commit
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::GetAllDataForDebugging	DataTypeSyncBridge::get_all_data_for_debugging
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::ResolveConflict	DataTypeSyncBridge::resolve_conflict
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::CookieSpecificsInStore	FloatingSsoSyncBridge::cookie_specifics_in_store
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::IsInitialDataReadFinishedForTest	FloatingSsoSyncBridge::is_initial_data_read_finished_for_test
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::SetOnStoreCommitCallbackForTest	FloatingSsoSyncBridge::set_on_store_commit_callback_for_test
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::OnStoreCreated	FloatingSsoSyncBridge::on_store_created
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::ProcessQueuedCookies	FloatingSsoSyncBridge::process_queued_cookies
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::OnStoreCommit	FloatingSsoSyncBridge::on_store_commit
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::CommitToStore	FloatingSsoSyncBridge::commit_to_store
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::IsCookieInStore	FloatingSsoSyncBridge::is_cookie_in_store
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::AddOrUpdateCookie	FloatingSsoSyncBridge::add_or_update_cookie
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::DeleteCookie	FloatingSsoSyncBridge::delete_cookie
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::DeleteCookieWithKey	FloatingSsoSyncBridge::delete_cookie_with_key
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::AddObserver	FloatingSsoSyncBridge::add_observer
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::RemoveObserver	FloatingSsoSyncBridge::remove_observer
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::AddToLocallyPreferredCookies	FloatingSsoSyncBridge::add_to_locally_preferred_cookies
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::SetOnMergeFullSyncDataCallback	FloatingSsoSyncBridge::set_on_merge_full_sync_data_callback
+chrome/browser/ash/floating_sso/floating_sso_sync_bridge.cc	318	FloatingSsoSyncBridge::OnMergeFullSyncDataFinished	FloatingSsoSyncBridge::on_merge_full_sync_data_finished
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	(file)	CacheResult Callback RealCallback Builder
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::~CachedCallback	builtin Drop
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Get	get
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::MaybeGet	maybe_get
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Invalidate	invalidate
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Build	Builder::build
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Reject	Builder::reject
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Success	success
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Failure	failure
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::OnRealResultFound	on_real_result_found
+chrome/browser/ash/guest_os/infra/cached_callback.h	76	CachedCallback::Finish	finish
+chrome/browser/ash/input_method/editor_config_factory.h	13	(file)	PresetTextQueryType EditorConfig
+chrome/browser/ash/input_method/editor_config_factory.cc	60	(file)	none
+chrome/browser/ash/input_method/editor_config_factory.cc	60	EnglishConfig	english_config
+chrome/browser/ash/input_method/editor_config_factory.cc	60	InternationalizedConfig	internationalized_config
+chrome/browser/ash/input_method/editor_config_factory.cc	60	BuildConfigFor	build_config_for
+chrome/browser/ash/input_method/editor_event_proxy.h	18	(file)	EditorEventSink
+chrome/browser/ash/input_method/editor_event_proxy.cc	12	(file)	none
+chrome/browser/ash/input_method/editor_event_proxy.cc	12	EditorEventProxy::EditorEventProxy	new
+chrome/browser/ash/input_method/editor_event_proxy.cc	12	EditorEventProxy::OnSurroundingTextChanged	on_surrounding_text_changed
+chrome/browser/ash/locale/startup_settings_cache.h	8	(file)	none
+chrome/browser/ash/locale/startup_settings_cache.cc	53	(file)	CACHE_FILENAME APP_LOCALE_KEY
+chrome/browser/ash/locale/startup_settings_cache.cc	53	GetCacheFilePath	cache_file_path
+chrome/browser/ash/locale/startup_settings_cache.cc	53	ReadAppLocale	read_app_locale
+chrome/browser/ash/locale/startup_settings_cache.cc	53	WriteAppLocale	write_app_locale
+chrome/browser/ash/login/local_build_stamp.h	11	(file)	none
+chrome/browser/ash/login/local_build_stamp.cc	34	(file)	none
+chrome/browser/ash/login/local_build_stamp.cc	34	ReadLocalBuildStamp	read_local_build_stamp
+chrome/browser/ash/login/local_build_stamp.cc	34	FormatLocalBuildStamp	format_local_build_stamp
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.h	63	(file)	ported in src/fast_pair_advertiser.rs (FastPairAdvertiser, its traits and DeviceType)
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.h	63	FastPairAdvertiser::Factory::CreateInstance	FastPairAdvertiserFactory::create_instance trait method
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	(file)	ported in src/fast_pair_advertiser.rs
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	MapBluetoothAdvertisementErrorCode	map_bluetooth_advertisement_error_code
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	GetFastPairModelId	get_fast_pair_model_id
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::Factory::Create	create (uses the factory if there is one)
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::Factory::SetFactoryForTesting	test not ported: the factory is a parameter of create(), so no global setter is needed
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::FastPairAdvertiser	FastPairAdvertiser::new
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::~FastPairAdvertiser	builtin Drop for FastPairAdvertiser stops advertising, as the destructor does
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::AdvertisementReleased	ObserverTarget::advertisement_released
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::StartAdvertising	FastPairAdvertiser::start_advertising
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::StopAdvertising	FastPairAdvertiser::stop_advertising
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::RegisterAdvertisement	Inner::register_advertisement
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::OnRegisterAdvertisement	Inner::on_register_advertisement
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::OnRegisterAdvertisementError	Inner::on_register_advertisement_error
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::UnregisterAdvertisement	Inner::unregister_advertisement
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::OnUnregisterAdvertisement	Inner::on_unregister_advertisement
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::OnUnregisterAdvertisementError	Inner::on_unregister_advertisement_error
+chrome/browser/ash/login/oobe_quick_start/connectivity/fast_pair_advertiser.cc	196	FastPairAdvertiser::GenerateManufacturerMetadata	FastPairAdvertiser::generate_manufacturer_metadata
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_service.h	31	(file)	CanUserGrantPermissionForKeyCallback IsCorporateKeyCallback SetCorporateKeyCallback KeyPermissionsService
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_service.h	31	KeyPermissionsService::CanUserGrantPermissionForKey	can_user_grant_permission_for_key
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_service.h	31	KeyPermissionsService::IsCorporateKey	is_corporate_key
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_service.h	31	KeyPermissionsService::SetCorporateKey	set_corporate_key
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_service.cc	5	(file)	none
+chrome/browser/ash/policy/handlers/device_name_policy_handler_name_generator.h	13	(file)	none
+chrome/browser/ash/policy/handlers/device_name_policy_handler_name_generator.cc	45	(file)	kAssetIDPlaceholder kMachineNamePlaceholder kSerialNumPlaceholder kMACAddressPlaceholder kLocationPlaceholder kMaxHostnameLength
+chrome/browser/ash/policy/handlers/device_name_policy_handler_name_generator.cc	45	IsValidHostnameCharacter	is_valid_hostname_character
+chrome/browser/ash/policy/handlers/device_name_policy_handler_name_generator.cc	45	IsValidHostname	is_valid_hostname
+chrome/browser/ash/policy/handlers/device_name_policy_handler_name_generator.cc	45	FormatHostname	format_hostname
+chrome/browser/ash/printing/history/print_job_history_cleaner.h	36	(file)	print_job_history_cleaner.rs: struct PrintJobHistoryCleaner and DEFAULT_PRINT_JOB_HISTORY_EXPIRATION_PERIOD_DAYS
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	(file)	print_job_history_cleaner.rs: free functions, constant PRINT_JOB_HISTORY_INDEFINITE, and Inner
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	IsPrefServiceInitialized	Inner::is_pref_service_initialized
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	IsCompletionTimeExpired	is_completion_time_expired
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::PrintJobHistoryCleaner	PrintJobHistoryCleaner::new
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::CleanUp	PrintJobHistoryCleaner::clean_up
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::SetClockForTesting	PrintJobHistoryCleaner::set_clock_for_testing
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::OnPrefServiceInitialized	Inner::on_pref_service_initialized
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::OnPrintJobsRetrieved	Inner::on_print_jobs_retrieved
+chrome/browser/ash/printing/history/print_job_history_cleaner.cc	95	PrintJobHistoryCleaner::OnPrintJobsDeleted	Inner::on_print_jobs_deleted
+chrome/browser/ash/smb_client/smb_service_helper.h	17	(file)	none
+chrome/browser/ash/smb_client/smb_service_helper.cc	48	(file)	none
+chrome/browser/ash/smb_client/smb_service_helper.cc	48	ParseUserPrincipalName	parse_user_principal_name
+chrome/browser/ash/smb_client/smb_service_helper.cc	48	ParseDownLevelLogonName	parse_down_level_logon_name
+chrome/browser/ash/smb_client/smb_service_helper.cc	48	ParseUserName	parse_user_name
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	(file)	auto_todos_store.rs: trait AutoTodosStore, trait AutoTodosStoreObserver, and the callback types
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::Observer::OnAutoTodosChanged	AutoTodosStoreObserver::on_auto_todos_changed
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::AddObserver	AutoTodosStore::add_observer
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::RemoveObserver	AutoTodosStore::remove_observer
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::AddOrUpdateItem	AutoTodosStore::add_or_update_item
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::AddAllTodos	AutoTodosStore::add_all_todos
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::DeleteItem	AutoTodosStore::delete_item
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::DeleteItemByTabId	AutoTodosStore::delete_item_by_tab_id
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::Clear	AutoTodosStore::clear
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::ClearFirstPartyTodos	AutoTodosStore::clear_first_party_todos
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::ClearThirdPartyTodos	AutoTodosStore::clear_third_party_todos
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::DeleteExpiredEntries	AutoTodosStore::delete_expired_entries
+chrome/browser/context_hub/auto_todos/auto_todos_store.h	39	AutoTodosStore::GetAllItems	AutoTodosStore::get_all_items
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.h	38	(file)	in_memory_auto_todos_store.rs: struct InMemoryAutoTodosStore
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	(file)	in_memory_auto_todos_store.rs: constant MAX_ENTRIES and the impl blocks; lru_cache.rs: LruCache
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	IsExpired	is_expired
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::InMemoryAutoTodosStore	InMemoryAutoTodosStore::new
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::AddObserver	AutoTodosStore::add_observer
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::RemoveObserver	AutoTodosStore::remove_observer
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::DeleteExpiredEntriesInternal	InMemoryAutoTodosStore::delete_expired_entries_internal
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::NotifyAutoTodosChanged	InMemoryAutoTodosStore::notify_auto_todos_changed
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::AddOrUpdateItem	AutoTodosStore::add_or_update_item
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::AddAllTodos	AutoTodosStore::add_all_todos
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::DeleteItem	AutoTodosStore::delete_item
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::DeleteItemByTabId	AutoTodosStore::delete_item_by_tab_id
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::Clear	AutoTodosStore::clear
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::ClearFirstPartyTodos	AutoTodosStore::clear_first_party_todos
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::ClearThirdPartyTodos	AutoTodosStore::clear_third_party_todos
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::DeleteExpiredEntries	AutoTodosStore::delete_expired_entries
+chrome/browser/context_hub/auto_todos/in_memory_auto_todos_store.cc	182	InMemoryAutoTodosStore::GetAllItems	AutoTodosStore::get_all_items
+chrome/browser/context_hub/memory_bank/database_memory_bank.h	54	(file)	database_memory_bank.rs: struct DatabaseMemoryBank
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	(file)	database_memory_bank.rs: impl blocks and the three callback functions
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::DatabaseMemoryBank	DatabaseMemoryBank::new
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::AddObserver	MemoryBank::add_observer
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::RemoveObserver	MemoryBank::remove_observer
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::SaveMemoryBankEntry	MemoryBank::save_memory_bank_entry
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::UpdateEntryAnnotations	MemoryBank::update_entry_annotations
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::DeleteEntries	MemoryBank::delete_entries
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::GetAllEntries	MemoryBank::get_all_entries
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::GetEntriesByIds	MemoryBank::get_entries_by_ids
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::GetAllTags	MemoryBank::get_all_tags
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::GetAllCollections	MemoryBank::get_all_collections
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::OnEntrySaved	on_entry_saved
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::OnEntryAnnotationsUpdated	on_entry_annotations_updated
+chrome/browser/context_hub/memory_bank/database_memory_bank.cc	114	DatabaseMemoryBank::OnEntriesDeleted	on_entries_deleted
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	(file)	NavigateCompleteCallback ContextualTasksUiServiceDelegate
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	ContextualTasksUiServiceDelegate::OpenFeedbackUi	open_feedback_ui
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	ContextualTasksUiServiceDelegate::OpenDogfoodFeedbackUi	open_dogfood_feedback_ui
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	ContextualTasksUiServiceDelegate::ShowUndoSnackbar	show_undo_snackbar
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	ContextualTasksUiServiceDelegate::StartPlatformVoiceRecognition	start_platform_voice_recognition
+chrome/browser/contextual_tasks/contextual_tasks_ui_service_delegate.h	30	ContextualTasksUiServiceDelegate::Navigate	navigate
+chrome/browser/finds/core/finds_metrics.h	22	(file)	FindsNotificationUserInteraction FindsOptInTriggerReason
+chrome/browser/finds/core/finds_metrics.cc	17	(file)	none
+chrome/browser/finds/core/finds_metrics.cc	17	RecordNotificationInteraction	record_notification_interaction
+chrome/browser/finds/core/finds_metrics.cc	17	RecordNotificationShown	record_notification_shown
+chrome/browser/finds/core/finds_metrics.cc	17	RecordOptInCriteriaFulfilled	record_opt_in_criteria_fulfilled

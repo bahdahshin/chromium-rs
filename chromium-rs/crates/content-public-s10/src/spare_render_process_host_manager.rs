@@ -49,6 +49,12 @@ pub trait SpareRenderProcessHostManager {
     fn cleanup_spares_for_testing(&self);
     /// `GetLastSpareRendererCreationInfo()`.
     fn get_last_spare_renderer_creation_info(&self) -> Option<LastSpareRendererCreationInfo>;
+    /// `SpareRenderProcessHostManager::Get()`: the process-wide instance. The
+    /// browser creates it, so the embedder returns it. The C++ function never
+    /// returns null.
+    fn get() -> Rc<Self>
+    where
+        Self: Sized;
 }
 
 /// `SpareRenderProcessHostManager::Observer`. Each method defaults to doing

@@ -16,8 +16,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the parameters of the stream
-//! attempts lack three fields.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -30,10 +30,11 @@
 //! - The traffic annotation proto text of `socket_bio_adapter.cc`.
 //! - `perfetto::Flow` and the trace writer of `stream_attempt.h`. Perfetto is not
 //!   ported. The track is kept as [`stream_attempt::TraceTrack`], its uuid.
-//! - The `SSLClientContext`, `SocketPerformanceWatcherFactory` and
-//!   `NetworkQualityEstimator` fields of `StreamAttemptParams`. So `StreamAttemptParams::new`
-//!   takes the client socket factory and the NetLog only. `HttpNetworkSession` does not
-//!   keep the three pointers either, so `from_http_network_session` gives the same two.
+//! - `StreamAttemptParams::from_http_network_session` gives `None` for the SSL client
+//!   context, the socket performance watcher factory and the network quality estimator:
+//!   `HttpNetworkSession` of this port holds none of the three.
+//! - `NetworkQualityEstimator` is a marker trait, `stream_attempt::NetworkQualityEstimator`,
+//!   because the C++ class is not ported. It has no methods yet.
 //! - The `VLOG(1)` lines of `logging_network_change_observer.cc`.
 //! - ICU collation of file names in `directory_lister.cc`: the comparison is a parameter.
 //!
@@ -49,7 +50,8 @@
 //!
 //! - `UploadBytesElementReader` takes the length of the read from the length of
 //!   the slice it is given, not from a separate `buf_length` argument.
-//! - `NetModule` keeps its resource provider per thread.
+//! - `NetModule` keeps its resource provider in a `static` `Mutex`, one for the
+//!   process as in the C++. A function pointer can be shared between threads.
 //! - Resources are `Rc<[u8]>` in place of `scoped_refptr<RefCountedMemory>`.
 //! - Header names and values, and the serialized response, are bytes.
 //! - `SocketBIOAdapter` takes its task queue in the constructor. The C++ uses the
@@ -58,7 +60,9 @@
 //!   back to the origin task queue. File names are ordered by a comparison that the
 //!   caller gives, because ICU collation is not ported.
 //! - `StreamAttempt` is a struct with a `StreamAttemptImpl` trait for the C++
-//!   virtual methods. Its params hold the client socket factory and the NetLog.
+//!   virtual methods. Its params hold the five pointers of the C++ struct: the
+//!   client socket factory, the SSL client context, the socket performance watcher
+//!   factory, the network quality estimator and the NetLog.
 //!   `StreamAttempt::new` has no trace track, so `track()` is `None` there. The
 //!   C++ always has one: `StreamAttempt::new_with_track` gives it.
 //! - `AddressMapCacheLinux::GetAddressMapCacheLinux` is the trait

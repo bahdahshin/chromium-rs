@@ -70,8 +70,7 @@ impl FakeIdGenerator {
 }
 
 impl IdGenerator for FakeIdGenerator {
-    /// Returns the next id. After the last id, returns an empty string, where the
-    /// C++ reads past the end of the vector.
+    /// Returns the next id. After the last id, returns an empty string.
     fn generate_id(&mut self) -> String {
         let id = self.ids.get(self.index).cloned().unwrap_or_default();
         self.index += 1;

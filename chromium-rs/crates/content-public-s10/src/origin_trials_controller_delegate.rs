@@ -33,12 +33,12 @@ pub trait OriginTrialsControllerDelegate {
     /// `RemoveObserver(observer)`. The default does nothing, as in C++.
     fn remove_observer(&self, _observer: &Rc<dyn OriginTrialsObserver>) {}
     /// `PersistTrialsFromTokens(origin, partition_origin, header_tokens,
-    /// current_time, source_id)`.
+    /// current_time, source_id)`. The tokens are the bytes of the header values.
     fn persist_trials_from_tokens(
         &self,
         origin: &Origin,
         partition_origin: &Origin,
-        header_tokens: &[String],
+        header_tokens: &[Vec<u8>],
         current_time: Time,
         source_id: Option<SourceId>,
     );
@@ -48,7 +48,7 @@ pub trait OriginTrialsControllerDelegate {
         origin: &Origin,
         partition_origin: &Origin,
         script_origins: &[Origin],
-        tokens: &[String],
+        tokens: &[Vec<u8>],
         current_time: Time,
         source_id: Option<SourceId>,
     );

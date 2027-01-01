@@ -24,7 +24,9 @@ use components_sync_s2::model::data_type_controller_delegate::DataTypeController
 
 /// `SessionSyncService`: the keyed service of session sync.
 ///
-/// Methods take `&self` or `&mut self` as the C++ methods are `const` or not.
+/// Methods take `&self`, except `get_open_tabs_ui_delegate`, which takes
+/// `&mut self`, as the C++ method is not `const`. The other methods are not
+/// `const` in C++ either, but they take `&self` here.
 pub trait SessionSyncService: KeyedService {
     /// `syncer::GlobalIdMapper`. Not ported yet.
     type GlobalIdMapper: ?Sized;

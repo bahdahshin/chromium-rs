@@ -74,79 +74,79 @@ components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ResetQuotaUsage	Quot
 components/value_store/quota_enforcer.cc	217	QuotaEnforcer::Allocate	QuotaEnforcer::allocate (private)
 components/value_store/quota_enforcer.cc	217	QuotaEnforcer::QuotaExceededError	QuotaEnforcer::quota_exceeded_error (private)
 components/value_store/quota_enforcer.cc	217	QuotaEnforcer::LazyCalculateUsage	QuotaEnforcer::lazy_calculate_usage (private)
-components/download/internal/background_service/driver_entry.h	41	(file)	missing not ported yet
-components/download/internal/background_service/driver_entry.cc	13	(file)	missing not ported yet
-components/download/internal/background_service/driver_entry.cc	13	DriverEntry::DriverEntry	missing not ported yet
-components/download/internal/background_service/model_stats.h	18	(file)	missing not ported yet
-components/download/internal/background_service/model_stats.cc	50	(file)	missing not ported yet
-components/download/internal/background_service/model_stats.cc	50	EntryStateToHistogramSuffix	missing not ported yet
-components/download/internal/background_service/model_stats.cc	50	LogDatabaseRecords	missing not ported yet
-components/download/internal/background_service/model_stats.cc	50	LogModelOperationResult	missing not ported yet
-components/download/internal/background_service/model_stats.cc	50	LogEntries	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	(file)	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::ClearOldBuckets	missing not ported yet
-components/download/internal/common/rate_estimator.cc	86	RateEstimator::ResetBuckets	missing not ported yet
-components/download/network/network_status_listener_impl.h	29	(file)	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	(file)	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::NetworkStatusListenerImpl	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Start	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Stop	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::GetConnectionType	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnConnectionChanged	missing not ported yet
-components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnNetworkStatusReady	missing not ported yet
-components/download/public/background_service/logger.h	33	(file)	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceStatusChanged	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadsAvailable	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadChanged	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadFailed	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceRequestMade	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::AddObserver	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::RemoveObserver	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::GetServiceStatus	missing not ported yet
-components/download/public/background_service/logger.h	33	Logger::GetServiceDownloads	missing not ported yet
+components/download/internal/background_service/driver_entry.h	41	(file)	DriverEntry and State (driver_entry.rs)
+components/download/internal/background_service/driver_entry.cc	13	(file)	Default impl and derived Clone (driver_entry.rs)
+components/download/internal/background_service/driver_entry.cc	13	DriverEntry::DriverEntry	DriverEntry::default (Default impl)
+components/download/internal/background_service/model_stats.h	18	(file)	ModelAction and ModelAction::MAX_VALUE (model_stats.rs)
+components/download/internal/background_service/model_stats.cc	50	(file)	ModelStatsMetrics trait, NoMetrics, Histograms impl (model_stats.rs)
+components/download/internal/background_service/model_stats.cc	50	EntryStateToHistogramSuffix	entry_state_to_histogram_suffix (private)
+components/download/internal/background_service/model_stats.cc	50	LogDatabaseRecords	log_database_records (private)
+components/download/internal/background_service/model_stats.cc	50	LogModelOperationResult	log_model_operation_result
+components/download/internal/background_service/model_stats.cc	50	LogEntries	log_entries
+components/download/internal/common/rate_estimator.cc	86	(file)	missing owned by components-download-s2 (rate_estimator.rs covers this file); not copied here
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::ClearOldBuckets	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::ResetBuckets	missing owned by components-download-s2 (rate_estimator.rs)
+components/download/network/network_status_listener_impl.h	29	(file)	NetworkStatusListenerImpl, NetworkConnectionObserver and NetworkConnectionTracker traits
+components/download/network/network_status_listener_impl.cc	39	(file)	ConnectionTarget, deliver_changed and deliver_ready (private)
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::NetworkStatusListenerImpl	NetworkStatusListenerImpl::new
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Start	NetworkStatusListener::start (impl for NetworkStatusListenerImpl)
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Stop	NetworkStatusListener::stop (impl for NetworkStatusListenerImpl)
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::GetConnectionType	NetworkStatusListener::get_connection_type (impl for NetworkStatusListenerImpl)
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnConnectionChanged	ConnectionTarget::on_connection_changed and deliver_changed
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnNetworkStatusReady	deliver_ready
+components/download/public/background_service/logger.h	33	(file)	LoggerObserver and Logger traits (logger.rs)
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceStatusChanged	LoggerObserver::on_service_status_changed
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadsAvailable	LoggerObserver::on_service_downloads_available
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadChanged	LoggerObserver::on_service_download_changed
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadFailed	LoggerObserver::on_service_download_failed
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceRequestMade	LoggerObserver::on_service_request_made
+components/download/public/background_service/logger.h	33	Logger::AddObserver	Logger::add_observer
+components/download/public/background_service/logger.h	33	Logger::RemoveObserver	Logger::remove_observer
+components/download/public/background_service/logger.h	33	Logger::GetServiceStatus	Logger::get_service_status
+components/download/public/background_service/logger.h	33	Logger::GetServiceDownloads	Logger::get_service_downloads
 components/autofill/core/browser/ui/autofill_tapjacking_protector.h	25	(file)	AuthorizationType, AuthorizationResult, AuthorizationCallback and trait AutofillTapjackingProtector
 components/autofill/core/browser/ui/autofill_tapjacking_protector.h	25	AutofillTapjackingProtector::Show	AutofillTapjackingProtector::show
 components/autofill/core/browser/ui/autofill_tapjacking_protector.cc	5	(file)	builtin (the constructor and destructor are defaults of the trait)
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	(file)	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnDialogClosed	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnOkButtonClicked	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetWindowTitle	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentHeaderText	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetChallengeOptions	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetAuthenticationModeLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentFooterText	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetOkButtonLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetProgressLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::SetSelectedChallengeOptionId	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	(file)	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWindowTitle	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExplanatoryMessage	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCardNumberLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCvcLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExpirationDateLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetNameOnCardLabel	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetAcceptButtonText	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCardNumberErrorMessage	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCvcErrorMessage	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidExpirationDateErrorMessage	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidNameOnCardErrorMessage	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::FormatExpirationDateInput	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetDialogState	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCreditCardNumber	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCvc	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidExpirationDate	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidNameOnCard	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetLegalMessageLines	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::Dismiss	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserAcceptedDialog	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserCanceledDialog	missing not ported yet
-components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWeakPtr	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	(file)	CardUnmaskAuthenticationSelectionDialogController trait
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnDialogClosed	CardUnmaskAuthenticationSelectionDialogController::on_dialog_closed
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnOkButtonClicked	CardUnmaskAuthenticationSelectionDialogController::on_ok_button_clicked
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetWindowTitle	CardUnmaskAuthenticationSelectionDialogController::get_window_title
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentHeaderText	CardUnmaskAuthenticationSelectionDialogController::get_content_header_text
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetChallengeOptions	CardUnmaskAuthenticationSelectionDialogController::get_challenge_options
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetAuthenticationModeLabel	CardUnmaskAuthenticationSelectionDialogController::get_authentication_mode_label
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentFooterText	CardUnmaskAuthenticationSelectionDialogController::get_content_footer_text
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetOkButtonLabel	CardUnmaskAuthenticationSelectionDialogController::get_ok_button_label
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetProgressLabel	CardUnmaskAuthenticationSelectionDialogController::get_progress_label
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::SetSelectedChallengeOptionId	CardUnmaskAuthenticationSelectionDialogController::set_selected_challenge_option_id
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	(file)	SaveAndFillDialogController trait and SaveAndFillDialogState
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWindowTitle	SaveAndFillDialogController::get_window_title
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExplanatoryMessage	SaveAndFillDialogController::get_explanatory_message
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCardNumberLabel	SaveAndFillDialogController::get_card_number_label
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCvcLabel	SaveAndFillDialogController::get_cvc_label
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExpirationDateLabel	SaveAndFillDialogController::get_expiration_date_label
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetNameOnCardLabel	SaveAndFillDialogController::get_name_on_card_label
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetAcceptButtonText	SaveAndFillDialogController::get_accept_button_text
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCardNumberErrorMessage	SaveAndFillDialogController::get_invalid_card_number_error_message
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCvcErrorMessage	SaveAndFillDialogController::get_invalid_cvc_error_message
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidExpirationDateErrorMessage	SaveAndFillDialogController::get_invalid_expiration_date_error_message
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidNameOnCardErrorMessage	SaveAndFillDialogController::get_invalid_name_on_card_error_message
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::FormatExpirationDateInput	SaveAndFillDialogController::format_expiration_date_input
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetDialogState	SaveAndFillDialogController::get_dialog_state
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCreditCardNumber	SaveAndFillDialogController::is_valid_credit_card_number
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCvc	SaveAndFillDialogController::is_valid_cvc
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidExpirationDate	SaveAndFillDialogController::is_valid_expiration_date
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidNameOnCard	SaveAndFillDialogController::is_valid_name_on_card
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetLegalMessageLines	SaveAndFillDialogController::get_legal_message_lines
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::Dismiss	SaveAndFillDialogController::dismiss
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserAcceptedDialog	SaveAndFillDialogController::on_user_accepted_dialog
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserCanceledDialog	SaveAndFillDialogController::on_user_canceled_dialog
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWeakPtr	SaveAndFillDialogController::get_weak_ptr
 components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.h	65	(file)	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams struct (fields and DescriptionTextLink{Start,End}), StringId and UiStrings (ids and text lookup)
 components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	(file)	copy and move are builtin (Clone); no other constants or types
 components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::new (private, takes the UiStrings)

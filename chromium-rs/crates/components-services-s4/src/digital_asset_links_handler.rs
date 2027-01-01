@@ -94,8 +94,11 @@ pub struct AssetLinksRequest {
     pub url: GURL,
     /// Cookies and client certificates are left out of the request.
     pub omit_credentials: bool,
-    /// How often the request is retried after a network change.
+    /// How often the request is retried.
     pub num_retries: u32,
+    /// `SimpleURLLoader::RetryMode::RETRY_ON_NETWORK_CHANGE`: the retries
+    /// happen when the network changes. Set on every request.
+    pub retry_on_network_change: bool,
     /// The traffic annotation of the request.
     pub traffic_annotation: NetworkTrafficAnnotationTag,
 }
@@ -231,6 +234,7 @@ impl DigitalAssetLinksHandler {
             url: request_url,
             omit_credentials: true,
             num_retries: NUM_NETWORK_RETRIES,
+            retry_on_network_change: true,
             traffic_annotation: TRAFFIC_ANNOTATION,
         };
         let weak_state = Rc::downgrade(&self.state);
@@ -575,6 +579,27 @@ mod tests {
             request_url.spec(),
             "https://www.example.com/.well-known/assetlinks.json".as_bytes()
         );
+    }
+
+    #[test]
+    fn request_options() {
+        // `kNumNetworkRetries` and `RETRY_ON_NETWORK_CHANGE`, with the
+        // credentials left out.
+        let factory = Rc::new(FakeFactory::default());
+        let results = new_results();
+        let handler = handler_for(&factory);
+        handler.check_digital_asset_link_relationship_for_android_app(
+            &testing_origin(),
+            VALID_RELATION,
+            valid_fingerprint(),
+            VALID_PACKAGE,
+            recording_callback(&results),
+        );
+        let pending = factory.pending.borrow();
+        let request = &pending[0].0;
+        assert_eq!(request.num_retries, 1);
+        assert!(request.retry_on_network_change);
+        assert!(request.omit_credentials);
     }
 
     #[test]

@@ -124,9 +124,9 @@ impl XkbModifierConverter {
 mod tests {
     use super::*;
 
-    /// A keymap with the modifier names in the order of the X protocol, which
-    /// is the order that libxkbcommon gives for the us layout. The real keymap
-    /// is not loaded.
+    /// A keymap with the modifier names in the bit order of the X protocol
+    /// (Shift, Lock, Control, Mod1 to Mod5). The order was not compared with
+    /// libxkbcommon, which is not in the tree. The real keymap is not loaded.
     struct FakeKeymap(Vec<&'static str>);
 
     impl XkbKeymap for FakeKeymap {

@@ -6,9 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two constructors of the messaging
-//! client are not ported, and most of its files have not been compared with
-//! the C++.
+//! This crate has not been accepted, because one constructor of the messaging
+//! client is not ported, because it needs more access to two other crates.
 //!
 //! ## Files covered
 //!
@@ -43,21 +42,21 @@
 //!   `ftl_messaging_client.cc`, which takes the token getter and the URL loader
 //!   factory). It must start the receive stream through `ProtobufHttpClient`,
 //!   and `ProtobufHttpStreamRequest` cannot be started through it yet.
-//!   `remoting-base-s7` needs to make `url_loader` and `invalidator` of
-//!   `ProtobufHttpRequestBase` public, make `get_url_loader_status` public, and
-//!   add `download_as_stream` to `ProtobufUrlLoader`. Then
+//!   `remoting-host-s9` (`ProtobufHttpRequestBase`) needs to make `url_loader`
+//!   and `invalidator` public and make `get_url_loader_status` public, and
+//!   `ProtobufUrlLoader` needs `download_as_stream`. These are the accessors
+//!   named in the "Not ported" section of `remoting-base-s7`. Then
 //!   `ProtobufHttpStreamRequest` can implement `ProtobufHttpRequestOps`, and a
 //!   transport of `ProtobufHttpClient` can implement
 //!   [`ftl_messaging_client::FtlProtobufTransport`].
 //!
 //! ## Tests not ported
 //!
-//! - In `onc_parsed_certificates_unittest.cc`, the subject and issuer common
-//!   names are not checked: `AuthorityCerts` (`Test Root CA` and `127.0.0.1`),
-//!   `AuthorityCertsScope` (`Test Root CA`), `UnknownTrustBitsIgnored`
-//!   (issuer `Test Root CA`) and `ServerCertAndError` (issuer `lmao`). No crate
-//!   parses X.509 names, and the factory here keeps the DER bytes only. The
-//!   other assertions of these tests are ported.
+//! - All TEST_F of `onc_parsed_certificates_unittest.cc` are ported. The
+//!   test factory reads the subject and issuer common names from the DER bytes
+//!   of the test certificates, so the name checks of `AuthorityCerts`,
+//!   `AuthorityCertsScope`, `UnknownTrustBitsIgnored` and `ServerCertAndError`
+//!   are ported too.
 //!
 //! ## Differences from the C++
 //!
@@ -88,9 +87,9 @@
 //!   class is only ever cleared, so it is not kept.
 //! - The timestamp of `HostEventReporterImpl` is the wall clock from
 //!   `std::time::SystemTime`.
-//! - The unit tests of this crate build their certificates from DER bytes in
-//!   the test code. The PEM files `client_1.pem` and `client_2.pem` are not in
-//!   the source tree, so the tests do not load them.
+//! - The unit tests of `thread_safe_certificate_map` copy the PEM text of
+//!   `client_1.pem` and `client_2.pem` into the test code, and decode it there,
+//!   instead of reading the files.
 //! - `FtlMessagingClient::new` takes the transport, the registration manager,
 //!   the build information and the task queue. The C++ constructor takes the
 //!   token getter and the URL loader factory instead. The build information

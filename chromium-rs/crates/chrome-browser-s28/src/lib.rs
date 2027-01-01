@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //! - `chrome/browser/ttc/core/session_inactivity_detector.h` and `.cc`
@@ -17,7 +17,8 @@
 //! - `chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.h` and `.cc`
 //! - `chrome/browser/ui/ash/shelf/arc_app_shelf_id.h` and `.cc`
 //! - `chrome/browser/ui/bookmarks/bookmark_drag_drop.h` and `.cc`
-//! - `chrome/browser/ui/browser_window/public/browser_collection.h`, as the trait `BrowserCollection`
+//! - `chrome/browser/ui/browser_window/public/browser_collection.h`, as the trait `BrowserCollection`,
+//!   and the methods of `chrome/browser/ui/browser_window/internal/browser_collection.cc`
 //! - `chrome/browser/ui/commerce/commerce_page_action_controller.h` and `.cc`
 //! - `chrome/browser/ui/search/ntp_user_data_types.h`
 //! - `chrome/browser/ui/side_panel/side_panel_entry_scope.h` and `.cc`
@@ -45,11 +46,9 @@
 //! - `ui/views/web_apps/isolated_web_apps/callback_delayer_unittest.cc` (3 tests)
 //!
 //! ## Not ported
-//! - `browser_collection.h`: `ForEach`, `GetLastActiveBrowser`,
-//!   `FindBrowserWithWindow`, `FindBrowserWithID`, `FindBrowserWithTab`,
-//!   `AddObserver` and `RemoveObserver` have no definition in the source tree
-//!   (there is no `browser_collection.cc`). The `observers()` accessor is a
-//!   trait method whose observer list the implementing type keeps.
+//! - `browser_collection.h`: the trait takes the accessors of the browser type
+//!   (its native window, session id and tab host) as trait methods, since
+//!   `BrowserWindowInterface` and `TabInterface` are not ported here.
 //! - `history_ui_platform_handlers.h`: the six functions are the trait
 //!   `HistoryUiPlatformHandlers`. Its implementations are per platform, and
 //!   they create mojom handlers that no crate has, so only the types are
@@ -57,7 +56,8 @@
 //! - `simple_message_box.h`: the functions are implemented per platform. The
 //!   trait `SimpleMessageBox` has their signatures, and no implementation.
 //! - `bookmark_drag_drop.h`: `DragBookmarks` and `DragBookmarksForTest` are
-//!   defined in `bookmark_drag_drop.cc` of another slice.
+//!   defined in `chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc`,
+//!   which is in another slice.
 //! - `tab_modal_confirm_dialog_delegate.h`: `content::WebContentsObserver` is
 //!   not a base class. `did_start_loading` is called by the WebContents.
 //!
@@ -76,7 +76,8 @@
 //! - The text of `IDS_OK` and `IDS_CANCEL` comes from a lookup in the trait of
 //!   `TabModalConfirmDialogDelegate`. Resource numbers are not invented.
 //! - `MetricsHandler` records histograms in a `Histograms` and computed actions
-//!   in a log, which are global in C++.
+//!   in a log, which are global in C++. `recordInHistogram` checks its maximum,
+//!   but does not store it, since `Histograms` keeps only the samples.
 //! - `CommercePageActionControllerBase::notify_host` posts to the queue passed
 //!   to its constructor, instead of the current sequence.
 

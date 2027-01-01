@@ -10,7 +10,6 @@
 //! ported here (see `PORTED.tsv`). `ui::mojom::DragEventSource` is not in the
 //! tree, so [`WaylandToplevelExtension`] takes it as the type parameter `S`.
 
-/// `ui::WaylandExtension`.
 use std::any::Any;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
@@ -19,6 +18,7 @@ use ui_base_s1::class_property::OwnedClassProperty;
 
 use crate::platform_window_properties::PlatformWindowProperties;
 
+/// `ui::WaylandExtension`.
 pub trait WaylandExtension {
     /// `RoundTripQueue()`.
     fn round_trip_queue(&mut self);

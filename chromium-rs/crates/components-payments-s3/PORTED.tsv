@@ -3,7 +3,13 @@ components/payments/content/browser_binding/browser_bound_key_store.h	37	(file)	
 components/payments/content/browser_binding/browser_bound_key_store.h	37	BrowserBoundKeyStore::GetOrCreateBrowserBoundKeyForCredentialId	BrowserBoundKeyStore::get_or_create_browser_bound_key_for_credential_id
 components/payments/content/browser_binding/browser_bound_key_store.h	37	BrowserBoundKeyStore::DeleteBrowserBoundKey	BrowserBoundKeyStore::delete_browser_bound_key
 components/payments/content/browser_binding/browser_bound_key_store.h	37	BrowserBoundKeyStore::GetDeviceSupportsHardwareKeys	BrowserBoundKeyStore::get_device_supports_hardware_keys
-components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	GetBrowserBoundKeyStoreInstance	missing needs crypto::UnexportableKeyProvider and BrowserBoundKeyDesktop, which are not in any crate; a trait for the provider would carry it
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	(file)	trait UnexportableKeyProvider, StatefulUnexportableKeyProvider, TickClock, SystemTickClock, BrowserBoundKeyDesktop, BrowserBoundKeyStoreDesktop, signature_kind_for
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	BrowserBoundKeyStoreDesktop::BrowserBoundKeyStoreDesktop	BrowserBoundKeyStoreDesktop::new
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	BrowserBoundKeyStoreDesktop::~BrowserBoundKeyStoreDesktop	builtin drop
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	BrowserBoundKeyStoreDesktop::GetOrCreateBrowserBoundKeyForCredentialId	BrowserBoundKeyStore::get_or_create_browser_bound_key_for_credential_id
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	BrowserBoundKeyStoreDesktop::DeleteBrowserBoundKey	BrowserBoundKeyStore::delete_browser_bound_key
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	BrowserBoundKeyStoreDesktop::GetDeviceSupportsHardwareKeys	BrowserBoundKeyStore::get_device_supports_hardware_keys
+components/payments/content/browser_binding/browser_bound_key_store_desktop.cc	150	GetBrowserBoundKeyStoreInstance	get_browser_bound_key_store_instance
 components/payments/core/payer_data.h	21	(file)	PayerData
 components/payments/core/payer_data.cc	15	(file)	PayerData
 components/payments/core/payer_data.cc	15	PayerData::PayerData	PayerData::new
@@ -106,7 +112,16 @@ components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentC
 components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentConfirmationView::OnModelUpdated	SecurePaymentConfirmationView::on_model_updated
 components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentConfirmationView::HideDialog	SecurePaymentConfirmationView::hide_dialog
 components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentConfirmationView::ClickOptOutForTesting	SecurePaymentConfirmationView::click_opt_out_for_testing
-components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentConfirmationView::Create	missing defined by the platform views, which are not in this slice; the Android stub returns null and is other-system
+components/payments/content/secure_payment_confirmation_view.h	34	SecurePaymentConfirmationView::Create	secure_payment_confirmation_view::create
+components/remote_cocoa/browser/application_host.h	34	(file)	application_host
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::ApplicationHost	ApplicationHost::new
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::~ApplicationHost	builtin Drop
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::GetApplication	ApplicationHost::get_application
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::AddObserver	ApplicationHost::add_observer
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::RemoveObserver	ApplicationHost::remove_observer
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::GetForNativeView	NativeViewApplicationHosts::get_for_native_view
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::Observer::OnApplicationHostDestroying	ApplicationHostObserver::on_application_host_destroying
+components/remote_cocoa/browser/application_host.h	34	ApplicationHost::bundle_id	ApplicationHost::bundle_id
 components/payments/core/payment_address.h	8	(file)	payment_address_to_value_dict
 components/payments/core/payment_address.cc	36	(file)	ADDRESS_COUNTRY
 components/payments/core/payment_address.cc	36	PaymentAddressToValueDict	payment_address_to_value_dict
@@ -138,7 +153,7 @@ components/payments/core/web_payments_table.cc	392	WebPaymentsTable::GetAllBrows
 components/payments/core/web_payments_table.cc	392	WebPaymentsTable::UpdateBrowserBoundKeyLastUsedColumn	WebPaymentsTable::update_browser_bound_key_last_used_column
 components/payments/core/web_payments_table.cc	392	WebPaymentsTable::DeleteBrowserBoundKeys	WebPaymentsTable::delete_browser_bound_keys
 components/payments/core/web_payments_table.cc	392	WebPaymentsTable::ExecuteForTest	WebPaymentsTable::execute_for_test
-components/payments/core/web_payments_table.cc	392	WebPaymentsTable::RazeForTest	missing sql::Database::Raze is not in the third_party_api sql trait; needs a raze method there
+components/payments/core/web_payments_table.cc	392	WebPaymentsTable::RazeForTest	WebPaymentsTable::raze_for_test
 components/payments/core/web_payments_table.cc	392	WebPaymentsTable::DoesColumnExistForTest	WebPaymentsTable::does_column_exist_for_test
 components/pdf/browser/pdf_document_helper_client.h	30	(file)	trait PDFDocumentHelperClient
 components/pdf/browser/pdf_document_helper_client.h	30	PDFDocumentHelperClient::OnDocumentLoadComplete	PDFDocumentHelperClient::on_document_load_complete
@@ -182,9 +197,6 @@ components/history_clusters/core/similar_visit.h	34	(file)	SimilarVisit, similar
 components/history_clusters/core/similar_visit.h	34	SimilarVisit::SimilarVisit	SimilarVisit::from_cluster_visit
 components/history_clusters/core/similar_visit.h	34	SimilarVisit::Hash::operator()	similar_visit_hash
 components/history_clusters/core/similar_visit.h	34	SimilarVisit::Equals::operator()	similar_visit_equals
-components/remote_cocoa/browser/application_host.h	34	(file)	other-system Apple
-components/remote_cocoa/browser/application_host.h	34	ApplicationHost::Observer::OnApplicationHostDestroying	other-system Apple
-components/remote_cocoa/browser/application_host.h	34	ApplicationHost::bundle_id	other-system Apple
 components/visited_url_ranking/public/fetch_result.h	22	(file)	FetchResult, FetchResultStatus, URLMergeKey
 components/visited_url_ranking/public/fetch_result.cc	12	(file)	FetchResult, FetchResultStatus, URLMergeKey
 components/visited_url_ranking/public/fetch_result.cc	12	FetchResult::FetchResult	FetchResult::new

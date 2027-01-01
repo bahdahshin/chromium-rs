@@ -122,17 +122,17 @@ ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcherThrea
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WaylandEventWatcher	WaylandEventWatcher::new
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::~WaylandEventWatcher	builtin Drop for WaylandEventWatcher
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::SetShutdownCb	WaylandEventWatcher::set_shutdown_cb
-ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEvents	missing threaded branch asserts here: the single type keeps an Rc display, so ThreadedWaylandEventWatcher is the port of that branch
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEvents	WaylandEventWatcher::start_processing_events (threaded branch: ThreadedWaylandEventWatcher::start_processing_events, chosen by AnyWaylandEventWatcher::start_processing_events)
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEventsInternal	WaylandEventWatcher::start_processing_events_internal
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEventsThread	start_processing_events_internal run on the watch thread by watch_thread_main, then poll_fd_once each pass
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::RoundTripQueue	WaylandEventWatcher::round_trip_queue
-ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StopProcessingEvents	missing threaded branch asserts here: the single type keeps an Rc display, so ThreadedWaylandEventWatcher is the port of that branch
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StopProcessingEvents	WaylandEventWatcher::stop_processing_events (threaded branch: ThreadedWaylandEventWatcher::stop_processing_events, chosen by AnyWaylandEventWatcher::stop_processing_events)
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StopProcessingEventsInternal	WaylandEventWatcher::stop_processing_events_internal
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::Flush	WaylandEventWatcher::flush
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayPrepareToRead	WaylandEventWatcher::wl_display_prepare_to_read
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayReadEvents	WaylandEventWatcher::wl_display_read_events
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayCancelRead	WaylandEventWatcher::wl_display_cancel_read
-ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayDispatchPendingQueue	missing threaded branch asserts here: the single type keeps an Rc display, so ThreadedWaylandEventWatcher is the port of that branch
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayDispatchPendingQueue	WaylandEventWatcher::wl_display_dispatch_pending_queue (threaded branch: ThreadedWaylandEventWatcher::wl_display_dispatch_pending_queue, chosen by AnyWaylandEventWatcher::wl_display_dispatch_pending_queue)
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayDispatchPendingQueueInternal	WaylandEventWatcher::wl_display_dispatch_pending_queue_internal
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayCheckForErrors	WaylandEventWatcher::wl_display_check_for_errors
 ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::GetWaylandProtocolError	get_wayland_protocol_error
@@ -149,7 +149,7 @@ ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcher
 ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandlePrepare	WaylandEventWatcher::handle_prepare
 ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandleCheck	WaylandEventWatcher::handle_check
 ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandleDispatch	WaylandEventWatcher::handle_dispatch
-ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcher::CreateWaylandEventWatcher	missing threaded polling asserts at start; the single type keeps an Rc display
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcher::CreateWaylandEventWatcher	create_wayland_event_watcher_for_mode (threaded branch: ThreadedWaylandEventWatcher when use_threaded_polling is true; single thread: WaylandEventWatcherGlib)
 ui/events/pointer_details.h	43	(file)	PointerId, POINTER_ID_UNKNOWN, POINTER_ID_MOUSE, PointerDetails struct
 ui/events/pointer_details.cc	53	(file)	builtin no constants outside functions
 ui/events/pointer_details.cc	53	PointerDetails::PointerDetails	PointerDetails::new

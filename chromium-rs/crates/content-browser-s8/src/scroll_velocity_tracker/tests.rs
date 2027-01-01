@@ -96,3 +96,13 @@ fn reset_discards_samples() {
     assert_eq!(fixture.tracker.num_samples(), 0);
     assert!(fixture.current_velocity().is_zero());
 }
+
+/// With an infinite window, a single sample gives zero velocity: the delta is
+/// divided by an infinite duration, as `InMillisecondsF()` of `Max()` is
+/// infinite in C++.
+#[test]
+fn infinite_window_single_sample_has_zero_velocity() {
+    let mut tracker = ScrollVelocityTracker::new(TimeDelta::MAX);
+    tracker.add_sample(test_start_time(), Vector2dF::new(10.0, 20.0));
+    assert!(tracker.current_velocity().is_zero());
+}

@@ -1,16 +1,16 @@
 # C++ file	lines	function	in Rust
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	(file)	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	BindPendingRemoteMapToRemoteMap	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle::PendingURLLoaderFactoryBundle	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle:: IsTrackedChildPendingURLLoaderFactoryBundle	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle::CreateFactory	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::URLLoaderFactoryBundle	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::GetFactory	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::CreateLoaderAndStart	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Clone	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Clone	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::BypassRedirectChecks	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
-third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Update	missing the bundle is ported in third-party-blink-s3; this crate does not copy it and the rows are not done
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	(file)	re-exports the types of third-party-blink-s3 in module url_loader_factory_bundle
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	BindPendingRemoteMapToRemoteMap	bind_pending_remote_map_to_remote_map
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle::PendingURLLoaderFactoryBundle	pending_bundle_new
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle:: IsTrackedChildPendingURLLoaderFactoryBundle	is_tracked_child_pending_url_loader_factory_bundle
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	PendingURLLoaderFactoryBundle::CreateFactory	create_factory
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::URLLoaderFactoryBundle	url_loader_factory_bundle_new
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::GetFactory	missing get_factory of third-party-blink-s3 is private, so a request cannot get its factory here: needs a public accessor there
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::CreateLoaderAndStart	url_loader_factory_bundle_create_loader_and_start
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Clone	url_loader_factory_bundle_clone_to_receiver
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Clone	url_loader_factory_bundle_clone_pending
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::BypassRedirectChecks	url_loader_factory_bundle_bypass_redirect_checks
+third_party/blink/common/loader/url_loader_factory_bundle.cc	136	URLLoaderFactoryBundle::Update	url_loader_factory_bundle_update
 third_party/blink/common/loader/url_loader_factory_bundle_mojom_traits.cc	49	(file)	read_bundle
 third_party/blink/common/loader/url_loader_factory_bundle_mojom_traits.cc	49	Traits::default_factory	default_factory
 third_party/blink/common/loader/url_loader_factory_bundle_mojom_traits.cc	49	Traits::scheme_specific_factories	scheme_specific_factories

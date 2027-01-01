@@ -41,7 +41,6 @@ struct LineStruct {
 struct TextStruct {
     paragraph_geometry: BoundingBoxStruct,
     lines: Vec<LineStruct>,
-    writing_direction: proto::WritingDirection,
     content_language: &'static str,
 }
 
@@ -77,7 +76,6 @@ fn test_text() -> TextStruct {
                 text_separator: " ",
             }],
         }],
-        writing_direction: proto::WritingDirection::DefaultWritingDirectionLeftToRight,
         content_language: "en",
     }
 }
@@ -145,7 +143,6 @@ fn create_server_text(text_struct: &TextStruct, text: &mut proto::Text) {
     let mut paragraph = proto::Paragraph {
         content_language: text_struct.content_language.to_string(),
         geometry: Some(create_server_geometry(text_struct.paragraph_geometry)),
-        writing_direction: text_struct.writing_direction,
         ..proto::Paragraph::default()
     };
     for line_struct in &text_struct.lines {
@@ -349,7 +346,10 @@ fn create_text_mojom_from_server_response_test() {
     let mojo_word = &mojo_line.words[0];
     let test_word_struct = &text_struct.lines[0].words[0];
     assert_eq!(mojo_word.plain_text, test_word_struct.plain_text);
-    assert_eq!(mojo_word.text_separator, test_word_struct.text_separator);
+    assert_eq!(
+        mojo_word.text_separator.as_deref(),
+        Some(test_word_struct.text_separator)
+    );
     let server_word = &server_line.words[0];
     verify_geometries_are_equal(
         server_word.geometry.as_ref().expect("geometry"),
@@ -465,7 +465,10 @@ fn create_text_mojom_from_interaction_response_test() {
     let mojo_word = &mojo_line.words[0];
     let test_word_struct = &text_struct.lines[0].words[0];
     assert_eq!(mojo_word.plain_text, test_word_struct.plain_text);
-    assert_eq!(mojo_word.text_separator, test_word_struct.text_separator);
+    assert_eq!(
+        mojo_word.text_separator.as_deref(),
+        Some(test_word_struct.text_separator)
+    );
     let server_word = &server_line.words[0];
     verify_geometries_are_equal(
         server_word.geometry.as_ref().expect("geometry"),

@@ -10,7 +10,7 @@
 //! sequence of the C++ code, and `base::RetainingOneShotTimer` is a posted task
 //! whose id is kept.
 
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskId;
@@ -21,21 +21,24 @@ use chromium_base::time::{Clock, Time, TimeDelta};
 pub type TimeCallback = Box<dyn FnOnce(Option<Time>)>;
 
 /// `PersistentRepeatingTimer::Storage`: stores and retrieves the last time
-/// that the timer fired. The client provides the implementation.
+/// that the timer fired. The client provides the implementation. Both methods
+/// take `&self`, so that the timer never holds a borrow of the storage while
+/// it calls it: an implementation that needs to change its state uses interior
+/// mutability.
 pub trait PersistentRepeatingTimerStorage {
     /// `GetLastFired`. The callback is called with the stored time, or `None`
     /// if there is none.
     fn get_last_fired(&self, callback: TimeCallback);
 
     /// `SetLastFired`.
-    fn set_last_fired(&mut self, time: Time);
+    fn set_last_fired(&self, time: Time);
 }
 
 /// The state that the posted tasks reach through a weak reference, as the
 /// `WeakPtr` of the C++ code does.
 struct Shared {
     queue: TaskQueue,
-    storage: RefCell<Box<dyn PersistentRepeatingTimerStorage>>,
+    storage: Box<dyn PersistentRepeatingTimerStorage>,
     delay: TimeDelta,
     user_task: Box<dyn Fn()>,
     /// The posted task of the one-shot timer, while it is running.
@@ -53,9 +56,9 @@ impl Shared {
 
     /// `OnTimerFired`.
     fn on_timer_fired(self: &Rc<Self>) {
-        debug_assert!(!self.is_timer_running());
+        assert!(!self.is_timer_running());
         let now = self.queue.now();
-        self.storage.borrow_mut().set_last_fired(now);
+        self.storage.set_last_fired(now);
         // The user task may drop the owner. Nothing is scheduled in that case.
         (self.user_task)();
         if self.destroyed.get() {
@@ -86,7 +89,7 @@ impl Shared {
                 });
             self.timer.set(Some(id));
         }
-        debug_assert!(self.is_timer_running());
+        assert!(self.is_timer_running());
     }
 }
 
@@ -109,7 +112,7 @@ impl PersistentRepeatingTimer {
         Self {
             shared: Rc::new(Shared {
                 queue,
-                storage: RefCell::new(timer_storage),
+                storage: timer_storage,
                 delay,
                 user_task: task,
                 timer: Cell::new(None),
@@ -127,7 +130,6 @@ impl PersistentRepeatingTimer {
         let weak = Rc::downgrade(&self.shared);
         self.shared
             .storage
-            .borrow()
             .get_last_fired(Box::new(move |last_fired| {
                 if let Some(shared) = weak.upgrade() {
                     shared.start_with_last_fired(last_fired);
@@ -182,7 +184,7 @@ mod tests {
             });
         }
 
-        fn set_last_fired(&mut self, time: Time) {
+        fn set_last_fired(&self, time: Time) {
             let shared = Rc::clone(&self.time);
             self.queue.post_delayed(storage_delay(), move || {
                 shared.set(Some(time));

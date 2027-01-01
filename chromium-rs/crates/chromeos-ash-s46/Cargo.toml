@@ -1,0 +1,45 @@
+[package]
+name = "chromeos-ash-s46"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/services/secure_channel/public/cpp/client"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chrome-services-s9 = { path = "../chrome-services-s9" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s38 = { path = "../chromeos-ash-s38" }
+chromeos-ash-s39 = { path = "../chromeos-ash-s39" }
+chromeos-ash-s41 = { path = "../chromeos-ash-s41" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-search-provider-logos-s1 = { path = "../components-search-provider-logos-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-bluetooth-s6 = { path = "../device-bluetooth-s6" }
+device-fido-s2 = { path = "../device-fido-s2" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-ipc-s2 = { path = "../gpu-ipc-s2" }
+media-base-s12 = { path = "../media-base-s12" }
+net-base-s4 = { path = "../net-base-s4" }
+sandbox-linux-s6 = { path = "../sandbox-linux-s6" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+
+[dev-dependencies]
+sql-s1 = { path = "../sql-s1" }

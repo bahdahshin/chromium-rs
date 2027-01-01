@@ -315,7 +315,7 @@ impl<'a> ExampleFloatIterator<'a> {
     /// `operator*`: the field at the current position.
     fn current(&self) -> Field {
         let Some(&(feature_name, feature)) = self.features.get(self.feature_index) else {
-            // Only reached past the end, where the C++ dereference is undefined.
+            // Only reached past the end, where no field is left.
             return Field {
                 fullname: Vec::new(),
                 value: 1.0,
@@ -387,232 +387,417 @@ impl Iterator for ExampleFloatIterator<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeMap;
 
-    fn name(text: &str) -> Vec<u8> {
-        text.as_bytes().to_vec()
-    }
+    const BOOL_NAME: &[u8] = b"bool_feature";
+    const BOOL_VALUE: bool = true;
+    const INT32_NAME: &[u8] = b"int32_feature";
+    const INT32_VALUE: i32 = 2;
+    const FLOAT_NAME: &[u8] = b"float_feature";
+    const FLOAT_VALUE: f32 = 3.0;
+    const ONE_HOT_NAME: &[u8] = b"one_hot_feature";
+    const ELEM1: &[u8] = b"elem1";
+    const ELEM2: &[u8] = b"elem2";
+    const ONE_HOT_VALUE: &[u8] = ELEM1;
+    const SPARSE_NAME: &[u8] = b"sparse_feature";
 
-    #[test]
-    fn fullname_joins_with_underscore() {
-        assert_eq!(
-            b"a".to_vec(),
-            ExamplePreprocessor::feature_fullname(b"a", b"")
-        );
-        assert_eq!(
-            b"a_b".to_vec(),
-            ExamplePreprocessor::feature_fullname(b"a", b"b")
-        );
-    }
+    const SUCCESS: u32 = PreprocessErrorCode::Success as u32;
+    const NO_FEATURE_INDEX_FOUND: u32 = PreprocessErrorCode::NoFeatureIndexFound as u32;
+    const NONBUCKETIZABLE_FEATURE_TYPE: u32 =
+        PreprocessErrorCode::NonbucketizableFeatureType as u32;
+    const INVALID_FEATURE_TYPE: u32 = PreprocessErrorCode::InvalidFeatureType as u32;
+    const INVALID_FEATURE_LIST_INDEX: u32 = PreprocessErrorCode::InvalidFeatureListIndex as u32;
+    const NON_NORMALIZABLE_FEATURE_TYPE: u32 =
+        PreprocessErrorCode::NonNormalizableFeatureType as u32;
+    const NORMALIZER_IS_ZERO: u32 = PreprocessErrorCode::NormalizerIsZero as u32;
+    const NON_CONVERTIBLE_TO_STRING_FEATURE_TYPE: u32 =
+        PreprocessErrorCode::NonConvertibleToStringFeatureType as u32;
 
-    #[test]
-    fn missing_features_are_listed() {
-        let config = ExamplePreprocessorConfig {
-            missing_features: vec![name("x"), name("y")],
-            ..Default::default()
-        };
+    /// `ExamplePreprocessorTest::SetUp`: the example of the tests.
+    fn fixture() -> RankerExample {
         let mut example = RankerExample::default();
-        example.features.insert(name("y"), Feature::Float(1.0));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(0, error);
-        assert_eq!(
-            Some(&Feature::StringList(vec![name("x")])),
-            example.features.get(MISSING_FEATURE_DEFAULT_NAME)
+        let features = &mut example.features;
+        features.insert(BOOL_NAME.to_vec(), Feature::Bool(BOOL_VALUE));
+        features.insert(INT32_NAME.to_vec(), Feature::Int32(INT32_VALUE));
+        features.insert(FLOAT_NAME.to_vec(), Feature::Float(FLOAT_VALUE));
+        features.insert(
+            ONE_HOT_NAME.to_vec(),
+            Feature::String(ONE_HOT_VALUE.to_vec()),
         );
+        features.insert(
+            SPARSE_NAME.to_vec(),
+            Feature::StringList(vec![ELEM1.to_vec(), ELEM2.to_vec()]),
+        );
+        example
     }
 
+    /// `ExamplePreprocessor::Process` with the default `clear_other_features`.
+    fn process(config: &ExamplePreprocessorConfig, example: &mut RankerExample) -> u32 {
+        ExamplePreprocessor::process(config, example, false)
+    }
+
+    /// `ExamplePreprocessor::FeatureFullname`.
+    fn fullname(name: &[u8], value: &[u8]) -> Vec<u8> {
+        ExamplePreprocessor::feature_fullname(name, value)
+    }
+
+    /// `AddMissingFeatures`.
     #[test]
-    fn bucketizer_gives_bucket_index() {
+    fn add_missing_features() {
+        let mut example = fixture();
+        let mut expected = example.clone();
         let mut config = ExamplePreprocessorConfig::default();
-        config.bucketizers.insert(
-            name("age"),
-            Boundaries {
-                boundaries: vec![10.0, 20.0],
-            },
+        // Adding a missing feature label to an existing feature has no effect.
+        config.missing_features.push(BOOL_NAME.to_vec());
+        assert_eq!(SUCCESS, process(&config, &mut example));
+        assert_eq!(expected, example);
+
+        config = ExamplePreprocessorConfig::default();
+        // Adding a missing feature label to a non-existing feature returns a
+        // "_MissingFeature" feature with a list of feature names.
+        let foo = b"foo".to_vec();
+        config.missing_features.push(foo.clone());
+        assert_eq!(SUCCESS, process(&config, &mut example));
+        expected.features.insert(
+            MISSING_FEATURE_DEFAULT_NAME.to_vec(),
+            Feature::StringList(vec![foo]),
         );
-        let mut example = RankerExample::default();
-        example.features.insert(name("age"), Feature::Int32(15));
-        ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(
-            Some(&Feature::String(name("1"))),
-            example.features.get(&name("age"))
-        );
+        assert_eq!(expected, example);
     }
 
+    /// `AddBucketizeFeatures`.
     #[test]
-    fn bucketizer_rejects_other_types() {
+    fn add_bucketize_features() {
+        let mut example = fixture();
+        let mut expected = example.clone();
+        {
+            // Adding a bucketized feature to a non-existing feature returns the
+            // same example.
+            let mut config = ExamplePreprocessorConfig::default();
+            config.bucketizers.insert(
+                b"foo".to_vec(),
+                Boundaries {
+                    boundaries: vec![0.5],
+                },
+            );
+            assert_eq!(SUCCESS, process(&config, &mut example));
+            assert_eq!(expected, example);
+        }
+        {
+            // Bucketizing a bool feature returns the same example.
+            let mut config = ExamplePreprocessorConfig::default();
+            config.bucketizers.insert(
+                BOOL_NAME.to_vec(),
+                Boundaries {
+                    boundaries: vec![0.5],
+                },
+            );
+            assert_eq!(NONBUCKETIZABLE_FEATURE_TYPE, process(&config, &mut example));
+            assert_eq!(expected, example);
+        }
+        {
+            // Bucketizing a string feature returns the same example.
+            let mut config = ExamplePreprocessorConfig::default();
+            config.bucketizers.insert(
+                ONE_HOT_NAME.to_vec(),
+                Boundaries {
+                    boundaries: vec![0.5],
+                },
+            );
+            assert_eq!(NONBUCKETIZABLE_FEATURE_TYPE, process(&config, &mut example));
+            assert_eq!(expected, example);
+        }
+        {
+            // Bucketizing an int32 feature with 3 boundaries.
+            let mut config = ExamplePreprocessorConfig::default();
+            config.bucketizers.insert(
+                INT32_NAME.to_vec(),
+                Boundaries {
+                    boundaries: vec![
+                        (INT32_VALUE - 2) as f32,
+                        (INT32_VALUE - 1) as f32,
+                        (INT32_VALUE + 1) as f32,
+                    ],
+                },
+            );
+            assert_eq!(SUCCESS, process(&config, &mut example));
+            expected
+                .features
+                .insert(INT32_NAME.to_vec(), Feature::String(b"2".to_vec()));
+            assert_eq!(expected, example);
+        }
+        {
+            // Bucketizing a float feature with 3 boundaries.
+            let mut config = ExamplePreprocessorConfig::default();
+            config.bucketizers.insert(
+                FLOAT_NAME.to_vec(),
+                Boundaries {
+                    boundaries: vec![
+                        (f64::from(FLOAT_VALUE) - 0.2) as f32,
+                        (f64::from(FLOAT_VALUE) - 0.1) as f32,
+                        (f64::from(FLOAT_VALUE) + 0.1) as f32,
+                    ],
+                },
+            );
+            assert_eq!(SUCCESS, process(&config, &mut example));
+            expected
+                .features
+                .insert(FLOAT_NAME.to_vec(), Feature::String(b"2".to_vec()));
+            assert_eq!(expected, example);
+        }
+        {
+            // Bucketizing a float feature with a value equal to a boundary.
+            let mut config = ExamplePreprocessorConfig::default();
+            example
+                .features
+                .insert(FLOAT_NAME.to_vec(), Feature::Float(FLOAT_VALUE));
+            config.bucketizers.insert(
+                FLOAT_NAME.to_vec(),
+                Boundaries {
+                    boundaries: vec![
+                        (f64::from(FLOAT_VALUE) - 0.2) as f32,
+                        (f64::from(FLOAT_VALUE) - 0.1) as f32,
+                        FLOAT_VALUE,
+                        (f64::from(FLOAT_VALUE) + 0.1) as f32,
+                    ],
+                },
+            );
+            assert_eq!(SUCCESS, process(&config, &mut example));
+            expected
+                .features
+                .insert(FLOAT_NAME.to_vec(), Feature::String(b"3".to_vec()));
+            assert_eq!(expected, example);
+        }
+    }
+
+    /// `NormalizeFeatures`.
+    #[test]
+    fn normalize_features() {
+        let mut example = fixture();
+        let mut expected = example.clone();
         let mut config = ExamplePreprocessorConfig::default();
         config
-            .bucketizers
-            .insert(name("flag"), Boundaries::default());
-        let mut example = RankerExample::default();
-        example.features.insert(name("flag"), Feature::Bool(true));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(
-            PreprocessErrorCode::NonbucketizableFeatureType as u32,
-            error & 2
-        );
-        assert_eq!(
-            Some(&Feature::Bool(true)),
-            example.features.get(&name("flag"))
-        );
-    }
-
-    #[test]
-    fn normalizer_divides_and_clamps() {
-        let mut config = ExamplePreprocessorConfig::default();
-        config.normalizers.insert(name("a"), 10.0);
-        config.normalizers.insert(name("b"), 0.0);
-        config.normalizers.insert(name("c"), 1.0);
-        let mut example = RankerExample::default();
-        example.features.insert(name("a"), Feature::Int32(5));
-        example.features.insert(name("b"), Feature::Float(3.0));
-        example.features.insert(name("c"), Feature::Bool(true));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(PreprocessErrorCode::NormalizerIsZero as u32, error & 64);
-        assert_eq!(Some(&Feature::Float(0.5)), example.features.get(&name("a")));
-        assert_eq!(Some(&Feature::Float(1.0)), example.features.get(&name("b")));
-        assert_eq!(Some(&Feature::Float(1.0)), example.features.get(&name("c")));
-    }
-
-    #[test]
-    fn normalizer_reports_missing_and_string_features() {
-        let mut config = ExamplePreprocessorConfig::default();
-        config.normalizers.insert(name("s"), 1.0);
-        config.normalizers.insert(name("missing"), 1.0);
-        let mut example = RankerExample::default();
-        example
+            .normalizers
+            .insert(INT32_NAME.to_vec(), (INT32_VALUE - 1) as f32);
+        config
+            .normalizers
+            .insert(FLOAT_NAME.to_vec(), FLOAT_VALUE + 1.0);
+        expected
             .features
-            .insert(name("s"), Feature::String(name("x")));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(
-            PreprocessErrorCode::NonNormalizableFeatureType as u32,
-            error & 16
+            .insert(INT32_NAME.to_vec(), Feature::Float(1.0));
+        expected.features.insert(
+            FLOAT_NAME.to_vec(),
+            Feature::Float(FLOAT_VALUE / (FLOAT_VALUE + 1.0)),
         );
+        assert_eq!(SUCCESS, process(&config, &mut example));
+        assert_eq!(expected, example);
+
+        // A zero normalizer returns an error.
+        config.normalizers.insert(FLOAT_NAME.to_vec(), 0.0);
+        assert_eq!(NORMALIZER_IS_ZERO, process(&config, &mut example));
     }
 
+    /// `ZeroNormalizerReturnsError`.
     #[test]
-    fn convert_to_string() {
+    fn zero_normalizer_returns_error() {
+        let mut example = fixture();
+        let mut config = ExamplePreprocessorConfig::default();
+        config.normalizers.insert(FLOAT_NAME.to_vec(), 0.0);
+        assert_eq!(NORMALIZER_IS_ZERO, process(&config, &mut example));
+    }
+
+    /// `ConvertToStringFeatures`.
+    #[test]
+    fn convert_to_string_features() {
+        let mut example = fixture();
+        let mut expected = example.clone();
         let config = ExamplePreprocessorConfig {
-            convert_to_string_features: vec![name("b"), name("i"), name("s"), name("f")],
+            convert_to_string_features: vec![
+                BOOL_NAME.to_vec(),
+                INT32_NAME.to_vec(),
+                ONE_HOT_NAME.to_vec(),
+            ],
             ..Default::default()
         };
-        let mut example = RankerExample::default();
-        example.features.insert(name("b"), Feature::Bool(true));
-        example.features.insert(name("i"), Feature::Int32(-7));
-        example
+        assert_eq!(SUCCESS, process(&config, &mut example));
+        expected
             .features
-            .insert(name("s"), Feature::String(name("keep")));
-        example.features.insert(name("f"), Feature::Float(1.5));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(
-            PreprocessErrorCode::NonConvertibleToStringFeatureType as u32,
-            error & 32
-        );
-        assert_eq!(
-            Some(&Feature::String(name("1"))),
-            example.features.get(&name("b"))
-        );
-        assert_eq!(
-            Some(&Feature::String(name("-7"))),
-            example.features.get(&name("i"))
-        );
-        assert_eq!(
-            Some(&Feature::String(name("keep"))),
-            example.features.get(&name("s"))
-        );
-        assert_eq!(Some(&Feature::Float(1.5)), example.features.get(&name("f")));
+            .insert(BOOL_NAME.to_vec(), Feature::String(b"1".to_vec()));
+        expected
+            .features
+            .insert(INT32_NAME.to_vec(), Feature::String(b"2".to_vec()));
+        assert_eq!(expected, example);
     }
 
+    /// `ConvertFloatFeatureToStringFeatureReturnsError`.
     #[test]
-    fn vectorization_sets_indices() {
+    fn convert_float_feature_to_string_feature_returns_error() {
+        let mut example = fixture();
         let mut config = ExamplePreprocessorConfig::default();
-        config.feature_indices.insert(name("a"), 0);
-        config.feature_indices.insert(name("s_x"), 2);
-        config.feature_indices.insert(name("z"), 1);
-        let mut example = RankerExample::default();
-        example.features.insert(name("a"), Feature::Float(0.25));
-        example
-            .features
-            .insert(name("s"), Feature::StringList(vec![name("x"), name("y")]));
-        let error = ExamplePreprocessor::process(&config, &mut example, false);
-        assert_eq!(PreprocessErrorCode::NoFeatureIndexFound as u32, error & 1);
+        config.convert_to_string_features.push(FLOAT_NAME.to_vec());
         assert_eq!(
-            Some(&Feature::FloatList(vec![0.25, 0.0, 1.0])),
-            example.features.get(VECTORIZED_FEATURE_DEFAULT_NAME)
+            NON_CONVERTIBLE_TO_STRING_FEATURE_TYPE,
+            process(&config, &mut example)
         );
     }
 
+    /// `Vectorization`.
     #[test]
-    fn empty_string_list_is_an_error() {
-        let mut example = RankerExample::default();
-        example
+    fn vectorization() {
+        let mut config = ExamplePreprocessorConfig::default();
+        // A bool feature puts its value in its place.
+        config.feature_indices.insert(BOOL_NAME.to_vec(), 0);
+        // An int32 feature puts its value in its place.
+        config.feature_indices.insert(INT32_NAME.to_vec(), 1);
+        // A float feature puts its value in its place.
+        config.feature_indices.insert(FLOAT_NAME.to_vec(), 2);
+        // A string value is vectorized as 1.0.
+        config
+            .feature_indices
+            .insert(fullname(ONE_HOT_NAME, ONE_HOT_VALUE), 3);
+        // A string list value is vectorized as 1.0.
+        config
+            .feature_indices
+            .insert(fullname(SPARSE_NAME, ELEM1), 4);
+        config
+            .feature_indices
+            .insert(fullname(SPARSE_NAME, ELEM2), 5);
+        // A string list value with an element that is not in the example sets
+        // its place to 0.0.
+        config
+            .feature_indices
+            .insert(fullname(SPARSE_NAME, b"foo"), 5);
+        // A non-existing feature puts 0 in its place.
+        config.feature_indices.insert(b"bar".to_vec(), 6);
+
+        let mut example = fixture();
+        let mut example_vec_expected = fixture();
+        example_vec_expected.features.insert(
+            VECTORIZED_FEATURE_DEFAULT_NAME.to_vec(),
+            Feature::FloatList(vec![
+                1.0,
+                INT32_VALUE as f32,
+                FLOAT_VALUE,
+                1.0,
+                1.0,
+                1.0,
+                0.0,
+                0.0,
+            ]),
+        );
+        assert_eq!(SUCCESS, process(&config, &mut example));
+        assert_eq!(example_vec_expected, example);
+
+        // An example with an extra numeric feature gets kNoFeatureIndexFound.
+        let mut example_with_extra_numeric = fixture();
+        example_with_extra_numeric
             .features
-            .insert(name("s"), Feature::StringList(Vec::new()));
-        let fields: Vec<Field> = ExampleFloatIterator::new(&example).collect();
-        assert_eq!(1, fields.len());
+            .insert(b"foo".to_vec(), Feature::Float(1.0));
         assert_eq!(
-            PreprocessErrorCode::InvalidFeatureListIndex as u32,
-            fields[0].error
+            NO_FEATURE_INDEX_FOUND,
+            process(&config, &mut example_with_extra_numeric)
+        );
+
+        // An example with an extra one-hot feature gets kNoFeatureIndexFound.
+        let mut example_with_extra_one_hot = fixture();
+        example_with_extra_one_hot
+            .features
+            .insert(b"foo".to_vec(), Feature::String(b"bar".to_vec()));
+        assert_eq!(
+            NO_FEATURE_INDEX_FOUND,
+            process(&config, &mut example_with_extra_one_hot)
+        );
+
+        // An example with an extra sparse feature value gets kNoFeatureIndexFound.
+        let mut example_with_extra_sparse = fixture();
+        if let Some(Feature::StringList(values)) =
+            example_with_extra_sparse.features.get_mut(SPARSE_NAME)
+        {
+            values.push(b"bar".to_vec());
+        }
+        assert_eq!(
+            NO_FEATURE_INDEX_FOUND,
+            process(&config, &mut example_with_extra_sparse)
         );
     }
 
+    /// `MultipleErrorCode`.
     #[test]
-    fn invalid_type_is_an_error_and_float_list_is_skipped() {
+    fn multiple_error_code() {
+        let mut config = ExamplePreprocessorConfig::default();
+        config.feature_indices.insert(INT32_NAME.to_vec(), 0);
+        config.feature_indices.insert(FLOAT_NAME.to_vec(), 1);
+        config.bucketizers.insert(
+            ONE_HOT_NAME.to_vec(),
+            Boundaries {
+                boundaries: vec![0.5],
+            },
+        );
+        let mut example = fixture();
+        let mut example_vec_expected = fixture();
+        example_vec_expected.features.insert(
+            VECTORIZED_FEATURE_DEFAULT_NAME.to_vec(),
+            Feature::FloatList(vec![INT32_VALUE as f32, FLOAT_VALUE]),
+        );
+        let error_code = process(&config, &mut example);
+        // The error code contains the features of the example that have no index.
+        assert_ne!(0, error_code & NO_FEATURE_INDEX_FOUND);
+        // The error code contains the features that are not bucketizable.
+        assert_ne!(0, error_code & NONBUCKETIZABLE_FEATURE_TYPE);
+        // There is no kInvalidFeatureType error.
+        assert_eq!(0, error_code & INVALID_FEATURE_TYPE);
+        // Only two elements are vectorized correctly.
+        assert_eq!(example_vec_expected, example);
+    }
+
+    /// `ExampleFloatIterator`.
+    #[test]
+    fn example_float_iterator() {
+        let example = fixture();
+        let mut float_example: BTreeMap<Vec<u8>, f32> = BTreeMap::new();
+        for field in ExampleFloatIterator::new(&example) {
+            assert_eq!(SUCCESS, field.error);
+            float_example.insert(field.fullname, field.value);
+        }
+        let mut float_example_expected: BTreeMap<Vec<u8>, f32> = BTreeMap::new();
+        float_example_expected.insert(BOOL_NAME.to_vec(), 1.0);
+        float_example_expected.insert(INT32_NAME.to_vec(), INT32_VALUE as f32);
+        float_example_expected.insert(FLOAT_NAME.to_vec(), FLOAT_VALUE);
+        float_example_expected.insert(fullname(ONE_HOT_NAME, ONE_HOT_VALUE), 1.0);
+        float_example_expected.insert(fullname(SPARSE_NAME, ELEM1), 1.0);
+        float_example_expected.insert(fullname(SPARSE_NAME, ELEM2), 1.0);
+        assert_eq!(float_example_expected, float_example);
+    }
+
+    /// `ExampleFloatIteratorError`.
+    #[test]
+    fn example_float_iterator_error() {
         let mut example = RankerExample::default();
-        example.features.insert(name("n"), Feature::NotSet);
+        example.features.insert(b"foo".to_vec(), Feature::NotSet);
         example
             .features
-            .insert(name("l"), Feature::FloatList(vec![1.0]));
+            .insert(b"bar".to_vec(), Feature::StringList(Vec::new()));
         let fields: Vec<Field> = ExampleFloatIterator::new(&example).collect();
+        for field in &fields {
+            if field.fullname == b"foo" {
+                assert_eq!(INVALID_FEATURE_TYPE, field.error);
+            }
+            if field.fullname == b"bar" {
+                assert_eq!(INVALID_FEATURE_LIST_INDEX, field.error);
+            }
+        }
+        // The iterator found the two fields.
         assert_eq!(2, fields.len());
-        assert_eq!(name("l"), fields[0].fullname);
-        assert_eq!(
-            PreprocessErrorCode::InvalidFeatureType as u32,
-            fields[0].error
-        );
-        assert_eq!(
-            PreprocessErrorCode::InvalidFeatureType as u32,
-            fields[1].error
-        );
     }
 
     #[test]
-    fn iterator_visits_each_string_of_a_list() {
-        let mut example = RankerExample::default();
-        example
-            .features
-            .insert(name("s"), Feature::StringList(vec![name("p"), name("q")]));
-        example.features.insert(name("b"), Feature::Bool(false));
-        let fields: Vec<Field> = ExampleFloatIterator::new(&example).collect();
-        let names: Vec<Vec<u8>> = fields.iter().map(|f| f.fullname.clone()).collect();
-        assert_eq!(vec![name("b"), name("s_p"), name("s_q")], names);
-        assert_eq!(0.0, fields[0].value);
-    }
-
-    #[test]
-    fn clear_other_features_keeps_vector() {
+    fn non_normalizable_feature_reports_error() {
+        let mut example = fixture();
         let mut config = ExamplePreprocessorConfig::default();
-        config.feature_indices.insert(name("a"), 0);
-        let mut example = RankerExample::default();
-        example.features.insert(name("a"), Feature::Int32(4));
-        example.features.insert(name("other"), Feature::Int32(5));
-        let error = ExamplePreprocessor::process(&config, &mut example, true);
-        // The feature "other" has no index.
-        assert_eq!(PreprocessErrorCode::NoFeatureIndexFound as u32, error);
-        assert_eq!(1, example.features.len());
+        config.normalizers.insert(ONE_HOT_NAME.to_vec(), 1.0);
         assert_eq!(
-            Some(&Feature::FloatList(vec![4.0])),
-            example.features.get(VECTORIZED_FEATURE_DEFAULT_NAME)
+            NON_NORMALIZABLE_FEATURE_TYPE,
+            process(&config, &mut example)
         );
-    }
-
-    #[test]
-    fn empty_indices_change_nothing() {
-        let config = ExamplePreprocessorConfig::default();
-        let mut example = RankerExample::default();
-        example.features.insert(name("a"), Feature::Int32(4));
-        let before = example.clone();
-        assert_eq!(0, ExamplePreprocessor::process(&config, &mut example, true));
-        assert_eq!(before, example);
     }
 }

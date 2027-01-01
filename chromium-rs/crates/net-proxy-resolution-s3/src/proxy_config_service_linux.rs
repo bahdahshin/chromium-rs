@@ -212,6 +212,47 @@ pub enum InotifyEnd {
     Other,
 }
 
+/// The size of `struct inotify_event` before its name: `wd`, `mask`, `cookie`
+/// and `len`, four 32-bit fields.
+const INOTIFY_EVENT_HEADER_SIZE: usize = 16;
+
+/// The names of the events in a buffer that `read` filled from an inotify file
+/// descriptor, in order. Each event is a `struct inotify_event` followed by a
+/// name of `len` bytes, which is padded with NUL bytes. The name is the text up
+/// to the first NUL byte.
+///
+/// # Panics
+///
+/// Panics if an event is not whole in the buffer, as the `CHECK_LE` calls of
+/// `OnChangeNotification` do.
+pub fn inotify_event_names(buffer: &[u8]) -> Vec<Vec<u8>> {
+    let mut names = Vec::new();
+    let mut pos = 0;
+    while pos < buffer.len() {
+        assert!(
+            pos + INOTIFY_EVENT_HEADER_SIZE <= buffer.len(),
+            "inotify event header is not whole in the buffer"
+        );
+        let header = &buffer[pos..pos + INOTIFY_EVENT_HEADER_SIZE];
+        let len = u32::from_ne_bytes([header[12], header[13], header[14], header[15]]) as usize;
+        let name_start = pos + INOTIFY_EVENT_HEADER_SIZE;
+        let name_end = name_start
+            .checked_add(len)
+            .filter(|end| *end <= buffer.len());
+        let Some(name_end) = name_end else {
+            panic!("inotify event name is not whole in the buffer");
+        };
+        let name = &buffer[name_start..name_end];
+        let text_len = name
+            .iter()
+            .position(|&byte| byte == 0)
+            .unwrap_or(name.len());
+        names.push(name[..text_len].to_vec());
+        pos = name_end;
+    }
+    names
+}
+
 /// An inotify file descriptor that is non-blocking, with the calls of this
 /// file.
 pub trait InotifyWatcher {
@@ -219,7 +260,8 @@ pub trait InotifyWatcher {
     fn add_watch(&mut self, dir: &Path) -> bool;
 
     /// Reads events until `read` stops returning events. Returns the names of
-    /// the events, in order, and why the reading stopped.
+    /// the events, in order, and why the reading stopped. An implementation
+    /// passes the bytes that `read` returns to [`inotify_event_names`].
     fn read_events(&mut self) -> (Vec<Vec<u8>>, InotifyEnd);
 
     /// `FileDescriptorWatcher::WatchReadable`: `callback` runs when the file
@@ -1254,7 +1296,9 @@ impl SettingGetterImplKDE {
                         .get_var("XDG_CONFIG_DIRS")
                         .unwrap_or_default();
                     if !config_dirs.is_empty() {
-                        for dir in config_dirs.split(' ').filter(|dir| !dir.is_empty()) {
+                        // base::SplitString(config_dirs, ":", KEEP_WHITESPACE,
+                        // SPLIT_WANT_NONEMPTY)
+                        for dir in config_dirs.split(':').filter(|dir| !dir.is_empty()) {
                             kde_config_dirs.push(PathBuf::from(dir));
                         }
                     }
@@ -1772,5 +1816,69 @@ impl ProxyConfigService for ProxyConfigServiceLinux {
 impl Drop for ProxyConfigServiceLinux {
     fn drop(&mut self) {
         self.delegate.post_destroy_task();
+    }
+}
+
+/// One `struct inotify_event` for `name`, as the kernel writes it: the name is
+/// NUL-terminated and padded to a multiple of four bytes.
+#[cfg(test)]
+pub(crate) fn inotify_event_bytes(name: &[u8]) -> Vec<u8> {
+    let mut padded = name.to_vec();
+    padded.push(0);
+    while !padded.len().is_multiple_of(4) {
+        padded.push(0);
+    }
+    let mut out = Vec::new();
+    out.extend_from_slice(&1i32.to_ne_bytes()); // wd
+    out.extend_from_slice(&0x80u32.to_ne_bytes()); // mask: IN_MOVED_TO
+    out.extend_from_slice(&0u32.to_ne_bytes()); // cookie
+    out.extend_from_slice(&(padded.len() as u32).to_ne_bytes()); // len
+    out.extend_from_slice(&padded);
+    out
+}
+
+#[cfg(test)]
+mod inotify_event_tests {
+    use super::*;
+
+    #[test]
+    fn names_of_whole_events_in_order() {
+        let mut buffer = inotify_event_bytes(b"kioslaverc");
+        buffer.extend(inotify_event_bytes(b"kioslaverc.new"));
+        assert_eq!(
+            inotify_event_names(&buffer),
+            vec![b"kioslaverc".to_vec(), b"kioslaverc.new".to_vec()]
+        );
+    }
+
+    #[test]
+    fn empty_buffer_has_no_events() {
+        assert!(inotify_event_names(&[]).is_empty());
+    }
+
+    #[test]
+    fn name_is_cut_at_the_first_nul() {
+        // A name of eight bytes, where the text ends after three of them.
+        let mut buffer = inotify_event_bytes(b"abc");
+        buffer.truncate(INOTIFY_EVENT_HEADER_SIZE);
+        buffer[12..16].copy_from_slice(&8u32.to_ne_bytes());
+        buffer.extend_from_slice(b"abc\0\0\0\0\0");
+        assert_eq!(inotify_event_names(&buffer), vec![b"abc".to_vec()]);
+    }
+
+    #[test]
+    #[should_panic(expected = "header is not whole")]
+    fn truncated_header_panics() {
+        let mut buffer = inotify_event_bytes(b"kioslaverc");
+        buffer.truncate(10);
+        inotify_event_names(&buffer);
+    }
+
+    #[test]
+    #[should_panic(expected = "name is not whole")]
+    fn name_past_the_end_panics() {
+        let mut buffer = inotify_event_bytes(b"kioslaverc");
+        buffer.truncate(buffer.len() - 4);
+        inotify_event_names(&buffer);
     }
 }

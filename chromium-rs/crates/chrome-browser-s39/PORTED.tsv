@@ -19,12 +19,12 @@ chrome/browser/ui/safety_hub/safety_hub_result.cc	13	(file)	constants in safety_
 chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::SafetyHubResult	new
 chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::BaseToDictValue	base_to_dict_value
 chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::timestamp	timestamp
-chrome/browser/ui/search/omnibox_mojo_utils.h	44	(file)	missing needs the omnibox mojo types; not ported in this run
-chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	(file)	missing the kSidePanelContentProxyKey ui::ClassProperty is not in this tree; the owner keeps the proxy in a field
+chrome/browser/ui/search/omnibox_mojo_utils.h	44	(file)	missing the constants are defined in a .cc that is not in the tree, and the functions need the generated search mojom types and BookmarkModel, which no crate has
+chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	(file)	SidePanelContentProxy in side_panel_content_proxy.rs; kSidePanelContentProxyKey is SIDE_PANEL_CONTENT_PROXY_KEY, an OwnedClassProperty of ui-base-s1
 chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	SidePanelContentProxy::IsAvailable	is_available
 chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	SidePanelContentProxy::SetAvailableCallback	set_available_callback
-chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	(file)	missing DEFINE_OWNED_UI_CLASS_PROPERTY_KEY needs ui::ClassProperty, which is not in this tree
-chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	::SidePanelContentProxy	new
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	(file)	constructor, SetAvailable and ResetAvailableCallback in side_panel_content_proxy.rs; DEFINE_OWNED_UI_CLASS_PROPERTY_KEY is SIDE_PANEL_CONTENT_PROXY_KEY
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	::SidePanelContentProxy	SidePanelContentProxy::new
 chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	SidePanelContentProxy::SetAvailable	set_available
 chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	SidePanelContentProxy::ResetAvailableCallback	reset_available_callback
 chrome/browser/ui/startup/startup_tab.h	24	(file)	StartupTab, StartupTabType, StartupTabs, CommandLineTabsPresent in startup_tab.rs
@@ -172,7 +172,7 @@ chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handl
 chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::GetDebugState	get_debug_state
 chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::GetErpHistoryData	get_erp_history_data
 chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::OnNewData	on_new_data
-chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.h	26	(file)	missing ClearLogBuffer: the C++ declares it but RegisterMessages never registers it
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.h	26	(file)	MultideviceLogsHandler class; ClearLogBuffer is declared in the .h, but the .cc has no definition and RegisterMessages does not register it, so there is nothing to port
 chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	(file)	constants in multidevice_internals_logs_handler.rs; times are UTC, not local
 chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	LogMessageToDictionary	log_message_to_dictionary
 chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::RegisterMessages	register_messages

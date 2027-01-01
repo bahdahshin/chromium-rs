@@ -1,0 +1,148 @@
+# C++ file	lines	function	in Rust
+remoting/host/heartbeat_sender.h	99	(file)	traits Delegate and Observer (heartbeat_sender::Delegate, heartbeat_sender::Observer), HeartbeatSender struct
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Delegate::OnFirstHeartbeatSuccessful	delegate::on_first_heartbeat_successful
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Delegate::OnUpdateHostOwner	delegate::on_update_host_owner
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Delegate::OnUpdateRequireSessionAuthorization	delegate::on_update_require_session_authorization
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Delegate::OnHostNotFound	delegate::on_host_not_found
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Delegate::OnAuthFailed	delegate::on_auth_failed
+remoting/host/heartbeat_sender.h	99	HeartbeatSender::Observer::OnHeartbeatSent	observer::on_heartbeat_sent
+remoting/host/heartbeat_sender.cc	275	(file)	constants kMinimumHeartbeatInterval, kResendDelayOnHostNotFound, kResendDelayOnUnauthenticated, kMaxResendOnHostNotFoundCount, kMaxResendOnUnauthenticatedCount, static BACKOFF_POLICY; the listener adapter SenderListener; the host_id and set_fqdn parameters are not stored, see lib.rs
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::HeartbeatSender	heartbeat_sender::new
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::~HeartbeatSender	HeartbeatSender::drop (removes the listener from the signal strategy)
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::SetHostOfflineReason	heartbeat_sender::set_host_offline_reason
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::OnSignalingStateChanged	on_signaling_state_changed (free function, called by SenderListener::on_signaling_state_changed)
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::OnHostOfflineReasonTimeout	on_host_offline_reason_timeout
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::OnHostOfflineReasonAck	on_host_offline_reason_ack
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::ClearHeartbeatTimer	clear_heartbeat_timer
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::SendFullHeartbeat	send_full_heartbeat
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::SendLiteHeartbeat	send_lite_heartbeat
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::CheckHttpStatus	check_http_status
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::CalculateDelay	calculate_delay
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::OnLegacyHeartbeatResponse	on_legacy_heartbeat_response
+remoting/host/heartbeat_sender.cc	275	HeartbeatSender::OnSendHeartbeatResponse	on_send_heartbeat_response
+remoting/host/register_support_host_request.h	31	(file)	type RegisterCallback, trait RegisterSupportHostRequest
+remoting/host/register_support_host_request.h	31	RegisterSupportHostRequest::StartRequest	register_support_host_request::start_request
+remoting/host/passthrough_register_support_host_request.h	39	(file)	struct PassthroughRegisterSupportHostRequest and trait PassthroughSignalStrategy
+remoting/host/passthrough_register_support_host_request.cc	48	(file)	the listener PassthroughListener and the state RequestState
+remoting/host/passthrough_register_support_host_request.cc	48	PassthroughRegisterSupportHostRequest::PassthroughRegisterSupportHostRequest	passthrough_register_support_host_request::new
+remoting/host/passthrough_register_support_host_request.cc	48	PassthroughRegisterSupportHostRequest:: ~PassthroughRegisterSupportHostRequest	PassthroughRegisterSupportHostRequest::drop (removes the listener if still waiting)
+remoting/host/passthrough_register_support_host_request.cc	48	PassthroughRegisterSupportHostRequest::StartRequest	RegisterSupportHostRequest::start_request (impl for PassthroughRegisterSupportHostRequest)
+remoting/host/passthrough_register_support_host_request.cc	48	PassthroughRegisterSupportHostRequest::OnSignalingStateChanged	passthrough_listener::on_signaling_state_changed
+remoting/host/passthrough_register_support_host_request.cc	48	PassthroughRegisterSupportHostRequest::RunCallback	run_callback (free function)
+remoting/host/zombie_host_detector.h	34	(file)	constants kZombieStateDetectionInterval, kMaxHeartbeatInterval, kMaxSignalingActiveInterval (ZOMBIE_STATE_DETECTION_INTERVAL, MAX_HEARTBEAT_INTERVAL, MAX_SIGNALING_ACTIVE_INTERVAL); struct ZombieHostDetector and its state
+remoting/host/zombie_host_detector.cc	82	(file)	constexpr definitions of the constants of the class; the connection type is a function parameter, see lib.rs
+remoting/host/zombie_host_detector.cc	82	IsMaxDurationExceeded	is_max_duration_exceeded
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::ZombieHostDetector	zombie_host_detector::new
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::Start	zombie_host_detector::start
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::OnHeartbeatSent	zombie_host_detector::on_heartbeat_sent
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::OnSignalingActive	zombie_host_detector::on_signaling_active
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::GetNextDetectionTime	zombie_host_detector::get_next_detection_time
+remoting/host/zombie_host_detector.cc	82	ZombieHostDetector::CheckZombieState	check_zombie_state (free function, run by the check timer)
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.h	29	(file)	trait FrameDeadlineDataView, and the getters of the traits
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.h	29	StructTraits<viz::mojom::FrameDeadlineDataView, viz::FrameDeadline>::frame_start_time	frame_start_time
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.h	29	StructTraits<viz::mojom::FrameDeadlineDataView, viz::FrameDeadline>::deadline_in_frames	deadline_in_frames
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.h	29	StructTraits<viz::mojom::FrameDeadlineDataView, viz::FrameDeadline>::frame_interval	frame_interval
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.h	29	StructTraits<viz::mojom::FrameDeadlineDataView, viz::FrameDeadline>::use_default_lower_bound_deadline	use_default_lower_bound_deadline
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.cc	19	(file)	trait FrameDeadlineDataView (its reads), and Read
+services/viz/public/cpp/compositing/frame_deadline_mojom_traits.cc	19	StructTraits::Read	read
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	(file)	struct FrameTimingDetails, trait FrameTimingDetailsDataView, and the getters
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::received_compositor_frame_timestamp	received_compositor_frame_timestamp
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::embedded_frame_timestamp	embedded_frame_timestamp
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::draw_start_timestamp	draw_start_timestamp
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::swap_timings	swap_timings
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::presentation_feedback	presentation_feedback
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::frame_id	frame_id
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::start_update_display_tree	start_update_display_tree
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::start_prepare_to_draw	start_prepare_to_draw
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::start_draw_layers	start_draw_layers
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.h	55	StructTraits<viz::mojom::FrameTimingDetailsDataView, viz::FrameTimingDetails>::submit_compositor_frame	submit_compositor_frame
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.cc	22	(file)	struct FrameTimingDetails, trait FrameTimingDetailsDataView, and the getters
+services/viz/public/cpp/compositing/frame_timing_details_mojom_traits.cc	22	Traits::Read	read
+services/audio/log_adapter.h	30	(file)	struct LogAdapter (the impl of media AudioLog)
+services/audio/log_adapter.cc	32	(file)	struct LogAdapter (the impl of media AudioLog)
+services/audio/log_adapter.cc	32	LogAdapter::LogAdapter	new
+services/audio/log_adapter.cc	32	LogAdapter::OnCreated	on_created
+services/audio/log_adapter.cc	32	LogAdapter::OnStarted	on_started
+services/audio/log_adapter.cc	32	LogAdapter::OnStopped	on_stopped
+services/audio/log_adapter.cc	32	LogAdapter::OnClosed	on_closed
+services/audio/log_adapter.cc	32	LogAdapter::OnError	on_error
+services/audio/log_adapter.cc	32	LogAdapter::OnSetVolume	on_set_volume
+services/audio/log_adapter.cc	32	LogAdapter::OnProcessingStateChanged	on_processing_state_changed
+services/audio/log_adapter.cc	32	LogAdapter::OnLogMessage	on_log_message
+services/audio/public/cpp/debug_recording_mojom_traits.h	15	(file)	to_mojom and from_mojom (the enum traits)
+services/audio/public/cpp/debug_recording_mojom_traits.cc	36	(file)	to_mojom and from_mojom (the enum traits)
+services/audio/public/cpp/debug_recording_mojom_traits.cc	36	EnumTraits:: ToMojom	to_mojom
+services/audio/public/cpp/debug_recording_mojom_traits.cc	36	EnumTraits:: FromMojom	from_mojom
+ash/webui/annotator/untrusted_annotator_page_handler_impl.h	43	(file)	struct UntrustedAnnotatorPageHandlerImpl, traits UntrustedAnnotatorPage and UntrustedAnnotatorPageHandler
+ash/webui/annotator/untrusted_annotator_page_handler_impl.h	43	UntrustedAnnotatorPageHandlerImpl::get_web_ui_for_test	get_web_ui_for_test
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	(file)	struct UntrustedAnnotatorPageHandlerImpl, traits UntrustedAnnotatorPage and UntrustedAnnotatorPageHandler
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::UntrustedAnnotatorPageHandlerImpl	new
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::~UntrustedAnnotatorPageHandlerImpl	UntrustedAnnotatorPageHandlerImpl::drop (resets the page handler of the client, if there is one)
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::SetTool	set_tool
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::Undo	undo
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::Redo	redo
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::Clear	clear
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::OnUndoRedoAvailabilityChanged	on_undo_redo_availability_changed
+ash/webui/annotator/untrusted_annotator_page_handler_impl.cc	53	UntrustedAnnotatorPageHandlerImpl::OnCanvasInitialized	on_canvas_initialized
+ash/webui/boca_receiver_app_ui/audio_packet_converter.h	12	(file)	the namespace; DecodedAudioPacket stands in for the mojom struct (see missing_from_dependencies)
+ash/webui/boca_receiver_app_ui/audio_packet_converter.cc	39	(file)	the includes only
+ash/webui/boca_receiver_app_ui/audio_packet_converter.cc	39	ConvertAudioPacketToMojom	convert_audio_packet_to_mojom (takes the packet by reference; returns None where the C++ returns nullptr)
+ash/webui/eche_app_ui/apps_launch_info_provider.h	29	(file)	struct AppsLaunchInfoProvider
+ash/webui/eche_app_ui/apps_launch_info_provider.h	29	AppsLaunchInfoProvider::GetConnectionStatusFromLastAttempt	get_connection_status_from_last_attempt
+ash/webui/eche_app_ui/apps_launch_info_provider.h	29	AppsLaunchInfoProvider::entry_point	entry_point
+ash/webui/eche_app_ui/apps_launch_info_provider.cc	13	(file)	struct AppsLaunchInfoProvider
+ash/webui/eche_app_ui/apps_launch_info_provider.cc	13	AppsLaunchInfoProvider::AppsLaunchInfoProvider	new
+ash/webui/eche_app_ui/apps_launch_info_provider.cc	13	AppsLaunchInfoProvider::SetAppLaunchInfo	set_app_launch_info
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.h	21	(file)	trait NearbyMetricsRecorder, struct EcheConnectionMetricsRecorder
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.cc	22	(file)	trait NearbyMetricsRecorder, struct EcheConnectionMetricsRecorder
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.cc	22	EcheConnectionMetricsRecorder::RecordConnectionResult	record_connection_result
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.cc	22	EcheConnectionMetricsRecorder::RecordConnectionFailureReason	record_connection_failure_reason
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.cc	22	EcheConnectionMetricsRecorder::RecordConnectionLatency	record_connection_latency
+ash/webui/eche_app_ui/eche_connection_metrics_recorder.cc	22	EcheConnectionMetricsRecorder::RecordConnectionDuration	record_connection_duration
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.h	24	(file)	enum TextAcceleratorPartType, enum TextAcceleratorDelimiter, struct TextAcceleratorPart
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	(file)	enum TextAcceleratorPartType, enum TextAcceleratorDelimiter, struct TextAcceleratorPart
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	GetTextForModifier	get_text_for_modifier
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	GetTextForDelimiter	get_text_for_delimiter
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	TextAcceleratorPart::TextAcceleratorPart	from_modifier
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	TextAcceleratorPart::TextAcceleratorPart	from_key_code
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	TextAcceleratorPart::TextAcceleratorPart	from_plain_text
+ash/webui/shortcut_customization_ui/backend/text_accelerator_part.cc	44	TextAcceleratorPart::TextAcceleratorPart	from_delimiter
+ash/scanner/scanner_command_delegate.h	27	(file)	trait ScannerCommandDelegate with associated types for GURL, the Drive service, the request sender and the clipboard data
+ash/scanner/scanner_command_delegate.h	27	ScannerCommandDelegate::OpenUrl	scanner_command_delegate::open_url
+ash/scanner/scanner_command_delegate.h	27	ScannerCommandDelegate::GetDriveService	scanner_command_delegate::get_drive_service
+ash/scanner/scanner_command_delegate.h	27	ScannerCommandDelegate::GetGoogleApisRequestSender	scanner_command_delegate::get_google_apis_request_sender
+ash/scanner/scanner_command_delegate.h	27	ScannerCommandDelegate::SetClipboard	scanner_command_delegate::set_clipboard
+ash/scanner/scanner_command_delegate.h	27	ScannerCommandDelegate::GetWeakPtr	get_weak_ptr
+ash/scanner/scanner_command_delegate.cc	4	(file)	the empty destructor of the interface is a builtin Rust drop, nothing to port
+ash/scanner/scanner_text.h	56	(file)	structs ScannerText::CenterRotatedBox (CenterRotatedBox), Line, Paragraph and ScannerText; the PartialEq of CenterRotatedBox is derived
+ash/scanner/scanner_text.h	56	ScannerText::Line::range	line::range
+ash/scanner/scanner_text.h	56	ScannerText::Line::bounding_box	line::bounding_box
+ash/scanner/scanner_text.h	56	ScannerText::Paragraph::lines	paragraph::lines
+ash/scanner/scanner_text.h	56	ScannerText::paragraphs	scanner_text::paragraphs
+ash/scanner/scanner_text.cc	40	(file)	the move constructors, move assignments and destructors are Rust moves and drops; Paragraph::new is the default constructor
+ash/scanner/scanner_text.cc	40	ScannerText::Line::Line	line::new
+ash/scanner/scanner_text.cc	40	ScannerText::Paragraph::AppendLine	paragraph::append_line
+ash/scanner/scanner_text.cc	40	ScannerText::ScannerText	scanner_text::new
+ash/scanner/scanner_text.cc	40	ScannerText::AppendParagraph	scanner_text::append_paragraph
+ash/scanner/scanner_text.cc	40	ScannerText::GetTextFromRange	scanner_text::get_text_from_range
+ash/login/ui/lock_contents_view_constants.h	30	(file)	all constants of the anonymous namespace, as public constants (NON_EMPTY_HEIGHT_DP etc.)
+ash/public/cpp/annotator/annotator_tool.h	22	(file)	enum AnnotatorToolType and struct AnnotatorTool (fields color, size, type_); the defaults are black, 4 and Marker; operator== is derived PartialEq
+ash/public/cpp/annotator/annotator_tool.cc	30	(file)	the operator== is derived PartialEq on AnnotatorTool
+ash/public/cpp/annotator/annotator_tool.cc	30	AnnotatorTool::GetColorHexString	annotator_tool::get_color_hex_string
+ash/public/cpp/annotator/annotator_tool.cc	30	AnnotatorTool::GetToolString	annotator_tool::get_tool_string
+ash/calendar/calendar_controller.h	29	(file)	struct CalendarController, trait CalendarClient
+ash/calendar/calendar_controller.cc	36	(file)	struct CalendarController, trait CalendarClient
+ash/calendar/calendar_controller.cc	36	CalendarController::CalendarController	new
+ash/calendar/calendar_controller.cc	36	CalendarController::~CalendarController	CalendarController::drop (removes the observer from the session controller)
+ash/calendar/calendar_controller.cc	36	CalendarController::RegisterProfilePrefs	register_profile_prefs
+ash/calendar/calendar_controller.cc	36	CalendarController::RegisterClientForUser	register_client_for_user
+ash/calendar/calendar_controller.cc	36	CalendarController::GetClient	get_client
+ash/calendar/calendar_controller.cc	36	CalendarController::OnActiveUserSessionChanged	on_active_user_session_changed
+ash/calendar/calendar_controller.cc	36	CalendarController::SetActiveUserAccountIdForTesting	set_active_user_account_id_for_testing
+ash/quick_pair/common/logging.h	34	(file)	struct ScopedLogMessage, struct ScopedDisableLoggingForTesting, macro qp_log
+ash/quick_pair/common/logging.h	34	ScopedLogMessage::stream	stream
+ash/quick_pair/common/logging.cc	31	(file)	the thread-local state LOGGING_ENABLED
+ash/quick_pair/common/logging.cc	31	ScopedDisableLoggingForTesting::ScopedDisableLoggingForTesting	new
+ash/quick_pair/common/logging.cc	31	ScopedDisableLoggingForTesting::~ScopedDisableLoggingForTesting	ScopedDisableLoggingForTesting::drop (turns the logging of the thread on again)
+ash/quick_pair/common/logging.cc	31	ScopedLogMessage::ScopedLogMessage	new
+ash/quick_pair/common/logging.cc	31	ScopedLogMessage::~ScopedLogMessage	ScopedLogMessage::drop (adds the message to the log buffer and to the standard logging system)

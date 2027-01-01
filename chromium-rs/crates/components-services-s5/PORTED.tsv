@@ -1,0 +1,134 @@
+# C++ file	lines	function	in Rust
+components/services/app_service/public/cpp/capability_access_update.h	36	(file)	module capability_access_update
+components/services/app_service/public/cpp/capability_access_update.cc	62	(file)	module capability_access_update
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::Merge	CapabilityAccessUpdate::merge
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::CapabilityAccessUpdate	CapabilityAccessUpdate::new
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::StateIsNull	CapabilityAccessUpdate::state_is_null
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::AppId	CapabilityAccessUpdate::app_id
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::AccountId	CapabilityAccessUpdate::account_id
+components/services/app_service/public/cpp/capability_access_update.cc	62	CapabilityAccessUpdate::IsAccessingAnyCapability	CapabilityAccessUpdate::is_accessing_any_capability
+components/services/app_service/public/cpp/capability_access_update.cc	62	operator<<	builtin Display impl (fmt)
+components/services/app_service/public/cpp/app_capability_access_cache.h	79	(file)	module app_capability_access_cache
+components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::Observer::OnCapabilityAccessUpdate	Observer::on_capability_access_update
+components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::Observer::OnAppCapabilityAccessCacheWillBeDestroyed	Observer::on_app_capability_access_cache_will_be_destroyed
+components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::ForEachApp	AppCapabilityAccessCache::for_each_app
+components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::ForOneApp	AppCapabilityAccessCache::for_one_app
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	(file)	module app_capability_access_cache
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::Observer::~Observer	builtin trait has no destructor work
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::AppCapabilityAccessCache	AppCapabilityAccessCache::new
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::~AppCapabilityAccessCache	builtin Drop for AppCapabilityAccessCache
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::AddObserver	AppCapabilityAccessCache::add_observer
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::RemoveObserver	AppCapabilityAccessCache::remove_observer
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::SetAccountId	AppCapabilityAccessCache::set_account_id
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::GetAppsAccessingCamera	AppCapabilityAccessCache::get_apps_accessing_camera
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::GetAppsAccessingMicrophone	AppCapabilityAccessCache::get_apps_accessing_microphone
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::GetAppsAccessingCapabilities	AppCapabilityAccessCache::get_apps_accessing_capabilities
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::OnCapabilityAccesses	AppCapabilityAccessCache::on_capability_accesses
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::DoOnCapabilityAccesses	AppCapabilityAccessCache::do_on_capability_accesses
+components/services/storage/public/cpp/filesystem/strict_relative_path_mojom_traits.h	17	(file)	module strict_relative_path_mojom_traits
+components/services/storage/public/cpp/filesystem/strict_relative_path_mojom_traits.h	17	StructTraits<storage::mojom::StrictRelativePathDataView, base::FilePath>::path	path
+components/services/storage/public/cpp/filesystem/strict_relative_path_mojom_traits.cc	19	(file)	module strict_relative_path_mojom_traits
+components/services/storage/public/cpp/filesystem/strict_relative_path_mojom_traits.cc	19	StructTraits:: Read	read
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	(file)	module bucket_info_mojom_traits
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::id	id
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::storage_key	storage_key
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::name	name
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::expiration	expiration
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::quota	quota
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::persistent	persistent
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.h	38	StructTraits<storage::mojom::BucketInfoDataView, storage::BucketInfo>::durability	durability
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.cc	25	(file)	module bucket_info_mojom_traits
+components/services/storage/public/mojom/buckets/bucket_info_mojom_traits.cc	25	StructTraits:: Read	read
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.h	33	(file)	module annotation_index_conversion_util
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	(file)	module annotation_index_conversion_util
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	ToSupportedTasks	to_supported_tasks
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	ToExecutionCandidate	to_execution_candidate
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	ToRequestContextMetadata	to_request_context_metadata
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	ToFilterSuggestionCandidates	to_filter_suggestion_candidates
+components/multistep_filter/core/annotation_index/annotation_index_conversion_util.cc	100	ToFilterAnnotation	to_filter_annotation
+components/multistep_filter/core/data_models/url_filter_suggestion.h	57	(file)	module url_filter_suggestion
+components/multistep_filter/core/data_models/url_filter_suggestion.cc	66	(file)	module url_filter_suggestion
+components/multistep_filter/core/data_models/url_filter_suggestion.cc	66	FilterAttributeUiLabel::FilterAttributeUiLabel	FilterAttributeUiLabel::new
+components/multistep_filter/core/data_models/url_filter_suggestion.cc	66	FilterAttributeUiLabel::ToString	FilterAttributeUiLabel::to_string_repr
+components/multistep_filter/core/data_models/url_filter_suggestion.cc	66	UrlFilterSuggestion::UrlFilterSuggestion	UrlFilterSuggestion::new
+components/multistep_filter/core/data_models/url_filter_suggestion.cc	66	UrlFilterSuggestion::ToString	UrlFilterSuggestion::to_string_repr
+components/multistep_filter/core/verification/suggestion_application_result.h	18	(file)	module suggestion_application_result
+components/multistep_filter/core/verification/suggestion_application_result.cc	24	(file)	module suggestion_application_result
+components/multistep_filter/core/verification/suggestion_application_result.cc	24	SuggestionApplicationResultToString	suggestion_application_result_to_string
+components/contextual_tasks/internal/gemini_thread_sync_bridge.h	80	(file)	module gemini_thread_sync_bridge
+components/contextual_tasks/internal/gemini_thread_sync_bridge.h	80	GeminiThreadSyncBridge::Observer::OnGeminiThreadDataStoreLoaded	Observer::on_gemini_thread_data_store_loaded
+components/contextual_tasks/internal/gemini_thread_sync_bridge.h	80	GeminiThreadSyncBridge::Observer::OnGeminiThreadAddedOrUpdatedRemotely	Observer::on_gemini_thread_added_or_updated_remotely
+components/contextual_tasks/internal/gemini_thread_sync_bridge.h	80	GeminiThreadSyncBridge::Observer::OnGeminiThreadRemovedRemotely	Observer::on_gemini_thread_removed_remotely
+components/contextual_tasks/internal/gemini_thread_sync_bridge.h	80	GeminiThreadSyncBridge::gemini_thread_specifics_for_testing	GeminiThreadSyncBridge::gemini_thread_specifics_for_testing
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	(file)	module gemini_thread_sync_bridge
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	CreateEntityDataFromSpecifics	create_entity_data_from_specifics
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	ApplyEntityProtoToTrimmedSpecifics	apply_entity_proto_to_trimmed_specifics
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GeminiThreadSyncBridge	GeminiThreadSyncBridge::new
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::MergeFullSyncData	GeminiThreadSyncBridge::merge_full_sync_data
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::ApplyIncrementalSyncChanges	GeminiThreadSyncBridge::apply_incremental_sync_changes
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GetDataForCommit	GeminiThreadSyncBridge::get_data_for_commit
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GetAllDataForDebugging	GeminiThreadSyncBridge::get_all_data_for_debugging
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GetClientTag	GeminiThreadSyncBridge::get_client_tag
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GetStorageKey	GeminiThreadSyncBridge::get_storage_key
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::ApplyDisableSyncChanges	GeminiThreadSyncBridge::apply_disable_sync_changes
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::IsEntityDataValid	GeminiThreadSyncBridge::is_entity_data_valid
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::TrimAllSupportedFieldsFromRemoteSpecifics	GeminiThreadSyncBridge::trim_all_supported_fields_from_remote_specifics
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::OnDataTypeStoreCreated	GeminiThreadSyncBridge::on_data_type_store_created
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::OnReadAllData	GeminiThreadSyncBridge::on_read_all_data
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::OnReadAllMetadata	GeminiThreadSyncBridge::on_read_all_metadata
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::OnDataTypeStoreCommit	GeminiThreadSyncBridge::on_data_type_store_commit
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::GetThreads	GeminiThreadSyncBridge::get_threads
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::DeleteThread	GeminiThreadSyncBridge::delete_thread
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::AddObserver	GeminiThreadSyncBridge::add_observer
+components/contextual_tasks/internal/gemini_thread_sync_bridge.cc	219	GeminiThreadSyncBridge::RemoveObserver	GeminiThreadSyncBridge::remove_observer
+components/reporting/encryption/primitives.h	25	(file)	module primitives
+components/reporting/encryption/primitives.cc	52	(file)	module primitives
+components/reporting/encryption/primitives.cc	52	ComputeSharedSecret	compute_shared_secret
+components/reporting/encryption/primitives.cc	52	ProduceSymmetricKey	produce_symmetric_key
+components/reporting/encryption/primitives.cc	52	PerformSymmetricEncryption	perform_symmetric_encryption
+components/reporting/encryption/primitives.cc	52	VerifySignature	verify_signature
+components/reporting/health/health_module_files.h	49	(file)	module health_module_files
+components/reporting/health/health_module_files.cc	177	(file)	module health_module_files
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::Create	HealthModuleFiles::create
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::HealthModuleFiles	builtin struct literal in HealthModuleFiles::create
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::CreateNewFile	HealthModuleFiles::create_new_file
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::DeleteOldestFile	HealthModuleFiles::delete_oldest_file
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::PopulateHistory	HealthModuleFiles::populate_history
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::Write	HealthModuleFiles::write
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::FreeStorage	HealthModuleFiles::free_storage
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::ReserveStorage	HealthModuleFiles::reserve_storage
+components/reporting/health/health_module_files.cc	177	HealthModuleFiles::FileSize	file_size
+components/reporting/util/refcounted_closure_list.h	31	(file)	module refcounted_closure_list
+components/reporting/util/refcounted_closure_list.cc	30	(file)	module refcounted_closure_list
+components/reporting/util/refcounted_closure_list.cc	30	RefCountedClosureList::RefCountedClosureList	RefCountedClosureList::new
+components/reporting/util/refcounted_closure_list.cc	30	RefCountedClosureList::~RefCountedClosureList	builtin Drop for RefCountedClosureList
+components/reporting/util/refcounted_closure_list.cc	30	RefCountedClosureList::RegisterCompletionCallback	RefCountedClosureList::register_completion_callback
+extensions/browser/image_sanitizer.h	73	(file)	module image_sanitizer
+extensions/browser/image_sanitizer.h	73	ImageSanitizer::Client::GetDataDecoder	Client::decode_image (the decoder is the client, see module doc)
+extensions/browser/image_sanitizer.h	73	ImageSanitizer::Client::OnImageSanitizationDone	Client::on_image_sanitization_done
+extensions/browser/image_sanitizer.h	73	ImageSanitizer::Client::OnImageDecoded	Client::on_image_decoded
+extensions/browser/image_sanitizer.cc	163	(file)	module image_sanitizer
+extensions/browser/image_sanitizer.cc	163	ReadAndDeleteBinaryFile	read_and_delete_binary_file
+extensions/browser/image_sanitizer.cc	163	WriteFile	write_file
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::CreateAndStart	ImageSanitizer::create_and_start
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ImageSanitizer	builtin struct literal in ImageSanitizer::create_and_start
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::Start	start
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ImageFileRead	image_file_read
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ImageDecoded	image_decoded
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ImageReencoded	image_reencoded
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ImageWritten	image_written
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ReportSuccess	report_success
+extensions/browser/image_sanitizer.cc	163	ImageSanitizer::ReportError	report_error
+extensions/browser/json_file_sanitizer.h	45	(file)	module json_file_sanitizer
+extensions/browser/json_file_sanitizer.cc	85	(file)	module json_file_sanitizer
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::CreateAndStart	JsonFileSanitizer::create_and_start
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::JsonFileSanitizer	builtin struct literal in JsonFileSanitizer::create_and_start
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::Start	JsonFileSanitizer::start
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::ProcessFile	process_file
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::OnProcessedFile	on_processed_file
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::ReportSuccess	report_success
+extensions/browser/json_file_sanitizer.cc	85	JsonFileSanitizer::ReportError	report_error
+extensions/common/extension_paths.h	11	(file)	module extension_paths
+extensions/common/extension_paths.cc	26	(file)	module extension_paths
+extensions/common/extension_paths.cc	26	PathProvider	path_provider
+extensions/common/extension_paths.cc	26	RegisterPathProvider	register_path_provider

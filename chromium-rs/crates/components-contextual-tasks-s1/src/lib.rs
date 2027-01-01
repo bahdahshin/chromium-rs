@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because some of its files are not ported,
-//! and no reviewer has compared its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -31,18 +31,23 @@
 //! - `components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.h`,
 //!   `.cc` and `_unittest.cc` (in `save_payment_method_and_virtual_card_enroll_confirmation_ui_params`)
 //!
+//! - `components/download/internal/background_service/driver_entry.h`, `.cc`
+//!   (in `driver_entry`)
+//! - `components/download/internal/background_service/model_stats.h`, `.cc`
+//!   (in `model_stats`)
+//! - `components/download/network/network_status_listener_impl.h`, `.cc` (in
+//!   `network_status_listener_impl`)
+//! - `components/download/public/background_service/logger.h` (in `logger`)
+//! - `components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h`
+//!   (in `card_unmask_authentication_selection_dialog_controller`)
+//! - `components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h`
+//!   (in `save_and_fill_dialog_controller`)
+//!
 //! ## Not ported
 //!
-//! These files are not ported yet, so the slice is not complete:
-//!
-//! - `components/download/internal/background_service/driver_entry.h`, `.cc`
-//! - `components/download/internal/background_service/model_stats.h`, `.cc`
-//! - `components/download/internal/common/rate_estimator.cc` (already ported
-//!   in `components-download-s2`, which owns `RateEstimator`)
-//! - `components/download/network/network_status_listener_impl.h`, `.cc`
-//! - `components/download/public/background_service/logger.h`
-//! - `components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h`
-//! - `components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h`
+//! - `components/download/internal/common/rate_estimator.cc`: `RateEstimator`
+//!   is ported in `components-download-s2` (`rate_estimator`), and its one
+//!   unit test is there too.
 //!
 //! ## Tests not ported
 //!
@@ -66,7 +71,7 @@
 //! - The feature flag `kAutofillEnableWalletBrandingV2` is read from the
 //!   `FeatureList` that the caller passes in, not from a global.
 //! - `AutofillTapjackingProtector` is a trait, since its only method is pure
-//!   virtual.
+//!   virtual. Its `show` takes `&self`, where the C++ method is not const.
 //! - `AiThreadSyncBridge` takes its store through the local
 //!   `AiThreadDataStore` trait, because the `WriteBatch` of
 //!   `components-sync-s5` has no methods to call. Store callbacks are queued
@@ -80,9 +85,15 @@
 pub mod ai_thread_entity;
 pub mod ai_thread_sync_bridge;
 pub mod autofill_tapjacking_protector;
+pub mod card_unmask_authentication_selection_dialog_controller;
+pub mod driver_entry;
 pub mod host_override;
+pub mod logger;
+pub mod model_stats;
+pub mod network_status_listener_impl;
 pub mod prefs;
 pub mod quota_enforcer;
+pub mod save_and_fill_dialog_controller;
 pub mod save_payment_method_and_virtual_card_enroll_confirmation_ui_params;
 pub mod simulated_network_link;
 

@@ -127,8 +127,26 @@ mod tests {
         }
     }
 
-    /// `CheckAverageAndStdDev`: the same arithmetic as the C++, so the values
-    /// are equal.
+    /// `EXPECT_DOUBLE_EQ`: equal within 4 units in the last place.
+    fn assert_double_eq(actual: f64, expected: f64) {
+        // Maps the bit pattern of a double to an integer that is ordered like
+        // the doubles, so that the distance between two of them counts units
+        // in the last place.
+        fn ordered(value: f64) -> i64 {
+            let bits = value.to_bits() as i64;
+            if bits < 0 {
+                i64::MIN - bits
+            } else {
+                bits
+            }
+        }
+        assert!(
+            ordered(actual).abs_diff(ordered(expected)) <= 4,
+            "{actual} is not equal to {expected}"
+        );
+    }
+
+    /// `CheckAverageAndStdDev`: the same arithmetic as the C++.
     fn check_average_and_std_dev(result: AlsAvgStdDev, expected_data: &[f64]) {
         let count = expected_data.len();
         assert_ne!(count, 0);
@@ -140,13 +158,8 @@ mod tests {
         }
         expected_avg /= count as f64;
         expected_stddev = (expected_stddev / count as f64 - expected_avg * expected_avg).sqrt();
-        assert!(
-            (result.avg - expected_avg).abs() <= 4.0 * f64::EPSILON * expected_avg.abs().max(1.0)
-        );
-        assert!(
-            (result.stddev - expected_stddev).abs()
-                <= 4.0 * f64::EPSILON * expected_stddev.abs().max(1.0)
-        );
+        assert_double_eq(result.avg, expected_avg);
+        assert_double_eq(result.stddev, expected_stddev);
     }
 
     fn sample(lux: f64, clock: &TestTickClock) -> Sample {

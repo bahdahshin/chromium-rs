@@ -424,11 +424,9 @@ impl<W: FdWatch> WaylandEventWatcher<W> {
 }
 
 impl<W: FdWatch> Drop for WaylandEventWatcher<W> {
-    /// `~WaylandEventWatcher()`: `CHECK(!watching_)`. The C++ check cannot fail
-    /// for the only derived class, which stops watching first, as the C++
-    /// `WaylandEventWatcherGlib::~WaylandEventWatcherGlib() { StopProcessingEvents(); }`
-    /// does. The Rust drop does that stop itself, so after it `watching` is
-    /// false and the check holds. The check is therefore not written.
+    /// `~WaylandEventWatcher()`: `CHECK(!watching_)` is not written. The Rust
+    /// drop stops a watch that is still running, on the calling thread, so
+    /// `watching` is false after it. The threaded watcher has its own `Drop`.
     fn drop(&mut self) {
         if self.watching {
             self.stop_processing_events_internal();
@@ -884,6 +882,66 @@ impl<W: FdWatch + Send + 'static> ThreadedWaylandEventWatcher<W> {
         task: impl FnOnce(&WatchSide<'_, W>) + Send + 'static,
     ) -> bool {
         post_to_watch_thread(&self.shared, move |shared| task(&WatchSide(shared)))
+    }
+}
+
+/// The watch of [`ThreadedWaylandEventWatcher`]. The watch thread polls the fd
+/// with [`FdReadiness`], so no GLib source is attached: this watch only accepts
+/// the fd.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct ThreadFdWatch;
+
+impl FdWatch for ThreadFdWatch {
+    /// Accepts `fd`. No source is attached.
+    fn start_watching_fd(&mut self, _fd: i32) -> bool {
+        true
+    }
+
+    /// Nothing to stop: no source was attached.
+    fn stop_watching_fd(&mut self) {}
+}
+
+/// A shared display is a display: the watcher of the UI thread keeps its
+/// display in an `Rc`, so the `Arc` of the threaded watcher can be used there.
+impl<T: WaylandDisplay + ?Sized> WaylandDisplay for Arc<T> {
+    fn fd(&self) -> i32 {
+        (**self).fd()
+    }
+
+    fn prepare_read_queue(&self) -> i32 {
+        (**self).prepare_read_queue()
+    }
+
+    fn read_events(&self) {
+        (**self).read_events();
+    }
+
+    fn cancel_read(&self) {
+        (**self).cancel_read();
+    }
+
+    fn dispatch_queue_pending(&self) -> i32 {
+        (**self).dispatch_queue_pending()
+    }
+
+    fn flush(&self) {
+        (**self).flush();
+    }
+
+    fn roundtrip_queue(&self) {
+        (**self).roundtrip_queue();
+    }
+
+    fn get_error(&self) -> i32 {
+        (**self).get_error()
+    }
+
+    fn get_protocol_error(&self) -> ProtocolError {
+        (**self).get_protocol_error()
+    }
+
+    fn set_log_handler(&self, handler: fn(&str)) {
+        (**self).set_log_handler(handler);
     }
 }
 

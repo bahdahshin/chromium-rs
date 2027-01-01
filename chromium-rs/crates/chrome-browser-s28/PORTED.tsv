@@ -59,7 +59,7 @@ chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::FromString	Arc
 chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::FromIntentAndAppId	ArcAppShelfId::from_intent_and_app_id
 chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::ToString	ArcAppShelfId::to_string_repr
 chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::operator<	builtin PartialOrd
-chrome/browser/ui/bookmarks/bookmark_drag_drop.h	55	(file)	BookmarkDragParams, BookmarkReorderDropTarget
+chrome/browser/ui/bookmarks/bookmark_drag_drop.h	55	(file)	BookmarkDragParams, BookmarkReorderDropTarget, DoBookmarkDragCallback
 chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	(file)	bookmark_drag_drop
 chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	BookmarkDragParams::BookmarkDragParams	BookmarkDragParams::new
 chrome/browser/ui/browser_window/public/browser_collection.h	55	(file)	BrowserCollection, Order
@@ -182,3 +182,20 @@ chrome/browser/ui/webui/settings/settings_element_ids.cc	21	(file)	settings_elem
 chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.h	13	(file)	WebUIContentsWarmupLevel
 chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.cc	22	(file)	webui_contents_warmup_level
 chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.cc	22	ToString	webui_contents_warmup_level::to_string
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	(file)	browser_collection
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::BrowserCollection	builtin Default
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::~BrowserCollection	builtin Drop
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::ForEach	BrowserCollection::for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::BrowserCollectionEnumerator	builtin struct literal in for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::ForEach	BrowserCollection::for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::OnBrowserCreated	BrowserCollectionEnumerator::on_browser_created
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::OnBrowserClosed	BrowserCollectionEnumerator::on_browser_closed
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::GetLastActiveBrowser	BrowserCollection::get_last_active_browser
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithWindow	BrowserCollection::find_browser_with_window
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithID	BrowserCollection::find_browser_with_id
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithTab	BrowserCollection::find_browser_with_tab
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::AddObserver	BrowserCollection::add_observer
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::RemoveObserver	BrowserCollection::remove_observer
+chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	BookmarkDragParams::~BookmarkDragParams	builtin Drop
+chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc	309	chrome::DragBookmarks	missing Views drag of a bookmark folder, in a views file of another slice that no crate has
+chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc	309	chrome::DragBookmarksForTest	missing Views drag of a bookmark folder, in a views file of another slice that no crate has

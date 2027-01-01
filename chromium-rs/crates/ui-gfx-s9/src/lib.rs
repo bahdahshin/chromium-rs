@@ -31,8 +31,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -107,7 +107,7 @@
 //!   stable, so entries with the same last used time may come out in another
 //!   order.
 //! - A database callback that reports success without the entries, or without
-//!   the keys, is handled as a failed read. The C++ dereferences the pointer.
+//!   the keys, is handled as a failed read.
 //! - `DVLOG` messages are not ported.
 //! - The fake database of the tests has its methods that the store does not call
 //!   as a panic.

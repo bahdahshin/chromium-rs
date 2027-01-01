@@ -10,7 +10,7 @@ media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::Cdm
 media/mojo/mojom/cdm_capability_mojom_traits.cc	147	(file)	mojom::CdmCapabilityDataView reader types, CdmCapabilityQueryStatusEnumTraits
 media/mojo/mojom/cdm_capability_mojom_traits.cc	147	AreUnique	are_unique
 media/mojo/mojom/cdm_capability_mojom_traits.cc	147	StructTraits:: Read	VideoCodecInfoStructTraits::read
-media/mojo/mojom/cdm_capability_mojom_traits.cc	147	StructTraits:: Read	missing CdmCapability Read: building a BTreeSet<CdmSessionType> needs Ord on media_base_s11 CdmSessionType, which is in another crate
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	StructTraits:: Read	CdmCapabilityStructTraits::read
 media/mojo/mojom/cdm_capability_mojom_traits.cc	147	EnumTraits::ToMojom	CdmCapabilityQueryStatusEnumTraits::to_mojom
 media/mojo/mojom/cdm_capability_mojom_traits.cc	147	EnumTraits:: FromMojom	CdmCapabilityQueryStatusEnumTraits::from_mojom
 media/mojo/mojom/cdm_key_information_mojom_traits.h	33	(file)	CdmKeyInformationStructTraits and CdmKeyInformationDataView in mojom
@@ -26,8 +26,8 @@ media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::moj
 media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::hw_secure_capability	KeySystemCapabilityStructTraits::hw_secure_capability
 media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::sw_secure_capability_query_status	KeySystemCapabilityStructTraits::sw_secure_capability_query_status
 media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::hw_secure_capability_query_status	KeySystemCapabilityStructTraits::hw_secure_capability_query_status
-media/mojo/mojom/key_system_capability_mojom_traits.cc	58	(file)	not ported: the Read needs the CdmCapability Read, see below
-media/mojo/mojom/key_system_capability_mojom_traits.cc	58	StructTraits:: Read	missing KeySystemCapabilityStructTraits::read needs the CdmCapability Read, which needs Ord on media_base_s11 CdmSessionType (in another crate)
+media/mojo/mojom/key_system_capability_mojom_traits.cc	58	(file)	KeySystemCapabilityStructTraits::read and read_side
+media/mojo/mojom/key_system_capability_mojom_traits.cc	58	StructTraits:: Read	KeySystemCapabilityStructTraits::read
 media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	(file)	AutoPipInfoDataView in mojom, AutoPipInfoStructTraits
 media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::auto_pip_reason	AutoPipInfoStructTraits::auto_pip_reason
 media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::has_audio_focus	AutoPipInfoStructTraits::has_audio_focus
@@ -75,10 +75,10 @@ media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits::Read
 media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	MediaTimestampRangeStructTraits::read
 media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	TimingInformationStructTraits::read
 media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	SpeechRecognitionResultStructTraits::read
-media/mojo/services/deferred_destroy_unique_receiver_set.h	80	(file)	DeferredDestroy trait, DeferredDestroyUniqueReceiverSet; the Deleter class is not a separate type
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	(file)	DeferredDestroy trait, DeferredDestroyUniqueReceiverSet, and its private Deleter type
 media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroy::OnDestroyPending	DeferredDestroy::on_destroy_pending
-media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::Deleter	builtin the receivers and the pending map hold the implementation, no deleter object
-media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::operator()	missing no deleter object: on a disconnection on_receiver_removed moves the implementation to the pending map, and close_all_receivers drops it at once
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::Deleter	builtin Deleter is a struct literal in new, with a weak pointer to the set
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::operator()	Deleter::delete
 media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::DeferredDestroyUniqueReceiverSet	DeferredDestroyUniqueReceiverSet::new
 media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Add	DeferredDestroyUniqueReceiverSet::add
 media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::CloseAllReceivers	DeferredDestroyUniqueReceiverSet::close_all_receivers

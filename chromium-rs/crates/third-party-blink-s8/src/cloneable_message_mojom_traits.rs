@@ -27,6 +27,8 @@ pub mod wire {
     pub struct CloneableMessage {
         pub encoded_message: Vec<u8>,
         pub blobs: Vec<SerializedBlob>,
+        /// `sender_agent_cluster_id`. `None` is an all-zero token on the wire,
+        /// which the C++ `UnguessableToken` traits reject.
         pub sender_agent_cluster_id: Option<UnguessableToken>,
         pub sender_origin: Option<Origin>,
         pub file_system_access_tokens: Vec<PendingRemote<dyn FileSystemAccessTransferToken>>,
@@ -92,10 +94,12 @@ pub fn file_system_access_tokens(
 
 /// `StructTraits<CloneableMessage::DataView, CloneableMessage>::Read`.
 ///
-/// The C++ returns `false` when a pipe or an array cannot be read, and the
-/// port returns `None` for the same cases. The C++ `ReadSenderAgentClusterId`
-/// gives a token that may be empty, and the port keeps it as `Some`.
+/// The C++ `ReadSenderAgentClusterId` reads a `base::UnguessableToken`, and
+/// the traits of that type reject an all-zero token, so the whole read fails.
+/// The port returns `None` in that case too. The sender origin is already a
+/// typed origin here: its validity is checked where the wire data is decoded.
 pub fn read_cloneable_message(data: wire::CloneableMessage) -> Option<CloneableMessage> {
+    let sender_agent_cluster_id = data.sender_agent_cluster_id?;
     let mut out = CloneableMessage::default();
     out.blobs = data.blobs;
     out.sender_origin = data.sender_origin;
@@ -106,7 +110,7 @@ pub fn read_cloneable_message(data: wire::CloneableMessage) -> Option<CloneableM
     out.stack_trace_debugger_id_first = data.stack_trace_debugger_id_first;
     out.stack_trace_debugger_id_second = data.stack_trace_debugger_id_second;
     out.stack_trace_should_pause = data.stack_trace_should_pause;
-    out.sender_agent_cluster_id = data.sender_agent_cluster_id;
+    out.sender_agent_cluster_id = Some(sender_agent_cluster_id);
     out.locked_to_sender_agent_cluster = data.locked_to_sender_agent_cluster;
     Some(out)
 }
@@ -115,10 +119,15 @@ pub fn read_cloneable_message(data: wire::CloneableMessage) -> Option<CloneableM
 mod tests {
     use super::*;
 
+    fn some_token() -> UnguessableToken {
+        UnguessableToken::deserialize(1, 2).expect("a token with a non-zero part")
+    }
+
     #[test]
     fn read_copies_the_encoded_message_into_the_owned_copy() {
         let data = wire::CloneableMessage {
             encoded_message: vec![1, 2, 3],
+            sender_agent_cluster_id: Some(some_token()),
             stack_trace_id: 7,
             locked_to_sender_agent_cluster: true,
             ..Default::default()
@@ -128,14 +137,24 @@ mod tests {
         assert_eq!(message.encoded_message, message.owned_encoded_message);
         assert_eq!(7, stack_trace_id(&message));
         assert!(locked_to_sender_agent_cluster(&message));
+        assert_eq!(Some(&some_token()), sender_agent_cluster_id(&message));
     }
 
     #[test]
-    fn default_message_has_no_origin_and_no_cluster() {
-        let message =
-            read_cloneable_message(wire::CloneableMessage::default()).expect("the message reads");
+    fn a_zero_cluster_token_fails_the_read() {
+        // The C++ `UnguessableToken` traits reject an all-zero token.
+        let data = wire::CloneableMessage::default();
+        assert!(read_cloneable_message(data).is_none());
+    }
+
+    #[test]
+    fn absent_sender_origin_stays_none() {
+        let data = wire::CloneableMessage {
+            sender_agent_cluster_id: Some(some_token()),
+            ..Default::default()
+        };
+        let message = read_cloneable_message(data).expect("the message reads");
         assert!(sender_origin(&message).is_none());
-        assert!(sender_agent_cluster_id(&message).is_none());
         assert!(!stack_trace_should_pause(&message));
     }
 }

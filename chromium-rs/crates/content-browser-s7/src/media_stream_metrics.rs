@@ -5,10 +5,12 @@
 //! Port of `content/browser/renderer_host/media/media_stream_metrics.{h,cc}`.
 //!
 //! The blink enums `MediaStreamType`, `MediaStreamRequestType` and
-//! `MediaStreamRequestResult` are not in `chromium-mojom`. The variants that
-//! the C++ code names are defined here, with the C++ names. The numeric value
-//! of `MediaStreamRequestResult` is not known to this tree, so it is passed to
-//! the functions as the number that the C++ enum holds.
+//! `MediaStreamRequestResult` are defined in
+//! `third_party/blink/public/mojom/mediastream/media_stream.mojom` and
+//! `third_party/blink/public/common/mediastream/media_stream_request.h`, which
+//! `chromium-mojom` does not generate. The variants that the C++ code names are
+//! defined here, with the C++ names. `MediaStreamRequestResult` is passed to the
+//! functions as the number that the C++ enum holds.
 
 use chromium_base::metrics::Histograms;
 use services_metrics_s1::ukm_source_id::SourceId;

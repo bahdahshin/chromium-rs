@@ -151,14 +151,59 @@ impl Drop for CorsOriginPatternSetter {
     }
 }
 
-/// The `url::mojom::origin::Origin` of an origin. The nonce of an opaque origin
-/// is not carried, so it is `None`. The scheme and the host of a canonical origin
-/// are ASCII, so the conversion keeps every byte.
+/// The `url::mojom::origin::Origin` of an origin, as `origin_mojom_traits.h`
+/// writes it. The scheme, host and port are those of the precursor tuple of an
+/// opaque origin (`GetTupleOrPrecursorTupleIfOpaque`). The nonce is the one of
+/// `GetNonceForSerialization`, made now if it does not exist yet. The scheme and
+/// the host of a canonical origin are ASCII, so the conversion keeps every byte.
 fn origin_to_mojom(origin: &Origin) -> chromium_mojom::url::mojom::origin::Origin {
+    let tuple = origin.get_tuple_or_precursor_tuple_if_opaque();
+    // `get_nonce_for_testing` is the same function as `GetNonceForSerialization`
+    // of the C++ class; the url crate has no other public accessor for it.
+    let nonce_if_opaque = origin.get_nonce_for_testing().map(|nonce| {
+        let token = nonce.token();
+        chromium_mojom::mojo::public::mojom::base::unguessable_token::UnguessableToken {
+            high: token.high,
+            low: token.low,
+        }
+    });
     chromium_mojom::url::mojom::origin::Origin {
-        scheme: String::from_utf8_lossy(origin.scheme()).into_owned(),
-        host: String::from_utf8_lossy(origin.host()).into_owned(),
-        port: origin.port(),
-        nonce_if_opaque: None,
+        scheme: String::from_utf8_lossy(tuple.scheme()).into_owned(),
+        host: String::from_utf8_lossy(tuple.host()).into_owned(),
+        port: tuple.port(),
+        nonce_if_opaque,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn canonical_origin_has_no_nonce() {
+        let origin =
+            Origin::create_from_normalized_tuple(b"https".to_vec(), b"a.test".to_vec(), 443);
+        let mojom = origin_to_mojom(&origin);
+        assert_eq!(mojom.scheme, "https");
+        assert_eq!(mojom.host, "a.test");
+        assert_eq!(mojom.port, 443);
+        assert_eq!(mojom.nonce_if_opaque, None);
+    }
+
+    #[test]
+    fn opaque_origin_keeps_its_precursor_and_nonce() {
+        let precursor =
+            Origin::create_from_normalized_tuple(b"https".to_vec(), b"a.test".to_vec(), 443);
+        let opaque = precursor.derive_new_opaque_origin();
+        let mojom = origin_to_mojom(&opaque);
+        assert_eq!(mojom.scheme, "https");
+        assert_eq!(mojom.host, "a.test");
+        assert_eq!(mojom.port, 443);
+        let nonce = mojom.nonce_if_opaque.expect("an opaque origin has a nonce");
+        let token = opaque
+            .get_nonce_for_testing()
+            .expect("the nonce exists")
+            .token();
+        assert_eq!((nonce.high, nonce.low), (token.high, token.low));
     }
 }

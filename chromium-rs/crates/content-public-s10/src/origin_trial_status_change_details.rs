@@ -74,7 +74,12 @@ mod tests {
         );
         let text = details.to_string();
         assert!(text.starts_with("{origin: "), "{text}");
-        assert!(text.contains(", partition_site: site.test, match_subdomains:false, enabled: true, source_id: 42}"), "{text}");
+        assert!(
+            text.contains(
+                ", partition_site: site.test, match_subdomains:false, enabled: true, source_id: 42}"
+            ),
+            "{text}"
+        );
     }
 
     #[test]

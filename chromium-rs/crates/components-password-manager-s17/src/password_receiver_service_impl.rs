@@ -13,7 +13,7 @@
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
-use chromium_base::time::{Clock, Time};
+use chromium_base::time::Clock;
 use chromium_proto::components::sync::protocol::password_sharing_invitation_specifics::{
     IncomingPasswordSharingInvitationSpecifics, PasswordSharingInvitationData_PasswordGroupData,
     PasswordSharingInvitationData_PasswordGroupElementData, UserDisplayInfo,
@@ -40,7 +40,6 @@ use components_password_manager_s5::password_manager_metrics_util::{
 use components_regional_capabilities_s1::affiliation_utils::FacetUri;
 use components_regional_capabilities_s1::url_env::UrlEnv;
 use components_sync_s2::model::data_type_controller_delegate::DataTypeControllerDelegate;
-use url_parse_s1::gurl;
 use url_s2::gurl::GURL;
 use url_s3::origin::is_same_origin_with;
 
@@ -144,12 +143,16 @@ fn convert_scheme_from_proto(scheme: i32) -> Option<Scheme> {
 /// within length limits and same-origin with `credential_url`. Non-same-origin
 /// or invalid icon URLs are cleared to keep icons scoped to the credential's
 /// origin.
-fn is_valid_icon_url_for_shared_credential(icon_url: &GURL, credential_url: &GURL) -> bool {
+fn is_valid_icon_url_for_shared_credential(
+    env: &UrlEnv,
+    icon_url: &GURL,
+    credential_url: &GURL,
+) -> bool {
     if icon_url.is_empty() {
         return true;
     }
     is_valid_http_or_https_url(icon_url)
-        && is_same_origin_with(&url_parse_s1::Url::default(), icon_url, credential_url)
+        && is_same_origin_with(&env.url(), icon_url, credential_url)
 }
 
 fn is_valid_android_credential(env: &UrlEnv, form: &PasswordForm) -> bool {
@@ -171,9 +174,9 @@ fn is_valid_shared_password_form(env: &UrlEnv, form: &PasswordForm) -> bool {
         return false;
     }
     if form.url.scheme_is_http_or_https() {
-        let signon_realm_url = gurl(&form.signon_realm);
+        let signon_realm_url = env.gurl(form.signon_realm.as_bytes());
         if !is_valid_http_or_https_url(&signon_realm_url)
-            || !is_same_origin_with(&url_parse_s1::Url::default(), &form.url, &signon_realm_url)
+            || !is_same_origin_with(&env.url(), &form.url, &signon_realm_url)
         {
             return false;
         }
@@ -200,7 +203,7 @@ fn is_valid_shared_password_form(env: &UrlEnv, form: &PasswordForm) -> bool {
     {
         return false;
     }
-    is_valid_icon_url_for_shared_credential(&form.icon_url, &form.url)
+    is_valid_icon_url_for_shared_credential(env, &form.icon_url, &form.url)
 }
 
 /// Computes the status of processing sharing invitations when the invitation is
@@ -243,7 +246,8 @@ fn get_process_sharing_invitation_result_for_ignored_invitations(
 /// into a `PasswordForm`, or returns `None` if the scheme or a non-empty sender
 /// profile image URL is invalid.
 fn incoming_sharing_invitation_element_to_password_form(
-    now: Time,
+    env: &UrlEnv,
+    clock: &dyn Clock,
     invitation: &IncomingPasswordSharingInvitationSpecifics,
     incoming_credentials: &PasswordSharingInvitationData_PasswordGroupData,
     password_group_element_data: &PasswordSharingInvitationData_PasswordGroupElementData,
@@ -255,19 +259,20 @@ fn incoming_sharing_invitation_element_to_password_form(
             components_password_manager_s1::browser::password_string::PasswordString::new(to_u16(
                 incoming_credentials.password_value(),
             )),
-        url: gurl(password_group_element_data.origin()),
+        url: env.gurl(password_group_element_data.origin().as_bytes()),
         username_element: to_u16(password_group_element_data.username_element()),
         password_element: to_u16(password_group_element_data.password_element()),
         signon_realm: password_group_element_data.signon_realm().to_owned(),
         scheme,
         display_name: to_u16(password_group_element_data.display_name()),
-        icon_url: gurl(password_group_element_data.avatar_url()),
+        icon_url: env.gurl(password_group_element_data.avatar_url().as_bytes()),
         ..PasswordForm::default()
     };
-    if !is_valid_icon_url_for_shared_credential(&form.icon_url, &form.url) {
+    if !is_valid_icon_url_for_shared_credential(env, &form.icon_url, &form.url) {
         form.icon_url = GURL::default();
     }
-    form.date_created = now;
+    // `base::Time::Now()` is read for each field, as in the C++.
+    form.date_created = clock.now();
     form.r#type = components_password_manager_s4::browser::password_form::Type::ReceivedViaSharing;
     form.skip_zero_click = true;
 
@@ -278,12 +283,12 @@ fn incoming_sharing_invitation_element_to_password_form(
     // Malformed or relative strings yield an empty invalid `GURL`, so validate
     // before `IsValidSharedPasswordForm()`'s `is_empty()` check.
     if !sender_info.profile_image_url().is_empty() {
-        form.sender_profile_image_url = gurl(sender_info.profile_image_url());
+        form.sender_profile_image_url = env.gurl(sender_info.profile_image_url().as_bytes());
         if !is_valid_http_or_https_url(&form.sender_profile_image_url) {
             return None;
         }
     }
-    form.date_received = now;
+    form.date_received = clock.now();
     form.sharing_notification_displayed = false;
     Some(form)
 }
@@ -563,12 +568,12 @@ impl PasswordReceiverServiceImpl {
             return Vec::new();
         }
 
-        let now = self.clock.now();
         let env = UrlEnv::new(&*self.env.idna, &*self.env.suffixes);
         let mut new_tasks = Vec::new();
         for password_group_element_data in &incoming_credentials.element_data {
             let form = incoming_sharing_invitation_element_to_password_form(
-                now,
+                &env,
+                &*self.clock,
                 &invitation,
                 &incoming_credentials,
                 password_group_element_data,

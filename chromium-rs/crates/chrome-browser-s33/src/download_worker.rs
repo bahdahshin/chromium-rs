@@ -40,6 +40,7 @@ pub enum LoadModelResult {
     ModelSpecError,
     LoadModelError,
     FeatureNotSupportedError,
+    LanguageNotSupportedError,
 }
 
 /// `chromeos::machine_learning::mojom::CreateGraphExecutorResult`.
@@ -49,6 +50,11 @@ pub enum CreateGraphExecutorResult {
     ModelInterpretationError,
     MemoryAllocationError,
     NnapiUnavailable,
+    NnapiUseError,
+    GpuUnavailable,
+    GpuUseError,
+    DelegateConfigError,
+    NotFullyDelegable,
 }
 
 /// The `ExamplePreprocessorConfig` parser: the `ParseFromString` of the proto.
@@ -89,6 +95,9 @@ pub trait MachineLearningService {
 pub trait UiTaskPoster {
     fn post(&self, task: Box<dyn FnOnce()>);
 }
+
+/// The Mojo remotes of the model and of the executor, which the worker holds.
+type Connections = (Option<Box<dyn Model>>, Option<Box<dyn GraphExecutor>>);
 
 /// Loads the smart dim model and makes a graph executor for it.
 pub struct DownloadWorker {
@@ -278,7 +287,11 @@ impl DownloadWorker {
         let disconnect_weak = weak;
         executor.set_disconnect_handler(Box::new(move || {
             if let Some(worker) = disconnect_weak.upgrade() {
-                worker.borrow_mut().on_connection_error();
+                // The remotes are dropped after the borrow ends: their drop may
+                // call back into the worker.
+                let (model, executor) = worker.borrow_mut().take_connections();
+                drop(executor);
+                drop(model);
             }
         }));
         let on_ready = {
@@ -293,10 +306,13 @@ impl DownloadWorker {
         }
     }
 
-    /// `OnConnectionError`: releases the connections to the ML service.
-    fn on_connection_error(&mut self) {
-        self.executor = None;
-        self.model = None;
+    /// The first half of `OnConnectionError`: takes the connections to the ML
+    /// service out of the worker. The caller drops them, executor first, as the
+    /// C++ does, after it has ended its borrow.
+    fn take_connections(&mut self) -> Connections {
+        let executor = self.executor.take();
+        let model = self.model.take();
+        (model, executor)
     }
 
     /// The weak handle of the worker, for callbacks.

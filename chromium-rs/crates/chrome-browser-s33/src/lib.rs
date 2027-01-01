@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -68,6 +68,16 @@
 //!   outside of `RefCell` borrows.
 //! - The copyright header is kept, and the `TextFinder` rect argument of
 //!   `DidFinishAttachment` is dropped because the C++ does not use it.
+//! - `DownloadWorker::initialize_from_component` sets the metadata fields only
+//!   when the whole metadata is valid. The C++ also clears them when only the
+//!   input or output nodes are invalid; the Rust keeps the earlier values.
+//! - `ExampleFloatIterator` walks the features in key order. The order of a
+//!   protobuf map is not defined.
+//! - A key entry of the profile preferences that is not a dictionary is never
+//!   read as corporate.
+//! - `FakeIdGenerator` returns an empty id after its last id.
+//! - The remote apps tests use valid URLs (`https://icon.example/`) where the
+//!   C++ tests use `GURL("icon_url")`, which is not a valid URL.
 
 pub mod als_samples;
 pub mod arc_app_install_policy_data;

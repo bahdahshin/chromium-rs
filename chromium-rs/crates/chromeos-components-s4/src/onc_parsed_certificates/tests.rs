@@ -2,10 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Tests of `onc_parsed_certificates`. The certificates are not parsed from
-//! X.509: the test factory keeps the DER bytes, and the test codec decodes the
-//! PEM blocks itself. So the subject and issuer names of the certificates are
-//! not checked here.
+//! Tests of `onc_parsed_certificates`. The test factory keeps the DER bytes and
+//! reads the subject and issuer common names from them, and the test codec
+//! decodes the PEM blocks itself.
 
 use std::sync::Arc;
 
@@ -127,20 +126,116 @@ impl X509Certificate for TestCertificate {
     }
 }
 
-/// Accepts every non-empty DER input, as a certificate that parses.
+/// Reads one DER element with a one-byte tag. Returns the tag, the content and
+/// the bytes after the element.
+fn read_der_element(data: &[u8]) -> Option<(u8, &[u8], &[u8])> {
+    let (&tag, rest) = data.split_first()?;
+    let (&first_len, rest) = rest.split_first()?;
+    let (len, rest) = if first_len < 0x80 {
+        (usize::from(first_len), rest)
+    } else {
+        let count = usize::from(first_len & 0x7f);
+        if count == 0 || count > 4 || rest.len() < count {
+            return None;
+        }
+        let len = rest[..count]
+            .iter()
+            .fold(0usize, |acc, &b| (acc << 8) | usize::from(b));
+        (len, &rest[count..])
+    };
+    if rest.len() < len {
+        return None;
+    }
+    Some((tag, &rest[..len], &rest[len..]))
+}
+
+/// Returns the common name (OID 2.5.4.3) of a DER `Name`, the first one found.
+fn der_common_name(name: &[u8]) -> Option<String> {
+    const CN_OID: &[u8] = &[0x55, 0x04, 0x03];
+    let mut rdns = name;
+    while !rdns.is_empty() {
+        let (tag, rdn, after) = read_der_element(rdns)?;
+        if tag != 0x31 {
+            return None;
+        }
+        rdns = after;
+        let mut attributes = rdn;
+        while !attributes.is_empty() {
+            let (tag, attribute, after) = read_der_element(attributes)?;
+            if tag != 0x30 {
+                return None;
+            }
+            attributes = after;
+            let (oid_tag, oid, value) = read_der_element(attribute)?;
+            if oid_tag != 0x06 {
+                return None;
+            }
+            if oid == CN_OID {
+                let (_, text, _) = read_der_element(value)?;
+                return String::from_utf8(text.to_vec()).ok();
+            }
+        }
+    }
+    None
+}
+
+/// Reads the subject and the issuer common names of a DER certificate. Returns
+/// `None` if the certificate does not parse as far as its names.
+fn der_certificate_names(der: &[u8]) -> Option<(CertPrincipal, CertPrincipal)> {
+    let (tag, certificate, _) = read_der_element(der)?;
+    if tag != 0x30 {
+        return None;
+    }
+    let (tag, tbs, _) = read_der_element(certificate)?;
+    if tag != 0x30 {
+        return None;
+    }
+    // The version is optional and is the only element with a context tag.
+    let mut rest = tbs;
+    let (first_tag, _, after) = read_der_element(rest)?;
+    if first_tag == 0xa0 {
+        rest = after;
+    }
+    // serialNumber, signature, issuer, validity, subject.
+    let mut elements = Vec::new();
+    while !rest.is_empty() {
+        let (tag, content, after) = read_der_element(rest)?;
+        elements.push((tag, content));
+        rest = after;
+    }
+    let [_serial, _signature, (issuer_tag, issuer), _validity, (subject_tag, subject), ..] =
+        elements.as_slice()
+    else {
+        return None;
+    };
+    if *issuer_tag != 0x30 || *subject_tag != 0x30 {
+        return None;
+    }
+    let issuer = CertPrincipal {
+        common_name: der_common_name(issuer).unwrap_or_default(),
+        ..CertPrincipal::default()
+    };
+    let subject = CertPrincipal {
+        common_name: der_common_name(subject).unwrap_or_default(),
+        ..CertPrincipal::default()
+    };
+    Some((subject, issuer))
+}
+
+/// Accepts every DER input that has a subject and an issuer, as
+/// `net::X509Certificate::CreateFromBytes` does for certificates. The names are
+/// read from the DER bytes.
 struct TestFactory;
 
 impl X509CertificateFactory for TestFactory {
     fn create_from_bytes(&self, der: &[u8]) -> Option<Arc<dyn X509Certificate>> {
-        if der.is_empty() {
-            return None;
-        }
+        let (subject, issuer) = der_certificate_names(der)?;
         Some(Arc::new(TestCertificate {
             buffers: vec![Arc::new(TestBuffer {
                 bytes: der.to_vec(),
             })],
-            subject: CertPrincipal::default(),
-            issuer: CertPrincipal::default(),
+            subject,
+            issuer,
         }))
     }
 }
@@ -223,8 +318,10 @@ fn authority_certs() {
     );
     assert_eq!("{trusted-cert}", trusted_authority_cert.guid());
     assert!(trusted_authority_cert.web_trust_requested());
-    // The C++ test checks the subject common name "Test Root CA" here. The
-    // names are not parsed by this port; see the crate documentation.
+    assert_eq!(
+        "Test Root CA",
+        trusted_authority_cert.certificate().subject().common_name
+    );
 
     let untrusted_authority_cert = &parsed.server_or_authority_certificates()[1];
     assert_eq!(
@@ -237,7 +334,10 @@ fn authority_certs() {
     );
     assert_eq!("{untrusted-cert}", untrusted_authority_cert.guid());
     assert!(!untrusted_authority_cert.web_trust_requested());
-    // The C++ test checks the subject common name "127.0.0.1" here.
+    assert_eq!(
+        "127.0.0.1",
+        untrusted_authority_cert.certificate().subject().common_name
+    );
 }
 
 #[test]
@@ -256,7 +356,10 @@ fn authority_certs_scope() {
     );
     assert_eq!("{extension-scoped-cert}", authority_cert.guid());
     assert!(authority_cert.web_trust_requested());
-    // The C++ test checks the subject common name "Test Root CA" here.
+    assert_eq!(
+        "Test Root CA",
+        authority_cert.certificate().subject().common_name
+    );
 }
 
 #[test]
@@ -275,7 +378,10 @@ fn unknown_trust_bits_ignored() {
     );
     assert_eq!("{trusted-cert}", trusted_authority_cert.guid());
     assert!(trusted_authority_cert.web_trust_requested());
-    // The C++ test checks the issuer common name "Test Root CA" here.
+    assert_eq!(
+        "Test Root CA",
+        trusted_authority_cert.certificate().issuer().common_name
+    );
 }
 
 #[test]
@@ -291,7 +397,7 @@ fn server_cert_and_error() {
     assert_eq!(ServerOrAuthorityType::Server, server_cert.type_());
     assert_eq!("{good-server-cert}", server_cert.guid());
     assert!(!server_cert.web_trust_requested());
-    // The C++ test checks the issuer common name "lmao" here.
+    assert_eq!("lmao", server_cert.certificate().issuer().common_name);
 }
 
 /// Changes the field `key` of the dictionary at `index` of `list`.

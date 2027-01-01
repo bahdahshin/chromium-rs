@@ -146,10 +146,25 @@ impl CdmCapabilityStructTraits {
         input.version.clone()
     }
 
-    // `Read` is not ported: it builds a `BTreeSet<CdmSessionType>`, and
-    // `media_base_s11::content_decryption_module::CdmSessionType` has no `Ord`.
-    // Only its encryption-scheme loop is here, as `read_encryption_schemes`.
-    // See the crate documentation.
+    /// `Read`: builds the capability from its data view. The audio codecs and
+    /// the session types are kept once each, as `base::flat_set` does. A video
+    /// codec whose info does not read makes the whole read fail.
+    pub fn read(input: &CdmCapabilityDataView) -> Option<CdmCapability> {
+        let audio_codecs: BTreeSet<AudioCodec> = input.audio_codecs.iter().copied().collect();
+        let mut video_codecs = BTreeMap::new();
+        for (codec, info) in &input.video_codecs {
+            video_codecs.insert(*codec, VideoCodecInfoStructTraits::read(info)?);
+        }
+        let encryption_schemes = read_encryption_schemes(&input.encryption_schemes);
+        let session_types: BTreeSet<CdmSessionType> = input.session_types.iter().copied().collect();
+        Some(CdmCapability::new(
+            audio_codecs,
+            video_codecs,
+            encryption_schemes,
+            session_types,
+            input.version.clone(),
+        ))
+    }
 
     /// The data view that the writer of the mojom struct sends for `input`.
     pub fn to_data_view(input: &CdmCapability) -> CdmCapabilityDataView {
@@ -242,13 +257,59 @@ impl CdmCapabilityQueryStatusEnumTraits {
 mod tests {
     use super::*;
 
-    // The three tests below cover only the encryption-scheme part of the C++
-    // tests of the same names. The rest of `Read` is not ported.
+    /// A data view with no video codecs, for the encryption-scheme tests.
+    fn capability_with(
+        audio_codecs: &[AudioCodec],
+        encryption_schemes: Vec<EncryptionScheme>,
+        session_types: &[CdmSessionType],
+        version: Version,
+    ) -> CdmCapabilityDataView {
+        CdmCapabilityDataView {
+            audio_codecs: audio_codecs.to_vec(),
+            video_codecs: BTreeMap::new(),
+            encryption_schemes,
+            session_types: session_types.to_vec(),
+            version,
+        }
+    }
+
+    #[test]
+    fn round_trip() {
+        let input = CdmCapability::new(
+            BTreeSet::from([AudioCodec::Opus, AudioCodec::Vorbis]),
+            BTreeMap::from([(
+                VideoCodec::VP9,
+                VideoCodecInfo::with_clear_lead(
+                    BTreeSet::from([
+                        VideoCodecProfile::Vp9Profile0,
+                        VideoCodecProfile::Vp9Profile2,
+                    ]),
+                    false,
+                ),
+            )]),
+            EncryptionSchemeSet::from([EncryptionScheme::Cenc, EncryptionScheme::Cbcs]),
+            BTreeSet::from([CdmSessionType::Temporary, CdmSessionType::PersistentLicense]),
+            Version::new(vec![1, 2, 3, 4]),
+        );
+        let data = CdmCapabilityStructTraits::to_data_view(&input);
+        let output = CdmCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(output, input);
+        assert_eq!(output.version, input.version);
+    }
 
     #[test]
     fn empty_encryption_schemes() {
-        let output = read_encryption_schemes(&[]);
-        assert!(output.is_empty());
+        let input = CdmCapability::new(
+            BTreeSet::from([AudioCodec::Opus]),
+            BTreeMap::new(),
+            EncryptionSchemeSet::new(),
+            BTreeSet::from([CdmSessionType::Temporary]),
+            Version::new(vec![1, 0, 0, 0]),
+        );
+        let data = CdmCapabilityStructTraits::to_data_view(&input);
+        let output = CdmCapabilityStructTraits::read(&data).expect("read");
+        assert!(output.encryption_schemes.is_empty());
+        assert_eq!(output, input);
     }
 
     #[test]
@@ -258,22 +319,50 @@ mod tests {
             EncryptionScheme::Cenc,
             EncryptionScheme::Cbcs,
         ];
-        let data: Vec<EncryptionScheme> = all.to_vec();
-        let output = read_encryption_schemes(&data);
-        assert_eq!(output, EncryptionSchemeSet::from(all));
+        let input = CdmCapability::new(
+            BTreeSet::from([AudioCodec::Opus]),
+            BTreeMap::new(),
+            EncryptionSchemeSet::from(all),
+            BTreeSet::from([CdmSessionType::Temporary]),
+            Version::new(vec![1, 0, 0, 0]),
+        );
+        let data = CdmCapabilityStructTraits::to_data_view(&input);
+        let output = CdmCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(output.encryption_schemes, EncryptionSchemeSet::from(all));
+        assert_eq!(output, input);
     }
 
     #[test]
     fn duplicate_encryption_schemes() {
-        let data = [
-            EncryptionScheme::Cenc,
-            EncryptionScheme::Cbcs,
-            EncryptionScheme::Cenc,
-        ];
-        let output = read_encryption_schemes(&data);
+        let data = capability_with(
+            &[AudioCodec::Opus],
+            vec![
+                EncryptionScheme::Cenc,
+                EncryptionScheme::Cbcs,
+                EncryptionScheme::Cenc,
+            ],
+            &[CdmSessionType::Temporary],
+            Version::new(vec![1, 0, 0, 0]),
+        );
+        let output = CdmCapabilityStructTraits::read(&data).expect("read");
         assert_eq!(
-            output,
+            output.encryption_schemes,
             EncryptionSchemeSet::from([EncryptionScheme::Cenc, EncryptionScheme::Cbcs])
+        );
+    }
+
+    #[test]
+    fn read_keeps_a_repeated_session_type_once() {
+        let data = capability_with(
+            &[AudioCodec::Opus],
+            Vec::new(),
+            &[CdmSessionType::Temporary, CdmSessionType::Temporary],
+            Version::default(),
+        );
+        let output = CdmCapabilityStructTraits::read(&data).expect("read");
+        assert_eq!(
+            output.session_types,
+            BTreeSet::from([CdmSessionType::Temporary])
         );
     }
 

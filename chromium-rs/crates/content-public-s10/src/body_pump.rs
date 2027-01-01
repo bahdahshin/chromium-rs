@@ -38,8 +38,8 @@ pub struct BodyPumpResult {
     pub body_size: u64,
     /// Wall time from `start()` to completion.
     pub duration: TimeDelta,
-    /// Thread CPU time spent in the pump. It is always zero: the standard library
-    /// has no thread CPU clock, and the C++ gives zero where it is unavailable.
+    /// Thread CPU time spent in the pump. It is zero where the pump has no
+    /// supported clock (see [`BodyPump::new`]).
     pub pump_cpu_time: TimeDelta,
     /// `net::OK` if the consumer was drained to its end and everything read was
     /// written to the producer. `net::ERR_ABORTED` if the renderer closed its end
@@ -49,6 +49,28 @@ pub struct BodyPumpResult {
 
 /// Runs once, with the result, when the pump completes.
 pub type CompletionCallback = Box<dyn FnOnce(&BodyPumpResult)>;
+
+/// The thread CPU clock, `base::ThreadTicks::Now()` in the C++.
+///
+/// `now` returns `None` where the C++ returns a null `ThreadTicks`, which is
+/// where `ThreadTicks::IsSupported()` is false. The pump never reads it while
+/// it holds a borrow of its own state, and the clock must not call back into
+/// the pump.
+pub trait ThreadCpuClock {
+    /// The thread CPU time used so far, or `None` if the clock is not supported.
+    fn now(&self) -> Option<TimeDelta>;
+}
+
+/// A clock where `ThreadTicks::IsSupported()` is false. [`BodyPump::new`] uses
+/// it, so its `pump_cpu_time` stays zero.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct UnsupportedThreadCpuClock;
+
+impl ThreadCpuClock for UnsupportedThreadCpuClock {
+    fn now(&self) -> Option<TimeDelta> {
+        None
+    }
+}
 
 /// Copies a response body from a consumer to a producer and hashes it.
 ///
@@ -72,6 +94,9 @@ struct PumpState {
     bytes_copied: u64,
     start_time: Option<Instant>,
     completed: bool,
+    // `pump_cpu_time_` and the clock that measures it.
+    pump_cpu_time: TimeDelta,
+    cpu_clock: Box<dyn ThreadCpuClock>,
 }
 
 impl BodyPump {
@@ -80,12 +105,31 @@ impl BodyPump {
     pub const MAX_BYTES_PER_TURN: usize = 512 * 1024;
 
     /// Creates a pump between `consumer` and `producer`. `primitives` gives the
-    /// SHA-256 of the body.
+    /// SHA-256 of the body. The thread CPU clock is not supported, so
+    /// `pump_cpu_time` stays zero. Use [`BodyPump::new_with_cpu_clock`] to
+    /// measure it.
     pub fn new(
         consumer: Box<dyn ConsumerHandle>,
         producer: Box<dyn ProducerHandle>,
         callback: CompletionCallback,
         primitives: &dyn Primitives,
+    ) -> Self {
+        Self::new_with_cpu_clock(
+            consumer,
+            producer,
+            callback,
+            primitives,
+            Box::new(UnsupportedThreadCpuClock),
+        )
+    }
+
+    /// Like [`BodyPump::new`], but measures `pump_cpu_time` with `cpu_clock`.
+    pub fn new_with_cpu_clock(
+        consumer: Box<dyn ConsumerHandle>,
+        producer: Box<dyn ProducerHandle>,
+        callback: CompletionCallback,
+        primitives: &dyn Primitives,
+        cpu_clock: Box<dyn ThreadCpuClock>,
     ) -> Self {
         Self {
             state: Rc::new(RefCell::new(PumpState {
@@ -100,6 +144,8 @@ impl BodyPump {
                 bytes_copied: 0,
                 start_time: None,
                 completed: false,
+                pump_cpu_time: TimeDelta::ZERO,
+                cpu_clock,
             })),
         }
     }
@@ -191,7 +237,30 @@ impl PumpState {
 
     /// `PumpData`. Copies until the pipes block, the turn's budget is used up or
     /// the copy ends. Returns the error to complete with, if the pump is done.
+    ///
+    /// The CPU time of the turn is added to `pump_cpu_time` on every exit, as the
+    /// C++ `commit_turn_time` does.
     fn pump_data(&mut self) -> Option<i32> {
+        // Sampled on the first chunk, so an immediate `ShouldWait` or end of
+        // stream does not read the clock.
+        let mut turn_cpu_start: Option<TimeDelta> = None;
+        let done = self.copy_turn(&mut turn_cpu_start);
+        self.commit_turn_time(&mut turn_cpu_start);
+        done
+    }
+
+    /// `commit_turn_time`: adds the CPU time since `turn_cpu_start` and clears it.
+    /// A null start is not committed.
+    fn commit_turn_time(&mut self, turn_cpu_start: &mut Option<TimeDelta>) {
+        if let Some(start) = turn_cpu_start.take() {
+            // A null clock reading is zero ticks, as a null `ThreadTicks` is.
+            let now = self.cpu_clock.now().unwrap_or(TimeDelta::ZERO);
+            self.pump_cpu_time += now - start;
+        }
+    }
+
+    /// The loop of `PumpData`, without the CPU time bookkeeping.
+    fn copy_turn(&mut self, turn_cpu_start: &mut Option<TimeDelta>) -> Option<i32> {
         let (Some(consumer), Some(producer)) = (self.consumer.clone(), self.producer.clone())
         else {
             return None;
@@ -230,6 +299,9 @@ impl PumpState {
                 .min(write_room)
                 .min(Self::budget_left(bytes_copied_this_turn));
             assert!(copy_size > 0, "BodyPump copy of zero bytes");
+            if turn_cpu_start.is_none() {
+                *turn_cpu_start = self.cpu_clock.now();
+            }
             let Some(chunk) = read_buffer.get(..copy_size) else {
                 return Some(ERR_FAILED);
             };
@@ -304,7 +376,7 @@ fn complete(state: &Rc<RefCell<PumpState>>, net_error: i32) {
             body_hash,
             body_size: s.bytes_copied,
             duration,
-            pump_cpu_time: TimeDelta::ZERO,
+            pump_cpu_time: s.pump_cpu_time,
             net_error,
         };
         (s.callback.take(), result, consumer, producer)

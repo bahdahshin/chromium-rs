@@ -19,8 +19,10 @@
 //! derive from `DeferredDestroy<Interface>`. In Rust the caller passes the same
 //! object twice: as `Rc<T>` of the interface, and as `Rc<dyn DeferredDestroy>`.
 //!
-//! The C++ `Deleter` has no counterpart: the set reacts to the disconnection
-//! itself, and it drops the implementations in [`close_all_receivers`].
+//! The C++ `Deleter` is the private `Deleter` type here: it takes the
+//! implementation of a removed receiver, and either moves it to the pending
+//! list or drops it at once when the set is gone. [`close_all_receivers`]
+//! drops the implementations at once.
 //!
 //! [`close_all_receivers`]: DeferredDestroyUniqueReceiverSet::close_all_receivers
 
@@ -69,32 +71,50 @@ impl<T: ?Sized> Default for Shared<T> {
     }
 }
 
+/// `DeferredDestroyUniqueReceiverSet::Deleter`: what happens to the
+/// implementation of a receiver when the receiver is removed. While the set is
+/// alive, the implementation goes to `on_receiver_removed`. When the set is
+/// gone, the callback is cancelled, and the implementation is dropped at once.
+/// `close_all_receivers` takes the implementations out of the state before it
+/// clears the receivers, so a removal that it reports finds nothing to delete.
+struct Deleter<T: ?Sized + 'static> {
+    /// The state of the set. Its weak pointer is the C++ `delete_cb_`.
+    shared: Weak<RefCell<Shared<T>>>,
+    /// The queue that the destroy callbacks are posted to.
+    queue: TaskQueue,
+}
+
+impl<T: ?Sized + 'static> Deleter<T> {
+    /// `operator()`: takes the implementation of a removed receiver.
+    fn delete(&self, entry: Entry<T>) {
+        match self.shared.upgrade() {
+            Some(shared) => on_receiver_removed(&shared, &self.queue, entry),
+            None => drop(entry),
+        }
+    }
+}
+
 /// `OnReceiverRemoved`: moves the implementation of a disconnected receiver to
 /// the pending list, and asks it to be destroyed.
 fn on_receiver_removed<T: ?Sized + 'static>(
-    shared: &Weak<RefCell<Shared<T>>>,
+    shared: &Rc<RefCell<Shared<T>>>,
     queue: &TaskQueue,
-    receiver_id: u64,
+    entry: Entry<T>,
 ) {
-    let Some(shared_rc) = shared.upgrade() else {
-        return;
-    };
-    let (deferred, id) = {
-        let mut state = shared_rc.borrow_mut();
-        let Some(entry) = state.receivers.remove(&receiver_id) else {
-            return;
-        };
+    let Entry { target, deferred } = entry;
+    let id = {
+        let mut state = shared.borrow_mut();
         state.last_id = state.last_id.wrapping_add(1);
         let id = state.last_id;
         // The implementation goes into the map before `on_destroy_pending`,
         // because the callback may run at once.
-        state.unbound.insert(id, Rc::clone(&entry.target));
-        (entry.deferred, id)
+        state.unbound.insert(id, target);
+        id
     };
     // The destroy callback posts the erasure to the queue, as the C++
     // `BindPostTaskToCurrentDefault` does, and the erasure runs there.
     let post_queue = queue.clone();
-    let weak = Weak::clone(shared);
+    let weak = Rc::downgrade(shared);
     let destroy_cb: Box<dyn FnOnce()> = Box::new(move || {
         post_queue.post(move || on_destroyable(&weak, id));
     });
@@ -127,10 +147,18 @@ impl<T: ?Sized + 'static> DeferredDestroyUniqueReceiverSet<T> {
     pub fn new(queue: TaskQueue) -> Self {
         let shared = Rc::new(RefCell::new(Shared::default()));
         let receivers = ReceiverSet::default();
-        let weak = Rc::downgrade(&shared);
-        let handler_queue = queue.clone();
+        let deleter = Deleter {
+            shared: Rc::downgrade(&shared),
+            queue: queue.clone(),
+        };
         receivers.set_disconnect_handler(move |receiver_id| {
-            on_receiver_removed(&weak, &handler_queue, receiver_id);
+            let Some(state) = deleter.shared.upgrade() else {
+                return;
+            };
+            let entry = state.borrow_mut().receivers.remove(&receiver_id);
+            if let Some(entry) = entry {
+                deleter.delete(entry);
+            }
         });
         Self {
             receivers,
@@ -375,5 +403,48 @@ mod tests {
         queue.run_until_idle();
         assert_eq!(receivers.unbound_size(), 0);
         assert!(weak.upgrade().is_none());
+    }
+
+    #[test]
+    fn deleter_drops_the_implementation_at_once_when_the_set_is_gone() {
+        let queue = TaskQueue::default();
+        let shared: Rc<RefCell<Shared<dyn PingService>>> = Rc::new(RefCell::new(Shared::default()));
+        let deleter = Deleter {
+            shared: Rc::downgrade(&shared),
+            queue: queue.clone(),
+        };
+        drop(shared);
+
+        let implementation = DeferredDestroyPingImpl::new();
+        let weak = Rc::downgrade(&implementation);
+        let target: Rc<dyn PingService> = implementation.clone();
+        let deferred: Rc<dyn DeferredDestroy> = implementation.clone();
+        drop(implementation);
+        deleter.delete(Entry { target, deferred });
+        assert_eq!(alive(std::slice::from_ref(&weak)), 0);
+        // Nothing was pending, and nothing is queued.
+        queue.run_until_idle();
+    }
+
+    #[test]
+    fn deleter_keeps_the_implementation_pending_while_the_set_is_alive() {
+        let queue = TaskQueue::default();
+        let receivers = DeferredDestroyUniqueReceiverSet::new(queue.clone());
+        let implementation = DeferredDestroyPingImpl::new();
+        let weak = Rc::downgrade(&implementation);
+        let target: Rc<dyn PingService> = implementation.clone();
+        let deferred: Rc<dyn DeferredDestroy> = implementation.clone();
+        drop(implementation);
+        let deleter = Deleter {
+            shared: Rc::downgrade(&receivers.shared),
+            queue: queue.clone(),
+        };
+        deleter.delete(Entry { target, deferred });
+        assert_eq!(receivers.unbound_size(), 1);
+        assert_eq!(alive(std::slice::from_ref(&weak)), 1);
+        allow_destroy(&weak);
+        queue.run_until_idle();
+        assert_eq!(receivers.unbound_size(), 0);
+        assert_eq!(alive(std::slice::from_ref(&weak)), 0);
     }
 }

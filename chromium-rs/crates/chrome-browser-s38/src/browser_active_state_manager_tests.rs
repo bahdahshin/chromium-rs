@@ -3,20 +3,31 @@
 // found in the LICENSE file.
 
 //! Port of `chrome/browser/ui/browser_active_state_manager/browser_active_state_manager_unittest.cc`.
-//!
-//! `FromReturnsInstance` is not ported: it tests the user data lookup, which is
-//! not part of the generic manager (see the module documentation).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use chromium_base::metrics::Histograms;
-use chromium_base::time::{Clock, TestClock};
+use chromium_base::time::TestClock;
 
-use crate::browser_active_state_manager::{BrowserActiveStateManager, UserActionRecorder};
+use crate::browser_active_state_manager::{
+    ActiveStateHandle, BrowserActiveStateManager, UserActionRecorder,
+};
+use ui_base_s3::unowned_user_data_host::UnownedUserDataHost;
 
-/// The window of the tests. `MockBrowserWindowInterface` stands in for it.
-struct FakeWindow;
+/// The window of the tests. `MockBrowserWindowInterface` stands in for it. It
+/// owns the host of its user data.
+#[derive(Default)]
+struct FakeWindow {
+    host: UnownedUserDataHost,
+}
+
+impl FakeWindow {
+    /// `GetUnownedUserDataHost()`.
+    fn host(&self) -> &UnownedUserDataHost {
+        &self.host
+    }
+}
 
 #[derive(Default)]
 struct FakeActions(RefCell<Vec<String>>);
@@ -37,7 +48,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         Self {
-            window: FakeWindow,
+            window: FakeWindow::default(),
             histograms: Histograms::default(),
             actions: Rc::new(FakeActions::default()),
             clock: TestClock::default(),
@@ -55,6 +66,23 @@ impl Fixture {
 }
 
 #[test]
+fn from_returns_instance() {
+    let fx = Fixture::new();
+    let manager = BrowserActiveStateManager::new_registered(
+        &fx.window,
+        fx.window.host(),
+        Rc::new(fx.clock.clone()),
+        fx.histograms.clone(),
+        Rc::clone(&fx.actions) as Rc<dyn UserActionRecorder>,
+    );
+    let found = ActiveStateHandle::from_host(fx.window.host());
+    assert!(found.is_some_and(|handle| Rc::ptr_eq(&handle, &manager.handle())));
+    // A dropped manager is no longer found.
+    drop(manager);
+    assert!(ActiveStateHandle::from_host(fx.window.host()).is_none());
+}
+
+#[test]
 fn initial_state_inactive() {
     let fx = Fixture::new();
     let manager = fx.manager();
@@ -69,10 +97,14 @@ fn state_change_and_callbacks() {
     let inactive_calls = Rc::new(Cell::new(0));
     let active_counter = Rc::clone(&active_calls);
     let inactive_counter = Rc::clone(&inactive_calls);
-    let _active_sub = manager.register_did_become_active(move |_window: &FakeWindow| {
+    // `Run(&mock_browser_)`: the callbacks receive the window of the manager.
+    let window_address = std::ptr::addr_of!(fx.window) as usize;
+    let _active_sub = manager.register_did_become_active(move |window: &FakeWindow| {
+        assert_eq!(std::ptr::addr_of!(*window) as usize, window_address);
         active_counter.set(active_counter.get() + 1);
     });
-    let _inactive_sub = manager.register_did_become_inactive(move |_window: &FakeWindow| {
+    let _inactive_sub = manager.register_did_become_inactive(move |window: &FakeWindow| {
+        assert_eq!(std::ptr::addr_of!(*window) as usize, window_address);
         inactive_counter.set(inactive_counter.get() + 1);
     });
 
@@ -113,5 +145,4 @@ fn state_change_and_callbacks() {
         2
     );
     assert_eq!(fx.actions.0.borrow().as_slice(), ["ActiveBrowserChanged"]);
-    let _ = fx.clock.now_ticks();
 }

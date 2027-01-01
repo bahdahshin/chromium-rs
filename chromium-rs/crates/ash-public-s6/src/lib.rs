@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 16 tests are not ported, and some
-//! of its files have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -26,16 +26,9 @@
 //!
 //! ## Tests not ported
 //!
-//! - `ash/scanner/scanner_metrics_unittest.cc`: the nine `ScannerMetricsTest`
-//!   fixture tests (clamshell and tablet launcher, home button long press). They
-//!   need `AshTestBase`, the app list UI and the scanner controller, which this
-//!   crate does not have. The parameterised test and the two tests without a
-//!   fixture are ported.
-//! - `ash/system/input_device_settings/input_device_settings_policy_handler_unittest.cc`:
-//!   all seven tests. They need a pref service with managed and recommended
-//!   stores. Those stores are `cfg(test)` helpers in `components-prefs-s2`, and
-//!   the `PrefStore` and `PrefRegistry` types are in `components-prefs-s1`, which
-//!   this crate does not depend on.
+//! None. The tests of `ash/scanner/scanner_metrics_unittest.cc` and of
+//! `ash/system/input_device_settings/input_device_settings_policy_handler_unittest.cc`
+//! are ported. See "Differences from the C++" for the fakes they use.
 //!
 //! ## Differences from the C++
 //!
@@ -52,6 +45,19 @@
 //!   because the `ui::gfx` helper returns `f64` here.
 //! - `value_to_user_facing_string` takes a `ValueView`, a recursive enum that
 //!   can hold binary data inside a list or dictionary. A `Value` cannot.
+//! - The policy handler tests use an in-memory pref store, in the test module
+//!   of `input_device_settings_policy_handler.rs`, as the managed, recommended
+//!   and user store of a `PrefService` built by `PrefServiceFactory`. Each
+//!   `SetManagedPref` and `SetRecommendedPref` of the C++ fixture notifies the
+//!   observers in the same way.
+//! - The scanner fixture tests (`ScannerMetricsTest`) use a fake launcher, in
+//!   the test module of `scanner_metrics.rs`, in place of `AshTestBase`.
+//!   `CanShowSunfishOrScannerUi()` is true when no feature access check fails,
+//!   which is what the fixture sets. The feature flags of the fixture are not
+//!   modelled. The clamshell and tablet tests share the fake: the C++ opens the
+//!   launcher in two ways, which the fake does not model.
+//! - The 52 cases of the parameterised test `ScannerMetricsParameterisedTest`
+//!   run in one Rust test, which checks each value in turn.
 
 #![deny(clippy::indexing_slicing, clippy::unwrap_used, clippy::expect_used)]
 

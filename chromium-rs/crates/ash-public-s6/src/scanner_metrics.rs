@@ -270,3 +270,147 @@ mod tests {
         assert_eq!(histograms.samples(ON_DEVICE_TEXT_DETECTION), vec![250]);
     }
 }
+
+#[cfg(test)]
+mod launcher_fixture_tests {
+    use super::*;
+
+    /// Stands in for the app list, the search box and the home button of
+    /// `ScannerMetricsTest`. The decisions that the histograms depend on are
+    /// kept from the C++:
+    /// - the launcher records its sunfish button visibility when it is shown
+    ///   (`app_list_controller_impl.cc`), and the button is shown when
+    ///   `CanShowSunfishOrScannerUi()` is true;
+    /// - a click on the button starts a session only when that is true
+    ///   (`search_box_view.cc`, which records the state after the check);
+    /// - a long press on the home button starts a session only when that is
+    ///   true, and records the state first (`home_button_controller.cc`).
+    ///
+    /// `CanShowSunfishOrScannerUi()` is a fake here: the fixture sets it to
+    /// true when no feature access check fails, as `FeatureAccessFailureSet{}`
+    /// does in the C++ fixture. The feature flags of the C++ fixture are not
+    /// modelled. The clamshell and tablet tests use the same fake: both
+    /// launchers record the same state, and only the way they are opened
+    /// differs in the C++, which the fake does not model.
+    struct FakeLauncher {
+        histograms: Histograms,
+        can_show_sunfish_or_scanner_ui: bool,
+    }
+
+    impl FakeLauncher {
+        /// `ON_CALL(*delegate, CheckFeatureAccess)`: `failures` are the failed
+        /// checks. No failure means the UI can be shown.
+        fn new(failures: &[&str]) -> Self {
+            Self {
+                histograms: Histograms::default(),
+                can_show_sunfish_or_scanner_ui: failures.is_empty(),
+            }
+        }
+
+        /// Opens the launcher, and returns whether its sunfish button is visible.
+        fn open(&self) -> bool {
+            let visible = self.can_show_sunfish_or_scanner_ui;
+            record_sunfish_session_button_visibility_on_launcher_shown(&self.histograms, visible);
+            visible
+        }
+
+        /// A left click on the sunfish button of the launcher.
+        fn click_sunfish_button(&self) {
+            if !self.can_show_sunfish_or_scanner_ui {
+                return;
+            }
+            record_scanner_feature_user_state(
+                &self.histograms,
+                ScannerFeatureUserState::SunfishSessionStartedFromLauncherButton,
+            );
+        }
+
+        /// A long press on the home button.
+        fn long_press_home_button(&self) {
+            if !self.can_show_sunfish_or_scanner_ui {
+                return;
+            }
+            record_scanner_feature_user_state(
+                &self.histograms,
+                ScannerFeatureUserState::SunfishSessionStartedFromHomeButtonLongPress,
+            );
+        }
+
+        fn count(&self, state: ScannerFeatureUserState) -> usize {
+            self.histograms
+                .count(SCANNER_FEATURE_USER_STATE_HISTOGRAM_NAME, state as i64)
+        }
+    }
+
+    fn launcher_shown_without_sunfish_session_button() {
+        let launcher = FakeLauncher::new(&["kDisabledInSettings"]);
+        assert!(!launcher.can_show_sunfish_or_scanner_ui);
+        assert!(!launcher.open());
+        assert_eq!(
+            launcher.count(ScannerFeatureUserState::LauncherShownWithoutSunfishSessionButton),
+            1
+        );
+    }
+
+    fn launcher_shown_with_sunfish_session_button() {
+        let launcher = FakeLauncher::new(&[]);
+        assert!(launcher.can_show_sunfish_or_scanner_ui);
+        assert!(launcher.open());
+        assert_eq!(
+            launcher.count(ScannerFeatureUserState::LauncherShownWithSunfishSessionButton),
+            1
+        );
+    }
+
+    fn launcher_button_clicked() {
+        let launcher = FakeLauncher::new(&[]);
+        assert!(launcher.can_show_sunfish_or_scanner_ui);
+        assert!(launcher.open());
+        launcher.click_sunfish_button();
+        assert_eq!(
+            launcher.count(ScannerFeatureUserState::SunfishSessionStartedFromLauncherButton),
+            1
+        );
+    }
+
+    #[test]
+    fn clamshell_launcher_shown_without_sunfish_session_button() {
+        launcher_shown_without_sunfish_session_button();
+    }
+
+    #[test]
+    fn clamshell_launcher_shown_with_sunfish_session_button() {
+        launcher_shown_with_sunfish_session_button();
+    }
+
+    #[test]
+    fn clamshell_launcher_button_clicked() {
+        launcher_button_clicked();
+    }
+
+    #[test]
+    fn tablet_launcher_shown_without_sunfish_session_button() {
+        launcher_shown_without_sunfish_session_button();
+    }
+
+    #[test]
+    fn tablet_launcher_shown_with_sunfish_session_button() {
+        launcher_shown_with_sunfish_session_button();
+    }
+
+    #[test]
+    fn tablet_launcher_button_clicked() {
+        launcher_button_clicked();
+    }
+
+    #[test]
+    fn home_button_long_press() {
+        let launcher = FakeLauncher::new(&[]);
+        assert!(launcher.can_show_sunfish_or_scanner_ui);
+        launcher.long_press_home_button();
+        assert_eq!(
+            launcher.count(ScannerFeatureUserState::SunfishSessionStartedFromHomeButtonLongPress),
+            1
+        );
+    }
+}

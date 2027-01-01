@@ -10,8 +10,10 @@
 //! in this file, not the one of skcms, so it is ported in full.
 //!
 //! The named values `SkNamedGamut::kXYZ` and `SkNamedTransferFn::kLinear` are
-//! typed from the Skia headers, which are not in the source tree. They were not
-//! compared with those headers.
+//! defined in the Skia headers, which are not in the source tree. The C++ caller
+//! in `ui/gfx/color_space.cc` marks `kXYZ` as the identity matrix, which is the
+//! value here. `kLinear` is the transfer function with `g` and `a` equal to 1
+//! and the other parameters 0; that is not compared with the Skia header.
 //!
 //! The C++ `CHECK` of a missing `succeeded` argument is a panic here.
 

@@ -409,6 +409,31 @@ impl WebPaymentsTable {
         }
     }
 
+    /// `RazeForTest()`: drops every table. `sql::Database::Raze` is not in the
+    /// `sql` trait, so the tables are listed from `sqlite_master` and dropped
+    /// one by one. Returns false when the listing or a drop fails.
+    pub fn raze_for_test(&self) -> bool {
+        let Some(db) = self.db() else {
+            return false;
+        };
+        let mut names: Vec<String> = Vec::new();
+        let listed = db.query(
+            "SELECT name FROM sqlite_master WHERE type = 'table'",
+            &[],
+            &mut |row| {
+                names.push(
+                    row.first()
+                        .map_or_else(String::new, |v| v.as_str().to_owned()),
+                );
+                true
+            },
+        );
+        listed
+            && names
+                .iter()
+                .all(|name| db.execute(&format!("DROP TABLE {name}")))
+    }
+
     /// `DoesColumnExistForTest(table_name, column_name)`.
     pub fn does_column_exist_for_test(&self, table_name: &str, column_name: &str) -> bool {
         match self.db() {
@@ -569,3 +594,9 @@ mod tests {
         assert_eq!(table.get_browser_bound_key(vec![1], "example.test"), None);
     }
 }
+
+#[cfg(test)]
+mod sql_fake;
+
+#[cfg(test)]
+mod unittest;

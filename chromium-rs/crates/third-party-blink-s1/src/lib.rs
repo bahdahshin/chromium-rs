@@ -8,9 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the tests of the throttling URL
-//! loader are not ported, and some of its files have not been compared with
-//! the C++.
+//! This crate has not been accepted, because 34 tests of the throttling URL
+//! loader are not ported, and the manifest and some other files have not been
+//! compared with the C++.
 //!
 //! ## Ported
 //!
@@ -96,9 +96,131 @@
 //! ## Tests not ported
 //!
 //! - `third_party/blink/common/loader/throttling_url_loader_unittest.cc`, 34
-//!   tests, is not ported yet. The class they drive is ported, see above.
-//! - `third_party/blink/common/manifest/manifest_unittest.cc`: all its tests are
-//!   ported in `manifest_unittest.rs`, see above.
+//!   tests, is not ported yet. The class they drive is ported, see above. The
+//!   fixture needs a fake `ThrottlingUrlLoaderEnv` with the redirect
+//!   computation, and a fake `ThrottlingUrlLoaderFactory` that binds the
+//!   pending receiver and remote of the mojom pipes.
+//! - `third_party/blink/common/manifest/manifest_unittest.cc`: all 19 tests
+//!   are ported in `manifest_unittest.rs`, see above. The assertions are not
+//!   yet compared one by one: the C++ file has 154 `EXPECT_` and `ASSERT_`
+//!   lines, and `manifest_unittest.rs` has 78 lines with an assert.
+//! - `base/i18n/language_tag_unittest.cc`, `language_tag_matcher_unittest.cc` and
+//!   `language_tag_list_helper_unittest.cc`: 106 tests, left out. Each one runs a
+//!   class of `base/i18n` whose implementation file is in no slice and in no crate
+//!   (`language_tag.cc`, `language_tag_matcher.cc`, `language_tag_list_helper.cc`,
+//!   `language_tag_value_converters.cc`). This slice has only its interface, the
+//!   stand-in [`manifest_types::LanguageTag`]. The tests depend on the generated
+//!   tables of those classes (ISO 639-2 codes, the likely-subtags data and the
+//!   ICU locale converter), so they cannot run against the stand-in. The names:
+//!
+//!   - `base::i18n::LanguageTag` (`base/i18n/language_tag.cc`), 60 tests:
+//!     `LanguageTagTest.CompileTimeTags`,
+//!     `LanguageTagTest.CompileTimeTagsWithPrivateUse`,
+//!     `LanguageTagTest.IsUndefined`,
+//!     `LanguageTagTest.ParseAndSubtagsString`,
+//!     `LanguageTagTest.ValueConversions`,
+//!     `LanguageTagTest.InvalidLocales`,
+//!     `LanguageTagTest.ValidButUnknowLocales`,
+//!     `LanguageTagTest.ToLegacyICUFormat`,
+//!     `LanguageTagTest.ComplexLocales`, `LanguageTagTest.NumericRegions`,
+//!     `LanguageTagTest.ThreeLetterLanguages`,
+//!     `LanguageTagIso639_2Test.German`, `LanguageTagIso639_2Test.Spanish`,
+//!     `LanguageTagIso639_2Test.Portuguese`,
+//!     `LanguageTagIso639_2Test.French`, `LanguageTagIso639_2Test.Chinese`,
+//!     `LanguageTagIso639_2SpecialCodesTest.SpecialCodes`,
+//!     `LanguageTagIso639_2PrivateUseTest.PrivateUseRanges`,
+//!     `LanguageTagIso639_2Test.OtherCommonLanguages`,
+//!     `LanguageTagTest.Variants`, `LanguageTagTest.Extensions`,
+//!     `LanguageTagTest.ExtensionFormatting`,
+//!     `LanguageTagTest.ExtensionBadlyFormed`,
+//!     `LanguageTagTest.MultipleExtensions`,
+//!     `LanguageTagTest.PrivateUseSubtags`,
+//!     `LanguageTagTest.LongBcp47Tags`, `LanguageTagTest.PrivateUseTags`,
+//!     `LanguageTagTest.LocaleWithAtSign`,
+//!     `LanguageTagTest.LegacyIcuIgnoresPosixEncoding`,
+//!     `LanguageTagTest.LegacyIcuRobustness`,
+//!     `LanguageTagTest.LegacyIcuRepeatedKeys`,
+//!     `LanguageTagTest.LegacyIcuBadlyFormed`,
+//!     `LanguageTagTest.LegacyIcuLongTags`,
+//!     `LanguageTagTest.LegacyIcuWellFormedTags`,
+//!     `LanguageTagTest.CopyAndMove`, `LanguageTagTest.Canonicalize`,
+//!     `LanguageTagTest.LegacyLanguages`,
+//!     `LanguageTagTest.UndefinedLanguageTag`,
+//!     `LanguageTagTest.CanCreateFixedFlatSet`,
+//!     `LanguageTagTest.GetLanguageSubtag`,
+//!     `LanguageTagTest.GetRegionSubtag`,
+//!     `LanguageTagTest.GetScriptSubtag`,
+//!     `LanguageTagTest.GetVariantSubtags`,
+//!     `LanguageTagTest.GetParentEnUs`,
+//!     `LanguageTagTest.GetParentSrLatnRs`,
+//!     `LanguageTagTest.GetParentWithExtension`,
+//!     `LanguageTagTest.GetParentWithMultipleExtensions`,
+//!     `LanguageTagTest.GetParentWithVariantsAndExtension`,
+//!     `LanguageTagTest.GetParentConstexpr`,
+//!     `LanguageTagTest.GetParentWithPrivateUseSubtags`,
+//!     `LanguageTagTest.GetLineage`, `LanguageTagTest.GetLineageNoParents`,
+//!     `LanguageTagTest.ExtensionMutation`,
+//!     `LanguageTagTest.WithExtensionRemoved`,
+//!     `LanguageTagAllCodesTest.VerifyAllLangCodeFunctions`,
+//!     `IcuLocaleConverterTest.FromLanguageTag`,
+//!     `IcuLocaleConverterTest.ToLanguageTag`,
+//!     `LanguageTagTest.SubtagAccessorsUnsafeReader`,
+//!     `LanguageTagTest.SubtagAccessorsConstexpr`,
+//!     `LanguageTagTest.GetExtensionUnsafeReader`
+//!   - `base::i18n::LanguageTagMatcher` (`base/i18n/language_tag_matcher.cc`), 31 tests:
+//!     `LanguageTagMatcherTest.EnglishRegionalFallbackCanada`,
+//!     `LanguageTagMatcherTest.EnglishUsAsDefault`,
+//!     `LanguageTagMatcherTest.EnglishGbAsDefault`,
+//!     `LanguageTagMatcherTest.EnglishRegionalFallback`,
+//!     `LanguageTagMatcherTest.ExactMatch`,
+//!     `LanguageTagMatcherTest.Catalan`,
+//!     `LanguageTagMatcherTest.CatalanLegacy`,
+//!     `LanguageTagMatcherTest.FallbackMatch`,
+//!     `LanguageTagMatcherTest.NoMatch`,
+//!     `LanguageTagMatcherTest.NoMatchEnglishPreferredAgainstNonEnglish`,
+//!     `LanguageTagMatcherTest.SpanishLatinAmerica`,
+//!     `LanguageTagMatcherTest.SpanishMexico`,
+//!     `LanguageTagMatcherTest.PortugueseBrazil`,
+//!     `LanguageTagMatcherTest.TlMatchesFil`,
+//!     `LanguageTagMatcherTest.MultipleEnglishLocales`,
+//!     `LanguageTagMatcherTest.ChineseLanguagesChina`,
+//!     `LanguageTagMatcherTest.ChineseLanguagesHantToTaiwan`,
+//!     `LanguageTagMatcherTest.TaiwanChineseDoesNotMatchChinese`,
+//!     `LanguageTagMatcherTest.ChineseRegions_ZhTwSupported`,
+//!     `LanguageTagMatcherTest.ChineseRegions_ZhCnSupported`,
+//!     `LanguageTagMatcherTest.ChineseRegions_ScriptAffinity`,
+//!     `LanguageTagMatcherTest.ChineseScriptMatchesRegion`,
+//!     `LanguageTagMatcherTest.MultipleChineseRegions`,
+//!     `LanguageTagMatcherTest.ComplexFallback`,
+//!     `LanguageTagMatcherTest.LikelySubtagsMatch`,
+//!     `LanguageTagMatcherTest.LikelySubtagsNoMatch`,
+//!     `LanguageTagMatcherTest.SerboCroatian`,
+//!     `LanguageTagMatcherTest.ChineseVariantsAndExtensions`,
+//!     `LanguageTagMatcherTest.ChineseLatin`,
+//!     `LanguageTagMatcherTest.HindiLatin`,
+//!     `LanguageTagMatcherTest.DefaultMatch`
+//!   - `base::i18n::LanguageTagListHelper` (`base/i18n/language_tag_list_helper.cc`), 15 tests:
+//!     `LanguageTagListHelperTest.GetLanguageTagListFromString`, `LanguageT
+//!     agListHelperTest.GetLanguageTagListFromStringCanonicalizesTags`, `La
+//!     nguageTagListHelperTest.GetLanguageTagListFromStringTrimsWhitespace`
+//!     , `LanguageTagListHelperTest.GetLanguageTagListFromStringSkipsEmptyA
+//!     ndMalformedTags`, `LanguageTagListHelperTest.GetLanguageTagListFromS
+//!     tringKeepsDuplicates`, `LanguageTagListHelperTest.GetLanguageTagList
+//!     FromStringWithoutValidTags`,
+//!     `LanguageTagListHelperTest.GetLanguageTagListFromStringWithFilter`,
+//!     `LanguageTagListHelperTest.FilterIsCalledWithValidTagsInOrder`,
+//!     `LanguageTagListHelperTest.FilterCanRemoveDuplicates`,
+//!     `LanguageTagListHelperTest.GetLanguageTagListFromStringList`, `Langu
+//!     ageTagListHelperTest.GetLanguageTagListFromStringListCanonicalizesTa
+//!     gs`, `LanguageTagListHelperTest.GetLanguageTagListFromStringListSkip
+//!     sMalformedTags`, `LanguageTagListHelperTest.GetLanguageTagListFromSt
+//!     ringListWithFilter`,
+//!     `LanguageTagListHelperTest.LanguageTagListToString`,
+//!     `LanguageTagListHelperTest.RoundTrip`
+//!
+//!   The file `base/i18n/language_tag_perftest.cc` holds two performance tests,
+//!   `LanguageTagPerfTest.SmallTag` and `LanguageTagPerfTest.LargeTag`. They are
+//!   benchmarks, not unit tests, and time the same class, so they are left out too.
 //! - `third_party/blink/common/messaging/message_port_descriptor_unittest.cc` is
 //!   ported in `message_port_descriptor.rs`. Its three death tests are compiled
 //!   in debug builds only, since the C++ `DCHECK`s they check are `debug_assert!`s.
@@ -126,6 +248,10 @@
 //!   instrumentation delegate, since the blink execution context is not ported.
 //! - The C++ `DCHECK`s of `message_port_descriptor.cc` are `debug_assert!`s, and
 //!   their death tests are compiled only in debug builds.
+//! - The C++ `DCHECK_EQ(DEFERRED_NONE, deferred_stage_)` and
+//!   `DCHECK(!loader_completed_)` at the start of `ThrottlingURLLoader::Start`
+//!   are `debug_assert!`s in [`throttling_url_loader`]. A release build goes on,
+//!   as the C++ release build does.
 //! - `Manifest` equality does not compare the cached origin, as the C++
 //!   `operator==` does. The derived `PartialEq` of `ManifestData` is not
 //!   provided, since it would compare the origin.

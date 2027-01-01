@@ -9,8 +9,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the manifest traits are not
-//! ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -48,24 +48,34 @@
 //!   in [`shared_highlighting_metrics`].
 //! - `third_party/blink/common/safe_url_pattern_mojom_traits.cc`, in
 //!   [`safe_url_pattern_mojom_traits`].
+//! - `third_party/blink/common/indexeddb/indexeddb_key.cc`, in
+//!   [`indexeddb_key`]: the helpers and `CompareTo`. The methods of the key are in
+//!   `third_party_blink_s1::indexeddb_key`.
+//! - `third_party/blink/public/common/manifest/manifest_mojom_traits.h`, in
+//!   [`manifest_mojom_traits`]: the getters of the `StructTraits` and
+//!   `UnionTraits` of the manifest types, and the `mojo::internal` truncation
+//!   helpers. The `Read` functions are not here (see "Not ported").
 //! - `third_party/blink/public/common/loader/url_loader_factory_bundle.h` and
 //!   `third_party/blink/common/loader/url_loader_factory_bundle.cc`, in
 //!   [`url_loader_factory_bundle`].
 //!
 //! ## Not ported
 //!
-//! - `third_party/blink/public/common/manifest/manifest_mojom_traits.h` and
-//!   `third_party/blink/common/manifest/manifest_mojom_traits.cc` (709 and 611
-//!   lines): not ported yet. `chromium-mojom` has no generated code for
-//!   `manifest.mojom`, so the wire structs of about 45 mojom types would have to
-//!   be written in this crate, with their `Read` validation. The C++ types of the
-//!   manifest are in `third-party-blink-s1`.
+//! - `third_party/blink/public/common/manifest/manifest_mojom_traits.h`: the
+//!   `Read` functions that the header declares (`StructTraits` and `UnionTraits`
+//!   with `Read`, and `UnionTraits::GetTag`) are defined in
+//!   `third_party/blink/common/manifest/manifest_mojom_traits.cc`, which is not in
+//!   this slice. They are ported in `third_party_blink_s8::manifest_mojom_traits`
+//!   (with the `ValidateInvariants` check and the `ManifestInvariantError` as the
+//!   custom code). That crate depends on this one, so they are not copied here.
 //! - `third_party/blink/public/common/storage_key/storage_key.cc` functions
 //!   that are not in this slice: only the parts listed above are ported.
+//!
 //! ## Tests not ported
 //!
 //! - `third_party/blink/common/manifest/manifest_mojom_traits_unittest.cc` (11
-//!   tests): not ported yet, with the manifest traits above.
+//!   tests): in `third_party_blink_s8::manifest_mojom_traits_tests`, since they
+//!   test the `Read` functions of the `.cc` file, which that crate ports.
 //!
 //! The tests of the ported files are ported: `storage_key_unittest.cc` in
 //! `tests/storage_key.rs`, `inter_process_time_ticks_converter_unittest.cc` in
@@ -115,16 +125,29 @@
 //! - `url_loader_factory_bundle`: `PendingURLLoaderFactoryBundle::into_bundle`
 //!   does not move the local resource loader config, as C++ `CreateFactory()`
 //!   does not.
+//! - `manifest_mojom_traits`: the C++ `StructTraits` specializations are structs
+//!   with associated functions named after the mojom type, such as
+//!   `ManifestImageResourceTraits::src`. The C++ `const&` results are borrows.
+//!   `TruncateString16` cuts to 4 KiB UTF-16 units, as the C++ does.
+//!   `HomeTabUnionTraits::visibility` and `params` return `None` where C++
+//!   `std::get` throws for the other alternative. `ManifestTraits` takes the
+//!   manifest as a generic `Manifest<P>`.
 //! - `safe_url_pattern_mojom_traits`: the `liburlpattern::Part` type is local, with
 //!   `String` fields, and the mojom structs are written in the module.
 //! - `link_to_text_mojom_traits`: the mojom enums are local, with the values of
 //!   `link_to_text.mojom`.
+//! - `indexeddb_key`: `DebugString` is `third_party_blink_s1`'s: numbers are written
+//!   with Rust's `Display` format, and a string is converted with
+//!   `String::from_utf16_lossy`. `CompareTo` is derived from the public
+//!   `equals` and `is_less_than`, with the same sign.
 
 pub mod associated_interface_provider;
 pub mod associated_interface_registry;
 pub mod frame_ad_evidence;
+pub mod indexeddb_key;
 pub mod inter_process_time_ticks_converter;
 pub mod link_to_text_mojom_traits;
+pub mod manifest_mojom_traits;
 pub mod navigation_policy;
 pub mod navigation_policy_mojom_traits;
 pub mod safe_url_pattern_mojom_traits;

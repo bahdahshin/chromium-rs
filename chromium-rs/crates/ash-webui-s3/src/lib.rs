@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because no reviewer has compared all of
-//! its files with the C++ yet.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -45,11 +45,12 @@
 //! - `ash/clipboard/views/clipboard_history_view_constants.h`:
 //!   [`clipboard_history_view_constants`].
 //! - `ash/bluetooth_devices_observer.{h,cc}`: [`bluetooth_devices_observer`].
-//! - `skia/public/mojom/bitmap_skbitmap_mojom_traits.{h,cc}` and its unit test:
+//! - `skia/public/mojom/bitmap_skbitmap_mojom_traits.{h,cc}`:
 //!   [`bitmap_skbitmap_mojom_traits`]. It also has the parts of
 //!   `skia/public/mojom/image_info_mojom_traits.cc` that it uses.
 //! - `skia/config/sk_ref_cnt_ext_debug.h`: [`sk_ref_cnt_ext_debug`].
-//! - `skia/ext/skcms_ext.{h,cc}` and its unit test: [`skcms_ext`].
+//! - `skia/ext/skcms_ext.{h,cc}`: [`skcms_ext`]. The C++ has no unit test for
+//!   this file; the tests of [`skcms_ext`] are new.
 //!
 //! `ash/webui/os_feedback_ui/backend/os_feedback_ui.mojom` types that are not
 //! in `chromium-mojom` are written in [`os_feedback_mojom`].
@@ -66,9 +67,22 @@
 //!
 //! ## Tests not ported
 //!
-//! None. Every unit test of the ported files is in its module. The
-//! `event_watcher_factory` and `files_internals_ui_delegate` files have no unit
-//! tests in C++.
+//! Every unit test of the ported files is in its module, except these:
+//!
+//! - `skia/public/mojom/test/mojom_traits_unittest.cc` has tests for the traits
+//!   of other files (`SkColor4f`, `TileMode`, `SkPath`, `SkColorSpace`,
+//!   `SkColorSpacePrimaries` and the HDR metadata). They are not in this crate.
+//!   Its bitmap and `ImageInfo` tests are in [`bitmap_skbitmap_mojom_traits`].
+//!   Each C++ test sends its value through `mojo::test::SerializeAndDeserialize`.
+//!   The Rust tests call the conversion functions directly, so the wire
+//!   encoding of the generated bindings is not tested. Three changes of input:
+//!   the named Skia color spaces (`kSRGB`, `kAdobeRGB`, `kLinear`, `kRec2020`)
+//!   are not in the source tree, so the tests use custom color space values
+//!   instead; `eraseColor` and `erase` are written as test helpers
+//!   with the same pixels; and the null pointer of a mojom struct is not in the
+//!   Rust types, so `BitmapNull` checks `IsNull` and `SetToNull`.
+//! - The `event_watcher_factory` and `files_internals_ui_delegate` files have no
+//!   unit tests in C++.
 //!
 //! ## Differences from the C++
 //!
@@ -93,7 +107,11 @@
 //!   for a device that could not be opened does nothing.
 //! - The `input_event` codes in [`input_data_event_watcher::codes`] are written
 //!   from the Linux kernel values, because `<linux/input-event-codes.h>` is not
-//!   in the source tree. They are not compared with that header.
+//!   in the Chromium source tree. They were compared with that header of the
+//!   Linux 6.12 kernel headers.
+//! - `TaskSwitchTimeTracker` records each sample as the whole seconds that the
+//!   C++ passes to `Histogram::Add`. The bucket layout of the C++ histogram (50
+//!   buckets from 0 to 3600 seconds) is not kept by [`chromium_base::metrics::Histograms`].
 //! - `ConnectivityProblemFormatter` takes the locale date formatter (ICU in C++)
 //!   as a trait.
 //! - The `FeedbackServiceProvider` receiver is held through a `Weak` target, as
@@ -103,8 +121,9 @@
 //! - `SkBitmap` setInfo side effects on failure are not reproduced in
 //!   [`bitmap_skbitmap_mojom_traits`]. `SkBitmap::MakeRGB` is not checked.
 //! - The skcms operations of [`skcms_ext`] use a trait for the matrix inverse,
-//!   because skcms is not in the tree. The named gamut and the linear transfer
-//!   function constants are typed from memory, not compared with the Skia
+//!   because skcms is not in the tree. The named gamut `kXYZ` is the identity,
+//!   as `ui/gfx/color_space.cc` of the tree says. The linear transfer function
+//!   constant is not compared with the Skia
 //!   headers.
 //! - `SkRefCnt` in [`sk_ref_cnt_ext_debug`] keeps its flags in an atomic, and
 //!   its debug checks are `debug_assert!`.
