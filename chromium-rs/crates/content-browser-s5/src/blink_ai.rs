@@ -58,10 +58,23 @@ pub trait AiSummarizer {
     fn measure_usage(&self, input: &str, context: &str, callback: Box<dyn FnOnce(u32)>);
 }
 
-/// Stands in for `blink::mojom::AISemanticEmbedderEmbedOptions`, whose definition is
-/// not in the tree. The echo embedder never reads it.
+/// `blink::mojom::AISemanticEmbedderTaskType`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SemanticEmbedderTaskType {
+    SemanticSimilarity,
+    Clustering,
+    Classification,
+    RetrievalQuery,
+    RetrievalDocument,
+}
+
+/// `blink::mojom::AISemanticEmbedderEmbedOptions`. The echo embedder never reads
+/// it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct SemanticEmbedderEmbedOptions;
+pub struct SemanticEmbedderEmbedOptions {
+    /// `task_type`: `None` when the page gives no task type.
+    pub task_type: Option<SemanticEmbedderTaskType>,
+}
 
 /// `blink::mojom::ContentEmbedding`.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -125,7 +138,7 @@ pub(crate) mod test_support {
         pub(crate) completions: RefCell<u32>,
     }
 
-    /// Hands out a boxed responder that writes to \`log\`.
+    /// Hands out a boxed responder that writes to `log`.
     pub(crate) struct Handle(pub(crate) Rc<RecordingResponder>);
 
     impl ModelStreamingResponder for Handle {

@@ -10,8 +10,8 @@
 //! [`crate::page_state_serialization`]. The methods here decode it, change one
 //! part of the exploded state, and encode it again.
 //!
-//! `WriteIntoTrace` is not ported: it writes the state into a perfetto trace,
-//! and perfetto is not in this crate.
+//! `WriteIntoTrace` writes the state into a dictionary of a trace. Perfetto is
+//! not in this crate, so the dictionary is the trait [`TracedDictionary`].
 
 use std::path::{Path, PathBuf};
 

@@ -4,21 +4,30 @@
 //! parameter of every function that needs it, so the caller passes the value
 //! that `GetConfig()` would have returned.
 //!
-//! Not ported here: `ComputeURLForDeduping` and `ComputeURLForDisplay`, which
-//! need a `FormatterEnv` and `UrlFunctions` implementation that this crate does
-//! not depend on, and `IsTransitionUserVisible`, which needs `ui-base-s1`. See
-//! `lib.rs`.
+//! The formatter environment (`FormatterEnv`) that `ComputeURLForDeduping` and
+//! `ComputeURLForDisplay` read from globals in C++ is a parameter of those
+//! two functions.
 
 use std::cmp::Ordering;
 use std::collections::BTreeSet;
 
+use chromium_base::escape::unescape_rule;
 use components_history_s2::history_types::{Cluster, ClusterVisit, InteractionState, LabelSource};
 use components_language_detection_s1::config::Config;
+use components_url_formatter_s2::url_formatter::{
+    format_url, strip_www, FormatterEnv, FORMAT_URL_OMIT_DEFAULTS, FORMAT_URL_OMIT_HTTPS,
+    FORMAT_URL_OMIT_TRIVIAL_SUBDOMAINS, FORMAT_URL_TRIM_AFTER_HOST,
+};
 use components_user_education_s2::history_clusters_types::ClusteringRequestSource;
 use query_parser::{
     does_query_match_text, does_query_match_words, extract_query_words, parse_query_nodes,
     MatchingAlgorithm, QueryNode,
 };
+use ui_base_s1::page_transition_types::{
+    is_valid_page_transition_type, page_transition_core_type_is, page_transition_from_int,
+    page_transition_is_main_frame, PageTransition,
+};
+use url_s1::url_canon::Replacements;
 use url_s2::gurl::GURL;
 
 /// `base::i18n::ToLower` for UTF-16 text. Runs of valid text use Rust's
@@ -145,6 +154,59 @@ fn promote_matching_visits_above_non_matching_visits(
         }
     }
     stable_sort_visits(cluster_visits);
+}
+
+/// `ComputeURLForDeduping`: the URL with `www.` removed from the host, the
+/// scheme `https` instead of `http`, and without the path, query and ref.
+/// `env` is the formatter environment that the C++ code reads from globals.
+pub fn compute_url_for_deduping(env: &FormatterEnv<'_>, url: &GURL) -> GURL {
+    if !url.is_valid() {
+        return url.clone();
+    }
+    // The host of a valid URL is canonical ASCII, so it is always UTF-8.
+    let Ok(host) = std::str::from_utf8(url.host()) else {
+        return url.clone();
+    };
+    let stripped_host = strip_www(env, host);
+
+    let mut replacements = Replacements::<u8>::default();
+    replacements.set_host_str(stripped_host.as_bytes());
+    if url.scheme_is(b"http") {
+        replacements.set_scheme_str(b"https");
+    }
+    if url.has_query() {
+        replacements.clear_query();
+    }
+    if url.has_ref() {
+        replacements.clear_ref();
+    }
+    if url.has_path() {
+        replacements.clear_path();
+    }
+    url.replace_components(&env.url.url(), &replacements)
+}
+
+/// `ComputeURLForDisplay`: the URL as the Journeys UI shows it. Set
+/// `trim_after_host` to remove the path, query and ref as well.
+pub fn compute_url_for_display(
+    env: &FormatterEnv<'_>,
+    url: &GURL,
+    trim_after_host: bool,
+) -> Vec<u16> {
+    let mut format_types =
+        FORMAT_URL_OMIT_DEFAULTS | FORMAT_URL_OMIT_HTTPS | FORMAT_URL_OMIT_TRIVIAL_SUBDOMAINS;
+    if trim_after_host {
+        format_types |= FORMAT_URL_TRIM_AFTER_HOST;
+    }
+    format_url(
+        env,
+        url,
+        format_types,
+        unescape_rule::SPACES,
+        None,
+        None,
+        None,
+    )
 }
 
 /// `StableSortVisits`: higher scored visits first, then more recent visits.
@@ -333,7 +395,27 @@ fn cluster_is_before(c1: &Cluster, c2: &Cluster) -> bool {
     }
 }
 
-/// `IsUIRequestSource`.
+/// `IsTransitionUserVisible`: whether the raw transition `transition` is a
+/// user-visible main frame transition.
+///
+/// # Panics
+///
+/// Panics if the core type of `transition` is not a known transition. The C++
+/// `PageTransitionFromInt` has a `CHECK` for that.
+pub fn is_transition_user_visible(transition: i32) -> bool {
+    assert!(
+        is_valid_page_transition_type(transition),
+        "invalid page transition {transition}"
+    );
+    let Some(page_transition) = page_transition_from_int(transition) else {
+        return false;
+    };
+    (PageTransition::CHAIN_END.bits() & transition) != 0
+        && page_transition_is_main_frame(page_transition)
+        && !page_transition_core_type_is(page_transition, PageTransition::KEYWORD_GENERATED)
+}
+
+/// `IsUIRequestSource`: whether `source` is a UI source.
 pub fn is_ui_request_source(source: ClusteringRequestSource) -> bool {
     match source {
         ClusteringRequestSource::AllKeywordCacheRefresh
@@ -391,7 +473,96 @@ mod tests {
     use super::*;
     use chromium_base::time::{Time, TimeDelta};
     use components_history_s2::history_types::{AnnotatedVisit, ClusterId, ClusterKeywordData};
+    use components_regional_capabilities_s1::url_env::UrlEnv;
+    use components_sync_s3::idn_spoof_checker_types::{
+        IdnSpoofCheckerResult, SkeletonType, TopDomainEntry,
+    };
+    use components_url_formatter_s2::url_formatter::{IdnSpoofChecker, Skeletons, Uidna};
+    use net_base_s1::registry_controlled_domain::RuleList;
     use std::collections::BTreeMap;
+    use third_party_api::icu::Idna;
+    use url_parse_s1::gurl;
+
+    /// The IDN conversion of the fake environment. Only ASCII hosts are
+    /// accepted, which is all the tests use.
+    struct AsciiIdna;
+
+    impl Idna for AsciiIdna {
+        fn to_ascii(&self, host: &[u16]) -> Option<Vec<u16>> {
+            host.iter().all(|&c| c < 0x80).then(|| host.to_vec())
+        }
+    }
+
+    /// An IDN spoof checker that never flags a label and has no top domains.
+    struct NoIdnSpoofChecker;
+
+    impl IdnSpoofChecker for NoIdnSpoofChecker {
+        fn safe_to_display_as_unicode(
+            &self,
+            _label: &[u16],
+            _top_level_domain: &[u8],
+            _top_level_domain_unicode: &[u16],
+        ) -> IdnSpoofCheckerResult {
+            IdnSpoofCheckerResult::None
+        }
+
+        fn get_similar_top_domain(&self, _host: &[u16]) -> TopDomainEntry {
+            TopDomainEntry::default()
+        }
+
+        fn get_skeletons(&self, _host: &[u16]) -> Skeletons {
+            BTreeSet::new()
+        }
+
+        fn is_top_domain(&self, _url: &GURL) -> bool {
+            false
+        }
+
+        fn is_domain_and_registry_a_top_domain(&self, _domain_and_registry: &str) -> bool {
+            false
+        }
+
+        fn lookup_skeleton_in_top_domains(
+            &self,
+            _skeleton: &str,
+            _skeleton_type: SkeletonType,
+        ) -> TopDomainEntry {
+            TopDomainEntry::default()
+        }
+
+        fn maybe_remove_diacritics(&self, host: &[u16]) -> Vec<u16> {
+            host.to_vec()
+        }
+    }
+
+    /// ICU's UIDNA, which never converts a label in the fake environment.
+    struct NoUidna;
+
+    impl Uidna for NoUidna {
+        fn label_to_unicode(&self, _label: &[u16]) -> Option<Vec<u16>> {
+            None
+        }
+    }
+
+    /// Runs `f` with a formatter environment whose public suffixes are the
+    /// ones the tests need.
+    fn with_test_env<R>(f: impl FnOnce(&FormatterEnv<'_>) -> R) -> R {
+        let idna = AsciiIdna;
+        let rules = RuleList::new(&["com", "org", "uk", "co.uk"], &["appspot.com"]);
+        let url = UrlEnv::new(&idna, &rules);
+        let idn = NoIdnSpoofChecker;
+        let uidna = NoUidna;
+        f(&FormatterEnv {
+            url,
+            idn: &idn,
+            uidna: &uidna,
+        })
+    }
+
+    /// `base::UTF8ToUTF16` for the labels of the tests.
+    fn utf16(text: &str) -> Vec<u16> {
+        text.encode_utf16().collect()
+    }
 
     /// The time of `GetHardcodedTestVisits` for "now". The C++ fixtures use
     /// `base::Time::Now()`; these use a fixed time so the tests are stable.
@@ -399,19 +570,29 @@ mod tests {
         Time::from_time_t(1_000_000_000)
     }
 
-    /// The hardcoded visits of `history_clusters_service_test_api.cc`, with
-    /// `Time::Now() - d` replaced by `fixture_now() - d`. The URLs are not set:
-    /// the matching tests that read them are not ported (see `lib.rs`).
-    fn hardcoded_annotated_visit(visit_id: i64) -> AnnotatedVisit {
-        let (title, days_ago) = match visit_id {
-            1 => ("Search Engine Title", 2),
-            2 => ("Code Storage Title", 1),
-            3 => ("Synched visit", 1),
-            4 => ("31 day old visit", 60),
-            5 => ("second-1-day-old-visit", 1),
+    /// The URL and title of `GetHardcodedTestVisits` for `visit_id`, with the
+    /// age in days of the visit.
+    fn hardcoded_visit_data(visit_id: i64) -> (&'static str, &'static str, i64) {
+        match visit_id {
+            1 => ("https://google.com/", "Search Engine Title", 2),
+            2 => ("https://github.com/", "Code Storage Title", 1),
+            3 => ("https://synched-visit.com/", "Synched visit", 1),
+            4 => ("https://31-day-old-visit.com/", "31 day old visit", 60),
+            5 => (
+                "https://second-1-day-old-visit.com/",
+                "second-1-day-old-visit",
+                1,
+            ),
             _ => panic!("no hardcoded visit {visit_id}"),
-        };
+        }
+    }
+
+    /// The hardcoded visits of `history_clusters_service_test_api.cc`, with
+    /// `Time::Now() - d` replaced by `fixture_now() - d`.
+    fn hardcoded_annotated_visit(visit_id: i64) -> AnnotatedVisit {
+        let (url, title, days_ago) = hardcoded_visit_data(visit_id);
         let mut visit = AnnotatedVisit::default();
+        visit.url_row.set_url(gurl(url));
         visit
             .url_row
             .set_title(&title.encode_utf16().collect::<Vec<u16>>());
@@ -420,13 +601,24 @@ mod tests {
         visit
     }
 
-    /// `GetHardcodedClusterVisit(visit_id, score)`.
-    fn hardcoded_cluster_visit(visit_id: i64, score: f32) -> ClusterVisit {
+    /// `AnnotatedVisitToClusterVisit`, with the deduping URL of the fake
+    /// environment.
+    fn annotated_visit_to_cluster_visit(visit: AnnotatedVisit, score: f32) -> ClusterVisit {
+        let normalized_url = visit.url_row.url().clone();
+        let url_for_deduping =
+            with_test_env(|env| super::compute_url_for_deduping(env, &normalized_url));
         ClusterVisit {
-            annotated_visit: hardcoded_annotated_visit(visit_id),
+            annotated_visit: visit,
+            normalized_url,
+            url_for_deduping,
             score,
             ..ClusterVisit::default()
         }
+    }
+
+    /// `GetHardcodedClusterVisit(visit_id, score)`.
+    fn hardcoded_cluster_visit(visit_id: i64, score: f32) -> ClusterVisit {
+        annotated_visit_to_cluster_visit(hardcoded_annotated_visit(visit_id), score)
     }
 
     fn keywords(words: &[&str]) -> BTreeMap<Vec<u16>, ClusterKeywordData> {
@@ -434,6 +626,27 @@ mod tests {
             .iter()
             .map(|word| (word.encode_utf16().collect(), ClusterKeywordData::default()))
             .collect()
+    }
+
+    /// `history::Cluster(id, visits, keywords, should_show, label)`.
+    fn cluster_with_label(
+        id: u64,
+        visits: &[ClusterVisit],
+        keyword_map: BTreeMap<Vec<u16>, ClusterKeywordData>,
+        should_show_on_prominent_ui_surfaces: bool,
+        label: Option<&str>,
+    ) -> Cluster {
+        Cluster::new(
+            ClusterId::new(id),
+            visits,
+            keyword_map,
+            should_show_on_prominent_ui_surfaces,
+            label.map(utf16),
+            None,
+            Vec::new(),
+            Vec::new(),
+            0.0,
+        )
     }
 
     fn make_cluster(
@@ -476,6 +689,252 @@ mod tests {
             score,
             ..ClusterVisit::default()
         }
+    }
+
+    #[test]
+    fn compute_url_for_deduping() {
+        with_test_env(|env| {
+            let cases = [
+                (
+                    "https://www.google.com/",
+                    "https://google.com/",
+                    "Strip off WWW.",
+                ),
+                (
+                    "http://google.com/",
+                    "https://google.com/",
+                    "Normalizes scheme to https.",
+                ),
+                (
+                    "https://google.com/?foo=bar#reftag",
+                    "https://google.com/",
+                    "Strips ref and query.",
+                ),
+                (
+                    "https://google.com/path/",
+                    "https://google.com/",
+                    "Strips path.",
+                ),
+                (
+                    "http://www.google.com/path?foo=bar#reftag",
+                    "https://google.com/",
+                    "Does all of the above at once.",
+                ),
+                (
+                    "https://google.com/",
+                    "https://google.com/",
+                    "Sanity check when no replacements needed.",
+                ),
+            ];
+            for (input, expected, message) in cases {
+                let result = super::compute_url_for_deduping(env, &gurl(input));
+                assert_eq!(result.spec(), expected.as_bytes(), "{message}");
+            }
+        });
+    }
+
+    #[test]
+    fn filter_clusters_matching_query() {
+        let mut hidden_google_visit = hardcoded_cluster_visit(1, 0.5);
+        hidden_google_visit.interaction_state = InteractionState::Hidden;
+        let all_clusters = vec![
+            cluster_with_label(
+                1,
+                &[
+                    hardcoded_cluster_visit(2, 0.5),
+                    hardcoded_cluster_visit(1, 0.5),
+                ],
+                keywords(&["apples", "Red Oranges"]),
+                false,
+                Some("LabelOne"),
+            ),
+            cluster_with_label(
+                2,
+                &[hardcoded_cluster_visit(2, 0.5), hidden_google_visit],
+                BTreeMap::new(),
+                true,
+                Some("LabelTwo"),
+            ),
+        ];
+
+        // (query, expect_first_cluster, expect_second_cluster)
+        let test_data = [
+            // Empty query gets both clusters, even the non-prominent one.
+            ("", true, true),
+            ("non_matching_query", false, false),
+            ("oran", true, false),
+            ("red", true, false),
+            ("red ", true, false),
+            ("red o", true, false),
+            ("red or", true, false),
+            ("red ora", true, false),
+            ("red oran", true, false),
+            // Search by URL. The hidden Google visit is not in the second
+            // cluster's match.
+            ("goog", true, false),
+            // Search by page title, even mismatching case.
+            ("code", true, true),
+            // The query spans the title and URL of a single visit.
+            ("goog search", true, false),
+            // The query spans the title and URL of multiple visits.
+            ("goog code", false, false),
+            // The query spans both the visit and keywords.
+            ("goog red", false, false),
+            // Clusters are found by label.
+            ("labeltwo", false, true),
+            // Hidden visits are not findable.
+            ("HiddenVisitLabel", false, false),
+        ];
+
+        for (i, (query, expect_first_cluster, expect_second_cluster)) in
+            test_data.into_iter().enumerate()
+        {
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&Config::default(), query, &mut clusters);
+
+            let expected_size =
+                usize::from(expect_first_cluster) + usize::from(expect_second_cluster);
+            assert_eq!(clusters.len(), expected_size, "case {i}, query {query:?}");
+
+            if expect_first_cluster {
+                assert_eq!(clusters[0].cluster_id, ClusterId::new(1), "case {i}");
+            }
+            if expect_second_cluster {
+                let cluster = if expect_first_cluster {
+                    &clusters[1]
+                } else {
+                    &clusters[0]
+                };
+                assert_eq!(cluster.cluster_id, ClusterId::new(2), "case {i}");
+            }
+        }
+    }
+
+    #[test]
+    fn promote_matching_visits_above_non_matching_visits() {
+        let all_clusters = vec![cluster_with_label(
+            0,
+            &[
+                hardcoded_cluster_visit(1, 0.5),
+                hardcoded_cluster_visit(2, 0.5),
+            ],
+            keywords(&["apples", "Red Oranges"]),
+            false,
+            None,
+        )];
+
+        // No promotion when a keyword matches.
+        {
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&Config::default(), "apples", &mut clusters);
+            assert_eq!(clusters.len(), 1);
+            assert_eq!(clusters[0].visits.len(), 2);
+            assert_eq!(clusters[0].visits[0].annotated_visit.visit_row.visit_id, 1);
+            assert_eq!(clusters[0].visits[0].score, 0.5);
+            assert_eq!(clusters[0].visits[1].annotated_visit.visit_row.visit_id, 2);
+            assert_eq!(clusters[0].visits[1].score, 0.5);
+        }
+
+        // Promote the second visit over the first when it matches.
+        {
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&Config::default(), "git", &mut clusters);
+            assert_eq!(clusters.len(), 1);
+            assert_eq!(clusters[0].visits.len(), 2);
+            assert_eq!(clusters[0].visits[0].annotated_visit.visit_row.visit_id, 2);
+            assert_eq!(clusters[0].visits[0].score, 0.75);
+            assert_eq!(clusters[0].visits[1].annotated_visit.visit_row.visit_id, 1);
+            assert_eq!(clusters[0].visits[1].score, 0.25);
+        }
+    }
+
+    #[test]
+    fn sort_clusters_within_batch_for_query() {
+        let all_clusters = vec![
+            cluster_with_label(
+                1,
+                &[
+                    hardcoded_cluster_visit(1, 0.5),
+                    hardcoded_cluster_visit(2, 0.5),
+                ],
+                keywords(&["apples", "Red Oranges"]),
+                false,
+                None,
+            ),
+            cluster_with_label(
+                2,
+                &[hardcoded_cluster_visit(1, 0.5)],
+                keywords(&["search"]),
+                false,
+                None,
+            ),
+        ];
+
+        // When the flag is off, the initial ordering is kept.
+        {
+            let config = Config {
+                sort_clusters_within_batch_for_query: false,
+                ..Config::default()
+            };
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&config, "search", &mut clusters);
+            assert_eq!(clusters.len(), 2);
+            assert_eq!(clusters[0].cluster_id, ClusterId::new(1));
+            assert_eq!(clusters[1].cluster_id, ClusterId::new(2));
+            assert_eq!(clusters[0].search_match_score, 0.5);
+            assert_eq!(clusters[1].search_match_score, 3.5);
+        }
+
+        // When the flag is on, the second cluster is sorted above the first,
+        // because it matches both the keyword and the visit.
+        {
+            let config = Config {
+                sort_clusters_within_batch_for_query: true,
+                ..Config::default()
+            };
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&config, "search", &mut clusters);
+            assert_eq!(clusters.len(), 2);
+            assert_eq!(clusters[0].cluster_id, ClusterId::new(2));
+            assert_eq!(clusters[1].cluster_id, ClusterId::new(1));
+            assert_eq!(clusters[0].search_match_score, 3.5);
+            assert_eq!(clusters[1].search_match_score, 0.5);
+        }
+
+        // With the flag on, equal scores keep the ordering.
+        {
+            let config = Config {
+                sort_clusters_within_batch_for_query: true,
+                ..Config::default()
+            };
+            let mut clusters = all_clusters.clone();
+            apply_search_query(&config, "google", &mut clusters);
+            assert_eq!(clusters.len(), 2);
+            assert_eq!(clusters[0].cluster_id, ClusterId::new(1));
+            assert_eq!(clusters[1].cluster_id, ClusterId::new(2));
+            assert_eq!(clusters[0].search_match_score, 0.5);
+            assert_eq!(clusters[1].search_match_score, 0.5);
+        }
+    }
+
+    #[test]
+    fn is_transition_user_visible() {
+        // A chain end that is a main frame transition of a known type.
+        let chain_end = ui_base_s1::page_transition_types::PageTransition::LINK.bits()
+            | ui_base_s1::page_transition_types::PageTransition::CHAIN_END.bits();
+        assert!(super::is_transition_user_visible(chain_end));
+        // Not the end of a chain.
+        assert!(!super::is_transition_user_visible(
+            ui_base_s1::page_transition_types::PageTransition::LINK.bits()
+        ));
+        // A subframe transition.
+        let subframe = ui_base_s1::page_transition_types::PageTransition::AUTO_SUBFRAME.bits()
+            | ui_base_s1::page_transition_types::PageTransition::CHAIN_END.bits();
+        assert!(!super::is_transition_user_visible(subframe));
+        // A keyword-generated transition.
+        let keyword = ui_base_s1::page_transition_types::PageTransition::KEYWORD_GENERATED.bits()
+            | ui_base_s1::page_transition_types::PageTransition::CHAIN_END.bits();
+        assert!(!super::is_transition_user_visible(keyword));
     }
 
     #[test]

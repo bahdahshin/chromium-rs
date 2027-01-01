@@ -1,0 +1,186 @@
+# C++ file	lines	function	in Rust
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.h	37	(file)	constants kMaxFileAge, kInitialWriteIndex, kInitialReadIndex, kPersistedFileNamePrefix, kMaxCacheSize; enum WriteReportTrigger
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	(file)	constants kMaxFileAge, kInitialWriteIndex, kInitialReadIndex, kPersistedFileNamePrefix, kMaxCacheSize; enum WriteReportTrigger
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	RecordWriteResult	record_write_result
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	RecordReadResult	record_read_result
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	RecordPersistedFileSize	record_persisted_file_size
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	RecordNumberOfFilesInCacheOnStartup	record_number_of_files_in_cache_on_startup
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	RecordAgedFileFound	record_aged_file_found
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::ExtensionTelemetryPersister	ExtensionTelemetryPersister::new
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::PersisterInit	ExtensionTelemetryPersister::persister_init
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::WriteReport	ExtensionTelemetryPersister::write_report
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::ReadReport	ExtensionTelemetryPersister::read_report
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::ClearPersistedFiles	ExtensionTelemetryPersister::clear_persisted_files
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::MaxFilesSupported	ExtensionTelemetryPersister::max_files_supported
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_persister.cc	134	ExtensionTelemetryPersister::DeleteFile	ExtensionTelemetryPersister::delete_file
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.h	38	(file)	enum PlatformStateStoreLoadResult (Windows only in C++; kept as the type of the results)
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	(file)	no constants
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	KeysAndDigestsToProtobuf	other-system Windows
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	IncidentsSentToProtobuf	other-system Windows
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	RestoreOfTypeFromProtobuf	other-system Windows
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	RestoreFromProtobuf	other-system Windows
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	Load	load
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	Store	store
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	SerializeIncidentsSent	other-system Windows
+chrome/browser/safe_browsing/incident_reporting/platform_state_store.cc	136	DeserializeIncidentsSent	other-system Windows
+chrome/browser/selection/area_of_interest.h	28	(file)	types Bounds, AreaOfInterest
+chrome/browser/selection/area_of_interest.cc	72	(file)	no constants
+chrome/browser/selection/area_of_interest.cc	72	AreaOfInterest::GetBoundingRect	AreaOfInterest::get_bounding_rect
+chrome/browser/selection/area_of_interest.cc	72	GetBoundingRect	get_bounding_rect
+chrome/browser/selection/metrics_logger.h	67	(file)	enums EntryPoint, DocumentMimeType, SelectionOutcome, SubmissionOutcome, PromptEndpointId
+chrome/browser/selection/metrics_logger.cc	147	(file)	no constants
+chrome/browser/selection/metrics_logger.cc	147	GetDocumentMimeType	get_document_mime_type
+chrome/browser/selection/metrics_logger.cc	147	GetToolHistogramName	get_tool_histogram_name
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::MetricsLogger	MetricsLogger::new
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::~MetricsLogger	MetricsLogger::drop
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::RecordSpatialSelectionCompleted	MetricsLogger::record_spatial_selection_completed
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::RecordSuggestionsShown	MetricsLogger::record_suggestions_shown
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::RecordSuggestionAccepted	MetricsLogger::record_suggestion_accepted
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::RecordPromptSubmitted	MetricsLogger::record_prompt_submitted
+chrome/browser/selection/metrics_logger.cc	147	MetricsLogger::RecordSessionEnd	MetricsLogger::record_session_end
+chrome/browser/serial/serial_blocklist.h	43	(file)	static WEB_SERIAL_BLOCKLIST, WEB_SERIAL_BLOCKLIST_ADDITIONS
+chrome/browser/serial/serial_blocklist.h	43	SerialBlocklist::Entry::Entry	Entry::new
+chrome/browser/serial/serial_blocklist.h	43	SerialBlocklist::GetDynamicEntryCountForTesting	SerialBlocklist::get_dynamic_entry_count_for_testing
+chrome/browser/serial/serial_blocklist.cc	129	(file)	no constants
+chrome/browser/serial/serial_blocklist.cc	129	IsHexComponent	is_hex_component
+chrome/browser/serial/serial_blocklist.cc	129	CompareEntry	compare_entry
+chrome/browser/serial/serial_blocklist.cc	129	EntryMatches	entry_matches
+chrome/browser/serial/serial_blocklist.cc	129	SerialBlocklist::Get	missing singleton over the process-wide feature list: the port takes the FeatureList in SerialBlocklist::new instead, and no process-wide list exists here
+chrome/browser/serial/serial_blocklist.cc	129	SerialBlocklist::IsExcluded	SerialBlocklist::is_excluded
+chrome/browser/serial/serial_blocklist.cc	129	SerialBlocklist::ResetToDefaultValuesForTesting	SerialBlocklist::reset_to_default_values_for_testing
+chrome/browser/serial/serial_blocklist.cc	129	SerialBlocklist::SerialBlocklist	SerialBlocklist::new
+chrome/browser/serial/serial_blocklist.cc	129	SerialBlocklist::PopulateWithServerProvidedValues	SerialBlocklist::populate_with_server_provided_values
+chrome/browser/signin/bound_session_credentials/bound_session_switches.h	11	(file)	no functions
+chrome/browser/signin/bound_session_credentials/bound_session_switches.cc	41	(file)	consts COOKIE_ROTATION_DELAY, COOKIE_ROTATION_RESULT
+chrome/browser/signin/bound_session_credentials/bound_session_switches.cc	41	GetSizeTValueIfSetByCommandLineFlag	get_size_t_value_if_set_by_command_line_flag
+chrome/browser/signin/bound_session_credentials/bound_session_switches.cc	41	GetCookieRotationDelayIfSetByCommandLine	get_cookie_rotation_delay_if_set_by_command_line
+chrome/browser/signin/bound_session_credentials/bound_session_switches.cc	41	GetCookieRotationResultIfSetByCommandLine	get_cookie_rotation_result_if_set_by_command_line
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	(file)	types ReaderInfo, SmartCardError; traits Observer, SmartCardReaderTracker, StartCallback; struct ReaderObserverList
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::Observer::OnReaderRemoved	Observer::on_reader_removed
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::Observer::OnReaderChanged	Observer::on_reader_changed
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::Observer::OnError	Observer::on_error
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::ObserverList::empty	ReaderObserverList::empty
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::Start	SmartCardReaderTracker::start
+chrome/browser/smart_card/smart_card_reader_tracker.h	55	SmartCardReaderTracker::Stop	SmartCardReaderTracker::stop
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	(file)	no constants
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	SmartCardReaderTracker::ObserverList::AddObserverIfMissing	ReaderObserverList::add_observer_if_missing
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	SmartCardReaderTracker::ObserverList::RemoveObserver	ReaderObserverList::remove_observer
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	SmartCardReaderTracker::ObserverList::NotifyReaderChanged	ReaderObserverList::notify_reader_changed
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	SmartCardReaderTracker::ObserverList::NotifyReaderRemoved	ReaderObserverList::notify_reader_removed
+chrome/browser/smart_card/smart_card_reader_tracker.cc	39	SmartCardReaderTracker::ObserverList::NotifyError	ReaderObserverList::notify_error
+chrome/browser/speech/speech_audio_level_observer.h	27	(file)	trait Observer (in the C++ class)
+chrome/browser/speech/speech_audio_level_observer.h	27	SpeechAudioLevelObserver::Observer::OnSpeechAudioLevelChanged	Observer::on_speech_audio_level_changed
+chrome/browser/speech/speech_audio_level_observer.cc	22	(file)	no constants
+chrome/browser/speech/speech_audio_level_observer.cc	22	SpeechAudioLevelObserver::SpeechAudioLevelObserver	SpeechAudioLevelObserver::new
+chrome/browser/speech/speech_audio_level_observer.cc	22	SpeechAudioLevelObserver::AddObserver	SpeechAudioLevelObserver::add_observer
+chrome/browser/speech/speech_audio_level_observer.cc	22	SpeechAudioLevelObserver::RemoveObserver	SpeechAudioLevelObserver::remove_observer
+chrome/browser/speech/speech_audio_level_observer.cc	22	SpeechAudioLevelObserver::NotifySpeechAudioLevelChanged	SpeechAudioLevelObserver::notify_speech_audio_level_changed
+chrome/browser/speech/speech_recognizer_delegate.h	31	(file)	enum SpeechRecognizerStatus
+chrome/browser/speech/speech_recognizer_delegate.h	31	SpeechRecognizerDelegate::OnSpeechResult	SpeechRecognizerDelegate::on_speech_result
+chrome/browser/speech/speech_recognizer_delegate.h	31	SpeechRecognizerDelegate::OnSpeechSoundLevelChanged	SpeechRecognizerDelegate::on_speech_sound_level_changed
+chrome/browser/speech/speech_recognizer_delegate.h	31	SpeechRecognizerDelegate::OnSpeechRecognitionStateChanged	SpeechRecognizerDelegate::on_speech_recognition_state_changed
+chrome/browser/speech/speech_recognizer_delegate.h	31	SpeechRecognizerDelegate::OnSpeechRecognitionStopped	SpeechRecognizerDelegate::on_speech_recognition_stopped
+chrome/browser/speech/speech_recognizer_delegate.h	31	SpeechRecognizerDelegate::OnLanguageIdentificationEvent	SpeechRecognizerDelegate::on_language_identification_event
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	(file)	no constants
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	MakeClosure	RepeatingHolder::run
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	MakeClosure	RepeatingHolder::run
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	CallbackHolder::CallbackHolder	OnceHolder::new
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	CallbackHolder::~CallbackHolder	OnceHolder::drop
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	CallbackHolder::Run	OnceHolder::run
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	CallbackHolder::DeleteCallback	delete_callback
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	RelayCallbackToTaskRunner	relay_callback_to_task_runner
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	RelayCallbackToTaskRunner	relay_callback_to_task_runner
+chrome/browser/sync_file_system/drive_backend/callback_helper.h	96	RelayCallbackToCurrentThread	relay_callback_to_current_thread
+chrome/browser/sync_file_system/local/local_file_sync_status.h	53	(file)	type Observer (trait); no constants
+chrome/browser/sync_file_system/local/local_file_sync_status.h	53	LocalFileSyncStatus::Observer::OnSyncEnabled	Observer::on_sync_enabled
+chrome/browser/sync_file_system/local/local_file_sync_status.h	53	LocalFileSyncStatus::Observer::OnWriteEnabled	Observer::on_write_enabled
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	(file)	no constants
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	GetOriginAndType	get_origin_and_type
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	NormalizePath	normalize_path
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	SetKeyHelper::GetKey	PathKeys::first_after
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	MapKeyHelper::GetKey	PathKeys::first_after
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	ContainsChildOrParent	contains_child_or_parent
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::StartWriting	LocalFileSyncStatus::start_writing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::EndWriting	LocalFileSyncStatus::end_writing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::StartSyncing	LocalFileSyncStatus::start_syncing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::EndSyncing	LocalFileSyncStatus::end_syncing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::IsWriting	LocalFileSyncStatus::is_writing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::IsWritable	LocalFileSyncStatus::is_writable
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::IsSyncable	LocalFileSyncStatus::is_syncable
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::AddObserver	LocalFileSyncStatus::add_observer
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::RemoveObserver	LocalFileSyncStatus::remove_observer
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::IsChildOrParentWriting	LocalFileSyncStatus::is_child_or_parent_writing
+chrome/browser/sync_file_system/local/local_file_sync_status.cc	126	LocalFileSyncStatus::IsChildOrParentSyncing	LocalFileSyncStatus::is_child_or_parent_syncing
+chrome/browser/sync_file_system/logger.h	18	(file)	no functions in the header; util namespace
+chrome/browser/sync_file_system/logger.cc	52	(file)	no constants
+chrome/browser/sync_file_system/logger.cc	52	LogSeverityToString	log_severity_to_string
+chrome/browser/sync_file_system/logger.cc	52	ClearLog	clear_log
+chrome/browser/sync_file_system/logger.cc	52	Log	log
+chrome/browser/sync_file_system/logger.cc	52	GetLogHistory	get_log_history
+chrome/browser/tab_list/tab_removed_reason.h	14	(file)	enum TabRemovedReason
+chrome/browser/tab_list/tab_removed_reason.cc	22	(file)	no constants
+chrome/browser/tab_list/tab_removed_reason.cc	22	TabRemoveReasonUtils::WillDeleteTab	TabRemoveReasonUtils::will_delete_tab
+chrome/browser/tab_list/tab_removed_reason.cc	22	TabRemoveReasonUtils::WillDeleteWebContents	TabRemoveReasonUtils::will_delete_web_contents
+chrome/browser/text_selection/browser/selection_action_provider.h	44	(file)	traits SelectionActionProvider, TabInterface, RenderFrameHost; struct SelectionAction
+chrome/browser/text_selection/browser/selection_action_provider.h	44	SelectionActionProvider::GetEligibleCategories	SelectionActionProvider::get_eligible_categories
+chrome/browser/text_selection/browser/selection_action_provider.h	44	SelectionActionProvider::BuildAction	SelectionActionProvider::build_action
+chrome/browser/text_selection/browser/selection_action_provider.h	44	SelectionActionProvider::ExecuteAction	SelectionActionProvider::execute_action
+chrome/browser/text_selection/browser/selection_action_provider.cc	18	(file)	no constants
+chrome/browser/text_selection/browser/selection_action_provider.cc	18	SelectionAction::SelectionAction	SelectionAction::new
+chrome/browser/text_selection/features.h	16	(file)	statics TEXT_SELECTION_ACTIONS and the FeatureParam statics
+chrome/browser/text_selection/features.cc	15	(file)	no functions; the defaults are in the statics
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.h	31	(file)	struct ThumbnailCaptureTracker
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	(file)	no constants
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::ThumbnailCaptureTracker	ThumbnailCaptureTracker::new
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::~ThumbnailCaptureTracker	ThumbnailCaptureTracker::drop
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::AddOnJpegFinishedCallback	ThumbnailCaptureTracker::add_on_jpeg_finished_callback
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::SetWroteJpeg	ThumbnailCaptureTracker::set_wrote_jpeg
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::MarkCaptureFailed	ThumbnailCaptureTracker::mark_capture_failed
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::MarkJpegFailed	ThumbnailCaptureTracker::mark_jpeg_failed
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::GetWeakPtr	ThumbnailCaptureTracker::get_weak_ptr
+chrome/browser/thumbnail/cc/thumbnail_capture_tracker.cc	55	ThumbnailCaptureTracker::RunOnJpegFinishedCallbacks	ThumbnailCaptureTracker::run_on_jpeg_finished_callbacks
+chrome/browser/ttc/core/warning_codes.h	13	(file)	enum WarningCode
+chrome/browser/ttc/core/warning_codes.cc	18	(file)	no constants
+chrome/browser/ttc/core/warning_codes.cc	18	operator<<	WarningCode::fmt
+chrome/browser/ttc/core/session_controller.h	73	(file)	traits SessionController and SessionControllerObserver
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnSessionLifecycleChanged	SessionControllerObserver::on_session_lifecycle_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnModelTurnStarted	SessionControllerObserver::on_model_turn_started
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnModelTurnComplete	SessionControllerObserver::on_model_turn_complete
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnModelInterrupted	SessionControllerObserver::on_model_interrupted
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnError	SessionControllerObserver::on_error
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnWarning	SessionControllerObserver::on_warning
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnToolExecutionCompleted	SessionControllerObserver::on_tool_execution_completed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnInputTranscription	SessionControllerObserver::on_input_transcription
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnOutputTranscription	SessionControllerObserver::on_output_transcription
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnTranscriptionsUpdated	SessionControllerObserver::on_transcriptions_updated
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnModelAudioEnvelopeReady	SessionControllerObserver::on_model_audio_envelope_ready
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnUserAudioLevelUpdate	SessionControllerObserver::on_user_audio_level_update
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnMicMutedChanged	SessionControllerObserver::on_mic_muted_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnSpeakerChanged	SessionControllerObserver::on_speaker_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnVoiceFocusChanged	SessionControllerObserver::on_voice_focus_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnMicCaptureChanged	SessionControllerObserver::on_mic_capture_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnPointerLocationsReported	SessionControllerObserver::on_pointer_locations_reported
+chrome/browser/ttc/core/session_controller.h	73	SessionController::Observer::OnPageContextSent	SessionControllerObserver::on_page_context_sent
+chrome/browser/ttc/core/session_controller.h	73	SessionController::AddObserver	SessionController::add_observer
+chrome/browser/ttc/core/session_controller.h	73	SessionController::RemoveObserver	SessionController::remove_observer
+chrome/browser/ttc/core/session_controller.h	73	SessionController::SendTextInput	SessionController::send_text_input
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnError	SessionController::on_error
+chrome/browser/ttc/core/session_controller.h	73	SessionController::EndSessionAsync	SessionController::end_session_async
+chrome/browser/ttc/core/session_controller.h	73	SessionController::GetProfile	SessionController::get_profile
+chrome/browser/ttc/core/session_controller.h	73	SessionController::GetDebugSink	SessionController::get_debug_sink
+chrome/browser/ttc/core/session_controller.h	73	SessionController::GetJournal	SessionController::get_journal
+chrome/browser/ttc/core/session_controller.h	73	SessionController::GetSessionLifecycle	SessionController::get_session_lifecycle
+chrome/browser/ttc/core/session_controller.h	73	SessionController::SetSessionLifecycle	SessionController::set_session_lifecycle
+chrome/browser/ttc/core/session_controller.h	73	SessionController::SetSessionId	SessionController::set_session_id
+chrome/browser/ttc/core/session_controller.h	73	SessionController::ProcessToolCallBatch	SessionController::process_tool_call_batch
+chrome/browser/ttc/core/session_controller.h	73	SessionController::GetToolDefinitions	SessionController::get_tool_definitions
+chrome/browser/ttc/core/session_controller.h	73	SessionController::UserAudioLevelUpdate	SessionController::user_audio_level_update
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnMicCaptureChanged	SessionController::on_mic_capture_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnSystemMicMuteChanged	SessionController::on_system_mic_mute_changed
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnModelTurnStarted	SessionController::on_model_turn_started
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnModelTurnComplete	SessionController::on_model_turn_complete
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnModelInterrupted	SessionController::on_model_interrupted
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnInputTranscription	SessionController::on_input_transcription
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnOutputTranscription	SessionController::on_output_transcription
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnModelAudioEnvelopeReady	SessionController::on_model_audio_envelope_ready
+chrome/browser/ttc/core/session_controller.h	73	SessionController::OnSpeakerChanged	SessionController::on_speaker_changed

@@ -21,7 +21,8 @@
 - `changed.py CRATES_DIR BASE` prints the crates that a change affects. The GitHub
   checks test only those.
 - `check.sh CRATE` checks one ported crate: formatting, Clippy, tests, no
-  unfinished code, no ignored tests, no outside dependencies, and `PORTED.tsv`.
+  unfinished code, no ignored tests, no outside dependencies, every source file
+  compiled, and `PORTED.tsv`.
 
 [`crates/INDEX.tsv`](../../crates/INDEX.tsv) lists the crate of every C++ file that
 is ported, partly ported or planned.

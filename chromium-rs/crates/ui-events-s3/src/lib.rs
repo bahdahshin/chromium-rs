@@ -39,8 +39,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the Wayland event watcher does
-//! not poll on a thread of its own.
+//! This crate has not been accepted, because the Wayland event watcher has no
+//! way to make a watcher that polls on a thread of its own.
 //!
 //! ## Not ported
 //!
@@ -51,10 +51,18 @@
 //!   and `wl_display_dispatch_pending_queue` panic when `use_threaded_polling`
 //!   is on, because the display of that watcher is an `Rc`. Use
 //!   `ThreadedWaylandEventWatcher`, which takes a display that is `Send + Sync`.
-//! - The thread of the threaded watcher runs its own task queue. It does not
-//!   run a GLib or a message pump of its own. The `FdWatch` that it starts must
-//!   get its events from the loop of the caller, as the C++
-//!   `WaylandEventWatcherGlib` gets them from the GLib loop of the thread.
+//! - The threaded watcher does not run a GLib main loop or a message pump on
+//!   its thread. The thread polls the fd with the trait `FdReadiness`, which
+//!   the caller supplies with `set_fd_readiness`, and then runs the steps of the
+//!   GLib watch source (prepare, poll, check, dispatch) in the order of the C++
+//!   code. `FdWatch::start_watching_fd` only records the watch there. A
+//!   `GlibWatch` used for threaded polling must not attach its source to a main
+//!   context that nothing runs. No std call polls a fd, so a real build needs a
+//!   `poll(2)` binding of `FdReadiness`, which no crate in the tree provides.
+//! - The single-type `WaylandEventWatcher` does not port the threaded branch.
+//!   Its rows for `start_processing_events`, `stop_processing_events`,
+//!   `wl_display_dispatch_pending_queue` and `create_wayland_event_watcher` are
+//!   `missing` in PORTED.tsv.
 //!
 //! ## Tests not ported
 //!
@@ -75,10 +83,11 @@
 //! - `ui::ScaleGestureDetector` is in no crate, so it is a marker trait in
 //!   `scale_gesture_listeners`. The motion event is the marker trait of
 //!   `ui-events-s1`.
-//! - `ui::HeatmapPalmDetector` is a trait with `&mut self` methods. The C++
-//!   base class registers itself in its constructor. Here the owner creates a
-//!   `HeatmapPalmDetectorRegistration`, which holds a weak handle, and the
-//!   registration is the live detector of the thread.
+//! - `ui::HeatmapPalmDetector` is a trait. `start`, `add_touch_record` and
+//!   `remove_touch` take `&mut self`, and `is_palm` and `is_ready` take `&self`.
+//!   The C++ base class registers itself in its constructor. Here the owner
+//!   creates a `HeatmapPalmDetectorRegistration`, which holds a weak handle, and
+//!   the registration is the live detector of the thread.
 //! - `ui::EventAutoRepeatHandler` posts its timers to a `chromium_base` task
 //!   queue, and uses the `Delegate` trait with `&self` methods. The delegate is
 //!   an `Rc`.

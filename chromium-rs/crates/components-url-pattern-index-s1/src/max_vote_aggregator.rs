@@ -591,3 +591,518 @@ mod tests {
         assert!(older < higher);
     }
 }
+
+/// The tests of `max_vote_aggregator_unittest.cc`, with the same votes and the
+/// same expected values. The vote contexts are node handles: `kVoteContext0`
+/// is a frame and `kVoteContext1` a worker, and neither is dereferenced.
+#[cfg(test)]
+mod cpp_tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    type Ctx = VoteContext<u32, u32, u32, u32>;
+    type Agg = MaxVoteAggregator<u32, u32, u32, u32>;
+    type AggVote = Vote<u32, u32, u32, u32>;
+    type Channel = VotingChannel<u32, u32, u32, u32>;
+
+    fn vote_context0() -> Ctx {
+        VoteContext::Frame(0xDEAD_BEEF)
+    }
+
+    fn vote_context1() -> Ctx {
+        VoteContext::Worker(0xBAAD_F00D)
+    }
+
+    fn low_priority_vote0() -> AggVote {
+        Vote::new(Priority::BestEffort, "low reason 0")
+    }
+
+    fn low_priority_vote1() -> AggVote {
+        Vote::new(Priority::BestEffort, "low reason 1")
+    }
+
+    fn medium_priority_vote0() -> AggVote {
+        Vote::new(Priority::UserVisible, "medium reason 0")
+    }
+
+    fn medium_priority_vote1() -> AggVote {
+        Vote::new(Priority::UserVisible, "medium reason 1")
+    }
+
+    fn high_priority_vote0() -> AggVote {
+        Vote::new(Priority::UserBlocking, "high reason 0")
+    }
+
+    fn high_priority_vote1() -> AggVote {
+        Vote::new(Priority::UserBlocking, "high reason 1")
+    }
+
+    /// `voting::test::DummyVoteObserver`: records the votes that reach it, so
+    /// that the tests can count them. `VoterId` is not `Ord`, so the votes are
+    /// kept in a list.
+    struct DummyVoteObserver {
+        factory: OnceCell<VotingChannelFactory<u32, u32, u32, u32>>,
+        votes: RefCell<Vec<(VoterId, Ctx, AggVote)>>,
+    }
+
+    impl DummyVoteObserver {
+        fn new() -> Rc<Self> {
+            let observer = Rc::new(Self {
+                factory: OnceCell::new(),
+                votes: RefCell::new(Vec::new()),
+            });
+            // The factory needs the observer, which exists only now.
+            let weak_self: Weak<Self> = Rc::downgrade(&observer);
+            let weak: Weak<dyn voting::VoteObserver<Ctx, Priority>> = weak_self;
+            assert!(observer
+                .factory
+                .set(VotingChannelFactory::new(weak))
+                .is_ok());
+            observer
+        }
+
+        fn build_voting_channel(&self) -> Channel {
+            self.factory
+                .get()
+                .map(VotingChannelFactory::build_voting_channel)
+                .unwrap_or_else(|| unreachable!("the factory is set by new"))
+        }
+
+        /// `GetVoteCount`.
+        fn vote_count(&self) -> usize {
+            self.votes.borrow().len()
+        }
+
+        /// `HasVote(voter_id, context)`.
+        fn has_vote(&self, voter_id: VoterId, context: Ctx) -> bool {
+            self.votes
+                .borrow()
+                .iter()
+                .any(|(id, ctx, _)| *id == voter_id && *ctx == context)
+        }
+
+        /// `HasVote(voter_id, context, vote)`.
+        fn has_vote_with(&self, voter_id: VoterId, context: Ctx, vote: &AggVote) -> bool {
+            self.votes
+                .borrow()
+                .iter()
+                .any(|(id, ctx, recorded)| *id == voter_id && *ctx == context && recorded == vote)
+        }
+    }
+
+    impl voting::VoteObserver<Ctx, Priority> for DummyVoteObserver {
+        fn on_vote_set(&self, voter_id: VoterId, context: Ctx, vote: Option<&AggVote>) {
+            let mut votes = self.votes.borrow_mut();
+            votes.retain(|(id, ctx, _)| !(*id == voter_id && *ctx == context));
+            if let Some(vote) = vote {
+                votes.push((voter_id, context, vote.clone()));
+            }
+        }
+    }
+
+    /// `ForwardingObserver`: forwards the top votes of the aggregator to a
+    /// voting channel of the dummy observer.
+    struct ForwardingObserver {
+        voting_channel: RefCell<Channel>,
+    }
+
+    impl ForwardingObserver {
+        fn voter_id(&self) -> VoterId {
+            self.voting_channel.borrow().voter_id()
+        }
+    }
+
+    impl MaxVoteObserver<u32, u32, u32, u32> for ForwardingObserver {
+        fn on_frame_top_vote_changed(&self, frame: u32, vote: Option<&AggVote>) {
+            self.voting_channel
+                .borrow_mut()
+                .set_vote_optional(VoteContext::Frame(frame), vote);
+        }
+
+        fn on_worker_top_vote_changed(&self, worker: u32, vote: Option<&AggVote>) {
+            self.voting_channel
+                .borrow_mut()
+                .set_vote_optional(VoteContext::Worker(worker), vote);
+        }
+
+        fn on_page_top_vote_changed(&self, page: u32, vote: Option<&AggVote>) {
+            self.voting_channel
+                .borrow_mut()
+                .set_vote_optional(VoteContext::Page(page), vote);
+        }
+
+        fn on_process_top_vote_changed(&self, process: u32, vote: Option<&AggVote>) {
+            self.voting_channel
+                .borrow_mut()
+                .set_vote_optional(VoteContext::Process(process), vote);
+        }
+    }
+
+    /// `MaxVoteAggregatorTest`: an aggregator whose top votes are forwarded to
+    /// `observer`. The C++ fixture removes the forwarding observer in its
+    /// `TearDown`; the observer list holds its observers weakly, so that is
+    /// not needed here.
+    struct Fixture {
+        aggregator: Rc<Agg>,
+        // Declared before `observer`: the channel of the forwarding observer
+        // must be returned to the factory of `observer` before that factory is
+        // dropped.
+        forwarding_observer: Rc<ForwardingObserver>,
+        _forwarding_dyn: Rc<dyn MaxVoteObserver<u32, u32, u32, u32>>,
+        observer: Rc<DummyVoteObserver>,
+    }
+
+    impl Fixture {
+        fn new() -> Self {
+            let aggregator = Rc::new(Agg::new());
+            let observer = DummyVoteObserver::new();
+            let forwarding_observer = Rc::new(ForwardingObserver {
+                voting_channel: RefCell::new(observer.build_voting_channel()),
+            });
+            let forwarding_dyn: Rc<dyn MaxVoteObserver<u32, u32, u32, u32>> =
+                forwarding_observer.clone();
+            aggregator.add_observer(&forwarding_dyn);
+            Self {
+                aggregator,
+                forwarding_observer,
+                _forwarding_dyn: forwarding_dyn,
+                observer,
+            }
+        }
+
+        fn aggregator_voter_id(&self) -> VoterId {
+            self.forwarding_observer.voter_id()
+        }
+    }
+
+    /// `MaxVoteAggregatorTest.SingleVoter`: a single voter's vote is propagated
+    /// upwards.
+    #[test]
+    fn single_voter() {
+        let f = Fixture::new();
+        let id = f.aggregator_voter_id();
+        let mut voter0 = f.aggregator.get_voting_channel();
+        assert!(!f.observer.has_vote(id, vote_context0()));
+
+        voter0.submit_vote(vote_context0(), &low_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &low_priority_vote0()));
+
+        // Change only the reason.
+        voter0.change_vote(vote_context0(), &low_priority_vote1());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &low_priority_vote1()));
+
+        // Change the priority.
+        voter0.change_vote(vote_context0(), &high_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+
+        // Add a vote for a different vote context.
+        voter0.submit_vote(vote_context1(), &medium_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 2);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context1(), &medium_priority_vote0()));
+
+        voter0.change_vote(vote_context1(), &high_priority_vote1());
+        assert_eq!(f.observer.vote_count(), 2);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context1(), &high_priority_vote1()));
+
+        // Invalidate the vote for the first vote context.
+        voter0.invalidate_vote(vote_context0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(!f.observer.has_vote(id, vote_context0()));
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context1(), &high_priority_vote1()));
+
+        voter0.invalidate_vote(vote_context1());
+        assert_eq!(f.observer.vote_count(), 0);
+        assert!(!f.observer.has_vote(id, vote_context0()));
+        assert!(!f.observer.has_vote(id, vote_context0()));
+    }
+
+    /// `MaxVoteAggregatorTest.TwoVotersOneContext`.
+    #[test]
+    fn two_voters_one_context() {
+        let f = Fixture::new();
+        let id = f.aggregator_voter_id();
+        let mut voter0 = f.aggregator.get_voting_channel();
+        let mut voter1 = f.aggregator.get_voting_channel();
+        assert!(!f.observer.has_vote(id, vote_context0()));
+
+        // Submit a first vote to the vote context, using the second voter to
+        // test the stability.
+        voter1.submit_vote(vote_context0(), &low_priority_vote1());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &low_priority_vote1()));
+
+        // Votes are stable. Voting with the same priority but a different
+        // reason does not change the upstream vote.
+        voter0.submit_vote(vote_context0(), &low_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &low_priority_vote1()));
+
+        // Change the vote of the first voter to a higher priority. This
+        // modifies the upstream.
+        voter0.change_vote(vote_context0(), &high_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+
+        // Change the vote of the second voter to a higher priority, but still
+        // lower than the first voter's vote.
+        voter1.change_vote(vote_context0(), &medium_priority_vote1());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+
+        // Invalidate the top vote. The second voter now dictates the top vote.
+        voter0.invalidate_vote(vote_context0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &medium_priority_vote1()));
+
+        // Invalidate the vote of the second voter. The upstream vote is
+        // invalidated too.
+        voter1.invalidate_vote(vote_context0());
+        assert_eq!(f.observer.vote_count(), 0);
+        assert!(!f.observer.has_vote(id, vote_context0()));
+    }
+
+    /// `MaxVoteAggregatorTest.TwoVotersMultipleContext`: each context is
+    /// aggregated independently.
+    #[test]
+    fn two_voters_multiple_context() {
+        let f = Fixture::new();
+        let id = f.aggregator_voter_id();
+        let mut voter0 = f.aggregator.get_voting_channel();
+        let mut voter1 = f.aggregator.get_voting_channel();
+
+        // Vote for vote context 0, with the first voter submitting the higher
+        // priority vote.
+        voter0.submit_vote(vote_context0(), &high_priority_vote0());
+        voter1.submit_vote(vote_context0(), &medium_priority_vote1());
+
+        // Vote for vote context 1, with the second voter submitting the higher
+        // priority vote.
+        voter0.submit_vote(vote_context1(), &low_priority_vote0());
+        voter1.submit_vote(vote_context1(), &medium_priority_vote1());
+
+        // There is an aggregated vote for each context.
+        assert_eq!(f.observer.vote_count(), 2);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context1(), &medium_priority_vote1()));
+
+        // Cleanup.
+        voter0.invalidate_vote(vote_context0());
+        voter0.invalidate_vote(vote_context1());
+        voter1.invalidate_vote(vote_context0());
+        voter1.invalidate_vote(vote_context1());
+        assert_eq!(f.observer.vote_count(), 0);
+    }
+
+    /// `MaxVoteAggregatorTest.LotsOfVoters`: an arbitrary number of voters is
+    /// supported.
+    #[test]
+    fn lots_of_voters() {
+        const NUM_VOTERS: usize = 2000;
+        let f = Fixture::new();
+        let id = f.aggregator_voter_id();
+        let mut voters: Vec<Channel> = Vec::with_capacity(NUM_VOTERS);
+        for _ in 0..NUM_VOTERS {
+            voters.push(f.aggregator.get_voting_channel());
+        }
+
+        for voter in voters.iter_mut() {
+            voter.submit_vote(vote_context0(), &low_priority_vote0());
+        }
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &low_priority_vote0()));
+
+        // The C++ test picks a random voter. The top vote does not depend on
+        // which voter changes, so a fixed one is used here.
+        let chosen_voter_index = 1234;
+        voters[chosen_voter_index].change_vote(vote_context0(), &high_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 1);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+
+        // Cleanup.
+        for voter in voters.iter_mut() {
+            voter.invalidate_vote(vote_context0());
+        }
+        assert_eq!(f.observer.vote_count(), 0);
+    }
+
+    /// `MaxVoteAggregatorTest.HasVotes`.
+    #[test]
+    fn has_votes() {
+        let f = Fixture::new();
+        let mut voter0 = f.aggregator.get_voting_channel();
+        let mut voter1 = f.aggregator.get_voting_channel();
+        assert!(!f.aggregator.has_votes(vote_context0()));
+
+        voter0.set_vote(vote_context0(), &low_priority_vote0());
+        voter1.set_vote(vote_context0(), &high_priority_vote1());
+        assert!(f.aggregator.has_votes(vote_context0()));
+        assert!(!f.aggregator.has_votes(vote_context1()));
+
+        // Still has a vote as long as one voter has a vote.
+        voter1.set_vote_optional(vote_context0(), None);
+        assert!(f.aggregator.has_votes(vote_context0()));
+
+        voter0.set_vote_optional(vote_context0(), None);
+        assert!(!f.aggregator.has_votes(vote_context0()));
+    }
+
+    /// `MaxVoteAggregatorTest.GetVote`.
+    #[test]
+    fn get_vote() {
+        let f = Fixture::new();
+        let mut voter0 = f.aggregator.get_voting_channel();
+        let mut voter1 = f.aggregator.get_voting_channel();
+        assert_eq!(f.aggregator.get_vote(vote_context0()), None);
+
+        voter0.set_vote(vote_context0(), &low_priority_vote0());
+        assert_eq!(
+            f.aggregator.get_vote(vote_context0()),
+            Some(low_priority_vote0())
+        );
+
+        voter1.set_vote(vote_context0(), &high_priority_vote1());
+        assert_eq!(
+            f.aggregator.get_vote(vote_context0()),
+            Some(high_priority_vote1())
+        );
+        assert_eq!(f.aggregator.get_vote(vote_context1()), None);
+
+        voter1.set_vote_optional(vote_context0(), None);
+        assert_eq!(
+            f.aggregator.get_vote(vote_context0()),
+            Some(low_priority_vote0())
+        );
+
+        voter0.set_vote_optional(vote_context0(), None);
+        assert_eq!(f.aggregator.get_vote(vote_context0()), None);
+    }
+
+    /// `LoopbackObserver`: casts `vote_to_cast` on `to_context` when the frame
+    /// `from_frame` gets a top vote.
+    struct LoopbackObserver {
+        loopback: RefCell<Channel>,
+        from_frame: u32,
+        to_context: Ctx,
+        vote_to_cast: AggVote,
+    }
+
+    impl MaxVoteObserver<u32, u32, u32, u32> for LoopbackObserver {
+        fn on_frame_top_vote_changed(&self, frame: u32, vote: Option<&AggVote>) {
+            if frame == self.from_frame {
+                let vote_to_cast = vote.map(|_| &self.vote_to_cast);
+                self.loopback
+                    .borrow_mut()
+                    .set_vote_optional(self.to_context, vote_to_cast);
+            }
+        }
+    }
+
+    /// `MaxVoteAggregatorTest.ReentrantVoteOnOtherContext`: an observer casts
+    /// a vote on another vote context while it is notified.
+    #[test]
+    fn reentrant_vote_on_other_context() {
+        let f = Fixture::new();
+        let loopback = Rc::new(LoopbackObserver {
+            loopback: RefCell::new(f.aggregator.get_voting_channel()),
+            from_frame: 0xDEAD_BEEF,
+            to_context: vote_context1(),
+            vote_to_cast: medium_priority_vote1(),
+        });
+        let loopback_dyn: Rc<dyn MaxVoteObserver<u32, u32, u32, u32>> = loopback.clone();
+        f.aggregator.add_observer(&loopback_dyn);
+        let id = f.aggregator_voter_id();
+
+        let mut voter0 = f.aggregator.get_voting_channel();
+        voter0.set_vote(vote_context0(), &high_priority_vote0());
+        assert_eq!(f.observer.vote_count(), 2);
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context0(), &high_priority_vote0()));
+        assert!(f
+            .observer
+            .has_vote_with(id, vote_context1(), &medium_priority_vote1()));
+
+        voter0.set_vote_optional(vote_context0(), None);
+        assert_eq!(f.observer.vote_count(), 0);
+    }
+
+    /// `MaxVoteAggregatorTest.ReentrantVoteOnSameContext`: an observer that
+    /// changes the top vote of the context it is notified about is caught.
+    #[test]
+    fn reentrant_vote_on_same_context() {
+        let f = Fixture::new();
+        let loopback = Rc::new(LoopbackObserver {
+            loopback: RefCell::new(f.aggregator.get_voting_channel()),
+            from_frame: 0xDEAD_BEEF,
+            to_context: vote_context0(),
+            vote_to_cast: high_priority_vote1(),
+        });
+        let loopback_dyn: Rc<dyn MaxVoteObserver<u32, u32, u32, u32>> = loopback.clone();
+        f.aggregator.add_observer(&loopback_dyn);
+
+        let mut voter0 = f.aggregator.get_voting_channel();
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            voter0.set_vote(vote_context0(), &low_priority_vote0());
+        }));
+        // The aggregator is left in the middle of a notification, so the
+        // channels cannot be dropped: their drop asserts that their votes are
+        // gone. They are leaked instead.
+        std::mem::forget(voter0);
+        std::mem::forget(loopback.loopback.replace(Channel::default()));
+        // The factory of the aggregator asserts that its channels are returned,
+        // so the fixture is leaked too.
+        std::mem::forget(f);
+        let message = match result {
+            Ok(()) => None,
+            Err(payload) => payload
+                .downcast_ref::<&str>()
+                .map(|text| text.to_string())
+                .or_else(|| payload.downcast_ref::<String>().cloned()),
+        };
+        assert!(
+            message
+                .as_deref()
+                .is_some_and(|message| message.contains("which indicates a cycle")),
+            "unexpected result {message:?}"
+        );
+    }
+}

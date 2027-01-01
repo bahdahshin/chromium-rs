@@ -10,7 +10,7 @@
 //! ## State
 //!
 //! This crate has not been accepted, because the manifest traits are not
-//! ported, and some of its files have not been compared with the C++.
+//! ported.
 //!
 //! ## Ported
 //!
@@ -94,7 +94,11 @@
 //!   struct.
 //! - `associated_interface_provider`: the task runner is the `RemotePoster` of
 //!   `chromium_base::task`, and it is `None` where the C++ passes `nullptr`. The
-//!   empty provider of `GetEmptyAssociatedInterfaceProvider` has no task runner.
+//!   empty provider of `GetEmptyAssociatedInterfaceProvider` has no task runner,
+//!   and there is one per thread (`thread_local!`), since the provider is not
+//!   `Sync`; `with_empty_associated_interface_provider` gives it to a closure.
+//!   A binder runs after the provider's borrow has ended, so it may change
+//!   the binders of the provider.
 //!   `GetInterface(mojo::AssociatedRemote*)` takes the trait
 //!   `AssociatedRemoteBinder`.
 //! - `associated_interface_registry`: `GetWeakPtr` is
@@ -103,6 +107,14 @@
 //! - `url_loader_factory_bundle`: the C++ `Clone(PendingReceiver)` is
 //!   `URLLoaderFactoryBundle::clone_to_receiver`, which panics, as `NOTREACHED()`
 //!   does.
+//! - `url_loader_factory_bundle`: the scheme of a request is read from the text
+//!   of its URL (the part before the first `:`, in lower case), because the
+//!   mojom URL is a string here. The C++ `GURL::GetScheme()` of an invalid URL
+//!   is empty, so for an invalid URL this port can pick a scheme factory that
+//!   the C++ does not pick.
+//! - `url_loader_factory_bundle`: `PendingURLLoaderFactoryBundle::into_bundle`
+//!   does not move the local resource loader config, as C++ `CreateFactory()`
+//!   does not.
 //! - `safe_url_pattern_mojom_traits`: the `liburlpattern::Part` type is local, with
 //!   `String` fields, and the mojom structs are written in the module.
 //! - `link_to_text_mojom_traits`: the mojom enums are local, with the values of

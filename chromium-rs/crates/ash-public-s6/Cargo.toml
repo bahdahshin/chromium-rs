@@ -1,0 +1,27 @@
+[package]
+name = "ash-public-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+ash-constants-s2 = { path = "../ash-constants-s2" }
+ash-constants-s3 = { path = "../ash-constants-s3" }
+ash-public-s1 = { path = "../ash-public-s1" }
+ash-public-s3 = { path = "../ash-public-s3" }
+ash-public-s4 = { path = "../ash-public-s4" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-common-s1 = { path = "../content-common-s1" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }

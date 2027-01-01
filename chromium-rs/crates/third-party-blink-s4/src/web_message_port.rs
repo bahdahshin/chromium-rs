@@ -227,21 +227,18 @@ impl WebMessagePort {
     /// and makes the connector of the port from it, as `mojo::Connector` does.
     /// Once a receiver is set, the port is no longer transferable.
     ///
-    /// # Panics
-    ///
-    /// Panics if the port is not valid, has a receiver already, or is closed,
-    /// errored or not transferable, as the C++ checks do.
+    /// The checks of the C++ `SetReceiver` are `DCHECK`s, so they are
+    /// `debug_assert!`s here. A port that is errored can still get a receiver.
     pub fn set_receiver(
         &mut self,
         receiver: &Rc<dyn MessageReceiver>,
         runner: RemotePoster,
         bind: impl FnOnce(ScopedMessagePipeHandle) -> Box<dyn Connector>,
     ) {
-        assert!(self.port.is_valid());
-        assert!(self.connector.is_none());
-        assert!(!self.is_closed);
-        assert!(!self.is_errored);
-        assert!(self.is_transferable);
+        debug_assert!(self.port.is_valid());
+        debug_assert!(self.connector.is_none());
+        debug_assert!(!self.is_closed);
+        debug_assert!(self.is_transferable);
         self.is_transferable = false;
         self.receiver = Some(Rc::downgrade(receiver));
         self.runner = Some(runner);

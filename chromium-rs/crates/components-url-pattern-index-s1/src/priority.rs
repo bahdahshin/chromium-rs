@@ -198,34 +198,91 @@ pub fn set_page_is_closing<G: ClosingPageGraph>(
 mod tests {
     use super::*;
 
+    const REASON1: Option<&str> = Some("reason1");
+    const REASON2: Option<&str> = Some("reason2");
+    // Equal to REASON1 on purpose!
+    const REASON3: Option<&str> = Some("reason1");
+
+    /// `PriorityTest.ReasonCompare`. The C++ compares the result of
+    /// `ReasonCompare` with 0: `EXPECT_GT(0, x)` is `Ordering::Less`.
     #[test]
-    fn reason_compare_orders_missing_reasons_first() {
+    fn reason_compare_matches_cpp() {
+        // Comparison with nullptr.
+        assert_eq!(reason_compare(None, REASON1), Ordering::Less);
         assert_eq!(reason_compare(None, None), Ordering::Equal);
-        assert_eq!(reason_compare(None, Some("a")), Ordering::Less);
-        assert_eq!(reason_compare(Some("a"), None), Ordering::Greater);
-        assert_eq!(reason_compare(Some("a"), Some("a")), Ordering::Equal);
-        assert_eq!(reason_compare(Some("a"), Some("b")), Ordering::Less);
-        assert_eq!(reason_compare(Some("b"), Some("ab")), Ordering::Greater);
+        assert_eq!(reason_compare(REASON1, None), Ordering::Greater);
+
+        // Comparisons where the string content is different.
+        assert_eq!(reason_compare(REASON1, REASON2), Ordering::Less);
+        assert_eq!(reason_compare(REASON2, REASON1), Ordering::Greater);
+
+        // Comparison with identical reasons.
+        assert_eq!(reason_compare(REASON1, REASON1), Ordering::Equal);
+
+        // Comparison where the string content is the same.
+        assert_eq!(reason_compare(REASON1, REASON3), Ordering::Equal);
     }
 
+    /// `PriorityTest.PriorityAndReason`.
     #[test]
-    fn priority_and_reason_default_is_lowest() {
-        let default = PriorityAndReason::default();
-        assert_eq!(default.priority(), Priority::BestEffort);
-        assert_eq!(default.reason(), None);
-    }
+    fn priority_and_reason_matches_cpp() {
+        // Default constructor.
+        let mut par1 = PriorityAndReason::default();
+        assert_eq!(par1.priority(), Priority::MIN_VALUE);
+        assert_eq!(par1.reason(), None);
 
-    #[test]
-    fn priority_and_reason_compares_priority_then_reason() {
-        let low = PriorityAndReason::new(Priority::BestEffort, Some("z"));
-        let high = PriorityAndReason::new(Priority::UserBlocking, Some("a"));
-        assert!(low < high);
-        let a = PriorityAndReason::new(Priority::UserVisible, Some("a"));
-        let b = PriorityAndReason::new(Priority::UserVisible, Some("b"));
-        assert!(a < b);
-        assert!(a != b);
-        assert_eq!(a, PriorityAndReason::new(Priority::UserVisible, Some("a")));
-        assert!(PriorityAndReason::default() < a);
+        // Explicit initialization.
+        let par2 = PriorityAndReason::new(Priority::MAX_VALUE, REASON1);
+        assert_eq!(par2.priority(), Priority::MAX_VALUE);
+        assert_eq!(par2.reason(), REASON1);
+
+        // Identical comparison.
+        let same = par1;
+        assert!(par1 == same);
+        assert!(!(par1 != same));
+        assert!(par1 <= same);
+        assert!(par1 >= same);
+        assert!(!(par1 < same));
+        assert!(!(par1 > same));
+
+        // Comparison with distinct priorities.
+        assert!(par1 != par2);
+        assert!(!(par1 == par2));
+        assert!(par1 <= par2);
+        assert!(!(par1 >= par2));
+        assert!(par1 < par2);
+        assert!(!(par1 > par2));
+
+        // Comparison with identical priorities and reason strings, but at
+        // different locations.
+        let par3 = PriorityAndReason::new(Priority::MAX_VALUE, REASON3);
+        assert_eq!(par3.priority(), Priority::MAX_VALUE);
+        assert_eq!(par3.reason(), REASON3);
+        assert!(par2 == par3);
+        assert!(!(par2 != par3));
+        assert!(par2 <= par3);
+        assert!(par2 >= par3);
+        assert!(!(par2 < par3));
+        assert!(!(par2 > par3));
+
+        // Comparison with identical priorities, and different reason strings.
+        let par4 = PriorityAndReason::new(Priority::MIN_VALUE, REASON2);
+        assert!(!(par1 == par4));
+        assert!(par1 != par4);
+        assert!(par1 <= par4);
+        assert!(!(par1 >= par4));
+        assert!(par1 < par4);
+        assert!(!(par1 > par4));
+
+        // Copy.
+        let par5 = par3;
+        assert_eq!(par5.priority(), Priority::MAX_VALUE);
+        assert_eq!(par5.reason(), REASON3);
+
+        // Assignment.
+        par1 = par3;
+        assert_eq!(par1.priority(), Priority::MAX_VALUE);
+        assert_eq!(par1.reason(), REASON3);
     }
 
     #[test]

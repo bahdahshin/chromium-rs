@@ -26,6 +26,12 @@
 //!   (the `.cc` is not in this slice; its functions are in the same module)
 //! - `third_party/blink/public/common/user_agent/user_agent_metadata.h` and `.cc`
 //!   (the `.cc` is not in this slice; the Mojo traits are in `mojom_traits`)
+//! - `third_party/blink/public/platform/child_url_loader_factory_bundle.h` and
+//!   `third_party/blink/renderer/platform/loader/child_url_loader_factory_bundle.cc`
+//!   (module `child_url_loader_factory_bundle`)
+//! - `third_party/blink/public/platform/tracked_child_url_loader_factory_bundle.h` and
+//!   `third_party/blink/renderer/platform/loader/tracked_child_url_loader_factory_bundle.cc`
+//!   (module `tracked_child_url_loader_factory_bundle`)
 //! - `third_party/blink/public/platform/web_content_settings_client.h`
 //! - `third_party/blink/public/platform/web_text_input_type.h`
 //! - `third_party/blink/renderer/bindings/core/v8/serialization/serialization_tag.h`
@@ -35,9 +41,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the bundles of URL loader
-//! factories for child frames are not ported, and some of its files have not
-//! been compared with the C++.
+//! This crate has not been accepted, because some of its files and tests have
+//! not been compared with the C++.
 //!
 //! ## Mojo encodings in this crate
 //!
@@ -52,11 +57,6 @@
 //!
 //! ## Not ported
 //!
-//! - `third_party/blink/public/platform/child_url_loader_factory_bundle.h` and
-//!   `tracked_child_url_loader_factory_bundle.h`, with their `.cc` files. They
-//!   derive from the pending URLLoaderFactory bundle of another crate, which
-//!   this crate does not depend on, and they hold network URLLoaderFactory
-//!   remotes and FetchLater associated remotes. Not ported.
 //! - `page_state_serialization.cc` for versions 11 to 25: the legacy pickle
 //!   layouts, `LegacyEncodePageStateForTesting`, and the legacy frame reader with
 //!   its unique name replacements. Decoding one of these versions returns `None`,
@@ -144,10 +144,18 @@
 //! - `PageState::RemovePasswordData`, `RemoveScrollOffset` and `RemoveReferrer`
 //!   keep the C++ behaviour: the password and scroll changes apply to the top
 //!   frame only, and the referrer change applies to every frame.
+//! - The child and tracked bundles are built on `URLLoaderFactoryBundle` of
+//!   `third-party-blink-s3`, with inherent methods in place of the virtual
+//!   overrides. The fetch-later factory is a trait, since `chromium-mojom` has no
+//!   `FetchLaterLoaderFactory`. Every bundle runs on one `TaskQueue`, and the
+//!   C++ `SequencedTaskRunner` posts are posts to that queue. The details are in
+//!   the module documentation of `child_url_loader_factory_bundle` and
+//!   `tracked_child_url_loader_factory_bundle`.
 //! - Where the C++ code uses a CHECK on its input, the crate returns `None`
 //!   (`encode_page_state` on a null referenced file).
 
 pub mod authenticator_mojom_traits;
+pub mod child_url_loader_factory_bundle;
 pub mod container_state;
 pub mod content_to_visible_time_request;
 pub mod css_anchor_query_enums;
@@ -162,6 +170,7 @@ pub mod service_worker_router_rule_mojom_traits;
 pub mod switches;
 pub mod task_attribution_id;
 pub mod task_attribution_id_mojom_traits;
+pub mod tracked_child_url_loader_factory_bundle;
 pub mod unique_name_helper;
 pub mod user_agent_metadata;
 pub mod web_content_settings_client;

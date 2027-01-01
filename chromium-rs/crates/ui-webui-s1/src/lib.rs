@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the language tag of the PDF
-//! metadata is a stand-in for the type of the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -30,11 +30,13 @@
 //!
 //! ## Not ported
 //!
-//! - `base::i18n::LanguageTag` (`base/i18n/language_tag.h`), the type of
-//!   `DocumentMetadata::language_tag`, is not ported. It needs the BCP 47 parser
-//!   of `base/i18n/internal`, about 2,000 lines that no crate has. The tag is kept
-//!   as its text in [`document_metadata::LanguageTag`], which does not validate
-//!   it. So `pdf/document_metadata.h` is not complete.
+//! - `base::i18n::LanguageTag` (`base/i18n/language_tag.h`) is not ported. It needs
+//!   the BCP 47 parser of `base/i18n/internal`, about 2,000 lines that no crate
+//!   has. `DocumentMetadata` is generic over the tag type `L` of its
+//!   `language_tag` field, so the real class is passed in as `L`. The default
+//!   [`document_metadata::LanguageTag`] keeps the text of the tag only and does
+//!   not validate it. So `pdf/document_metadata.h` is not complete until that
+//!   class exists.
 //!
 //! The C++ `mojo` traits of the `app_management` page are ported against the
 //! wire types of `app_management.mojom` in [`app_management_mojom`], which this
@@ -50,11 +52,14 @@
 //! use the C++ inputs and expected values. The Rust round trip does not pass
 //! through a Mojo message encoding.
 //!
-//! - `services/viz/public/cpp/compositing/mojom_traits_unittest.cc`,
-//!   `CompositingStructTraitsTest.FrameIntervalInputs`: the test sends the
-//!   frame interval inputs through the Mojo message serialization of the
-//!   fixture, which this crate has no equivalent of. The conversions it checks
-//!   are in [`frame_interval_inputs_mojom_traits`], which has round-trip tests.
+//! The two `CompositingStructTraitsTest` tests of
+//! `services/viz/public/cpp/compositing/mojom_traits_unittest.cc` that check the
+//! frame interval inputs, `FrameIntervalInputs` and
+//! `ContentFrameIntervalInfoRejectsNegativeInterval`, are ported in
+//! [`frame_interval_inputs_mojom_traits`] with the C++ inputs and expected values.
+//! They pass the `wire` structs to the `*_read` and `*_to_mojom` functions, not
+//! through a Mojo message encoding. The tests of the fixture's other types are
+//! not in this crate.
 //!
 //! All other C++ tests of the covered files are ported: the four
 //! `PageOrientationTest` tests in [`page_orientation`] and the
@@ -62,8 +67,7 @@
 //! The slice has no C++ unit test for `paint_aggregator`, `paint_ready_rect`,
 //! `command_buffer_metrics`, `pdf_ink_ids`, `document_metadata`,
 //! `pdf_accessibility_constants_helper` or `pdfium_searchify_font`. The tests in
-//! those modules are written from the C++ code. The only C++ test of
-//! `frame_interval_inputs_mojom_traits` is the one named above.
+//! those modules are written from the C++ code.
 //!
 //! ## Differences from the C++
 //!
@@ -76,7 +80,8 @@
 //!   a negative frame interval or speed is rejected, as in C++. The
 //!   `app_management` functions return the value directly: their wire types are
 //!   already typed, so reading an enum, a union or a struct cannot fail here.
-//! - `DocumentMetadata::language_tag` holds the text of the tag only, see
+//! - `DocumentMetadata` takes the tag type as a parameter `L` with the default
+//!   [`document_metadata::LanguageTag`], which holds the text of the tag only. See
 //!   [Not ported](#not-ported).
 //! - `ax::mojom::Role` is the generated `chromium_mojom::ui::accessibility::ax_enums::Role`,
 //!   which [`pdf_accessibility_constants_helper`] returns.

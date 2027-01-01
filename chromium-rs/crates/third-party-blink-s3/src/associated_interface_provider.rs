@@ -53,13 +53,10 @@ impl LocalProvider {
         self.binders.contains_key(name)
     }
 
-    /// The call through the local receiver: the binder takes the handle. With
-    /// no binder the handle is dropped.
-    fn get_interface(&self, name: &str, handle: InterfaceEndpointHandle) {
-        if let Some(binder) = self.binders.get(name) {
-            let binder = binder.clone();
-            binder(handle);
-        }
+    /// The binder of `name`, if there is one. The caller calls it after it has
+    /// released the borrow of the provider, as the binder may change the binders.
+    fn binder_for(&self, name: &str) -> Option<Binder> {
+        self.binders.get(name).cloned()
     }
 }
 
@@ -135,14 +132,25 @@ impl AssociatedInterfaceProvider {
     /// `GetInterface(name, handle)`: a local binder takes the call when there is
     /// one, or when there is no remote. Otherwise the remote is called.
     pub fn get_interface(&self, name: &str, handle: InterfaceEndpointHandle) {
-        {
+        // The borrow of the local provider ends before the binder runs, so that
+        // a binder may change the binders of this provider.
+        let local_route = {
             let local = self.local_provider.borrow();
-            if let Some(local_provider) = local.as_ref() {
-                if local_provider.has_interface(name) || self.proxy.is_none() {
-                    local_provider.get_interface(name, handle);
-                    return;
+            match local.as_ref() {
+                Some(local_provider)
+                    if local_provider.has_interface(name) || self.proxy.is_none() =>
+                {
+                    Some(local_provider.binder_for(name))
                 }
+                _ => None,
             }
+        };
+        if let Some(binder) = local_route {
+            // With no binder, the handle is dropped, as the C++ receiver does.
+            if let Some(binder) = binder {
+                binder(handle);
+            }
+            return;
         }
         match &self.proxy {
             Some(proxy) => proxy.get_associated_interface(name, handle),
@@ -242,6 +250,28 @@ mod tests {
         provider.override_binder_for_testing("a.Iface", None);
         provider.get_interface("a.Iface", InterfaceEndpointHandle(4));
         assert_eq!(*log.borrow(), vec![("a.Iface".to_string(), 4)]);
+    }
+
+    #[test]
+    fn binder_may_change_the_binders() {
+        // The binder removes itself while it runs: the borrow of the binders
+        // must have ended by then, or this panics.
+        let provider = Rc::new(AssociatedInterfaceProvider::new_local());
+        let weak = Rc::downgrade(&provider);
+        let seen = Rc::new(RefCell::new(Vec::new()));
+        let s = Rc::clone(&seen);
+        provider.override_binder_for_testing(
+            "a.Iface",
+            Some(Rc::new(move |h: InterfaceEndpointHandle| {
+                if let Some(p) = weak.upgrade() {
+                    p.override_binder_for_testing("a.Iface", None);
+                }
+                s.borrow_mut().push(h.0);
+            })),
+        );
+        provider.get_interface("a.Iface", InterfaceEndpointHandle(6));
+        provider.get_interface("a.Iface", InterfaceEndpointHandle(7));
+        assert_eq!(*seen.borrow(), vec![6]);
     }
 
     #[test]

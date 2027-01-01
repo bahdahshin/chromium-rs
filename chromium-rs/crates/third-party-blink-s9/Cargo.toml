@@ -1,0 +1,18 @@
+[package]
+name = "third-party-blink-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's third_party/blink/public/web"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+media-base-s3 = { path = "../media-base-s3" }
+third-party-blink-s2 = { path = "../third-party-blink-s2" }
+third-party-blink-s5 = { path = "../third-party-blink-s5" }
+url-parse-s1 = { path = "../url-parse-s1" }

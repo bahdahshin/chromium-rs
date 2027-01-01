@@ -59,8 +59,8 @@ services/network/public/cpp/no_vary_search_header_parser.cc	178	ParseNoVarySearc
 services/network/public/cpp/no_vary_search_header_parser.cc	178	NoVarySearchHasBooleanParamsMember	no_vary_search_has_boolean_params_member
 services/network/public/cpp/no_vary_search_header_parser.cc	178	GetNoVarySearchConsoleMessage	get_no_vary_search_console_message
 services/network/public/cpp/no_vary_search_header_parser.cc	178	GetNoVarySearchHintConsoleMessage	get_no_vary_search_hint_console_message
-pdf/document_metadata.h	51	(file)	missing document_metadata module: PdfVersion, FormType and DocumentMetadata are ported; base::i18n::LanguageTag needs the BCP 47 parser of base/i18n/internal (about 2,000 lines) that no crate has, so the language_tag field keeps only the tag text in LanguageTag
-pdf/document_metadata.cc	8	(file)	builtin derive(Default, Clone, Debug, PartialEq) on DocumentMetadata
+pdf/document_metadata.h	51	(file)	missing base::i18n::LanguageTag (base/i18n/language_tag.h) is not ported: it needs the BCP 47 parser of base/i18n/internal (about 2,000 lines) that no crate has. DocumentMetadata<L> takes the tag type as L, so the class is passed in; the default LanguageTag keeps the tag text only
+pdf/document_metadata.cc	8	(file)	builtin derive(Clone, Debug, PartialEq) on DocumentMetadata<L>; Default is a manual impl, so L needs no Default bound
 pdf/page_orientation.h	31	(file)	page_orientation module: PageOrientation enum, LAST constant
 pdf/page_orientation.h	31	GetClockwiseRotationSteps	get_clockwise_rotation_steps
 pdf/page_orientation.cc	48	(file)	page_orientation module: PageOrientation::COUNT and from_index

@@ -38,6 +38,11 @@ pub struct PendingOperation {
 }
 
 impl PendingOperation {
+    /// The name of the histogram that the duration is recorded in.
+    pub fn uma_str(&self) -> &str {
+        &self.uma_str
+    }
+
     /// `PendingOperation::PendingOperation`.
     fn new(uma_str: String, timeout: TaskId, queue: TaskQueue, histograms: Histograms) -> Self {
         let start_ticks = queue.now_ticks();

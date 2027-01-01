@@ -1,0 +1,43 @@
+[package]
+name = "content-public-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-viz-s2 = { path = "../components-viz-s2" }
+content-common-s1 = { path = "../content-common-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s4 = { path = "../content-public-s4" }
+content-public-s5 = { path = "../content-public-s5" }
+content-public-s7 = { path = "../content-public-s7" }
+content-public-s9 = { path = "../content-public-s9" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s9 = { path = "../services-network-s9" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+sql-s1 = { path = "../sql-s1" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+third-party-blink-s6 = { path = "../third-party-blink-s6" }
+ui-accessibility-s1 = { path = "../ui-accessibility-s1" }
+ui-color-s1 = { path = "../ui-color-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

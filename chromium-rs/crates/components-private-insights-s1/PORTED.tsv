@@ -1,0 +1,136 @@
+# C++ file	lines	function	in Rust
+components/private_insights/fcp_utils.h	45	(file)	ProcessedRequestHeaders
+components/private_insights/fcp_utils.cc	148	(file)	ProcessedRequestHeaders, Status, FcpMethod, HeaderList, FcpHttpRequest, CountdownLatch
+components/private_insights/fcp_utils.cc	148	GetMethodString	get_method_string
+components/private_insights/fcp_utils.cc	148	ConvertNetErrorToFcpStatus	convert_net_error_to_fcp_status
+components/private_insights/fcp_utils.cc	148	ProcessFcpRequestHeaders	process_fcp_request_headers
+components/private_insights/fcp_utils.cc	148	ConvertResponseHeadersToFcp	convert_response_headers_to_fcp
+components/private_insights/fcp_utils.cc	148	ReadRequestBody	read_request_body
+components/private_insights/fcp_utils.cc	148	CountdownLatch::CountdownLatch	CountdownLatch::new
+components/private_insights/fcp_utils.cc	148	CountdownLatch::CountDown	CountdownLatch::count_down
+components/private_insights/fcp_utils.cc	148	CountdownLatch::Wait	CountdownLatch::wait
+components/private_insights/fcp_http_client.h	169	(file)	FcpHttpRequestRunner, FcpHttpRequestManager, FcpHttpRequestHandle, FcpHttpClient, FCP_HTTP_CLIENT_*_HISTOGRAM, HttpRequest, HttpResponse, HttpRequestCallback, HistogramRecorder
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestManager::GetNextRequestId	FcpHttpRequestManager::get_next_request_id
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::request	FcpHttpRequestHandle::with_request
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::request_id	FcpHttpRequestHandle::request_id
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::was_performed	FcpHttpRequestHandle::was_performed
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::set_was_performed	FcpHttpRequestHandle::set_was_performed
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::was_canceled	FcpHttpRequestHandle::was_canceled
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::sent_bytes	FcpHttpRequestHandle::sent_bytes
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::received_bytes	FcpHttpRequestHandle::received_bytes
+components/private_insights/fcp_http_client.h	169	FcpHttpRequestHandle::set_response	FcpHttpRequestHandle::set_response
+components/private_insights/fcp_http_client.cc	412	(file)	FcpHttpResponse, FCP_HTTP_CLIENT_*_HISTOGRAM, kTrafficAnnotation not ported (network traffic annotation tag, no crate)
+components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::FcpHttpResponse	FcpHttpResponse::new
+components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::code	HttpResponse::code
+components/private_insights/fcp_http_client.cc	412	FcpHttpResponse::headers	HttpResponse::headers
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::FcpHttpRequestRunner	FcpHttpRequestRunner::start
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::~FcpHttpRequestRunner	builtin Drop, the loader is dropped with the runner and cancels the request
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::~FcpHttpRequestRunner	builtin Drop, the loader is dropped with the runner and cancels the request
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::set_on_complete_callback	FcpHttpRequestRunner::set_on_complete_callback
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnDataReceived	FcpHttpRequestRunner::on_data_received
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnComplete	FcpHttpRequestRunner::on_complete
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnRetry	FcpHttpRequestRunner::on_retry
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::Cancel	FcpHttpRequestRunner::cancel
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::AbortInternal	FcpHttpRequestRunner::abort_internal
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::ClearReferences	FcpHttpRequestRunner::clear_references
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnResponseStarted	FcpHttpRequestRunner::on_response_started
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnUploadProgress	FcpHttpRequestRunner::on_event
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestRunner::OnDownloadProgress	FcpHttpRequestRunner::on_event
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestHandle::FcpHttpRequestHandle	FcpHttpRequestHandle::new
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestHandle::TotalSentReceivedBytes	FcpHttpRequestHandle::total_sent_received_bytes
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestHandle::Cancel	FcpHttpRequestHandle::cancel
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::FcpHttpRequestManager	FcpHttpRequestManager::new
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::~FcpHttpRequestManager	builtin Drop: the runners are dropped with the manager
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::StartRequest	FcpHttpRequestManager::start_request
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::CancelRequest	FcpHttpRequestManager::cancel_request
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::StartRequestOnUI	FcpHttpRequestManager::start_request_on_ui
+components/private_insights/fcp_http_client.cc	412	FcpHttpRequestManager::OnRequestComplete	FcpHttpRequestManager::on_request_complete
+components/private_insights/fcp_http_client.cc	412	FcpHttpClient::FcpHttpClient	FcpHttpClient::new
+components/private_insights/fcp_http_client.cc	412	FcpHttpClient::EnqueueRequest	FcpHttpClient::enqueue_request
+components/private_insights/fcp_http_client.cc	412	FcpHttpClient::PerformRequests	FcpHttpClient::perform_requests
+components/allocation_recorder/crash_handler/payload.h	20	(file)	Payload, MemoryOperationReport, MemoryOperation, Statistics, StackTrace, StackFrame, ProcessingFailures, OperationType, AllocationTraceRecorder (trait), RecordedOperationType
+components/allocation_recorder/crash_handler/payload.h	20	CreatePayloadWithProcessingFailures	create_payload_with_processing_failures
+components/allocation_recorder/crash_handler/payload.h	20	CreatePayloadWithProcessingFailures	create_payload_with_processing_failure
+components/allocation_recorder/crash_handler/payload.cc	91	(file)	STACK_TRACE_SIZE, StackTraceContainer, OperationRecord, RecorderStatistics
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertRecorderStatistics	convert_recorder_statistics
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertStackFrame	convert_stack_frame
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertOperationType	convert_operation_type
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertCallStack	convert_call_stack
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertSingleRecord	convert_single_record
+components/allocation_recorder/crash_handler/payload.cc	91	ConvertMemoryOperations	convert_memory_operations
+components/allocation_recorder/crash_handler/payload.cc	91	CreatePayloadWithMemoryOperationReport	create_payload_with_memory_operation_report
+components/allocation_recorder/crash_handler/payload.cc	91	CreatePayloadWithProcessingFailures	create_payload_with_processing_failures
+components/allocation_recorder/crash_handler/payload.cc	91	CreatePayloadWithProcessingFailures	create_payload_with_processing_failure
+components/origin_gating/core/origin_gating_cache.h	36	(file)	OriginGatingCache, CacheScope, SizeMetrics
+components/origin_gating/core/origin_gating_cache.cc	76	(file)	OriginGatingCache, OriginOrSiteSet
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::OriginGatingCache	OriginGatingCache::new
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::IsNavigationAllowed	OriginGatingCache::is_navigation_allowed
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::IsNavigationConfirmedByUser	OriginGatingCache::is_navigation_confirmed_by_user
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::AllowNavigationTo	OriginGatingCache::allow_navigation_to
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::AllowNavigationTo	OriginGatingCache::allow_navigation_to
+components/origin_gating/core/origin_gating_cache.cc	76	OriginGatingCache::GetSizeMetrics	OriginGatingCache::get_size_metrics
+components/page_info/core/about_this_site_validation.h	33	(file)	AboutThisSiteStatus, Hyperlink, SiteFirstSeen, SiteDescription, MoreAbout, SiteInfo, AboutThisSiteMetadata
+components/page_info/core/about_this_site_validation.cc	79	(file)	ABOUT_THIS_SITE_STATUS_MAX_VALUE, UNIT_UNSPECIFIED, PRECISION_UNSPECIFIED
+components/page_info/core/about_this_site_validation.cc	79	ValidateSource	validate_source
+components/page_info/core/about_this_site_validation.cc	79	ValidateDescription	validate_description
+components/page_info/core/about_this_site_validation.cc	79	ValidateFirstSeen	validate_first_seen
+components/page_info/core/about_this_site_validation.cc	79	ValidateMoreAbout	validate_more_about
+components/page_info/core/about_this_site_validation.cc	79	ValidateSiteInfo	validate_site_info
+components/page_info/core/about_this_site_validation.cc	79	ValidateMetadata	validate_metadata
+components/tabs/public/tab_handle_factory.h	41	(file)	SessionMappedTabHandleFactory, SupportsTabHandles
+components/tabs/impl/tab_handle_factory.cc	73	(file)	SessionMappedTabHandleFactory, SupportsTabHandles
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::GetInstance	SessionMappedTabHandleFactory::get_instance
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::SetSessionIdForHandle	SessionMappedTabHandleFactory::set_session_id_for_handle
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::ClearHandleMappings	SessionMappedTabHandleFactory::clear_handle_mappings
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::GetHandleForSessionId	SessionMappedTabHandleFactory::get_handle_for_session_id
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::GetSessionIdForHandle	SessionMappedTabHandleFactory::get_session_id_for_handle
+components/tabs/impl/tab_handle_factory.cc	73	SessionMappedTabHandleFactory::OnHandleFreed	SessionMappedTabHandleFactory::new
+components/tabs/impl/tab_handle_factory.cc	73	SupportsTabHandles::SetSessionId	SupportsTabHandles::set_session_id
+components/tabs/impl/tab_handle_factory.cc	73	SupportsTabHandles::ClearSessionId	SupportsTabHandles::clear_session_id
+components/proto_extras/proto_matchers.h	115	(file)	missing gtest-only gMock matchers of protocol buffers; the Rust tests compare values with assert_eq!
+components/proto_extras/proto_matchers.h	115	ResolveRepeatedField	missing gtest-only gMock matchers of protocol buffers; the Rust tests compare values with assert_eq!
+components/proto_extras/proto_matchers.h	115	ResolveRepeatedPtrField	missing gtest-only gMock matchers of protocol buffers; the Rust tests compare values with assert_eq!
+components/safe_search_api/safe_search_util.h	25	(file)	SAFE_SEARCH_SAFE_PARAMETER, SAFE_SEARCH_SSUI_PARAMETER, YOUTUBE_RESTRICT_HEADER_NAME, YOUTUBE_RESTRICT_HEADER_VALUE_MODERATE, YOUTUBE_RESTRICT_HEADER_VALUE_STRICT, GOOGLE_APPS_ALLOWED_DOMAINS, YouTubeRestrictMode
+components/safe_search_api/safe_search_util.cc	91	(file)	SAFE_SEARCH_SAFE_PARAMETER, SAFE_SEARCH_SSUI_PARAMETER
+components/safe_search_api/safe_search_util.cc	91	HasSameParameterKey	has_same_parameter_key
+components/safe_search_api/safe_search_util.cc	91	AddSafeSearchParameters	add_safe_search_parameters
+components/safe_search_api/safe_search_util.cc	91	IsSafeSearchSettingUrl	is_safe_search_setting_url
+components/safe_search_api/safe_search_util.cc	91	ForceGoogleSafeSearch	force_google_safe_search
+components/safe_search_api/safe_search_util.cc	91	ForceYouTubeRestrict	force_youtube_restrict
+components/cast/message_port/cast/message_port_cast.h	39	(file)	MessagePortCast, ConnectorFactory
+components/cast/message_port/cast/message_port_cast.cc	78	(file)	MessagePortCast, ReceiverTarget, PORTS registry
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::CreatePair	MessagePortCast::create_pair
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::Create	MessagePortCast::create
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::Create	MessagePortCast::create_from_descriptor
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::FromMessagePort	MessagePortCast::from_message_port
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::OnMessage	MessagePortCast::on_message
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::MessagePortCast	MessagePortCast::new
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::OnPipeError	MessagePortCast::on_pipe_error
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::TakePort	MessagePortCast::take_port
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::PostMessage	MessagePort::post_message
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::PostMessageWithTransferables	MessagePort::post_message_with_transferables
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::SetReceiver	MessagePort::set_receiver
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::Close	MessagePort::close
+components/cast/message_port/cast/message_port_cast.cc	78	MessagePortCast::CanPostMessage	MessagePort::can_post_message
+components/prefs/in_memory_pref_store.h	46	(file)	InMemoryPrefStore
+components/prefs/in_memory_pref_store.h	46	InMemoryPrefStore::SchedulePendingLossyWrites	InMemoryPrefStore::schedule_pending_lossy_writes
+components/prefs/in_memory_pref_store.h	46	InMemoryPrefStore::OnStoreDeletionFromDisk	InMemoryPrefStore::on_store_deletion_from_disk
+components/prefs/in_memory_pref_store.cc	73	(file)	InMemoryPrefStore
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::GetValue	InMemoryPrefStore::get_value
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::GetValues	InMemoryPrefStore::get_values
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::GetMutableValue	InMemoryPrefStore::get_mutable_value
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::AddObserver	InMemoryPrefStore::add_observer
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::RemoveObserver	InMemoryPrefStore::remove_observer
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::HasObservers	InMemoryPrefStore::has_observers
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::IsInitializationComplete	InMemoryPrefStore::is_initialization_complete
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::SetValue	InMemoryPrefStore::set_value
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::SetValueSilently	InMemoryPrefStore::set_value_silently
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::RemoveValue	InMemoryPrefStore::remove_value
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::RemoveValuesByPrefixSilently	InMemoryPrefStore::remove_values_by_prefix_silently
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::ReadOnly	InMemoryPrefStore::read_only
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::GetReadError	InMemoryPrefStore::get_read_error
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::ReadPrefs	InMemoryPrefStore::read_prefs
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::ReadPrefsAsync	InMemoryPrefStore::read_prefs_async
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::ReportValueChanged	InMemoryPrefStore::report_value_changed
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::IsInMemoryPrefStore	InMemoryPrefStore::is_in_memory_pref_store
+components/prefs/in_memory_pref_store.cc	73	InMemoryPrefStore::HasReadErrorDelegate	InMemoryPrefStore::has_read_error_delegate

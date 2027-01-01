@@ -8,8 +8,8 @@
 use chromium_base::time::TimeTicks;
 use ui_events_s1::event_constants::EventPointerType;
 
-/// Number of supported touch slots. ABS_MT_SLOT messages with a value at or
-/// above this are ignored.
+/// Number of touch slots that the evdev touch converter keeps. The converter
+/// uses the smaller of this and the maximum of `ABS_MT_SLOT` plus one.
 pub const NUM_TOUCH_EVDEV_SLOTS: i32 = 20;
 
 /// `ui::InProgressTouchEvdev`: a touch that is in progress.

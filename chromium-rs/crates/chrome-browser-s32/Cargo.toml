@@ -1,0 +1,49 @@
+[package]
+name = "chrome-browser-s32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ash/file_suggest"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s2 = { path = "../ash-constants-s2" }
+chrome-browser-s13 = { path = "../chrome-browser-s13" }
+chrome-browser-s2 = { path = "../chrome-browser-s2" }
+chrome-browser-s3 = { path = "../chrome-browser-s3" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s19 = { path = "../chromeos-ash-s19" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s24 = { path = "../chromeos-ash-s24" }
+chromeos-ash-s29 = { path = "../chromeos-ash-s29" }
+chromeos-ash-s32 = { path = "../chromeos-ash-s32" }
+chromeos-ash-s41 = { path = "../chromeos-ash-s41" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-endpoint-fetcher-s1 = { path = "../components-endpoint-fetcher-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-variations-s2 = { path = "../components-variations-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+net-http-s1 = { path = "../net-http-s1" }
+

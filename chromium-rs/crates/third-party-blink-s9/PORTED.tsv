@@ -1,0 +1,72 @@
+# C++ file	lines	function	in Rust
+third_party/blink/public/web/web_embedded_worker.h	58	(file)	web_embedded_worker::WebServiceWorkerInstalledScriptsManagerParams, web_embedded_worker::WebEmbeddedWorker (Create is not ported, see lib.rs)
+third_party/blink/public/web/web_embedded_worker.h	58	WebEmbeddedWorker::Create	missing returns WebEmbeddedWorkerImpl, which is defined in web_embedded_worker_impl.cc (360 lines) and is not ported
+third_party/blink/public/web/web_embedded_worker.h	58	WebEmbeddedWorker::StartWorkerContext	WebEmbeddedWorker::start_worker_context
+third_party/blink/public/web/web_embedded_worker.h	58	WebEmbeddedWorker::TerminateWorkerContext	WebEmbeddedWorker::terminate_worker_context
+third_party/blink/public/web/web_view_observer.h	32	(file)	web_view_observer::WebViewObserver, web_view_observer::WebViewObservation (the registration), web_view_observer::ObservedWebView (the view)
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::WebViewObserver	WebViewObservation::observe (constructor: WebViewObservation::default, then observe)
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::~WebViewObserver	WebViewObservation::drop (the view keeps an expired Weak, see lib.rs)
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::GetWebView	WebViewObservation::get_web_view
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::Observe	WebViewObservation::observe
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::WebViewDestroyed	WebViewObservation::web_view_destroyed
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::OnDestruct	WebViewObserver::on_destruct
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::DidCommitCompositorFrame	WebViewObserver::did_commit_compositor_frame
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::DidUpdateMainFrameLayout	WebViewObserver::did_update_main_frame_layout
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::OnZoomLevelChanged	WebViewObserver::on_zoom_level_changed
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::OnPageVisibilityChanged	WebViewObserver::on_page_visibility_changed
+third_party/blink/public/web/web_view_observer.h	32	WebViewObserver::OnRendererPreferencesUpdated	WebViewObserver::on_renderer_preferences_updated
+third_party/blink/renderer/build/linux/prefix.h	41	(file)	no code: the precompiled header only has includes and macros
+third_party/blink/renderer/core/frame/frame_lifecycle.h	20	(file)	frame_lifecycle::State, frame_lifecycle::FrameLifecycle
+third_party/blink/renderer/core/frame/frame_lifecycle.h	20	FrameLifecycle::GetState	FrameLifecycle::get_state
+third_party/blink/renderer/core/frame/frame_lifecycle.cc	17	(file)	frame_lifecycle (definitions of the class)
+third_party/blink/renderer/core/frame/frame_lifecycle.cc	17	FrameLifecycle::FrameLifecycle	FrameLifecycle::new
+third_party/blink/renderer/core/frame/frame_lifecycle.cc	17	FrameLifecycle::AdvanceTo	FrameLifecycle::advance_to
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	(file)	text_decoration_skip_spaces::TextDecorationSkipSpaces (constants as associated consts)
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator|	BitOr::bitor
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator|=	BitOrAssign::bitor_assign
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator^	BitXor::bitxor
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator^=	BitXorAssign::bitxor_assign
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator&	BitAnd::bitand
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator&=	BitAndAssign::bitand_assign
+third_party/blink/renderer/core/style/text_decoration_skip_spaces.h	42	operator~	Not::not
+third_party/blink/renderer/modules/xr/average_timer.h	16	(file)	average_timer::AverageTimer
+third_party/blink/renderer/modules/xr/average_timer.cc	17	(file)	average_timer (definitions of the class)
+third_party/blink/renderer/modules/xr/average_timer.cc	17	AverageTimer::StartTimer	AverageTimer::start_timer
+third_party/blink/renderer/modules/xr/average_timer.cc	17	AverageTimer::StopTimer	AverageTimer::stop_timer
+third_party/blink/renderer/modules/xr/average_timer.cc	17	AverageTimer::TakeAverageMicroseconds	AverageTimer::take_average_microseconds
+third_party/blink/renderer/platform/bindings/origin_trial_features.h	15	(file)	origin_trial_features::ScriptState, OriginTrialFeature (stand-ins, see the module docs)
+third_party/blink/renderer/platform/bindings/origin_trial_features.cc	19	(file)	origin_trial_features (global function pointer as a Mutex)
+third_party/blink/renderer/platform/bindings/origin_trial_features.cc	19	InstallPropertiesPerFeature	install_properties_per_feature
+third_party/blink/renderer/platform/bindings/origin_trial_features.cc	19	SetInstallPropertiesPerFeatureFunc	set_install_properties_per_feature_func
+third_party/blink/renderer/platform/peerconnection/rtc_video_decoder_fallback_recorder.h	21	(file)	rtc_video_decoder_fallback_recorder::RTCVideoDecoderFallbackReason
+third_party/blink/renderer/platform/peerconnection/rtc_video_decoder_fallback_recorder.cc	26	(file)	rtc_video_decoder_fallback_recorder (definitions of the function)
+third_party/blink/renderer/platform/peerconnection/rtc_video_decoder_fallback_recorder.cc	26	RecordRTCVideoDecoderFallbackReason	record_rtc_video_decoder_fallback_reason
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.h	54	(file)	auto_advancing_virtual_time_domain::AutoAdvancingVirtualTimeDomain
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.h	54	AutoAdvancingVirtualTimeDomain::task_starvation_count	AutoAdvancingVirtualTimeDomain::task_starvation_count
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.h	54	AutoAdvancingVirtualTimeDomain::InitialTicks	AutoAdvancingVirtualTimeDomain::initial_ticks
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	(file)	auto_advancing_virtual_time_domain (definitions of the class)
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::AutoAdvancingVirtualTimeDomain	AutoAdvancingVirtualTimeDomain::new
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::~AutoAdvancingVirtualTimeDomain	AutoAdvancingVirtualTimeDomain::drop
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::ShutDown	AutoAdvancingVirtualTimeDomain::shut_down
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::NowTicks	AutoAdvancingVirtualTimeDomain::now_ticks
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::MaybeFastForwardToWakeUp	AutoAdvancingVirtualTimeDomain::maybe_fast_forward_to_wake_up
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::SetCanAdvanceVirtualTime	AutoAdvancingVirtualTimeDomain::set_can_advance_virtual_time
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::SetMaxVirtualTimeTaskStarvationCount	AutoAdvancingVirtualTimeDomain::set_max_virtual_time_task_starvation_count
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::SetVirtualTimeFence	AutoAdvancingVirtualTimeDomain::set_virtual_time_fence
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::MaybeAdvanceVirtualTime	AutoAdvancingVirtualTimeDomain::maybe_advance_virtual_time
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::GetName	AutoAdvancingVirtualTimeDomain::get_name
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::WillProcessTask	AutoAdvancingVirtualTimeDomain::will_process_task
+third_party/blink/renderer/platform/scheduler/common/auto_advancing_virtual_time_domain.cc	101	AutoAdvancingVirtualTimeDomain::DidProcessTask	AutoAdvancingVirtualTimeDomain::did_process_task
+third_party/blink/renderer/platform/scheduler/common/process_state.h	15	(file)	process_state::ProcessState
+third_party/blink/renderer/platform/scheduler/common/process_state.cc	15	(file)	process_state (definitions of the global)
+third_party/blink/renderer/platform/scheduler/common/process_state.cc	15	ProcessState::Get	ProcessState::get
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.h	50	(file)	performance_helper::PerformanceHelper, performance_helper::Params, State and BoostType
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.h	50	PerformanceHelper::current_state	current_state
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	(file)	performance_helper (definitions of the class)
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::Configure	PerformanceHelper::configure
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::SetHighPerformanceAllowed	PerformanceHelper::set_high_performance_allowed
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::NeedsCheck	PerformanceHelper::needs_check
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::GetDuration	PerformanceHelper::get_duration
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::Add	PerformanceHelper::add
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::MaybeUpdateStateAndInvokeCallback	PerformanceHelper::maybe_update_state_and_invoke_callback
+third_party/blink/renderer/platform/scheduler/main_thread/performance_helper.cc	106	PerformanceHelper::~PerformanceHelper	PerformanceHelper::drop

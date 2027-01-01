@@ -1,15 +1,15 @@
 # C++ file	lines	function	in Rust
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.h	53	(file)	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	(file)	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	CreateDataPipeForServingData	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::PrefetchDataPipeTee	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::~PrefetchDataPipeTee	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::Clone	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnReadable	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::ResetTarget	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnWriteDataPipeClosed	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::WriteData	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
-content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnDataWritten	missing missing session ended before this class was written; chromium-mojom data pipes have no watcher or two-phase read, so a trait is needed
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.h	53	(file)	State HistogramSink BeginRead SourcePipe TargetPipe PipeFactory
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	(file)	DTOR_STATE_HISTOGRAM CLONE_FAILED_LOADING_HISTOGRAM CLONE_FAILED_SIZE_EXCEEDED_HISTOGRAM
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	CreateDataPipeForServingData	PipeFactory::create_pipe
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::PrefetchDataPipeTee	PrefetchDataPipeTee::new
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::~PrefetchDataPipeTee	builtin Drop for Inner
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::Clone	PrefetchDataPipeTee::clone_pipe
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnReadable	on_readable
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::ResetTarget	Inner::reset_target
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnWriteDataPipeClosed	on_write_data_pipe_closed
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::WriteData	Inner::write_data
+content/browser/preloading/prefetch/prefetch_data_pipe_tee.cc	215	PrefetchDataPipeTee::OnDataWritten	on_data_written
 content/browser/renderer_host/render_frame_host_owner.h	73	(file)	RenderFrameHostOwner, SynchronousRendererCommitParams
 content/browser/renderer_host/render_frame_host_owner.h	73	RenderFrameHostOwner::DidStartLoading	RenderFrameHostOwner::did_start_loading
 content/browser/renderer_host/render_frame_host_owner.h	73	RenderFrameHostOwner::DidStopLoading	RenderFrameHostOwner::did_stop_loading
@@ -38,71 +38,71 @@ content/browser/renderer_host/screen_state.cc	89	ScreenState::EqualVisualPropert
 content/browser/renderer_host/screen_state.cc	89	ScreenState::IsRotation	ScreenState::is_rotation
 content/browser/renderer_host/screen_state.cc	89	ScreenState::IsSingleAxisResize	ScreenState::is_single_axis_resize
 content/browser/renderer_host/screen_state.cc	89	ScreenState::ExpectsResizeForOrientationChange	ScreenState::expects_resize_for_orientation_change
-content/browser/service_worker/service_worker_cache_writer.h	167	(file)	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::WriteObserver::WillWriteResponseHead	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::WriteObserver::WillWriteData	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::bytes_written	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::did_replace	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::is_pausing	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::set_write_observer	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::checksum_update_timing	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	(file)	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::AsyncOnlyCompletionCallbackAdaptor	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::set_async	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::async	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::result	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::WrappedCallback	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::~AsyncOnlyCompletionCallbackAdaptor	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::ReadResponseHeadCallbackAdapter	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::DidReadResponseHead	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::SetAsync	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::result	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::DataPipeReader	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::Read	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::ReadInternal	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::OnReadDataPrepared	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoLoop	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ServiceWorkerCacheWriter	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::~ServiceWorkerCacheWriter	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForWriteBack	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForComparison	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::MaybeWriteHeaders	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::MaybeWriteData	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::Resume	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::StartCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::IsCopying	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::FlushRemotesForTesting	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::writer_resource_id	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoStart	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCompare	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCompareDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCompare	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCompareDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCopyDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForCopyDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCopyDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForCopy	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForCopyDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForPassthrough	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForPassthroughDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForPassthrough	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForPassthroughDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoDone	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHead	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadDataHelper	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteResponseHeadToResponseWriter	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteResponseHead	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteDataToResponseWriter	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteData	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::OnWillWriteDataCompleted	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::OnRemoteDisconnected	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::AsyncDoLoop	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::GetSha256Checksum	missing session ended before this class was written
-content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::TakeResponseHeadToWrite	missing session ended before this class was written
+content/browser/service_worker/service_worker_cache_writer.h	167	(file)	ChecksumUpdateTiming WriteObserver
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::WriteObserver::WillWriteResponseHead	WriteObserver::will_write_response_head
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::WriteObserver::WillWriteData	WriteObserver::will_write_data
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::bytes_written	ServiceWorkerCacheWriter::bytes_written
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::did_replace	ServiceWorkerCacheWriter::did_replace
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::is_pausing	ServiceWorkerCacheWriter::is_pausing
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::set_write_observer	ServiceWorkerCacheWriter::set_write_observer
+content/browser/service_worker/service_worker_cache_writer.h	167	ServiceWorkerCacheWriter::checksum_update_timing	ServiceWorkerCacheWriter::checksum_update_timing
+content/browser/service_worker/service_worker_cache_writer.cc	788	(file)	COPY_BUFFER_SIZE SHA256_SIZE OnWriteCompleteCallback
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::AsyncOnlyCompletionCallbackAdaptor	AsyncOnlyAdaptor::new
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::set_async	field is_async
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::async	field is_async
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::result	field result
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::WrappedCallback	AsyncOnlyAdaptor::complete
+content/browser/service_worker/service_worker_cache_writer.cc	788	AsyncOnlyCompletionCallbackAdaptor::~AsyncOnlyCompletionCallbackAdaptor	builtin Drop
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::ReadResponseHeadCallbackAdapter	builtin struct literal of HeadAdaptor
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::DidReadResponseHead	HeadAdaptor::complete
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::SetAsync	field is_async
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHeadCallbackAdapter::result	field result
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::DataPipeReader	builtin Default
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::Read	Inner::data_pipe_read
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::ReadInternal	read_internal
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DataPipeReader::OnReadDataPrepared	on_read_data_prepared
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoLoop	Inner::do_loop
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ServiceWorkerCacheWriter	ServiceWorkerCacheWriter::construct
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::~ServiceWorkerCacheWriter	builtin Drop
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForCopy	ServiceWorkerCacheWriter::create_for_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForWriteBack	ServiceWorkerCacheWriter::create_for_write_back
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::CreateForComparison	ServiceWorkerCacheWriter::create_for_comparison
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::MaybeWriteHeaders	ServiceWorkerCacheWriter::maybe_write_headers
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::MaybeWriteData	ServiceWorkerCacheWriter::maybe_write_data
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::Resume	ServiceWorkerCacheWriter::resume
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::StartCopy	ServiceWorkerCacheWriter::start_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::IsCopying	ServiceWorkerCacheWriter::is_copying
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::FlushRemotesForTesting	ServiceWorkerCacheWriter::flush_remotes_for_testing
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::writer_resource_id	ServiceWorkerCacheWriter::writer_resource_id
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoStart	Inner::do_start
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCompare	Inner::do_read_headers_for_compare
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCompareDone	Inner::do_read_headers_for_compare_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCompare	Inner::do_read_data_for_compare
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCompareDone	Inner::do_read_data_for_compare_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCopy	Inner::do_read_headers_for_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadHeadersForCopyDone	Inner::do_read_headers_for_copy_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForCopy	Inner::do_write_headers_for_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForCopyDone	Inner::do_write_headers_for_copy_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCopy	Inner::do_read_data_for_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoReadDataForCopyDone	Inner::do_read_data_for_copy_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForCopy	Inner::do_write_data_for_copy
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForCopyDone	Inner::do_write_data_for_copy_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForPassthrough	Inner::do_write_headers_for_passthrough
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteHeadersForPassthroughDone	Inner::do_write_headers_for_passthrough_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForPassthrough	Inner::do_write_data_for_passthrough
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoWriteDataForPassthroughDone	Inner::do_write_data_for_passthrough_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::DoDone	Inner::do_done
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadResponseHead	Inner::read_response_head
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::ReadDataHelper	Inner::read_data_helper
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteResponseHeadToResponseWriter	Inner::write_response_head_to_response_writer
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteResponseHead	Inner::write_response_head
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteDataToResponseWriter	Inner::write_data_to_response_writer
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::WriteData	Inner::write_data
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::OnWillWriteDataCompleted	on_will_write_data_completed
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::OnRemoteDisconnected	on_remote_disconnected
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::AsyncDoLoop	async_do_loop
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::GetSha256Checksum	ServiceWorkerCacheWriter::get_sha256_checksum
+content/browser/service_worker/service_worker_cache_writer.cc	788	ServiceWorkerCacheWriter::TakeResponseHeadToWrite	ServiceWorkerCacheWriter::take_response_head_to_write
 content/browser/site_shard.h	18	(file)	SiteShard, SITE_SHARD_COUNT
 content/browser/site_shard.cc	16	(file)	site_shard_to_string, Display for SiteShard
 content/browser/site_shard.cc	16	SiteShardToString	site_shard_to_string

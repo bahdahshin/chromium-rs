@@ -72,6 +72,44 @@ pub fn process_node_has_running_process<P: ProcessNodeView + ?Sized>(process_nod
     process_node.process_is_valid()
 }
 
+/// The CPU monitor of the query scheduler of a graph, as far as
+/// `SetDelegateFactoryForTesting` uses it: `GetCPUMonitorForTesting()`.
+pub trait CpuMonitorForTesting<P: ProcessNodeView + ?Sized> {
+    /// `CPUMonitor::SetDelegateFactoryForTesting`: the factory that creates the
+    /// delegates of the monitor from now on.
+    fn set_delegate_factory_for_testing(&self, factory: &dyn CpuMeasurementDelegateFactory<P>);
+}
+
+/// A graph, as far as `SetDelegateFactoryForTesting` uses it.
+pub trait CpuMeasurementGraph<P: ProcessNodeView + ?Sized> {
+    /// Returns the CPU monitor of the query scheduler of the graph
+    /// (`QueryScheduler::GetFromGraph(graph)->GetCPUMonitorForTesting()`), or
+    /// `None` if the graph has no query scheduler.
+    fn cpu_monitor_for_testing(&self) -> Option<&dyn CpuMonitorForTesting<P>>;
+}
+
+/// `CPUMeasurementDelegate::SetDelegateFactoryForTesting`. `factory` replaces
+/// the factory of the CPU monitor of `graph`. When it is `None`, the monitor
+/// gets `default_factory` instead, which the C++ takes from `GetDefaultFactory()`.
+///
+/// # Panics
+///
+/// Panics if the graph has no query scheduler, as `CHECK(scheduler)` does.
+pub fn set_delegate_factory_for_testing<P, G>(
+    graph: &G,
+    factory: Option<&dyn CpuMeasurementDelegateFactory<P>>,
+    default_factory: &dyn CpuMeasurementDelegateFactory<P>,
+) where
+    P: ProcessNodeView + ?Sized + 'static,
+    G: CpuMeasurementGraph<P> + ?Sized,
+{
+    let monitor = graph.cpu_monitor_for_testing();
+    assert!(monitor.is_some(), "the graph has no query scheduler");
+    if let Some(monitor) = monitor {
+        monitor.set_delegate_factory_for_testing(factory.unwrap_or(default_factory));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -168,5 +206,87 @@ mod tests {
             delegate.get_cumulative_cpu_usage(),
             Err(ProcessCpuUsageError::ProcessNotFound)
         );
+    }
+
+    /// A factory whose answer to `should_measure_process` is fixed, so that a
+    /// test can tell which factory a monitor received.
+    struct ProbeFactory {
+        measure: bool,
+    }
+
+    impl CpuMeasurementDelegateFactory<FakeProcessNode> for ProbeFactory {
+        fn should_measure_process(&self, _process_node: &FakeProcessNode) -> bool {
+            self.measure
+        }
+
+        fn create_delegate_for_process(
+            &self,
+            _process_node: &FakeProcessNode,
+        ) -> Box<dyn CpuMeasurementDelegate> {
+            Box::new(FixedDelegate(Err(ProcessUsageError::SystemError)))
+        }
+    }
+
+    /// Records the answer of the factory that it receives.
+    #[derive(Default)]
+    struct FakeMonitor {
+        measured: std::cell::Cell<Option<bool>>,
+    }
+
+    impl CpuMonitorForTesting<FakeProcessNode> for FakeMonitor {
+        fn set_delegate_factory_for_testing(
+            &self,
+            factory: &dyn CpuMeasurementDelegateFactory<FakeProcessNode>,
+        ) {
+            let probe = FakeProcessNode {
+                pid: 1,
+                valid: true,
+            };
+            self.measured
+                .set(Some(factory.should_measure_process(&probe)));
+        }
+    }
+
+    struct FakeGraph {
+        monitor: Option<FakeMonitor>,
+    }
+
+    impl CpuMeasurementGraph<FakeProcessNode> for FakeGraph {
+        fn cpu_monitor_for_testing(&self) -> Option<&dyn CpuMonitorForTesting<FakeProcessNode>> {
+            self.monitor
+                .as_ref()
+                .map(|monitor| monitor as &dyn CpuMonitorForTesting<FakeProcessNode>)
+        }
+    }
+
+    #[test]
+    fn set_delegate_factory_installs_the_given_factory() {
+        let graph = FakeGraph {
+            monitor: Some(FakeMonitor::default()),
+        };
+        let test_factory = ProbeFactory { measure: false };
+        let default_factory = ProbeFactory { measure: true };
+        set_delegate_factory_for_testing(&graph, Some(&test_factory), &default_factory);
+        let measured = graph.monitor.as_ref().and_then(|m| m.measured.get());
+        assert_eq!(measured, Some(false));
+    }
+
+    #[test]
+    fn set_delegate_factory_without_factory_installs_the_default() {
+        let graph = FakeGraph {
+            monitor: Some(FakeMonitor::default()),
+        };
+        let default_factory = ProbeFactory { measure: true };
+        set_delegate_factory_for_testing(&graph, None, &default_factory);
+        let measured = graph.monitor.as_ref().and_then(|m| m.measured.get());
+        assert_eq!(measured, Some(true));
+    }
+
+    #[test]
+    #[should_panic]
+    fn set_delegate_factory_without_query_scheduler_panics() {
+        let graph = FakeGraph { monitor: None };
+        let default_factory = ProbeFactory { measure: true };
+        set_delegate_factory_for_testing(&graph, None, &default_factory);
     }
 }

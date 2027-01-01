@@ -71,6 +71,21 @@ impl AddressMapCacheLinux {
     }
 }
 
+/// `AddressMapCacheLinux::GetAddressMapCacheLinux`: the cache, seen as its
+/// owner. The C++ method is a virtual of `AddressMapOwnerLinux` that returns
+/// `this`. The trait of `net-base-s2` has no such method, so it is a trait of
+/// this crate, which a caller that holds the cache as this trait can use.
+pub trait AddressMapCacheLinuxOwner: AddressMapOwnerLinux {
+    /// Returns the cache itself.
+    fn get_address_map_cache_linux(&self) -> &AddressMapCacheLinux;
+}
+
+impl AddressMapCacheLinuxOwner for AddressMapCacheLinux {
+    fn get_address_map_cache_linux(&self) -> &AddressMapCacheLinux {
+        self
+    }
+}
+
 impl AddressMapOwnerLinux for AddressMapCacheLinux {
     fn get_address_map(&self) -> AddressMap {
         self.lock().address_map.clone()
@@ -155,5 +170,20 @@ mod tests {
         cache.apply_diffs(&addr_diff, &links_diff);
         assert!(cache.get_address_map().is_empty());
         assert!(cache.get_online_links().is_empty());
+    }
+}
+
+#[cfg(test)]
+mod owner_tests {
+    use super::{AddressMapCacheLinux, AddressMapCacheLinuxOwner};
+    use net_base_s2::address_map_linux::AddressMapOwnerLinux;
+
+    #[test]
+    fn get_address_map_cache_linux_returns_the_cache() {
+        let cache = AddressMapCacheLinux::new();
+        let owner: &dyn AddressMapCacheLinuxOwner = &cache;
+        let same = owner.get_address_map_cache_linux();
+        assert!(std::ptr::eq(same, &cache));
+        assert!(same.get_online_links().is_empty());
     }
 }

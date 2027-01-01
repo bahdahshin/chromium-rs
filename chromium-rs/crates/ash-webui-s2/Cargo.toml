@@ -1,0 +1,36 @@
+[package]
+name = "ash-webui-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/webui/annotator/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+ash-public-s2 = { path = "../ash-public-s2" }
+ash-public-s3 = { path = "../ash-public-s3" }
+ash-webui-s1 = { path = "../ash-webui-s1" }
+chromium-base = { path = "../chromium-base" }
+ash-system-s2 = { path = "../ash-system-s2" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+google-apis-gaia-s2 = { path = "../google-apis-gaia-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }

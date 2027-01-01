@@ -29,46 +29,46 @@
 //!   [`cpu_measurement_delegate`]. `base::ProcessUsageError` is defined in that
 //!   module, as no crate has it.
 //! - `components/history_clusters/core/history_clusters_util.h` and `.cc`:
-//!   [`history_clusters_util`], except the functions listed below.
+//!   [`history_clusters_util`].
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two URL functions and four tests
-//! of the history clusters, and the default CPU measurement, are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
-//! - `CPUMeasurementDelegate::Factory::SetDelegateFactoryForTesting` and
-//!   `CPUMeasurementDelegate::Factory::GetDefaultFactory`: they need the
-//!   resource attribution `QueryScheduler` (364 and 174 lines), the
-//!   `CPUMeasurementMonitor` (946 lines) and `base::ProcessMetrics`, which are
-//!   not ported.
-//! - `ComputeURLForDeduping` and `ComputeURLForDisplay`: they need the URL
-//!   formatter environment (`UrlEnv`, the IDN spoof checker and UIDNA) and a
-//!   `UrlFunctions` implementation for `GURL::ReplaceComponents`. Neither is a
-//!   dependency of this crate.
-//! - `IsTransitionUserVisible`: it needs `ui::PageTransition` from
-//!   `ui-base-s1`, which is not a dependency of this crate.
+//! - `CPUMeasurementDelegate::Factory::GetDefaultFactory`: defined in
+//!   `cpu_measurement_delegate.cc`, which is not in this slice. Its production
+//!   factory creates delegates that read the CPU time of a process with
+//!   `base::ProcessMetrics`, a platform call that no crate provides and that
+//!   `std` does not offer. Marked `missing` in PORTED.tsv.
+//! - `CPUMeasurementDelegate::Factory::SetDelegateFactoryForTesting` is
+//!   [`cpu_measurement_delegate::set_delegate_factory_for_testing`]. The graph's
+//!   query scheduler and its CPU monitor are traits, and the default factory is
+//!   a parameter, since `GetDefaultFactory` is not ported.
 //!
 //! ## Tests not ported
 //!
-//! - `history_clusters_util_unittest.cc`, `ComputeURLForDeduping`: the function
-//!   is not ported (see above).
-//! - `history_clusters_util_unittest.cc`, `FilterClustersMatchingQuery`,
-//!   `PromoteMatchingVisitsAboveNonMatchingVisits` and
-//!   `SortClustersWithinBatchForQuery`: these match query words against the
-//!   text of the URL, so they need a `GURL` with a spec. Constructing a `GURL`
-//!   needs a `UrlFunctions` implementation, which is not a dependency of this
-//!   crate.
-//!
-//! All other tests of the ported files are ported: `closed_hash_map_unittest.cc`,
+//! All tests of the C++ unit tests of the ported files are ported, with the
+//! same inputs and expected values: `closed_hash_map_unittest.cc`,
 //! `fuzzy_pattern_matching_unittest.cc`, `ngram_extractor_unittest.cc`,
 //! `string_splitter_unittest.cc`, `chunked_byte_buffer_unittest.cc`,
-//! `endpointer_unittest.cc`, and in `history_clusters_util.rs` the tests
-//! `CullVisitsThatShouldBeHidden`, `CoalesceRelatedSearches` (both),
-//! `SortClusters` and the four `IsShownVisitCandidate` tests. The
-//! `priority`, `max_vote_aggregator` and `cpu_measurement_delegate` modules
-//! have their own unit tests, which are not C++ ports.
+//! `endpointer_unittest.cc`, `priority_unittest.cc` (in [`priority`]),
+//! `max_vote_aggregator_unittest.cc` (in [`max_vote_aggregator`], with a fake
+//! of `voting::test::DummyVoteObserver`), and the 12 tests of
+//! `history_clusters_util_unittest.cc`.
+//!
+//! The history clusters tests that match query words against URLs use a fake
+//! formatter environment: an IDN conversion that accepts ASCII hosts only, an
+//! IDN spoof checker that flags nothing and has no top domains, a UIDNA that
+//! converts no label, and a public suffix list of `com`, `org`, `uk`, `co.uk`
+//! and `appspot.com`. The URLs of the tests are ASCII, so the results are those
+//! of the C++ for them. One test of `is_transition_user_visible` was written
+//! here, since the C++ has no test for it.
+//!
+//! The `cpu_measurement_delegate` module has its own unit tests, which are not
+//! C++ ports.
 //!
 //! ## Differences from the C++
 //!
@@ -87,10 +87,10 @@
 //!   by reference.
 //! - `ChunkedByteBuffer` does not reserve the content length that a header
 //!   announces: a length in the data never decides how much memory is used.
-//! - `Endpointer::process_audio` returns without processing when the frame size
-//!   is zero, which happens only for a sample rate below 50 Hz. The C++ loops
-//!   forever in that case. `Status` values are returned as a tuple
-//!   `(EpStatus, i64)` instead of through an out parameter.
+//! - `Endpointer::process_audio` processes no block when the frame size is
+//!   zero, which happens only for a sample rate below 50 Hz. `Status` values
+//!   are returned as a tuple `(EpStatus, i64)` instead of through an out
+//!   parameter.
 //! - `NodeAttachedDataStorage` keys are `TypeId`s, which are the keys of
 //!   `NodeAttachedData::get_key` in components-domain-reliability-s2. The C++
 //!   keys are pointers.
@@ -99,13 +99,25 @@
 //!   no crate.
 //! - `CannotFreezeReasonSet` is a small bit set with the operations used here,
 //!   not `base::EnumSet`.
+//! - `MaxVoteAggregatorTest.LotsOfVoters` changes the vote of voter 1234 instead
+//!   of a random voter, since the C++ choice of voter does not change the
+//!   expected values.
 //! - The endpointer tests use an XorShift128+ generator written in the test
 //!   code, as `base::test::InsecureRandomGenerator` has no crate.
+//! - The `ReentrantVoteOnSameContext` test catches the panic of the `CHECK`
+//!   with `catch_unwind` instead of a death test. The channels and the fixture
+//!   are leaked afterwards, because the aggregator is left in the middle of a
+//!   notification.
 //! - `MaxVoteAggregator` replaces `base::IntrusiveHeap` with an ordered set of
 //!   the votes, and `base::ReentrantObserverList` with
 //!   `chromium_base::observers::ObserverList`. Observers are `Rc`s that the list
 //!   holds weakly. The aggregator is used through an `Rc`, and
 //!   `get_voting_channel` takes `&Rc<Self>`.
+//! - `compute_url_for_deduping` and `compute_url_for_display` take the
+//!   formatter environment (`FormatterEnv`) as a parameter, where the C++ reads
+//!   the IDN spoof checker, UIDNA and the URL environment from globals.
+//! - `is_transition_user_visible` takes the raw `int32_t` transition and panics
+//!   if its core type is unknown, as the C++ `PageTransitionFromInt` `CHECK`s.
 //! - The history clusters functions take the config as a parameter where C++
 //!   reads `GetConfig()`. `to_lower` is Rust's Unicode lowercase mapping, as in
 //!   `query_parser`, not ICU's `base::i18n::ToLower`.

@@ -1,0 +1,101 @@
+# C++ file	lines	function	in Rust
+components/services/app_service/public/cpp/app.h	76	(file)	App AppPtr
+components/services/app_service/public/cpp/app.h	76	App::SetExtraField	App::set_extra_field
+components/services/app_service/public/cpp/app.cc	171	(file)	App
+components/services/app_service/public/cpp/app.cc	171	App::App	App::new
+components/services/app_service/public/cpp/app.cc	171	App::operator==	App::eq
+components/services/app_service/public/cpp/app.cc	171	App::Clone	App::clone_app
+components/services/app_service/public/cpp/app.cc	171	IsEqual	is_equal_apps
+components/services/app_service/public/cpp/capability_access.h	21	(file)	CapabilityAccess CapabilityAccessPtr
+components/services/app_service/public/cpp/capability_access.cc	13	(file)	CapabilityAccess
+components/services/app_service/public/cpp/capability_access.cc	13	CapabilityAccess::CapabilityAccess	CapabilityAccess::new
+components/services/app_service/public/cpp/capability_access.cc	13	CapabilityAccess::Clone	CapabilityAccess::clone_capability_access
+components/services/app_service/public/cpp/protocol_handler_info.h	21	(file)	ProtocolHandlerInfo ProtocolHandlers
+components/services/app_service/public/cpp/protocol_handler_info.cc	16	(file)	ProtocolHandlerInfo
+components/services/app_service/public/cpp/protocol_handler_info.cc	16	ProtocolHandlerInfo::AsDebugValue	ProtocolHandlerInfo::as_debug_value
+components/services/heap_profiling/public/cpp/merge_samples.h	21	(file)	Sample SampleKey SampleValue SampleMap
+components/services/heap_profiling/public/cpp/merge_samples.cc	29	(file)	Sample SampleComparator
+components/services/heap_profiling/public/cpp/merge_samples.cc	29	SampleComparator::operator()	SampleComparator::less
+components/services/heap_profiling/public/cpp/merge_samples.cc	29	MergeSamples	merge_samples
+components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	(file)	EnumTraitsZucchiniStatus
+components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	EnumTraits<patch::mojom::ZucchiniStatus, zucchini::status::Code>::ToMojom	EnumTraitsZucchiniStatus::to_mojom
+components/services/patch/public/mojom/file_patcher_mojom_traits.h	67	EnumTraits<patch::mojom::ZucchiniStatus, zucchini::status::Code>::FromMojom	EnumTraitsZucchiniStatus::from_mojom
+components/services/storage/public/cpp/big_io_buffer.h	20	(file)	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.cc	16	(file)	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::~BigIOBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/services/storage/public/cpp/big_io_buffer.cc	16	BigIOBuffer::TakeBuffer	missing missing shared memory BigBuffer has no bytes in any crate, so the IOBuffer span of it cannot be ported
+components/content_relationship_verification/digital_asset_links_handler.h	68	(file)	DIGITAL_ASSET_LINKS_CHECK_RESPONSE_KEY_LINKED RelationshipCheckResult RelationshipCheckResultCallback DigitalAssetLinksHandler
+components/content_relationship_verification/digital_asset_links_handler.cc	284	(file)	NUM_NETWORK_RETRIES ASSET_LINKS_ABSOLUTE_PATH TRAFFIC_ANNOTATION DownloadResult AssetLinksRequest SharedUrlLoaderFactory DevToolsConsole
+components/content_relationship_verification/digital_asset_links_handler.cc	284	GetUrlForAssetLinks	get_url_for_asset_links
+components/content_relationship_verification/digital_asset_links_handler.cc	284	IsTransientNetworkError	is_transient_network_error
+components/content_relationship_verification/digital_asset_links_handler.cc	284	StatementHasMatchingRelationship	statement_has_matching_relationship
+components/content_relationship_verification/digital_asset_links_handler.cc	284	StatementHasMatchingTargetValue	statement_has_matching_target_value
+components/content_relationship_verification/digital_asset_links_handler.cc	284	StatementHasMatchingFingerprint	statement_has_matching_fingerprint
+components/content_relationship_verification/digital_asset_links_handler.cc	284	AddMessageToConsole	HandlerState::add_message_to_console
+components/content_relationship_verification/digital_asset_links_handler.cc	284	DigitalAssetLinksHandler::DigitalAssetLinksHandler	DigitalAssetLinksHandler::new
+components/content_relationship_verification/digital_asset_links_handler.cc	284	DigitalAssetLinksHandler::OnURLLoadComplete	HandlerState::on_url_load_complete
+components/content_relationship_verification/digital_asset_links_handler.cc	284	DigitalAssetLinksHandler::CheckDigitalAssetLinkRelationshipForAndroidApp	DigitalAssetLinksHandler::check_digital_asset_link_relationship_for_android_app
+components/content_relationship_verification/digital_asset_links_handler.cc	284	DigitalAssetLinksHandler::CheckDigitalAssetLinkRelationshipForWebApk	DigitalAssetLinksHandler::check_digital_asset_link_relationship_for_web_apk
+components/content_relationship_verification/digital_asset_links_handler.cc	284	DigitalAssetLinksHandler::CheckDigitalAssetLinkRelationship	DigitalAssetLinksHandler::check_digital_asset_link_relationship
+components/enterprise/client_certificates/core/prefs.h	14	(file)	prefs::PROVISION_MANAGED_CLIENT_CERTIFICATE_FOR_USER_PREFS prefs::PROVISION_MANAGED_CLIENT_CERTIFICATE_FOR_BROWSER_PREFS prefs::MANAGED_CLIENT_CERTIFICATE_FOR_USER_CONFIG_PREFS prefs::MANAGED_CLIENT_CERTIFICATE_FOR_BROWSER_CONFIG_PREFS
+components/enterprise/client_certificates/core/prefs.cc	33	(file)	prefs::PROVISION_MANAGED_CLIENT_CERTIFICATE_FOR_USER_PREFS prefs::PROVISION_MANAGED_CLIENT_CERTIFICATE_FOR_BROWSER_PREFS prefs::MANAGED_CLIENT_CERTIFICATE_FOR_USER_CONFIG_PREFS prefs::MANAGED_CLIENT_CERTIFICATE_FOR_BROWSER_CONFIG_PREFS
+components/enterprise/client_certificates/core/prefs.cc	33	RegisterProfilePrefs	register_profile_prefs
+components/enterprise/client_certificates/core/prefs.cc	33	RegisterLocalStatePrefs	register_local_state_prefs
+components/enterprise/data_controls/core/browser/action_context.h	33	(file)	ActionSource ActionDestination ActionContext
+components/enterprise/data_controls/core/browser/action_context.cc	16	(file)	ActionSource ActionDestination
+components/enterprise/data_controls/core/browser/action_context.cc	16	ActionSource::empty	ActionSource::empty
+components/enterprise/data_controls/core/browser/action_context.cc	16	ActionDestination::empty	ActionDestination::empty
+components/enterprise/net/core/proxy_bypass_url_loader_factory.h	47	(file)	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	(file)	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::PendingFactory	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::PendingFactory::CreateFactory	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::ProxyBypassURLLoaderFactory	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::CreateLoaderAndStart	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::Clone	missing not ported yet; needs the network URL loader traits
+components/enterprise/net/core/proxy_bypass_url_loader_factory.cc	65	ProxyBypassURLLoaderFactory::BypassRedirectChecks	missing not ported yet; needs the network URL loader traits
+components/enterprise/network_header_injection/core/http_header_injection_rule.h	19	(file)	KEY_PATTERNS KEY_HEADERS KEY_HEADER_NAME KEY_HEADER_VALUE HttpHeaderInjectionRule
+components/enterprise/network_header_injection/core/http_header_injection_rule.cc	38	(file)	HttpHeaderInjectionRule
+components/enterprise/network_header_injection/core/http_header_injection_rule.cc	38	HttpHeaderInjectionRule::FromValue	http_header_injection_rule::HttpHeaderInjectionRule::from_value
+components/enterprise/platform_auth/url_session_url_loader.h	109	(file)	missing not ported yet; platform (Apple) URL session
+components/enterprise/platform_auth/url_session_url_loader.h	109	URLSessionURLLoader::SetAttachProtocolCallbackForTesting	missing not ported yet; platform (Apple) URL session
+components/performance_manager/freezing/cannot_freeze_reason.cc	55	(file)	cannot_freeze_reason_to_string
+components/performance_manager/freezing/cannot_freeze_reason.cc	55	CannotFreezeReasonToString	cannot_freeze_reason_to_string
+components/performance_manager/owned_objects.h	58	(file)	OwnedObjectEvents OwnedObjects
+components/performance_manager/owned_objects.h	58	OwnedObjects::~OwnedObjects	builtin Drop for OwnedObjects
+components/performance_manager/owned_objects.h	58	OwnedObjects::PassObject	OwnedObjects::pass_object
+components/performance_manager/owned_objects.h	58	OwnedObjects::TakeObject	OwnedObjects::take_object
+components/performance_manager/owned_objects.h	58	OwnedObjects::ReleaseObjects	OwnedObjects::release_objects
+components/performance_manager/owned_objects.h	58	OwnedObjects::size	OwnedObjects::size
+components/performance_manager/owned_objects.h	58	OwnedObjects::empty	OwnedObjects::is_empty
+components/performance_manager/persistence/site_data/site_data_cache_holder.h	17	(file)	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	(file)	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::SiteDataCacheUserData	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheUserData::cache	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	GetUserData	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Set	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Clear	missing not ported yet
+components/performance_manager/persistence/site_data/site_data_cache_holder.cc	44	SiteDataCacheHolder::Get	missing not ported yet
+components/performance_manager/public/graph/graph_operations.h	32	(file)	missing not ported yet
+components/performance_manager/public/resource_attribution/frame_context.h	52	(file)	missing not ported yet
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator<=>	missing not ported yet
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::operator==	missing not ported yet
+components/performance_manager/public/resource_attribution/frame_context.h	52	FrameContext::AbslHashValue	missing not ported yet
+components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	(file)	missing not ported yet
+components/performance_manager/public/resource_attribution/origin_in_browsing_instance_context.h	40	OriginInBrowsingInstanceContext::AbslHashValue	missing not ported yet
+components/performance_manager/registered_objects.h	70	(file)	Registered RegisteredObjects
+components/performance_manager/registered_objects.h	70	RegisteredObjects::~RegisteredObjects	builtin Drop for RegisteredObjects
+components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisterObject	RegisteredObjects::register_object
+components/performance_manager/registered_objects.h	70	RegisteredObjects::UnregisterObject	RegisteredObjects::unregister_object
+components/performance_manager/registered_objects.h	70	RegisteredObjects::GetRegisteredObject	RegisteredObjects::get_registered_object
+components/performance_manager/registered_objects.h	70	RegisteredObjects::size	RegisteredObjects::size
+components/performance_manager/registered_objects.h	70	RegisteredObjects::empty	RegisteredObjects::is_empty
+components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
+components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
+components/performance_manager/registered_objects.h	70	RegisteredObjects::RegisteredComparator::operator()	RegisteredObjects::lower_bound
+components/performance_manager/resource_attribution/graph_change.h	38	(file)	missing not ported yet
+components/performance_manager/resource_attribution/graph_change.h	38	GraphChangeUpdateProcessPriority::GraphChangeUpdateProcessPriority	missing not ported yet
+components/performance_manager/resource_attribution/graph_change.cc	16	(file)	missing not ported yet
+components/performance_manager/resource_attribution/graph_change.cc	16	GraphChangeUpdateOrigin::GraphChangeUpdateOrigin	missing not ported yet

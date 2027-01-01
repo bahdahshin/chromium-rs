@@ -1,0 +1,133 @@
+# C++ file	lines	function	in Rust
+media/capabilities/webrtc_video_stats_db.h	86	(file)	WebrtcVideoStatsDB trait, VideoDescKey and VideoStats structs, and constants
+media/capabilities/webrtc_video_stats_db.h	86	WebrtcVideoStatsDB::Initialize	WebrtcVideoStatsDB::initialize
+media/capabilities/webrtc_video_stats_db.h	86	WebrtcVideoStatsDB::AppendVideoStats	WebrtcVideoStatsDB::append_video_stats
+media/capabilities/webrtc_video_stats_db.h	86	WebrtcVideoStatsDB::GetVideoStats	WebrtcVideoStatsDB::get_video_stats
+media/capabilities/webrtc_video_stats_db.h	86	WebrtcVideoStatsDB::GetVideoStatsCollection	WebrtcVideoStatsDB::get_video_stats_collection
+media/capabilities/webrtc_video_stats_db.h	86	WebrtcVideoStatsDB::ClearStats	WebrtcVideoStatsDB::clear_stats
+media/capabilities/webrtc_video_stats_db.cc	125	(file)	constants and field trial parameters in webrtc_video_stats_db
+media/capabilities/webrtc_video_stats_db.cc	125	GetWebrtcCodecProfileBucket	get_webrtc_codec_profile_bucket
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::MakeBucketedKey	VideoDescKey::make_bucketed_key
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::VideoDescKey	VideoDescKey::new
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::Serialize	VideoDescKey::serialize
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::SerializeWithoutPixels	VideoDescKey::serialize_without_pixels
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::ToLogStringForDebug	VideoDescKey::to_log_string_for_debug
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoDescKey::ParsePixelsFromKey	VideoDescKey::parse_pixels_from_key
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoStats::VideoStats	VideoStats::new_with_timestamp
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoStats::VideoStats	VideoStats::new
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::VideoStats::ToLogString	VideoStats::to_log_string
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::GetMaxTimeToKeepStats	get_max_time_to_keep_stats
+media/capabilities/webrtc_video_stats_db.cc	125	WebrtcVideoStatsDB::GetMaxEntriesPerConfig	get_max_entries_per_config
+media/mojo/mojom/cdm_context_for_oopvd_types_mojom_traits.h	59	(file)	mojom trait functions, in cdm_context_for_oopvd_types_mojom_traits
+media/mojo/mojom/cdm_context_for_oopvd_types_mojom_traits.h	59	EnumTraits<media::mojom::CdmContextEvent, ::media::CdmContext::Event>::ToMojom	cdm_context_event_to_mojom
+media/mojo/mojom/cdm_context_for_oopvd_types_mojom_traits.h	59	EnumTraits<media::mojom::CdmContextEvent, ::media::CdmContext::Event>::FromMojom	cdm_context_event_from_mojom
+media/mojo/mojom/cdm_context_for_oopvd_types_mojom_traits.h	59	EnumTraits<media::mojom::DecryptStatus, ::media::Decryptor::Status>::ToMojom	decrypt_status_to_mojom
+media/mojo/mojom/cdm_context_for_oopvd_types_mojom_traits.h	59	EnumTraits<media::mojom::DecryptStatus, ::media::Decryptor::Status>::FromMojom	decrypt_status_from_mojom
+media/mojo/mojom/speech_recognition_recognition_context.h	26	(file)	SpeechRecognitionPhrase and SpeechRecognitionRecognitionContext structs
+media/mojo/mojom/speech_recognition_recognition_context.cc	23	(file)	builtin derive Default, Clone and PartialEq
+media/mojo/mojom/speech_recognition_recognition_context.cc	23	SpeechRecognitionPhrase::SpeechRecognitionPhrase	SpeechRecognitionPhrase::new
+media/mojo/mojom/speech_recognition_recognition_context.cc	23	SpeechRecognitionRecognitionContext::SpeechRecognitionRecognitionContext	SpeechRecognitionRecognitionContext::new
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.h	29	(file)	NativePixmapPlaneDataView, NativePixmapHandleDataView traits and the two struct traits
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	(file)	field accessors and read functions in native_pixmap_handle_mojom_traits
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::stride	plane_stride
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::offset	plane_offset
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::size	plane_size
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::buffer_handle	plane_buffer_handle
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits:: Read	read_plane
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::planes	handle_planes
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits::modifier	handle_modifier
+media/mojo/mojom/stable/native_pixmap_handle_mojom_traits.cc	91	StructTraits:: Read	read_handle
+media/mojo/services/mojo_cdm_promise.h	24	(file)	MojoCdmPromise struct
+media/mojo/services/mojo_cdm_promise.cc	56	(file)	builtin: the three instantiations are the type parameters
+media/mojo/services/mojo_cdm_promise.cc	56	GetRejectResult	get_reject_result
+media/mojo/services/mojo_cdm_promise.cc	56	MojoCdmPromise::MojoCdmPromise	MojoCdmPromise::new
+media/mojo/services/mojo_cdm_promise.cc	56	MojoCdmPromise::~MojoCdmPromise	MojoCdmPromise::drop
+media/mojo/services/mojo_cdm_promise.cc	56	MojoCdmPromise::resolve	CdmPromiseTemplate::resolve
+media/mojo/services/mojo_cdm_promise.cc	56	MojoCdmPromise::reject	CdmPromise::reject
+google_apis/drive/drive_api_url_generator.h	64	(file)	DriveApiUrlGenerator struct and FilesListCorpora enum
+google_apis/drive/drive_api_url_generator.cc	276	(file)	constants and BASE_THUMBNAIL_URL_FOR_PRODUCTION in drive_api_url_generator
+google_apis/drive/drive_api_url_generator.cc	276	AddResumableUploadParam	add_resumable_upload_param
+google_apis/drive/drive_api_url_generator.cc	276	AddMultipartUploadParam	add_multipart_upload_param
+google_apis/drive/drive_api_url_generator.cc	276	GetCorporaString	get_corpora_string
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::DriveApiUrlGenerator	DriveApiUrlGenerator::new
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::~DriveApiUrlGenerator	builtin Drop
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetAboutGetUrl	DriveApiUrlGenerator::get_about_get_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesGetUrl	DriveApiUrlGenerator::get_files_get_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesInsertUrl	DriveApiUrlGenerator::get_files_insert_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesPatchUrl	DriveApiUrlGenerator::get_files_patch_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesCopyUrl	DriveApiUrlGenerator::get_files_copy_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesListUrl	DriveApiUrlGenerator::get_files_list_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesDeleteUrl	DriveApiUrlGenerator::get_files_delete_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetFilesTrashUrl	DriveApiUrlGenerator::get_files_trash_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetChangesListUrl	DriveApiUrlGenerator::get_changes_list_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetChildrenInsertUrl	DriveApiUrlGenerator::get_children_insert_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetChildrenDeleteUrl	DriveApiUrlGenerator::get_children_delete_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetInitiateUploadNewFileUrl	DriveApiUrlGenerator::get_initiate_upload_new_file_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetInitiateUploadExistingFileUrl	DriveApiUrlGenerator::get_initiate_upload_existing_file_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetMultipartUploadNewFileUrl	DriveApiUrlGenerator::get_multipart_upload_new_file_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetMultipartUploadExistingFileUrl	DriveApiUrlGenerator::get_multipart_upload_existing_file_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GenerateDownloadFileUrl	DriveApiUrlGenerator::generate_download_file_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetPermissionsInsertUrl	DriveApiUrlGenerator::get_permissions_insert_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetThumbnailUrl	DriveApiUrlGenerator::get_thumbnail_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetBatchUploadUrl	DriveApiUrlGenerator::get_batch_upload_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetTeamDriveListUrl	DriveApiUrlGenerator::get_team_drive_list_url
+google_apis/drive/drive_api_url_generator.cc	276	DriveApiUrlGenerator::GetStartPageTokenUrl	DriveApiUrlGenerator::get_start_page_token_url
+google_apis/tasks/tasks_api_task_status.h	14	(file)	TaskStatus enum
+google_apis/tasks/tasks_api_task_status.cc	29	(file)	status string constants
+google_apis/tasks/tasks_api_task_status.cc	29	TaskStatusFromString	task_status_from_string
+google_apis/tasks/tasks_api_task_status.cc	29	TaskStatusToString	task_status_to_string
+google_apis/tasks/tasks_api_url_generator_utils.h	19	(file)	url generator functions in tasks_api_url_generator_utils
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	(file)	constants in tasks_api_url_generator_utils
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	GetBaseUrl	get_base_url
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	GetListTaskListsUrl	get_list_task_lists_url
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	GetListTasksUrl	get_list_tasks_url
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	GetPatchTaskUrl	get_patch_task_url
+google_apis/tasks/tasks_api_url_generator_utils.cc	98	GetInsertTaskUrl	get_insert_task_url
+google_apis/gaia/oauth2_id_token_decoder.h	22	(file)	TokenServiceFlags and IdTokenClaims structs
+google_apis/gaia/oauth2_id_token_decoder.cc	82	(file)	constants in oauth2_id_token_decoder
+google_apis/gaia/oauth2_id_token_decoder.cc	82	DecodeIdToken	decode_id_token
+google_apis/gaia/oauth2_id_token_decoder.cc	82	ParseServiceFlagsFromPayload	parse_service_flags_from_payload
+google_apis/gaia/oauth2_id_token_decoder.cc	82	ParseServiceFlags	parse_service_flags
+google_apis/gaia/oauth2_id_token_decoder.cc	82	ParseIdTokenClaims	parse_id_token_claims
+media/capabilities/webrtc_video_stats_db_impl.h	159	(file)	WebrtcVideoStatsDBImpl struct, and the hand-written WebrtcVideoStatsProto and WebrtcVideoStatsEntryProto types, which have no wire encoding
+media/capabilities/webrtc_video_stats_db_impl.h	159	WebrtcVideoStatsDBImpl::set_wall_clock_for_test	WebrtcVideoStatsDBImpl::set_wall_clock_for_test
+media/capabilities/webrtc_video_stats_db_impl.h	159	WebrtcVideoStatsDBImpl::WebrtcVideoStatsDBImpl	WebrtcVideoStatsDBImpl::new_with_db
+media/capabilities/webrtc_video_stats_db_impl.h	159	WebrtcVideoStatsDBImpl::~WebrtcVideoStatsDBImpl	builtin Drop of the state, which holds the database and the pending operations
+media/capabilities/webrtc_video_stats_db_impl.cc	392	(file)	DefaultClock, State, and the free functions stats_are_valid, len_below, ms_since_unix_epoch, time_from_ms_since_unix_epoch, on_read_for_append, recent_entry and the callbacks on_init, on_entry_updated, on_got_video_stats, on_got_video_stats_collection and on_stats_cleared
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::Create	WebrtcVideoStatsDBImpl::create
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::WebrtcVideoStatsDBImpl	WebrtcVideoStatsDBImpl::new_with_db
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::~WebrtcVideoStatsDBImpl	builtin Drop of the state, which holds the database and the pending operations
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::Initialize	WebrtcVideoStatsDBImpl::initialize
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::OnInit	on_init
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::IsInitialized	State::is_initialized
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::AppendVideoStats	WebrtcVideoStatsDBImpl::append_video_stats
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::GetVideoStats	WebrtcVideoStatsDBImpl::get_video_stats
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::GetVideoStatsCollection	WebrtcVideoStatsDBImpl::get_video_stats_collection
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::AreStatsValid	State::are_stats_valid
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::WriteUpdatedEntry	State::write_updated_entry
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::OnEntryUpdated	on_entry_updated
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::OnGotVideoStats	on_got_video_stats
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::OnGotVideoStatsCollection	on_got_video_stats_collection
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::ClearStats	WebrtcVideoStatsDBImpl::clear_stats
+media/capabilities/webrtc_video_stats_db_impl.cc	392	WebrtcVideoStatsDBImpl::OnStatsCleared	on_stats_cleared
+google_apis/default_api_keys.h	60	(file)	DefaultApiKeys struct, with declarations only, and UNSET_API_TOKEN
+google_apis/default_api_keys.h	60	DefaultApiKeys::kUnsetApiToken	UNSET_API_TOKEN
+google_apis/gaia/oauth2_api_call_flow.h	117	(file)	OAuth2ApiCallDelegate trait with the virtual methods, OAuth2SimpleUrlLoader and OAuth2SimpleUrlLoaderFactory traits, and the State enum
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::CreateApiCallUrl	OAuth2ApiCallDelegate::create_api_call_url
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::CreateApiCallBody	OAuth2ApiCallDelegate::create_api_call_body
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::ProcessApiCallSuccess	OAuth2ApiCallDelegate::process_api_call_success
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::ProcessApiCallFailure	OAuth2ApiCallDelegate::process_api_call_failure
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::GetNetworkTrafficAnnotationTag	OAuth2ApiCallDelegate::get_network_traffic_annotation_tag
+google_apis/gaia/oauth2_api_call_flow.h	117	OAuth2ApiCallFlow::~OAuth2ApiCallFlow	builtin Drop of the flow and its loader
+google_apis/gaia/oauth2_api_call_flow.cc	128	(file)	the OAuth2SimpleUrlLoader impl for services-network-s7 SimpleURLLoader, ResponseCodeDeps, and the free functions create_url_loader, on_url_load_complete, end_api_call and response_code
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::OAuth2ApiCallFlow	OAuth2ApiCallFlow::new
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::Start	OAuth2ApiCallFlow::start
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::CreateApiCallHeaders	OAuth2ApiCallDelegate::create_api_call_headers
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::CreateAuthorizationHeaderValue	OAuth2ApiCallDelegate::create_authorization_header_value
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::EndApiCall	end_api_call
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::CreateApiCallBodyContentType	OAuth2ApiCallDelegate::create_api_call_body_content_type
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::GetRequestTypeForBody	OAuth2ApiCallDelegate::get_request_type_for_body
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::IsExpectedSuccessCode	OAuth2ApiCallDelegate::is_expected_success_code
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::GetCredentialsMode	OAuth2ApiCallDelegate::get_credentials_mode
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::OnURLLoadComplete	on_url_load_complete
+google_apis/gaia/oauth2_api_call_flow.cc	128	OAuth2ApiCallFlow::CreateURLLoader	create_url_loader

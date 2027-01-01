@@ -61,8 +61,12 @@ impl LanguageTag {
 }
 
 /// Metadata of a PDF document.
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct DocumentMetadata {
+///
+/// `L` is the type of [`DocumentMetadata::language_tag`], which is
+/// `base::i18n::LanguageTag` in C++. The default, [`LanguageTag`], keeps the
+/// text of the tag only. A caller that has the real class passes it as `L`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DocumentMetadata<L = LanguageTag> {
     /// Version of the document.
     pub version: PdfVersion,
     /// The size of the document in bytes.
@@ -95,16 +99,68 @@ pub struct DocumentMetadata {
     /// The date and time the document was most recently modified.
     pub mod_date: Time,
     /// The document's language tag.
-    pub language_tag: Option<LanguageTag>,
+    pub language_tag: Option<L>,
+}
+
+impl<L> Default for DocumentMetadata<L> {
+    /// `DocumentMetadata::DocumentMetadata()`: every field has its default value.
+    fn default() -> Self {
+        Self {
+            version: PdfVersion::default(),
+            size_bytes: 0,
+            page_count: 0,
+            linearized: false,
+            has_attachments: false,
+            form_type: FormType::default(),
+            title: String::new(),
+            author: String::new(),
+            subject: String::new(),
+            keywords: String::new(),
+            creator: String::new(),
+            producer: String::new(),
+            creation_date: Time::default(),
+            mod_date: Time::default(),
+            language_tag: None,
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// A tag type other than the text stand-in, as a caller may supply.
+    #[derive(Clone, Debug, PartialEq)]
+    struct Bcp47Tag {
+        primary: &'static str,
+        region: Option<&'static str>,
+    }
+
+    #[test]
+    fn custom_language_tag_type_is_carried_through() {
+        let metadata: DocumentMetadata<Bcp47Tag> = DocumentMetadata {
+            language_tag: Some(Bcp47Tag {
+                primary: "en",
+                region: Some("US"),
+            }),
+            ..DocumentMetadata::default()
+        };
+        let copy = metadata.clone();
+        assert_eq!(copy, metadata);
+        assert_eq!(
+            metadata.language_tag,
+            Some(Bcp47Tag {
+                primary: "en",
+                region: Some("US"),
+            })
+        );
+        let empty = DocumentMetadata::<Bcp47Tag>::default();
+        assert!(empty.language_tag.is_none());
+    }
+
     #[test]
     fn default_metadata_is_empty() {
-        let metadata = DocumentMetadata::default();
+        let metadata = DocumentMetadata::<LanguageTag>::default();
         assert_eq!(metadata.version, PdfVersion::Unknown);
         assert_eq!(metadata.size_bytes, 0);
         assert_eq!(metadata.page_count, 0);

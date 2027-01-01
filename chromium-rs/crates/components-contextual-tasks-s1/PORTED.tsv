@@ -1,0 +1,161 @@
+# C++ file	lines	function	in Rust
+components/contextual_tasks/internal/ai_thread_sync_bridge.h	83	(file)	ported (see lib.rs)
+components/contextual_tasks/internal/ai_thread_sync_bridge.h	83	AiThreadSyncBridge::Observer::OnThreadDataStoreLoaded	AiThreadSyncBridge::Observer trait, on_thread_data_store_loaded
+components/contextual_tasks/internal/ai_thread_sync_bridge.h	83	AiThreadSyncBridge::Observer::OnThreadAddedOrUpdatedRemotely	Observer::on_thread_added_or_updated_remotely
+components/contextual_tasks/internal/ai_thread_sync_bridge.h	83	AiThreadSyncBridge::Observer::OnThreadRemovedRemotely	Observer::on_thread_removed_remotely_uuids and on_thread_removed_remotely
+components/contextual_tasks/internal/ai_thread_sync_bridge.h	83	AiThreadSyncBridge::Observer::OnThreadRemovedRemotely	Observer::on_thread_removed_remotely_uuids and on_thread_removed_remotely
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	(file)	ported (see lib.rs)
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	CreateEntityDataFromSpecifics	create_entity_data_from_specifics (private)
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	SpecificsToEntityProto	specifics_to_entity_proto (private)
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	ApplyEntityProtoToTrimmedSpecifics	apply_entity_proto_to_trimmed_specifics (private)
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::AiThreadSyncBridge	AiThreadSyncBridge::new
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::MergeFullSyncData	DataTypeSyncBridge::merge_full_sync_data
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::ApplyIncrementalSyncChanges	DataTypeSyncBridge::apply_incremental_sync_changes
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetDataForCommit	DataTypeSyncBridge::get_data_for_commit
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetAllDataForDebugging	DataTypeSyncBridge::get_all_data_for_debugging
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetClientTag	DataTypeSyncBridge::get_client_tag
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetStorageKey	DataTypeSyncBridge::get_storage_key
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::ApplyDisableSyncChanges	DataTypeSyncBridge::apply_disable_sync_changes
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::IsEntityDataValid	DataTypeSyncBridge::is_entity_data_valid
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::TrimAllSupportedFieldsFromRemoteSpecifics	AiThreadSyncBridge::trim_all_supported_fields_from_remote_specifics
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetThread	AiThreadSyncBridge::get_thread
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::GetThreads	AiThreadSyncBridge::get_threads
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::DeleteThread	AiThreadSyncBridge::delete_thread
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::AddObserver	AiThreadSyncBridge::add_observer
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::RemoveObserver	AiThreadSyncBridge::remove_observer
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::OnDataTypeStoreCreated	store factory path in AiThreadSyncBridge::new (pump)
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::OnReadAllData	AiThreadSyncBridge::on_read_all_data
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::OnReadAllMetadata	AiThreadSyncBridge::on_read_all_metadata
+components/contextual_tasks/internal/ai_thread_sync_bridge.cc	244	AiThreadSyncBridge::OnDataTypeStoreCommit	AiThreadSyncBridge::on_data_type_store_commit
+components/contextual_tasks/public/host_override.h	19	(file)	HostOverride (struct, fields host and port)
+components/contextual_tasks/public/host_override.cc	75	(file)	format_host and bytes_to_string (private helpers)
+components/contextual_tasks/public/host_override.cc	75	HostOverride::FromString	HostOverride::from_string
+components/contextual_tasks/public/host_override.cc	75	HostOverride::ToString	HostOverride::to_string_form
+components/contextual_tasks/public/host_override.cc	75	HostOverride::Matches	HostOverride::matches
+components/contextual_tasks/public/host_override.cc	75	HostOverride::ApplyToUrl	HostOverride::apply_to_url
+components/contextual_tasks/public/prefs.h	23	(file)	SmartTabSharingSettingsValue and CONTEXTUAL_TASKS_* constants
+components/contextual_tasks/public/prefs.cc	31	(file)	CONTEXTUAL_TASKS_* constants
+components/contextual_tasks/public/prefs.cc	31	RegisterProfilePrefs	register_profile_prefs
+components/contextual_tasks/public/prefs.cc	31	SaveSiteExclusionsToPrefs	save_site_exclusions_to_prefs
+components/contextual_tasks/public/prefs.cc	31	ReadSiteExclusionsFromPrefs	read_site_exclusions_from_prefs
+components/mirroring/service/simulated_network_link.h	92	(file)	ported (see lib.rs)
+components/mirroring/service/simulated_network_link.h	92	SimulatedNetworkLink::stats	SimulatedNetworkLink::stats
+components/mirroring/service/simulated_network_link.h	92	SimulatedNetworkLink::config	SimulatedNetworkLink::config
+components/mirroring/service/simulated_network_link.cc	202	(file)	ported (see lib.rs)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::SimulatedNetworkLink	SimulatedNetworkLink::new
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::Send	SimulatedNetworkLink::send
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::TransmitFragmented	SimulatedNetworkLink::transmit_fragmented (private)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::TransmitWireUnit	SimulatedNetworkLink::transmit_wire_unit (private)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::SetCapacityBps	SimulatedNetworkLink::set_capacity_bps
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::SetRandomLossRate	SimulatedNetworkLink::set_random_loss_rate
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::GetQueuedBytes	SimulatedNetworkLink::get_queued_bytes
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::NextUniform	SimulatedNetworkLink::next_uniform (private)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::ShouldLosePacket	SimulatedNetworkLink::should_lose_packet (private)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::ScheduleNextLossBurst	SimulatedNetworkLink::schedule_next_loss_burst (private)
+components/mirroring/service/simulated_network_link.cc	202	SimulatedNetworkLink::Deliver	deliver (private free function)
+components/value_store/quota_enforcer.h	83	(file)	ported (see lib.rs)
+components/value_store/quota_enforcer.h	83	QuotaEnforcer::CalculateUsage	QuotaBackend::calculate_usage
+components/value_store/quota_enforcer.h	83	QuotaEnforcer::NeedsQuotaCalculation	QuotaEnforcer::needs_quota_calculation (private)
+components/value_store/quota_enforcer.cc	217	(file)	ported (see lib.rs)
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::ScopedQuotaTransaction	ScopedQuotaTransaction::new
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::Stage	ScopedQuotaTransaction::stage and stage_settings
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::Stage	ScopedQuotaTransaction::stage and stage_settings
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::Commit	ScopedQuotaTransaction::commit
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::PrepareStaging	ScopedQuotaTransaction::stage (private staging)
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::StageKey	ScopedQuotaTransaction::stage
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ScopedQuotaTransaction::Check	ScopedQuotaTransaction::stage (quota check)
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::SetQuotaLimits	QuotaEnforcer::set_quota_limits
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::GetBytesInUse	QuotaEnforcer::get_bytes_in_use_all
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::GetBytesInUse	QuotaEnforcer::get_bytes_in_use_keys
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::GetBytesInUse	QuotaEnforcer::get_bytes_in_use_key
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::RecordStoredItemSize	QuotaEnforcer::record_stored_item_size
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::FreeQuotaUsage	QuotaEnforcer::free_quota_usage
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::ResetQuotaUsage	QuotaEnforcer::reset_quota_usage
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::Allocate	QuotaEnforcer::allocate (private)
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::QuotaExceededError	QuotaEnforcer::quota_exceeded_error (private)
+components/value_store/quota_enforcer.cc	217	QuotaEnforcer::LazyCalculateUsage	QuotaEnforcer::lazy_calculate_usage (private)
+components/download/internal/background_service/driver_entry.h	41	(file)	missing not ported yet
+components/download/internal/background_service/driver_entry.cc	13	(file)	missing not ported yet
+components/download/internal/background_service/driver_entry.cc	13	DriverEntry::DriverEntry	missing not ported yet
+components/download/internal/background_service/model_stats.h	18	(file)	missing not ported yet
+components/download/internal/background_service/model_stats.cc	50	(file)	missing not ported yet
+components/download/internal/background_service/model_stats.cc	50	EntryStateToHistogramSuffix	missing not ported yet
+components/download/internal/background_service/model_stats.cc	50	LogDatabaseRecords	missing not ported yet
+components/download/internal/background_service/model_stats.cc	50	LogModelOperationResult	missing not ported yet
+components/download/internal/background_service/model_stats.cc	50	LogEntries	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	(file)	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::RateEstimator	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::Increment	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::GetCountPerSecond	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::ClearOldBuckets	missing not ported yet
+components/download/internal/common/rate_estimator.cc	86	RateEstimator::ResetBuckets	missing not ported yet
+components/download/network/network_status_listener_impl.h	29	(file)	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	(file)	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::NetworkStatusListenerImpl	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Start	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::Stop	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::GetConnectionType	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnConnectionChanged	missing not ported yet
+components/download/network/network_status_listener_impl.cc	39	NetworkStatusListenerImpl::OnNetworkStatusReady	missing not ported yet
+components/download/public/background_service/logger.h	33	(file)	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceStatusChanged	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadsAvailable	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadChanged	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceDownloadFailed	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::Observer::OnServiceRequestMade	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::AddObserver	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::RemoveObserver	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::GetServiceStatus	missing not ported yet
+components/download/public/background_service/logger.h	33	Logger::GetServiceDownloads	missing not ported yet
+components/autofill/core/browser/ui/autofill_tapjacking_protector.h	25	(file)	AuthorizationType, AuthorizationResult, AuthorizationCallback and trait AutofillTapjackingProtector
+components/autofill/core/browser/ui/autofill_tapjacking_protector.h	25	AutofillTapjackingProtector::Show	AutofillTapjackingProtector::show
+components/autofill/core/browser/ui/autofill_tapjacking_protector.cc	5	(file)	builtin (the constructor and destructor are defaults of the trait)
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	(file)	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnDialogClosed	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::OnOkButtonClicked	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetWindowTitle	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentHeaderText	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetChallengeOptions	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetAuthenticationModeLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetContentFooterText	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetOkButtonLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::GetProgressLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller.h	32	CardUnmaskAuthenticationSelectionDialogController::SetSelectedChallengeOptionId	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	(file)	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWindowTitle	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExplanatoryMessage	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCardNumberLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetCvcLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetExpirationDateLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetNameOnCardLabel	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetAcceptButtonText	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCardNumberErrorMessage	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidCvcErrorMessage	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidExpirationDateErrorMessage	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetInvalidNameOnCardErrorMessage	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::FormatExpirationDateInput	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetDialogState	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCreditCardNumber	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidCvc	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidExpirationDate	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::IsValidNameOnCard	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetLegalMessageLines	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::Dismiss	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserAcceptedDialog	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::OnUserCanceledDialog	missing not ported yet
+components/autofill/core/browser/ui/payments/save_and_fill_dialog_controller.h	53	SaveAndFillDialogController::GetWeakPtr	missing not ported yet
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.h	65	(file)	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams struct (fields and DescriptionTextLink{Start,End}), StringId and UiStrings (ids and text lookup)
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	(file)	copy and move are builtin (Clone); no other constants or types
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::new (private, takes the UiStrings)
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveCardSuccess	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_card_success
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveCardholderNameSuccess	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_cardholder_name_success
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveCardholderNameFailure	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_cardholder_name_failure
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForVirtualCardSuccess	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_virtual_card_success
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForChurnedUsersAcceptanceSuccess	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_churned_users_acceptance_success
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveCardFailure	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_card_failure
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForVirtualCardFailure	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_virtual_card_failure
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveIbanSuccess	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_iban_success
+components/autofill/core/browser/ui/payments/save_payment_method_and_virtual_card_enroll_confirmation_ui_params.cc	168	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams:: CreateForSaveIbanFailure	SavePaymentMethodAndVirtualCardEnrollConfirmationUiParams::create_for_save_iban_failure

@@ -1,0 +1,121 @@
+# C++ file	lines	function	in Rust
+pdf/document_layout.h	82	(file)	PageSpread, Options, DocumentLayout, BOTTOM_SEPARATOR, HORIZONTAL_SEPARATOR, single_view_insets
+pdf/document_layout.h	82	DocumentLayout::Options::direction	direction
+pdf/document_layout.h	82	DocumentLayout::Options::set_direction	set_direction
+pdf/document_layout.h	82	DocumentLayout::Options::default_page_orientation	default_page_orientation
+pdf/document_layout.h	82	DocumentLayout::Options::page_spread	page_spread
+pdf/document_layout.h	82	DocumentLayout::Options::set_page_spread	set_page_spread
+pdf/document_layout.h	82	DocumentLayout::options	options
+pdf/document_layout.h	82	DocumentLayout::dirty	dirty
+pdf/document_layout.h	82	DocumentLayout::clear_dirty	clear_dirty
+pdf/document_layout.h	82	DocumentLayout::size	size
+pdf/document_layout.h	82	DocumentLayout::page_count	page_count
+pdf/document_layout.h	82	DocumentLayout::page_rect	page_rect
+pdf/document_layout.h	82	DocumentLayout::page_bounds_rect	page_bounds_rect
+pdf/document_layout.cc	142	(file)	constants DIRECTION, DEFAULT_PAGE_ORIENTATION, TWO_UP_VIEW_ENABLED; PageLayout struct
+pdf/document_layout.cc	142	GetWidestPageWidth	get_widest_page_width
+pdf/document_layout.cc	142	DocumentLayout::Options::ToValue	to_value
+pdf/document_layout.cc	142	DocumentLayout::Options::FromValue	from_value
+pdf/document_layout.cc	142	DocumentLayout::Options::RotatePagesClockwise	rotate_pages_clockwise
+pdf/document_layout.cc	142	DocumentLayout::Options::RotatePagesCounterclockwise	rotate_pages_counterclockwise
+pdf/document_layout.cc	142	DocumentLayout::SetOptions	set_options
+pdf/document_layout.cc	142	DocumentLayout::ComputeLayout	compute_layout
+pdf/document_layout.cc	142	DocumentLayout::ComputeOneUpLayout	compute_one_up_layout
+pdf/document_layout.cc	142	DocumentLayout::ComputeTwoUpOddLayout	compute_two_up_odd_layout
+pdf/document_layout.cc	142	DocumentLayout::CopyRectIfModified	copy_rect_if_modified
+pdf/metrics_handler.h	16	(file)	MetricsHandler struct
+pdf/metrics_handler.cc	30	(file)	PdfHasAttachment enum, histogram names
+pdf/metrics_handler.cc	30	MetricsHandler::RecordAccessibilityIsDocTagged	record_accessibility_is_doc_tagged
+pdf/metrics_handler.cc	30	MetricsHandler::RecordDocumentMetrics	record_document_metrics
+pdf/metrics_handler.cc	30	MetricsHandler::RecordUrlSchemeIsFile	record_url_scheme_is_file
+pdf/pdf_ink_text.h	103	(file)	TextTypeface, TextAlignment, TextStyles, InkTextBoxAttributes, InkTextBox, InkTextInfo, InkTextLine, InkGlyphInfo, InkTypefaceRun, InkTextRun, DocumentInkTextBoxesMap
+pdf/pdf_ink_text.cc	292	(file)	ExtraGlyphInfo struct, SkColor alias
+pdf/pdf_ink_text.cc	292	MakeSubstrTextInfo	make_substr_text_info
+pdf/pdf_ink_text.cc	292	IsSameGlyphCluster	is_same_glyph_cluster
+pdf/pdf_ink_text.cc	292	GlyphClusterHas2DOffset	glyph_cluster_has_2d_offset
+pdf/pdf_ink_text.cc	292	Split2DOffsets	split_2d_offsets
+pdf/pdf_ink_text.cc	292	MaybeCorrectNonZeroFirstOffset	maybe_correct_non_zero_first_offset
+pdf/pdf_ink_text.cc	292	ProcessJoinPrevActualText	process_join_prev_actualtext
+pdf/pdf_ink_text.cc	292	TextTypefaceToString	text_typeface_to_string
+pdf/pdf_ink_text.cc	292	TextAlignmentToString	text_alignment_to_string
+pdf/pdf_ink_text.cc	292	InkTextBox::InkTextBox	InkTextBox::new
+pdf/pdf_ink_text.cc	292	InkTextInfo::InkTextInfo	InkTextInfo::new
+pdf/pdf_ink_text.cc	292	InkTextInfo::InkTextInfo	InkTextInfo::with_flags
+pdf/pdf_ink_text.cc	292	InkTextLine::InkTextLine	InkTextLine::new
+pdf/pdf_ink_text.cc	292	InkTextLine::InkTextLine	InkTextLine::from_single
+pdf/pdf_ink_text.cc	292	InkTextLine::BlinkTextInfoToPDFTextLines	blink_text_info_to_pdf_text_lines
+pdf/loader/range_set.h	49	(file)	RangeSet struct
+pdf/loader/range_set.h	49	RangeSet::range_compare::operator()	builtin BTreeMap keyed by start, no comparator
+pdf/loader/range_set.h	49	RangeSet::ranges	ranges
+pdf/loader/range_set.h	49	RangeSet::Size	size
+pdf/loader/range_set.cc	201	(file)	Range helpers range_of and insert_unique
+pdf/loader/range_set.cc	201	FixDirection	fix_direction
+pdf/loader/range_set.cc	201	RangeSet::RangeSet	RangeSet::new
+pdf/loader/range_set.cc	201	RangeSet::RangeSet	RangeSet::from_range
+pdf/loader/range_set.cc	201	RangeSet::Union	union_range
+pdf/loader/range_set.cc	201	RangeSet::Union	union_set
+pdf/loader/range_set.cc	201	RangeSet::Contains	contains_point
+pdf/loader/range_set.cc	201	RangeSet::Contains	contains_range
+pdf/loader/range_set.cc	201	RangeSet::Contains	contains_set
+pdf/loader/range_set.cc	201	RangeSet::Intersects	intersects_range
+pdf/loader/range_set.cc	201	RangeSet::Intersects	intersects_set
+pdf/loader/range_set.cc	201	RangeSet::Intersect	intersect_range
+pdf/loader/range_set.cc	201	RangeSet::Intersect	intersect_set
+pdf/loader/range_set.cc	201	RangeSet::Subtract	subtract_range
+pdf/loader/range_set.cc	201	RangeSet::Subtract	subtract_set
+pdf/loader/range_set.cc	201	RangeSet::Xor	xor_range
+pdf/loader/range_set.cc	201	RangeSet::Xor	xor_set
+pdf/loader/range_set.cc	201	RangeSet::IsEmpty	is_empty
+pdf/loader/range_set.cc	201	RangeSet::Clear	clear
+pdf/loader/range_set.cc	201	RangeSet::First	first
+pdf/loader/range_set.cc	201	RangeSet::Last	last
+pdf/loader/range_set.cc	201	RangeSet::ToString	fmt
+pdf/loader/range_set.cc	201	operator<<	builtin Display
+pdf/loader/chunk_stream.h	94	(file)	ChunkStream struct, CHUNK_SIZE const
+pdf/loader/chunk_stream.h	94	ChunkStream::ChunkStream	ChunkStream::new
+pdf/loader/chunk_stream.h	94	ChunkStream::~ChunkStream	builtin Drop
+pdf/loader/chunk_stream.h	94	ChunkStream::SetChunkData	set_chunk_data
+pdf/loader/chunk_stream.h	94	ChunkStream::ReadData	read_data
+pdf/loader/chunk_stream.h	94	ChunkStream::GetChunkIndex	get_chunk_index
+pdf/loader/chunk_stream.h	94	ChunkStream::GetChunksRange	get_chunks_range
+pdf/loader/chunk_stream.h	94	ChunkStream::IsRangeAvailable	is_range_available
+pdf/loader/chunk_stream.h	94	ChunkStream::IsChunkAvailable	is_chunk_available
+pdf/loader/chunk_stream.h	94	ChunkStream::set_eof_pos	set_eof_pos
+pdf/loader/chunk_stream.h	94	ChunkStream::eof_pos	eof_pos
+pdf/loader/chunk_stream.h	94	ChunkStream::filled_chunks	filled_chunks
+pdf/loader/chunk_stream.h	94	ChunkStream::IsComplete	is_complete
+pdf/loader/chunk_stream.h	94	ChunkStream::IsValidChunkIndex	is_valid_chunk_index
+pdf/loader/chunk_stream.h	94	ChunkStream::Clear	clear
+pdf/loader/chunk_stream.h	94	ChunkStream::filled_chunks_count	filled_chunks_count
+pdf/loader/chunk_stream.h	94	ChunkStream::total_chunks_count	total_chunks_count
+pdf/loader/chunk_stream.h	94	ChunkStream::GetChunkEnd	get_chunk_end
+pdf/draw_utils/coordinates.h	58	(file)	IndexedPage struct and the coordinate functions
+pdf/draw_utils/coordinates.cc	130	(file)	private helper area_of
+pdf/draw_utils/coordinates.cc	130	IndexedPage::IndexedPage	IndexedPage::new
+pdf/draw_utils/coordinates.cc	130	AdjustBottomGapForRightSidePage	adjust_bottom_gap_for_right_side_page
+pdf/draw_utils/coordinates.cc	130	CenterRectHorizontally	center_rect_horizontally
+pdf/draw_utils/coordinates.cc	130	ExpandDocumentSize	expand_document_size
+pdf/draw_utils/coordinates.cc	130	GetBottomGapBetweenRects	get_bottom_gap_between_rects
+pdf/draw_utils/coordinates.cc	130	GetMostVisiblePage	get_most_visible_page
+pdf/draw_utils/coordinates.cc	130	GetPageInsetsForTwoUpView	get_page_insets_for_two_up_view
+pdf/draw_utils/coordinates.cc	130	GetRectForSingleView	get_rect_for_single_view
+pdf/draw_utils/coordinates.cc	130	GetScreenRect	get_screen_rect
+pdf/draw_utils/coordinates.cc	130	GetSurroundingRect	get_surrounding_rect
+pdf/draw_utils/coordinates.cc	130	GetLeftFillRect	get_left_fill_rect
+pdf/draw_utils/coordinates.cc	130	GetRightFillRect	get_right_fill_rect
+pdf/draw_utils/coordinates.cc	130	GetBottomFillRect	get_bottom_fill_rect
+pdf/draw_utils/coordinates.cc	130	GetLeftRectForTwoUpView	get_left_rect_for_two_up_view
+pdf/draw_utils/coordinates.cc	130	GetRightRectForTwoUpView	get_right_rect_for_two_up_view
+pdf/draw_utils/shadow.h	30	(file)	ShadowMatrix struct
+pdf/draw_utils/shadow.h	30	ShadowMatrix::GetValue	get_value
+pdf/draw_utils/shadow.h	30	ShadowMatrix::depth	depth
+pdf/draw_utils/shadow.cc	123	(file)	OPAQUE_ALPHA, TRANSPARENT_ALPHA constants
+pdf/draw_utils/shadow.cc	123	GetBlue	get_blue
+pdf/draw_utils/shadow.cc	123	GetGreen	get_green
+pdf/draw_utils/shadow.cc	123	GetRed	get_red
+pdf/draw_utils/shadow.cc	123	GetAlpha	get_alpha
+pdf/draw_utils/shadow.cc	123	MakePixel	make_pixel
+pdf/draw_utils/shadow.cc	123	ProcessColor	process_color
+pdf/draw_utils/shadow.cc	123	ShadowMatrix::ShadowMatrix	ShadowMatrix::new
+pdf/draw_utils/shadow.cc	123	PaintShadow	paint_shadow
+pdf/draw_utils/shadow.cc	123	DrawShadow	draw_shadow

@@ -105,8 +105,7 @@
 //! - The maximum number of retries is per manager, set with
 //!   `set_max_authorization_token_fetch_retries_for_testing`.
 //! - Retry jitter uses the std `RandomState` hasher.
-//! - `SampleQueue` uses wrapping arithmetic for the running sum. The C++ sum
-//!   is signed `int64_t`, where overflow is undefined behaviour.
+//! - `SampleQueue` uses wrapping arithmetic for the running sum.
 
 use chromium_base::metrics::Histograms;
 

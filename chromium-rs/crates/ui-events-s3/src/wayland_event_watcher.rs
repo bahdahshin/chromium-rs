@@ -96,6 +96,31 @@ pub trait FdWatch {
     fn stop_watching_fd(&mut self);
 }
 
+/// The events that a poll reported for the fd: the `revents` of the GLib poll,
+/// which the GLib check reads with `G_IO_IN`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PollEvents {
+    /// `G_IO_IN`: the fd is readable.
+    pub input: bool,
+    /// `G_IO_ERR` or `G_IO_HUP`.
+    pub error_or_hangup: bool,
+}
+
+impl PollEvents {
+    /// Whether the poll reported any event. The GLib source dispatches then.
+    pub fn any(self) -> bool {
+        self.input || self.error_or_hangup
+    }
+}
+
+/// Waits until the fd of the display has events, for at most `timeout`. This is
+/// the `poll(2)` that the GLib source of the C++ watch does on the thread of the
+/// watch. The caller supplies it, because no std call polls a fd.
+pub trait FdReadiness: Send + Sync {
+    /// Polls `fd` for input, error and hang-up, waiting at most `timeout`.
+    fn poll_events(&self, fd: i32, timeout: Duration) -> PollEvents;
+}
+
 /// The error log that libwayland writes, kept until the display fails.
 static ERROR_LOG: Mutex<Option<String>> = Mutex::new(None);
 
@@ -454,6 +479,8 @@ struct Shared<W> {
     /// Set when the watcher is dropped. A watch thread that waits for the UI
     /// thread then gives up, so that the thread can end.
     closing: AtomicBool,
+    /// How the watch thread polls the fd. Set before the thread starts.
+    readiness: Mutex<Option<Arc<dyn FdReadiness>>>,
 }
 
 impl<W: FdWatch> Shared<W> {
@@ -492,9 +519,13 @@ impl Signal {
 }
 
 /// The body of the watch thread: `WaylandEventWatcherThread`. The start
-/// callback runs first, as `Init()` does, then the thread runs its tasks until
-/// the watcher is dropped.
-fn watch_thread_main<W: FdWatch + Send + 'static>(shared: Arc<Shared<W>>) {
+/// callback runs first, as `Init()` does. Then the thread polls the fd while it
+/// watches, as the GLib watch source does on the C++ thread, and runs its tasks
+/// until the watcher is dropped.
+fn watch_thread_main<W: FdWatch + Send + 'static>(
+    shared: Arc<Shared<W>>,
+    readiness: Arc<dyn FdReadiness>,
+) {
     let queue = TaskQueue::default();
     {
         let mut state = shared.lock();
@@ -509,10 +540,75 @@ fn watch_thread_main<W: FdWatch + Send + 'static>(shared: Arc<Shared<W>>) {
     // `StartProcessingEventsThread()`.
     start_processing_events_internal(&shared);
     while !shared.closing.load(Ordering::Acquire) {
-        queue.run_until_remote_task(WATCH_THREAD_POLL);
+        if shared.lock().watching {
+            poll_fd_once(&shared, readiness.as_ref());
+            queue.run_until_remote_task(Duration::ZERO);
+        } else {
+            queue.run_until_remote_task(WATCH_THREAD_POLL);
+        }
     }
     // `Stop()` of the thread runs the tasks that are left, such as a stop.
     queue.run_until_idle();
+}
+
+/// One pass of the GLib watch source, run on the watch thread:
+/// `WatchSourcePrepare()`, the poll of the fd, `WatchSourceCheck()` and, when
+/// the poll reported events, `WatchSourceDispatch()`.
+fn poll_fd_once<W: FdWatch + Send + 'static>(shared: &Arc<Shared<W>>, readiness: &dyn FdReadiness) {
+    if !threaded_prepare_to_read(shared) {
+        // The queue has events to dispatch first. The source is ready without a
+        // poll, so there is no check.
+        dispatch_pending_queue(shared);
+        return;
+    }
+    let events = readiness.poll_events(shared.display.fd(), WATCH_THREAD_POLL);
+    // `WatchSourceCheck()`: the events are read only with `G_IO_IN`. Otherwise
+    // the prepared read is cancelled, also for an error or a hang-up alone.
+    if events.input {
+        threaded_read_events(shared);
+    } else {
+        threaded_cancel_read(shared);
+    }
+    // `WatchSourceDispatch()` runs when the check reported any event.
+    if events.any() {
+        dispatch_pending_queue(shared);
+    }
+}
+
+/// `WlDisplayPrepareToRead()` of the threaded watcher. Returns false if there
+/// are events to dispatch first.
+fn threaded_prepare_to_read<W: FdWatch>(shared: &Shared<W>) -> bool {
+    let mut state = shared.lock();
+    if state.prepared {
+        return true;
+    }
+    if shared.display.prepare_read_queue() != 0 {
+        return false;
+    }
+    state.prepared = true;
+    // Automatic flush.
+    shared.display.flush();
+    true
+}
+
+/// `WlDisplayReadEvents()` of the threaded watcher. Only after a prepare.
+fn threaded_read_events<W: FdWatch>(shared: &Shared<W>) {
+    let mut state = shared.lock();
+    if !state.prepared {
+        return;
+    }
+    state.prepared = false;
+    shared.display.read_events();
+}
+
+/// `WlDisplayCancelRead()` of the threaded watcher.
+fn threaded_cancel_read<W: FdWatch>(shared: &Shared<W>) {
+    let mut state = shared.lock();
+    if !state.prepared {
+        return;
+    }
+    state.prepared = false;
+    shared.display.cancel_read();
 }
 
 /// `WaylandEventWatcher::StartProcessingEventsInternal()`, on the watch thread.
@@ -663,9 +759,26 @@ impl<W: FdWatch + Send + 'static> ThreadedWaylandEventWatcher<W> {
                 }),
                 ui_poster: ui_queue.remote_poster(),
                 closing: AtomicBool::new(false),
+                readiness: Mutex::new(None),
             }),
             thread: None,
         }
+    }
+
+    /// Sets how the watch thread polls the fd, which the C++ GLib source does
+    /// with `poll(2)` on the thread. It must be set before the first
+    /// `start_processing_events`.
+    ///
+    /// # Panics
+    ///
+    /// If the watch thread has started.
+    pub fn set_fd_readiness(&mut self, readiness: Arc<dyn FdReadiness>) {
+        assert!(self.thread.is_none(), "the watch thread has started");
+        *self
+            .shared
+            .readiness
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) = Some(readiness);
     }
 
     /// `SetShutdownCb()`. Can only be set once, on the UI thread.
@@ -685,20 +798,30 @@ impl<W: FdWatch + Send + 'static> ThreadedWaylandEventWatcher<W> {
     ///
     /// # Panics
     ///
-    /// If the watch thread cannot be created (`LOG(FATAL)` in C++). Also if the
-    /// fd cannot be watched.
+    /// If [`set_fd_readiness`](Self::set_fd_readiness) was not called before the
+    /// first start. If the watch thread cannot be created (`LOG(FATAL)` in C++).
+    /// Also if the fd cannot be watched.
     pub fn start_processing_events(&mut self) {
         if self.is_watching() {
             return;
         }
         if self.thread.is_none() {
+            let readiness = self
+                .shared
+                .readiness
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .clone();
+            let Some(readiness) = readiness else {
+                panic!("threaded polling needs FdReadiness: call set_fd_readiness first");
+            };
             // `WaylandEventWatcherThread()` sets the log handler on this thread,
             // in the C++ `wl_log_set_handler_client(wayland_log);`.
             self.shared.display.set_log_handler(wayland_log);
             let shared = Arc::clone(&self.shared);
             let handle = thread::Builder::new()
                 .name("wayland-fd".to_owned())
-                .spawn(move || watch_thread_main(shared));
+                .spawn(move || watch_thread_main(shared, readiness));
             match handle {
                 Ok(handle) => self.thread = Some(handle),
                 Err(_) => panic!("Failed to create input thread"),
@@ -734,37 +857,17 @@ impl<W: FdWatch + Send + 'static> ThreadedWaylandEventWatcher<W> {
     /// `WlDisplayPrepareToRead()`. Returns false if there are events to
     /// dispatch first. Called on the watch thread.
     pub fn wl_display_prepare_to_read(&self) -> bool {
-        let mut state = self.shared.lock();
-        if state.prepared {
-            return true;
-        }
-        if self.shared.display.prepare_read_queue() != 0 {
-            return false;
-        }
-        state.prepared = true;
-        // Automatic flush.
-        self.shared.display.flush();
-        true
+        threaded_prepare_to_read(&self.shared)
     }
 
     /// `WlDisplayReadEvents()`. Only after `wl_display_prepare_to_read`.
     pub fn wl_display_read_events(&self) {
-        let mut state = self.shared.lock();
-        if !state.prepared {
-            return;
-        }
-        state.prepared = false;
-        self.shared.display.read_events();
+        threaded_read_events(&self.shared);
     }
 
     /// `WlDisplayCancelRead()`.
     pub fn wl_display_cancel_read(&self) {
-        let mut state = self.shared.lock();
-        if !state.prepared {
-            return;
-        }
-        state.prepared = false;
-        self.shared.display.cancel_read();
+        threaded_cancel_read(&self.shared);
     }
 
     /// `WlDisplayDispatchPendingQueue()`. Called on the watch thread, the
@@ -918,6 +1021,45 @@ mod tests {
         }
     }
 
+    /// A poll of the fd that reports the events that `report` set, once. Each
+    /// other poll waits the timeout and reports nothing, as `poll(2)` does.
+    struct FakeReadiness {
+        next: Mutex<Option<PollEvents>>,
+    }
+
+    impl FakeReadiness {
+        fn idle() -> Arc<Self> {
+            Arc::new(Self {
+                next: Mutex::new(None),
+            })
+        }
+
+        fn report(&self, events: PollEvents) {
+            *self.next.lock().unwrap_or_else(PoisonError::into_inner) = Some(events);
+        }
+    }
+
+    impl FdReadiness for FakeReadiness {
+        fn poll_events(&self, fd: i32, timeout: Duration) -> PollEvents {
+            assert_eq!(fd, 42);
+            let next = self
+                .next
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .take();
+            if let Some(events) = next {
+                return events;
+            }
+            thread::sleep(timeout);
+            PollEvents::default()
+        }
+    }
+
+    const INPUT: PollEvents = PollEvents {
+        input: true,
+        error_or_hangup: false,
+    };
+
     /// Waits up to five seconds for `condition`.
     fn wait_until(mut condition: impl FnMut() -> bool) -> bool {
         let deadline = std::time::Instant::now() + Duration::from_secs(5);
@@ -937,6 +1079,7 @@ mod tests {
         let ui = TaskQueue::default();
         let mut watcher =
             ThreadedWaylandEventWatcher::new_threaded(display.clone(), &ui, watch.clone());
+        watcher.set_fd_readiness(FakeReadiness::idle());
         watcher.start_processing_events();
         assert!(wait_until(|| watcher.is_watching()));
         // A start while watching does nothing.
@@ -978,6 +1121,7 @@ mod tests {
             let ui = TaskQueue::default();
             let mut watcher =
                 ThreadedWaylandEventWatcher::new_threaded(display, &ui, watch.clone());
+            watcher.set_fd_readiness(FakeReadiness::idle());
             watcher.start_processing_events();
             drop(watcher);
             let started = watch
@@ -1000,6 +1144,7 @@ mod tests {
         let ui = TaskQueue::default();
         let mut watcher =
             ThreadedWaylandEventWatcher::new_threaded(display.clone(), &ui, SharedWatch::default());
+        watcher.set_fd_readiness(FakeReadiness::idle());
         watcher.start_processing_events();
         assert!(wait_until(|| watcher.is_watching()));
 
@@ -1030,6 +1175,7 @@ mod tests {
         let shut = Rc::new(Cell::new(false));
         let shut_clone = shut.clone();
         watcher.set_shutdown_cb(Box::new(move || shut_clone.set(true)));
+        watcher.set_fd_readiness(FakeReadiness::idle());
         watcher.start_processing_events();
         assert!(wait_until(|| watcher.is_watching()));
 
@@ -1045,6 +1191,70 @@ mod tests {
         assert!(shut.get());
         // The error stops the watch, on the watch thread.
         assert!(wait_until(|| !watcher.is_watching()));
+    }
+
+    #[test]
+    fn threaded_fd_events_are_read_on_the_watch_thread() {
+        let display = Arc::new(SharedDisplay::default());
+        let ui = TaskQueue::default();
+        let watch = SharedWatch::default();
+        let mut watcher =
+            ThreadedWaylandEventWatcher::new_threaded(display.clone(), &ui, watch.clone());
+        let readiness = FakeReadiness::idle();
+        watcher.set_fd_readiness(readiness.clone());
+        watcher.start_processing_events();
+        assert!(wait_until(|| watcher.is_watching()));
+        let watch_thread = watch.started.lock().unwrap_or_else(PoisonError::into_inner)[0].1;
+
+        // The poll of the watch thread sees the fd readable: it reads the
+        // events there, then posts the dispatch to the UI thread.
+        readiness.report(INPUT);
+        assert!(wait_until(|| display.names().contains(&"read")));
+        assert_eq!(display.thread_of("read"), Some(watch_thread));
+        assert!(ui.run_until_remote_task(Duration::from_secs(5)));
+        assert_eq!(display.thread_of("dispatch"), Some(thread::current().id()));
+
+        watcher.stop_processing_events();
+        assert!(wait_until(|| !watcher.is_watching()));
+    }
+
+    #[test]
+    fn threaded_error_without_input_cancels_the_read_then_dispatches() {
+        // `WatchSourceCheck()` reads only with `G_IO_IN`. A hang-up alone
+        // cancels the prepared read, and the dispatch still runs, because the C++
+        // check returns the flags and the source dispatches on any flag.
+        let display = Arc::new(SharedDisplay::default());
+        let ui = TaskQueue::default();
+        let mut watcher =
+            ThreadedWaylandEventWatcher::new_threaded(display.clone(), &ui, SharedWatch::default());
+        let readiness = FakeReadiness::idle();
+        watcher.set_fd_readiness(readiness.clone());
+        watcher.start_processing_events();
+        assert!(wait_until(|| watcher.is_watching()));
+
+        readiness.report(PollEvents {
+            input: false,
+            error_or_hangup: true,
+        });
+        // A dispatch comes only from a poll that reported events, because the
+        // prepare never fails here. So the dispatch on the UI thread shows the
+        // report was handled, and no read ran.
+        assert!(ui.run_until_remote_task(Duration::from_secs(5)));
+        assert_eq!(display.thread_of("dispatch"), Some(thread::current().id()));
+        assert!(!display.names().contains(&"read"));
+
+        watcher.stop_processing_events();
+        assert!(wait_until(|| !watcher.is_watching()));
+    }
+
+    #[test]
+    #[should_panic(expected = "threaded polling needs FdReadiness")]
+    fn threaded_start_without_fd_readiness_panics() {
+        let display = Arc::new(SharedDisplay::default());
+        let ui = TaskQueue::default();
+        let mut watcher =
+            ThreadedWaylandEventWatcher::new_threaded(display, &ui, SharedWatch::default());
+        watcher.start_processing_events();
     }
 
     #[test]

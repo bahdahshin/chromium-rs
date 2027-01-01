@@ -359,9 +359,8 @@ mod tests {
         }
     }
 
-    /// `ServiceWorkerRouterRulesTest.EmptyRoundTrip`.
-    /// `CHECK(data.condition)`: a NOT condition without its condition cannot
-    /// be converted.
+    /// `CHECK(data.condition)` of the `NOT` condition: a NOT condition without
+    /// its condition cannot be converted.
     #[test]
     #[should_panic(expected = "a NOT condition must have a condition")]
     fn not_condition_without_condition_panics() {
@@ -379,9 +378,9 @@ mod tests {
     }
 
     /// `ServiceWorkerRouterRulesTest.SimpleRoundTrip`. The C++ test parses
-    /// `/test/*` with liburlpattern, which is not in the source tree. Its part
-    /// list is written here as the two parts the parser gives: the fixed text
-    /// and the wildcard. The round trip compares the same list either way.
+    /// `/test/*` with liburlpattern, which is not in the source tree. Here the
+    /// pathname is written as two literal parts, `"/test/"` and `"*"`, and the
+    /// round trip compares that structure. The parser output is not checked.
     #[test]
     fn simple_round_trip() {
         let url_pattern = SafeUrlPattern {

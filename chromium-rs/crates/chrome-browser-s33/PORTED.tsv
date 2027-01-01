@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/nearby/bluetooth_adapter_manager.h	40	(file)	bluetooth_adapter_manager: traits DeviceBluetoothAdapter, NearbyAdapterService, AdapterReceiver, AdapterBinder
+chrome/browser/ash/nearby/bluetooth_adapter_manager.h	40	BluetoothAdapterManager::GetWeakPtr	BluetoothAdapterManager::get_weak_ptr
+chrome/browser/ash/nearby/bluetooth_adapter_manager.cc	79	(file)	bluetooth_adapter_manager: ADVERTISING_SUPPORT_HISTOGRAM and the sample values of the enum
+chrome/browser/ash/nearby/bluetooth_adapter_manager.cc	79	LogBluetoothAdapterAdvertisingSupport	log_bluetooth_adapter_advertising_support
+chrome/browser/ash/nearby/bluetooth_adapter_manager.cc	79	BluetoothAdapterManager::Initialize	BluetoothAdapterManager::initialize
+chrome/browser/ash/nearby/bluetooth_adapter_manager.cc	79	BluetoothAdapterManager::Shutdown	BluetoothAdapterManager::shutdown
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.h	22	(file)	key_permissions_util: traits PlatformKeysPrefs and KeyPermissionsProto
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	(file)	key_permissions_util: PREF_PLATFORM_KEYS, PREF_KEY_USAGE, PREF_KEY_USAGE_CORPORATE
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	GetPrefsEntry	get_prefs_entry
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	IsUserKeyMarkedCorporateInPref	is_user_key_marked_corporate_in_pref
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	MarkUserKeyCorporateInPref	mark_user_key_corporate_in_pref
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	KeyPermissionsProtoToBytes	key_permissions_proto_to_bytes
+chrome/browser/ash/platform_keys/key_permissions/key_permissions_util.cc	58	KeyPermissionsProtoFromBytes	key_permissions_proto_from_bytes
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.h	27	(file)	arc_app_install_policy_data: the struct and its fields
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	(file)	arc_app_install_policy_data: SUCCESS_RATE_HISTOGRAM, TIMEOUT, DATA_MUTEX
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	ArcAppInstallPolicyData::ArcAppInstallPolicyData	ArcAppInstallPolicyData::new
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	ArcAppInstallPolicyData::ArcAppInstallPolicyData	builtin Clone (the copy constructor is derived)
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	ArcAppInstallPolicyData::operator<	ArcAppInstallPolicyData::less_than
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	ArcAppInstallPolicyData::UpdatePackageInstallResult	ArcAppInstallPolicyData::update_package_install_result
+chrome/browser/ash/policy/reporting/arc_app_install_policy_data.cc	55	ArcAppInstallPolicyData::MaybeRecordSuccessRate	ArcAppInstallPolicyData::maybe_record_success_rate
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.h	39	(file)	metric_reporting_prefs: the pref names, the category names, traits ProfilePrefRegistry, LocalStatePrefRegistry, ReportingSettings
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.cc	65	(file)	metric_reporting_prefs: the default values of the prefs
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.cc	65	RegisterProfilePrefs	register_profile_prefs
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.cc	65	RegisterLocalStatePrefs	register_local_state_prefs
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.cc	65	GetAppReportingCategoryForType	get_app_reporting_category_for_type
+chrome/browser/ash/policy/reporting/metrics_reporting/metric_reporting_prefs.cc	65	IsAppTypeAllowed	is_app_type_allowed
+chrome/browser/ash/power/auto_screen_brightness/als_samples.h	36	(file)	als_samples: AlsAvgStdDev, Sample, the struct AmbientLightSampleBuffer
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	(file)	als_samples: the horizon check of the constructor
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::AmbientLightSampleBuffer	AmbientLightSampleBuffer::new
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::SaveToBuffer	AmbientLightSampleBuffer::save_to_buffer
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::ClearBuffer	AmbientLightSampleBuffer::clear_buffer
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::AverageAmbientWithStdDev	AmbientLightSampleBuffer::average_ambient_with_std_dev
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::NumberOfSamples	AmbientLightSampleBuffer::number_of_samples
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::NumberOfSamplesForTesting	AmbientLightSampleBuffer::number_of_samples_for_testing
+chrome/browser/ash/power/auto_screen_brightness/als_samples.cc	52	AmbientLightSampleBuffer::Prune	AmbientLightSampleBuffer::prune
+chrome/browser/ash/power/ml/smart_dim/download_worker.h	37	(file)	download_worker: ComponentFileContents, traits PreprocessorConfigParser, Model, GraphExecutor, MachineLearningService, UiTaskPoster, enums LoadModelResult and CreateGraphExecutorResult
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	(file)	download_worker: the struct DownloadWorker and its fields
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::DownloadWorker	DownloadWorker::new
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::GetPreprocessorConfig	DownloadWorker::get_preprocessor_config
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::GetExecutor	DownloadWorker::get_executor
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::LoadModelCallback	DownloadWorker::load_model_callback
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::CreateGraphExecutorCallback	DownloadWorker::create_graph_executor_callback
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::IsReady	DownloadWorker::is_ready
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::InitializeFromComponent	DownloadWorker::initialize_from_component
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::SetOnReadyForTest	DownloadWorker::set_on_ready_for_test
+chrome/browser/ash/power/ml/smart_dim/download_worker.cc	106	DownloadWorker::LoadModelAndCreateGraphExecutor	DownloadWorker::load_model_and_create_graph_executor
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	(file)	example_preprocessing: PreprocessErrorCode, Field, Feature, RankerExample, ExamplePreprocessorConfig and its Boundaries (models of the protos)
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	ExampleFloatIterator::ExampleFloatIterator	ExampleFloatIterator::new
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	ExampleFloatIterator::begin	builtin Iterator::into_iter (begin returns the iterator itself)
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	ExampleFloatIterator::end	builtin Iterator::next (the end is None)
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	ExampleFloatIterator::operator==	builtin Iterator::next (the end is None, so no comparison is needed)
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.h	73	ExampleFloatIterator::ExampleFloatIterator	builtin the end iterator is the None of Iterator::next
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	(file)	example_preprocessing: MISSING_FEATURE_DEFAULT_NAME, VECTORIZED_FEATURE_DEFAULT_NAME, the helpers safe_get_feature and get_feature_value_as_float
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::FeatureFullname	ExamplePreprocessor::feature_fullname
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::Process	ExamplePreprocessor::process
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::AddMissingFeatures	ExamplePreprocessor::add_missing_features
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::AddBucketizedFeatures	ExamplePreprocessor::add_bucketized_features
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::NormalizeFeatures	ExamplePreprocessor::normalize_features
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::ConvertToStringFeatures	ExamplePreprocessor::convert_to_string_features
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExamplePreprocessor::Vectorization	ExamplePreprocessor::vectorization
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExampleFloatIterator::operator*	ExampleFloatIterator::current
+chrome/browser/ash/power/ml/smart_dim/example_preprocessing.cc	225	ExampleFloatIterator::operator++	ExampleFloatIterator::advance
+chrome/browser/ash/power/smart_charging/smart_charging_ukm_logger.h	21	(file)	smart_charging_ukm_logger: the proto models UserChargingEvent and ChargeHistoryState
+chrome/browser/ash/power/smart_charging/smart_charging_ukm_logger.cc	168	(file)	smart_charging_ukm_logger: BUCKET_SIZE, time_from_delta_since_windows_epoch, utc_midnight
+chrome/browser/ash/power/smart_charging/smart_charging_ukm_logger.cc	168	SmartChargingUkmLogger::LogEvent	SmartChargingUkmLogger::log_event
+chrome/browser/ash/remote_apps/id_generator.h	31	(file)	id_generator: trait IdGenerator
+chrome/browser/ash/remote_apps/id_generator.h	31	IdGenerator::GenerateId	IdGenerator::generate_id
+chrome/browser/ash/remote_apps/id_generator.cc	15	(file)	id_generator: GuidIdGenerator::random_bytes
+chrome/browser/ash/remote_apps/id_generator.cc	15	GuidIdGenerator::GenerateId	GuidIdGenerator::generate_id
+chrome/browser/ash/remote_apps/id_generator.cc	15	FakeIdGenerator::FakeIdGenerator	FakeIdGenerator::new
+chrome/browser/ash/remote_apps/id_generator.cc	15	FakeIdGenerator::GenerateId	FakeIdGenerator::generate_id
+chrome/browser/ash/remote_apps/remote_apps_model.h	67	(file)	remote_apps_model: AppInfo and FolderInfo (the fields of the structs)
+chrome/browser/ash/remote_apps/remote_apps_model.h	67	RemoteAppsModel::SetIdGeneratorForTesting	RemoteAppsModel::set_id_generator_for_testing
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	(file)	remote_apps_model: the structs, and RemoteAppsModel with its maps
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::AppInfo::AppInfo	AppInfo::new
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::FolderInfo::FolderInfo	FolderInfo::new
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::RemoteAppsModel	RemoteAppsModel::new
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::AddApp	RemoteAppsModel::add_app
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::HasApp	RemoteAppsModel::has_app
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::GetAppInfo	RemoteAppsModel::get_app_info
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::GetAllAppInfo	RemoteAppsModel::get_all_app_info
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::AddFolder	RemoteAppsModel::add_folder
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::HasFolder	RemoteAppsModel::has_folder
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::GetFolderInfo	RemoteAppsModel::get_folder_info
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::DeleteApp	RemoteAppsModel::delete_app
+chrome/browser/ash/remote_apps/remote_apps_model.cc	89	RemoteAppsModel::DeleteFolder	RemoteAppsModel::delete_folder
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.h	54	(file)	nearby_endpoint_finder_impl: SERVICE_ID, traits NearbyConnections, EndpointDiscoveryListener, EndpointFinderFactory
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.h	54	NearbyEndpointFinderImpl::Factory::CreateInstance	EndpointFinderFactory::create_instance
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.h	54	NearbyEndpointFinderImpl::OnEndpointLost	ListenerTarget::on_endpoint_lost
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	(file)	nearby_endpoint_finder_impl: SERVICE_ID, TEST_FACTORY, ENDPOINT_ID_LENGTH, ENDPOINT_INFO_LENGTH, random_bytes
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	OnStopDiscoveryDestructorResult	on_stop_discovery_destructor_result
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	GenerateEndpointId	generate_endpoint_id
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	GenerateEndpointInfo	generate_endpoint_info
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::Factory::Create	create
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::Factory::SetFactoryForTesting	set_factory_for_testing
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::NearbyEndpointFinderImpl	NearbyEndpointFinderImpl::new
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::~NearbyEndpointFinderImpl	NearbyEndpointFinderImpl::drop
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::PerformFindEndpoint	NearbyEndpointFinderImpl::perform_find_endpoint
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::OnEndpointFound	NearbyEndpointFinderImpl::on_endpoint_found
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::OnStartDiscoveryResult	NearbyEndpointFinderImpl::on_start_discovery_result
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::OnInjectBluetoothEndpointResult	NearbyEndpointFinderImpl::on_inject_bluetooth_endpoint_result
+chrome/browser/ash/secure_channel/nearby_endpoint_finder_impl.cc	128	NearbyEndpointFinderImpl::OnStopDiscoveryResult	NearbyEndpointFinderImpl::on_stop_discovery_result
+chrome/browser/browser_actuator/local_actuation/local_actuation_wire_format.h	37	(file)	local_actuation_wire_format: the constants, LocalActuationWireHeader, ParsedLocalActuationMessage
+chrome/browser/browser_actuator/local_actuation/local_actuation_wire_format.cc	79	(file)	local_actuation_wire_format: round_msg and the Mach header size (see the module docs)
+chrome/browser/browser_actuator/local_actuation/local_actuation_wire_format.cc	79	ParseLocalActuationWireBody	parse_local_actuation_wire_body
+chrome/browser/browser_actuator/local_actuation/local_actuation_wire_format.cc	79	BuildLocalActuationWireMessage	build_local_actuation_wire_message
+chrome/browser/companion/text_finder/text_finder.h	40	(file)	text_finder: AttachmentResult, AnnotationType, Selector, traits AnnotationAgent and AnnotationAgentContainer
+chrome/browser/companion/text_finder/text_finder.h	40	TextFinder::GetTextDirective	TextFinder::get_text_directive
+chrome/browser/companion/text_finder/text_finder.cc	46	(file)	text_finder: the callback aliases and the struct TextFinder
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::TextFinder	TextFinder::new
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::TextFinder	TextFinder::new_for_test
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::InitializeAndBindToAnnotationAgent	TextFinder::initialize_and_bind_to_annotation_agent
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::SetAgentDisconnectHandler	TextFinder::set_agent_disconnect_handler
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::DidFinishAttachment	TextFinder::did_finish_attachment
+chrome/browser/companion/text_finder/text_finder.cc	46	TextFinder::SetDidFinishHandler	TextFinder::set_did_finish_handler
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	(file)	memory_bank: trait MemoryBankObserver, the callback aliases, trait MemoryBank
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::Observer::OnMemoryBankEntryAdded	MemoryBankObserver::on_memory_bank_entry_added
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::Observer::OnMemoryBankEntryUpdated	MemoryBankObserver::on_memory_bank_entry_updated
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::Observer::OnMemoryBankEntriesDeleted	MemoryBankObserver::on_memory_bank_entries_deleted
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::AddObserver	MemoryBank::add_observer
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::RemoveObserver	MemoryBank::remove_observer
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::SaveMemoryBankEntry	MemoryBank::save_memory_bank_entry
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::UpdateEntryAnnotations	MemoryBank::update_entry_annotations
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::DeleteEntries	MemoryBank::delete_entries
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::GetAllEntries	MemoryBank::get_all_entries
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::GetEntriesByIds	MemoryBank::get_entries_by_ids
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::GetAllTags	MemoryBank::get_all_tags
+chrome/browser/context_hub/memory_bank/memory_bank.h	48	MemoryBank::GetAllCollections	MemoryBank::get_all_collections

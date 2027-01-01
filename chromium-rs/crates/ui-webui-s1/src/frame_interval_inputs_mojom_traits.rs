@@ -296,4 +296,98 @@ mod tests {
         let read = frame_interval_inputs_read(frame_interval_inputs_to_mojom(&original));
         assert_eq!(read, Ok(original));
     }
+
+    /// `CompositingStructTraitsTest.FrameIntervalInputs`: the C++ input, sent
+    /// and read back field by field. The Mojo message encoding is not in Rust,
+    /// so the message is the `wire` struct itself.
+    #[test]
+    fn frame_interval_inputs_round_trip_keeps_every_field() {
+        let frame_time = TimeTicks::from_origin(TimeDelta::from_millis(5_000));
+        let input = FrameIntervalInputs {
+            frame_time,
+            has_input: true,
+            has_user_input: false,
+            major_scroll_speed_in_pixels_per_second: 100.5,
+            content_interval_info: vec![ContentFrameIntervalInfo {
+                r#type: ContentFrameIntervalType::Video,
+                frame_interval: TimeDelta::from_millis(16),
+                duplicate_count: 2,
+            }],
+            has_only_content_frame_interval_updates: true,
+        };
+        let output = frame_interval_inputs_read(frame_interval_inputs_to_mojom(&input))
+            .expect("a valid message is read");
+        assert_eq!(output.frame_time, input.frame_time);
+        assert_eq!(output.has_input, input.has_input);
+        assert_eq!(output.has_user_input, input.has_user_input);
+        assert_eq!(
+            output.major_scroll_speed_in_pixels_per_second,
+            input.major_scroll_speed_in_pixels_per_second
+        );
+        assert_eq!(output.content_interval_info.len(), 1);
+        assert_eq!(
+            output.content_interval_info[0].r#type,
+            input.content_interval_info[0].r#type
+        );
+        assert_eq!(
+            output.content_interval_info[0].frame_interval,
+            input.content_interval_info[0].frame_interval
+        );
+        assert_eq!(
+            output.content_interval_info[0].duplicate_count,
+            input.content_interval_info[0].duplicate_count
+        );
+        assert_eq!(
+            output.has_only_content_frame_interval_updates,
+            input.has_only_content_frame_interval_updates
+        );
+    }
+
+    /// `CompositingStructTraitsTest.ContentFrameIntervalInfoRejectsNegativeInterval`:
+    /// zero and positive intervals are read for every type, and negative ones are
+    /// rejected. The negative case is built as the wire struct directly, as the
+    /// C++ test does, because the sender side panics on it.
+    #[test]
+    fn content_frame_interval_info_rejects_negative_interval() {
+        let types = [
+            ContentFrameIntervalType::Video,
+            ContentFrameIntervalType::AnimatingImage,
+            ContentFrameIntervalType::ScrollBarFadeOutAnimation,
+            ContentFrameIntervalType::CompositorScroll,
+            ContentFrameIntervalType::SteppedCompositorAnimation,
+        ];
+        let finite_max = TimeDelta::from_micros(i64::MAX - 1);
+        let finite_min = TimeDelta::from_micros(i64::MIN + 1);
+        let deserializes = |t: ContentFrameIntervalType, interval: TimeDelta| {
+            let wire_info = wire::ContentFrameIntervalInfo {
+                r#type: content_frame_interval_type_to_mojom(t),
+                frame_interval: interval,
+                duplicate_count: 0,
+            };
+            content_frame_interval_info_read(wire_info)
+        };
+        for t in types {
+            // Zero and positive intervals are valid, however large.
+            for interval in [
+                TimeDelta::from_micros(0),
+                TimeDelta::from_micros(1),
+                TimeDelta::from_millis(100),
+                finite_max,
+                TimeDelta::MAX,
+            ] {
+                let read = deserializes(t, interval).expect("a valid interval is read");
+                assert_eq!(read.r#type, t);
+                assert_eq!(read.frame_interval, interval);
+            }
+            // Negative intervals are rejected.
+            for interval in [
+                TimeDelta::from_micros(-1),
+                TimeDelta::from_millis(-100),
+                finite_min,
+                TimeDelta::MIN,
+            ] {
+                assert_eq!(deserializes(t, interval), Err(DeserializationError));
+            }
+        }
+    }
 }

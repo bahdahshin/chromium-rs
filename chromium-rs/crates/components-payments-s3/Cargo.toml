@@ -1,0 +1,39 @@
+[package]
+name = "components-payments-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/payments/content/browser_binding"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-payments-s2 = { path = "../components-payments-s2" }
+components-critical-actions-s1 = { path = "../components-critical-actions-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-leveldb-proto-s1 = { path = "../components-leveldb-proto-s1" }
+components-on-device-translation-s1 = { path = "../components-on-device-translation-s1" }
+components-page-content-annotations-s1 = { path = "../components-page-content-annotations-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-visited-url-ranking-s1 = { path = "../components-visited-url-ranking-s1" }
+device-fido-s5 = { path = "../device-fido-s5" }
+net-base-s1 = { path = "../net-base-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+sql-s2 = { path = "../sql-s2" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+third-party-api = { path = "../third-party-api" }
+ui-color-s1 = { path = "../ui-color-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s8 = { path = "../ui-gfx-s8" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

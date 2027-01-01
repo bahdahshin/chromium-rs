@@ -1,0 +1,90 @@
+# C++ file	lines	function	in Rust
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.h	52	(file)	CdmStorageAdapter CdmStorage MediaCdmStorage MediaCdmFile MediaCdmStorageStatus MediaCdmFileStatus FrameInterfaceFactory
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	(file)	ReadCallbackGuard SuccessCallbackGuard Shared
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	ReadToExists	CdmStorage::exists
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	ReadToGetSize	CdmStorage::get_size
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::CdmStorageAdapter	CdmStorageAdapter::new
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::Read	CdmStorage::read
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::OnOpenForRead	on_open_for_read
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::OnReadComplete	on_read_complete
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::Write	CdmStorage::write
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::OnOpenForWrite	on_open_for_write
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::OnWriteComplete	on_write_complete
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::Exists	CdmStorage::exists
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::GetSize	CdmStorage::get_size
+chromeos/components/cdm_factory_daemon/cdm_storage_adapter.cc	107	CdmStorageAdapter::Remove	CdmStorage::remove
+chromeos/components/certificate_provider/certificate_info.h	22	(file)	CertificateInfo CertificateInfoList
+chromeos/components/certificate_provider/certificate_info.cc	16	(file)	nothing outside the functions below
+chromeos/components/certificate_provider/certificate_info.cc	16	CertificateInfo::CertificateInfo	builtin Default
+chromeos/components/certificate_provider/certificate_info.cc	16	CertificateInfo::~CertificateInfo	builtin Drop
+chromeos/components/certificate_provider/certificate_info.cc	16	CertificateInfo::operator==	CertificateInfo::eq
+chromeos/components/certificate_provider/thread_safe_certificate_map.h	52	(file)	ThreadSafeCertificateMap
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	(file)	State SequencedCertificateEntry ExtensionToCertificateMap and new_entry, which takes the sequence numbers
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	GetSubjectPublicKeyInfo	get_subject_public_key_info
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::UpdateCertificatesForExtension	ThreadSafeCertificateMap::update_certificates_for_extension
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::GetCertificates	ThreadSafeCertificateMap::get_certificates
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::LookUpCertificate	ThreadSafeCertificateMap::look_up_certificate
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::LookUpCertificateBySpki	ThreadSafeCertificateMap::look_up_certificate_by_spki
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::RemoveExtension	ThreadSafeCertificateMap::remove_extension
+chromeos/components/certificate_provider/thread_safe_certificate_map.cc	144	ThreadSafeCertificateMap::RemoveCertificatesProvidedByExtension	ThreadSafeCertificateMap::remove_certificates_provided_by_extension
+chromeos/components/onc/onc_parsed_certificates.h	84	(file)	OncParsedCertificates ServerOrAuthorityCertificate ServerOrAuthorityType ClientCertificate ParseEnvironment and X509CertificateFactory
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ServerOrAuthorityCertificate::scope	ServerOrAuthorityCertificate::scope
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ServerOrAuthorityCertificate::type	ServerOrAuthorityCertificate::type_
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ServerOrAuthorityCertificate::guid	ServerOrAuthorityCertificate::guid
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ServerOrAuthorityCertificate::certificate	ServerOrAuthorityCertificate::certificate
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ServerOrAuthorityCertificate::web_trust_requested	ServerOrAuthorityCertificate::web_trust_requested
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ClientCertificate::guid	ClientCertificate::guid
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::ClientCertificate::pkcs12_data	ClientCertificate::pkcs12_data
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::server_or_authority_certificates	OncParsedCertificates::server_or_authority_certificates
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::client_certificates	OncParsedCertificates::client_certificates
+chromeos/components/onc/onc_parsed_certificates.h	84	OncParsedCertificates::has_error	OncParsedCertificates::has_error
+chromeos/components/onc/onc_parsed_certificates.cc	205	(file)	CertificateType and the ONC constants, in the module of the same name
+chromeos/components/onc/onc_parsed_certificates.cc	205	ParseCertScope	parse_cert_scope
+chromeos/components/onc/onc_parsed_certificates.cc	205	HasWebTrustFlag	has_web_trust_flag
+chromeos/components/onc/onc_parsed_certificates.cc	205	GetCertTypeAsEnum	get_cert_type_as_enum
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ServerOrAuthorityCertificate:: ServerOrAuthorityCertificate	ServerOrAuthorityCertificate::new
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ServerOrAuthorityCertificate::operator==	ServerOrAuthorityCertificate::eq
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ServerOrAuthorityCertificate::operator!=	builtin PartialEq::ne
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ClientCertificate::ClientCertificate	ClientCertificate::new
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::OncParsedCertificates	OncParsedCertificates::empty
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::OncParsedCertificates	OncParsedCertificates::new
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ParseCertificate	OncParsedCertificates::parse_certificate
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ParseServerOrCaCertificate	OncParsedCertificates::parse_server_or_ca_certificate
+chromeos/components/onc/onc_parsed_certificates.cc	205	OncParsedCertificates::ParseClientCertificate	OncParsedCertificates::parse_client_certificate
+chromeos/components/quick_answers/utils/language_detector.h	39	(file)	LanguageDetector DetectLanguageCallback LanguageTag and the LanguageTagParser trait
+chromeos/components/quick_answers/utils/language_detector.cc	60	(file)	the confidence thresholds SELECTED_TEXT_CONFIDENCE_THRESHOLD and SURROUNDING_TEXT_CONFIDENCE_THRESHOLD
+chromeos/components/quick_answers/utils/language_detector.cc	60	GetLanguageWithConfidence	LanguageDetector::get_language_with_confidence
+chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector::LanguageDetector	LanguageDetector::new
+chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector::DetectLanguage	LanguageDetector::detect_language
+chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector::FindLanguagesForSelectedTextCallback	LanguageDetector::find_languages_for_selected_text_callback
+chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector::FindLanguagesForSurroundingTextCallback	LanguageDetector::find_languages_for_surrounding_text_callback
+remoting/signaling/ftl_messaging_client.h	103	(file)	FtlMessagingClient DoneCallback FtlProtobufTransport, the message callback as impl Fn of SignalingAddress and ChromotingMessage
+remoting/signaling/ftl_messaging_client.cc	366	(file)	make_config generate_random_v4_uuid K_BATCH_ACK_MESSAGES_PATH K_RECEIVE_MESSAGES_PATH K_SEND_MESSAGE_PATH K_INBOX_MESSAGE_TTL and the three traffic annotations
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::FtlMessagingClient	missing needs the stream of ProtobufHttpClient, which remoting-base-s7 does not yet allow (see its lib.rs)
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::FtlMessagingClient	FtlMessagingClient::new
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::RegisterMessageCallback	FtlMessagingClient::register_message_callback
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::SendMessage	FtlMessagingClient::send_message_with_retry_policy
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::SendMessage	FtlMessagingClient::send_message
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::StartReceivingMessages	FtlMessagingClient::start_receiving_messages
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::StopReceivingMessages	FtlMessagingClient::stop_receiving_messages
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::IsReceivingMessages	FtlMessagingClient::is_receiving_messages
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::ExecuteRequest	make_config
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::OnSendMessageResponse	FtlProtobufTransport::send_message
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::BatchAckMessages	Inner::batch_ack_messages
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::OnBatchAckMessagesResponse	FtlProtobufTransport::batch_ack_messages
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::OpenReceiveMessagesStream	Inner::open_receive_messages_stream
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::RunMessageCallbacks	Inner::run_message_callbacks
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::OnMessageReceived	Inner::on_message_received
+remoting/host/chromeos/host_event_reporter_impl.h	46	(file)	HostEventReporterImpl Delegate and crd_record::CrdRecord
+remoting/host/chromeos/host_event_reporter_impl.h	46	HostEventReporterImpl::Delegate::EnqueueEvent	Delegate::enqueue_event
+remoting/host/chromeos/host_event_reporter_impl.cc	91	(file)	endpoint_text and now_time_t
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::HostEventReporterImpl	HostEventReporterImpl::new
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::~HostEventReporterImpl	builtin Drop, the monitor keeps only a Weak observer
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnClientAccessDenied	HostEventReporterImpl::on_client_access_denied
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnClientAuthenticated	HostEventReporterImpl::on_client_authenticated
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnClientConnected	HostEventReporterImpl::on_client_connected
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnClientDisconnected	HostEventReporterImpl::on_client_disconnected
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnClientRouteChange	HostEventReporterImpl::on_client_route_change
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnHostStarted	HostEventReporterImpl::on_host_started
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::OnHostShutdown	HostEventReporterImpl::on_host_shutdown
+remoting/host/chromeos/host_event_reporter_impl.cc	91	HostEventReporterImpl::ReportEvent	HostEventReporterImpl::report_event

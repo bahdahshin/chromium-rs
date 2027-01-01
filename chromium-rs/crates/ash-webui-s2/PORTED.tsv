@@ -1,0 +1,144 @@
+# C++ file	lines	function	in Rust
+ash/webui/annotator/public/cpp/annotator_client.h	27	(file)	AnnotatorClient, AnnotatorTool, AnnotationsOverlayView, UntrustedAnnotatorPageHandlerImpl
+ash/webui/annotator/public/cpp/annotator_client.h	27	AnnotatorClient::SetAnnotatorPageHandler	AnnotatorClient::set_annotator_page_handler
+ash/webui/annotator/public/cpp/annotator_client.h	27	AnnotatorClient::ResetAnnotatorPageHandler	AnnotatorClient::reset_annotator_page_handler
+ash/webui/annotator/public/cpp/annotator_client.h	27	AnnotatorClient::SetTool	AnnotatorClient::set_tool
+ash/webui/annotator/public/cpp/annotator_client.h	27	AnnotatorClient::Clear	AnnotatorClient::clear
+ash/webui/annotator/public/cpp/annotator_client.h	27	AnnotatorClient::CreateAnnotationsOverlayView	AnnotatorClient::create_annotations_overlay_view
+ash/webui/annotator/public/cpp/annotator_client.cc	22	(file)	AnnotatorClientRegistration
+ash/webui/annotator/public/cpp/annotator_client.cc	22	AnnotatorClient::Get	AnnotatorClient::get
+ash/webui/annotator/public/cpp/annotator_client.cc	22	AnnotatorClient::HasInstance	AnnotatorClient::has_instance
+ash/webui/annotator/public/cpp/annotator_client.cc	22	AnnotatorClient::AnnotatorClient	AnnotatorClientRegistration::new
+ash/webui/annotator/public/cpp/annotator_client.cc	22	AnnotatorClient::~AnnotatorClient	AnnotatorClientRegistration::drop
+ash/webui/camera_app_ui/camera_app_events_sender.h	52	(file)	CameraAppEventsSender, EventsSenderInterface, CameraAppEventsSender::create_connection, camera_app_events_mojom (types)
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	(file)	CameraAppEvent, StructuredMetricsRecorder, time_ticks_now
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetPhotoDetails	get_photo_details
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetVideoDetails	get_video_details
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetIsVideoSnapshot	get_is_video_snapshot
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetIsMuted	get_is_muted
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetFps	get_fps
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetEverPaused	get_ever_paused
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetDuration	get_duration
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetRecordType	get_record_type
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetGifResultType	get_gif_result_type
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	GetTimelapseSpeed	get_timelapse_speed
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::CameraAppEventsSender	CameraAppEventsSender::new
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::CreateConnection	CameraAppEventsSender::create_connection
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendStartSessionEvent	CameraAppEventsSender::send_start_session_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendCaptureEvent	CameraAppEventsSender::send_capture_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendAndroidIntentEvent	CameraAppEventsSender::send_android_intent_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendOpenPTZPanelEvent	CameraAppEventsSender::send_open_ptz_panel_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendDocScanActionEvent	CameraAppEventsSender::send_doc_scan_action_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendDocScanResultEvent	CameraAppEventsSender::send_doc_scan_result_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendOpenCameraEvent	CameraAppEventsSender::send_open_camera_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendLowStorageActionEvent	CameraAppEventsSender::send_low_storage_action_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendBarcodeDetectedEvent	CameraAppEventsSender::send_barcode_detected_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendPerfEvent	CameraAppEventsSender::send_perf_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendUnsupportedProtocolEvent	CameraAppEventsSender::send_unsupported_protocol_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::UpdateMemoryUsageEventParams	CameraAppEventsSender::update_memory_usage_event_params
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::SendOcrEvent	CameraAppEventsSender::send_ocr_event
+ash/webui/camera_app_ui/camera_app_events_sender.cc	306	CameraAppEventsSender::OnMojoDisconnected	CameraAppEventsSender::on_mojo_disconnected
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.h	30	(file)	CpuUsageData
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.h	30	CpuUsageData::GetUserTime	CpuUsageData::get_user_time
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.h	30	CpuUsageData::GetSystemTime	CpuUsageData::get_system_time
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.h	30	CpuUsageData::GetIdleTime	CpuUsageData::get_idle_time
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	(file)	CpuUsageData
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::CpuUsageData	CpuUsageData::new
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::IsInitialized	CpuUsageData::is_initialized
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::GetTotalTime	CpuUsageData::get_total_time
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::operator+	CpuUsageData::add
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::operator+=	CpuUsageData::add_assign
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::operator-	CpuUsageData::sub
+ash/webui/diagnostics_ui/backend/system/cpu_usage_data.cc	39	CpuUsageData::operator-=	CpuUsageData::sub_assign
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.h	26	(file)	SecurityTypeEnumTraits, AuthenticationTypeEnumTraits
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.cc	77	(file)	SecurityTypeEnumTraits, AuthenticationTypeEnumTraits
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.cc	77	EnumTraits:: ToMojom	SecurityTypeEnumTraits::to_mojom
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.cc	77	EnumTraits:: FromMojom	SecurityTypeEnumTraits::from_mojom
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.cc	77	EnumTraits:: ToMojom	AuthenticationTypeEnumTraits::to_mojom
+ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.cc	77	EnumTraits:: FromMojom	AuthenticationTypeEnumTraits::from_mojom
+ash/webui/eche_app_ui/feature_status_provider.h	29	(file)	FeatureStatusObserver, FeatureStatusProvider
+ash/webui/eche_app_ui/feature_status_provider.h	29	FeatureStatusProvider::Observer::OnFeatureStatusChanged	FeatureStatusObserver::on_feature_status_changed
+ash/webui/eche_app_ui/feature_status_provider.h	29	FeatureStatusProvider::GetStatus	FeatureStatusProvider::get_status
+ash/webui/eche_app_ui/feature_status_provider.cc	17	(file)	FeatureStatusProvider (default methods)
+ash/webui/eche_app_ui/feature_status_provider.cc	17	FeatureStatusProvider::AddObserver	FeatureStatusProvider::add_observer
+ash/webui/eche_app_ui/feature_status_provider.cc	17	FeatureStatusProvider::RemoveObserver	FeatureStatusProvider::remove_observer
+ash/webui/eche_app_ui/feature_status_provider.cc	17	FeatureStatusProvider::NotifyStatusChanged	FeatureStatusProvider::notify_status_changed
+ash/webui/help_app_ui/search/search_metadata.h	22	(file)	SearchMetadata
+ash/webui/help_app_ui/search/search_metadata.cc	13	(file)	SearchMetadata
+ash/webui/help_app_ui/search/search_metadata.cc	13	SearchMetadata::SearchMetadata	SearchMetadata::new
+ash/webui/os_feedback_ui/backend/help_content_provider.h	61	(file)	HelpContentProvider, HelpContentType, HelpContent, SearchRequest, SearchResponse, GetHelpContentsCallback, HelpContentProviderInterface, AppLocale, HelpContentEnvironment
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	(file)	HELP_CONTENT_PROVIDER_URL, GOOGLE_SUPPORT_SITE_URL, EXTRA_ITEMS_IN_RAW_RESPONSE, MAX_BODY_SIZE, TRAFFIC_ANNOTATION
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	CreateResourceRequest	create_resource_request
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	IsLoaderSuccessful	is_loader_successful
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	GetHelpContent	get_help_content
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	ExtractLanguage	extract_language
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	ConvertSearchRequestToJson	convert_search_request_to_json
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	ToHelpContentType	to_help_content_type
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	PopulateSearchResponse	populate_search_response
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	HelpContentProvider::HelpContentProvider	HelpContentProvider::new
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	HelpContentProvider::GetHelpContents	HelpContentProvider::get_help_contents
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	HelpContentProvider::BindInterface	HelpContentProvider::bind_interface
+ash/webui/os_feedback_ui/backend/help_content_provider.cc	253	HelpContentProvider::OnHelpContentSearchResponse	on_help_content_search_response
+ash/webui/projector_app/projector_app_client.h	60	(file)	ProjectorAppClient, ProjectorAppClientObserver, GetVideoResult, OnGetVideoCallback
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::GetAccountId	ProjectorAppClientObserver::get_account_id
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::OnNewScreencastPreconditionChanged	ProjectorAppClientObserver::on_new_screencast_precondition_changed
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::OnScreencastsPendingStatusChanged	ProjectorAppClientObserver::on_screencasts_pending_status_changed
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::OnSodaProgress	ProjectorAppClientObserver::on_soda_progress
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::OnSodaError	ProjectorAppClientObserver::on_soda_error
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::Observer::OnSodaInstalled	ProjectorAppClientObserver::on_soda_installed
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::AddObserver	ProjectorAppClient::add_observer
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::RemoveObserver	ProjectorAppClient::remove_observer
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::IsActiveAccount	ProjectorAppClient::is_active_account
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::OnNewScreencastPreconditionChanged	ProjectorAppClient::on_new_screencast_precondition_changed
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::GetPendingScreencasts	ProjectorAppClient::get_pending_screencasts
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::ShouldDownloadSoda	ProjectorAppClient::should_download_soda
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::InstallSoda	ProjectorAppClient::install_soda
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::OnSodaInstallProgress	ProjectorAppClient::on_soda_install_progress
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::OnSodaInstallError	ProjectorAppClient::on_soda_install_error
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::OnSodaInstalled	ProjectorAppClient::on_soda_installed
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::OpenFeedbackDialog	ProjectorAppClient::open_feedback_dialog
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::GetVideo	ProjectorAppClient::get_video
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::NotifyAppUIActive	ProjectorAppClient::notify_app_ui_active
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::ToggleFileSyncingNotificationForPaths	ProjectorAppClient::toggle_file_syncing_notification_for_paths
+ash/webui/projector_app/projector_app_client.h	60	ProjectorAppClient::HandleAccountReauth	ProjectorAppClient::handle_account_reauth
+ash/webui/projector_app/projector_app_client.cc	19	(file)	ProjectorAppClientRegistration
+ash/webui/projector_app/projector_app_client.cc	19	ProjectorAppClient::Get	ProjectorAppClient::get
+ash/webui/projector_app/projector_app_client.cc	19	ProjectorAppClient::ProjectorAppClient	ProjectorAppClientRegistration::new
+ash/webui/projector_app/projector_app_client.cc	19	ProjectorAppClient::~ProjectorAppClient	ProjectorAppClientRegistration::drop
+ash/webui/projector_app/projector_oauth_token_fetcher.h	48	(file)	AccessTokenRequests, AccessTokenRequestCallback, ProjectorOAuthTokenFetcher, OAuthIdentityManager
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	(file)	buffer_time (kBufferTime), now
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::ProjectorOAuthTokenFetcher	ProjectorOAuthTokenFetcher::new
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::GetAccounts	ProjectorOAuthTokenFetcher::get_accounts
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::GetPrimaryAccountInfo	ProjectorOAuthTokenFetcher::get_primary_account_info
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::GetAccessTokenFor	ProjectorOAuthTokenFetcher::get_access_token_for
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::InvalidateToken	ProjectorOAuthTokenFetcher::invalidate_token
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::HasCachedTokenForTest	ProjectorOAuthTokenFetcher::has_cached_token_for_test
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::HasPendingRequestForTest	ProjectorOAuthTokenFetcher::has_pending_request_for_test
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::InitiateAccessTokenFetchFor	ProjectorOAuthTokenFetcher::initiate_access_token_fetch_for
+ash/webui/projector_app/projector_oauth_token_fetcher.cc	97	ProjectorOAuthTokenFetcher::OnAccessTokenRequestCompleted	on_access_token_request_completed
+ash/webui/projector_app/projector_xhr_sender.h	78	(file)	ProjectorXhrSender, ProjectorXhrEnvironment, RequestType, XhrResponseCode, JsNetErrorCode, XhrResponse, SendRequestCallback, DRIVE_V3_BASE_URL
+ash/webui/projector_app/projector_xhr_sender.cc	340	(file)	TRAFFIC_ANNOTATION, TRAFFIC_ANNOTATION_ALLOW_COOKIE, URL_ALLOWLIST, MAX_RETRIES
+ash/webui/projector_app/projector_xhr_sender.cc	340	IsDVSPlaybackUrl	is_dvs_playback_url
+ash/webui/projector_app/projector_xhr_sender.cc	340	IsUrlAllowlisted	is_url_allowlisted
+ash/webui/projector_app/projector_xhr_sender.cc	340	RequestTypeToString	request_type_to_string
+ash/webui/projector_app/projector_xhr_sender.cc	340	HandleAccessTokenErrorState	handle_access_token_error_state
+ash/webui/projector_app/projector_xhr_sender.cc	340	GetJsNetErrorCodeFromNetError	get_js_net_error_code_from_net_error
+ash/webui/projector_app/projector_xhr_sender.cc	340	CreateXhrResposne	create_xhr_response
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::ProjectorXhrSender	ProjectorXhrSender::new
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::Send	ProjectorXhrSender::send
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::OnAccessTokenRequestCompleted	on_access_token_request_completed
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::SendRequest	send_request
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::OnSimpleURLLoaderComplete	on_simple_url_loader_complete
+ash/webui/projector_app/projector_xhr_sender.cc	340	ProjectorXhrSender::IsValidEmail	ProjectorXhrSender::is_valid_email
+ash/webui/projector_app/public/cpp/projector_app_constants.h	16	(file)	CHROME_UI_PROJECTOR_APP_HOST, CHROME_UI_PROJECTOR_ANNOTATOR_HOST, CHROME_UI_UNTRUSTED_PROJECTOR_URL, CHROME_UI_TRUSTED_PROJECTOR_SWA_APP_ID_DEPRECATED, CHROME_UI_UNTRUSTED_ANNOTATOR_URL, PROJECTOR_METADATA_FILE_EXTENSION, PROJECTOR_V2_METADATA_FILE_EXTENSION, PROJECTOR_MEDIA_FILE_EXTENSION, PROJECTOR_MEDIA_MIME_TYPE, SCREENCAST_DEFAULT_THUMBNAIL_FILE_NAME
+ash/webui/projector_app/public/cpp/projector_app_constants.cc	19	(file)	CHROME_UI_PROJECTOR_APP_HOST, CHROME_UI_PROJECTOR_ANNOTATOR_HOST, CHROME_UI_UNTRUSTED_PROJECTOR_URL, CHROME_UI_TRUSTED_PROJECTOR_SWA_APP_ID_DEPRECATED, CHROME_UI_UNTRUSTED_ANNOTATOR_URL, PROJECTOR_METADATA_FILE_EXTENSION, PROJECTOR_V2_METADATA_FILE_EXTENSION, PROJECTOR_MEDIA_FILE_EXTENSION, PROJECTOR_MEDIA_MIME_TYPE, SCREENCAST_DEFAULT_THUMBNAIL_FILE_NAME
+ash/webui/scanning/scanning_app_delegate.h	38	(file)	ScanningAppDelegate, SelectFilePolicy, WebUI, ScanService, BindScanServiceCallback
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::CreateChromeSelectFilePolicy	ScanningAppDelegate::create_chrome_select_file_policy
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::GetBaseNameFromPath	ScanningAppDelegate::get_base_name_from_path
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::GetMyFilesPath	ScanningAppDelegate::get_my_files_path
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::GetScanSettingsFromPrefs	ScanningAppDelegate::get_scan_settings_from_prefs
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::IsFilePathSupported	ScanningAppDelegate::is_file_path_supported
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::OpenFilesInMediaApp	ScanningAppDelegate::open_files_in_media_app
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::SaveScanSettingsToPrefs	ScanningAppDelegate::save_scan_settings_to_prefs
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::ShowFileInFilesApp	ScanningAppDelegate::show_file_in_files_app
+ash/webui/scanning/scanning_app_delegate.h	38	ScanningAppDelegate::GetBindScanServiceCallback	ScanningAppDelegate::get_bind_scan_service_callback

@@ -152,10 +152,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn trait_is_object_safe_for_a_concrete_implementation_type() {
+    fn minimal_implementation_compiles_and_reports_its_values() {
         // The trait has associated types, so it is used through generics.
-        // This checks that a minimal implementation compiles and reports the
-        // defaults that the trait documents.
+        // This checks that a minimal implementation compiles and that its
+        // methods return what they were given.
         struct Owner {
             reloads: u32,
         }

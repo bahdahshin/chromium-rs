@@ -152,7 +152,8 @@ impl WebExposedIsolationInfo {
     pub fn write_into_trace(&self, proto: &mut impl WebExposedIsolationInfoTraceProto) {
         proto.set_is_isolated(self.is_isolated());
         if self.is_isolated() {
-            proto.set_origin(&self.origin().get_debug_string(false));
+            // `origin_->GetDebugString()` in C++, with the default `include_nonce`.
+            proto.set_origin(&self.origin().get_debug_string(true));
         }
         proto.set_is_isolated_application(self.is_isolated_application());
     }

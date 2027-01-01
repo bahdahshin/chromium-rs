@@ -148,6 +148,9 @@ impl<L> PendingURLLoaderFactoryBundle<L> {
     /// into a bundle that can be bound on `queue`. The local resource loader
     /// config is not moved, as in C++.
     pub fn into_bundle(mut self, queue: TaskQueue) -> URLLoaderFactoryBundle<L> {
+        // C++ `CreateFactory()` does not move `local_resource_loader_config_`
+        // into the new pending bundle, so the bound bundle has none.
+        self.local_resource_loader_config = None;
         let mut bundle = URLLoaderFactoryBundle::<L>::new(queue);
         bundle.update(&mut self);
         bundle
@@ -334,4 +337,30 @@ fn clone_remote(queue: &TaskQueue, factory: &FactoryRemote) -> PendingFactory {
     let (pending, receiver) = pipe::<dyn URLLoaderFactory>(queue);
     factory.call(move |factory| URLLoaderFactory::clone(factory, receiver));
     pending
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn create_factory_does_not_move_the_resource_loader_config() {
+        // C++ `CreateFactory()` moves the factories and `bypass_redirect_checks`,
+        // but not the local resource loader config, so the bound bundle has none.
+        let mut pending = PendingURLLoaderFactoryBundle::<u32>::default();
+        pending.set_local_resource_loader_config(Some(7));
+        pending.set_bypass_redirect_checks(true);
+        let bundle = pending.into_bundle(TaskQueue::default());
+        assert_eq!(bundle.local_resource_loader_config(), None);
+        assert!(bundle.bypass_redirect_checks());
+    }
+
+    #[test]
+    fn update_moves_the_resource_loader_config() {
+        let mut pending = PendingURLLoaderFactoryBundle::<u32>::default();
+        pending.set_local_resource_loader_config(Some(7));
+        let bundle = URLLoaderFactoryBundle::from_pending(TaskQueue::default(), pending);
+        assert_eq!(bundle.local_resource_loader_config(), Some(&7));
+        assert!(!bundle.has_bound_default_factory());
+    }
 }

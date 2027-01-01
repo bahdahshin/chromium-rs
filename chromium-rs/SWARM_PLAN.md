@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196. Stage 5 has begun, by decision: it takes code from all of Chromium and has 1,000 agents. [Its first batch](#stage-5-batch-1) counts 764 lines for each agent, or 326 with the agents of a run that was cut short, [its second](#stage-5-batch-2) 475, and [its third](#stage-5-batch-3) 523.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196. Stage 5 has begun, by decision: it takes code from all of Chromium and has 1,000 agents. [Its first batch](#stage-5-batch-1) counts 764 lines for each agent, or 326 with the agents of a run that was cut short, [its second](#stage-5-batch-2) 475, [its third](#stage-5-batch-3) 523, and [its fourth](#stage-5-batch-4) 275.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-5-batch-3) is in the section on batch 3 of stage 5.
+The [current forecast](#stage-5-batch-4) is in the section on batch 4 of stage 5.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1636,6 +1636,98 @@ Slices of batch 2 that are accepted now:
 | `extensions-browser-s2` | 1,645 |
 | `media-capture-s1` | 1,700 |
 | `net-base-s7` | 1,551 |
+
+### Stage 5, batch 4
+
+This batch worked on 16 slices that [batch 3](#stage-5-batch-3) and batch 2 had left, and on 40 new ones.
+
+| | Slices | Accepted | Lines that count |
+|---|---:|---:|---:|
+| Left over | 16 | 9 | 14,400 |
+| New | 40 | 18 | 26,863 |
+| **Together** | **56** | **27** | **41,263** |
+
+**Cost:** 150 agents and 33.7 million tokens, about 225,000 for each. That is 275 lines that count for each agent.
+
+Not finished:
+
+- **Review not complete:** 8 slices. Their reviewers accepted them, but had compared only a part of the files. A file that nobody compared does not count, so these slices don't count yet.
+- **Rejected:** 20 slices. Their crates say why.
+- **Barely begun:** `chrome-browser-s35`. Its crate is not in the repository yet.
+
+How the results were checked:
+
+- **By script:** 468 numbers, the enums, nearly all strings and the lists of tests, against the C++. In the slices that count, no wrong value was found. `tools/slices/check.sh` now also fails if a source file is not compiled.
+- **Counted twice:** one file had been ported in an earlier slice already, and one Android file counted with a single function. Both are corrected.
+- **By hand, next to the C++:** the messages of the sandbox broker, the receiver of the Bluetooth Weave packets, the account key filter of Fast Pair, the superframe index of VP9, the parser of web app origin associations, and the pending database operations. No difference was found that is not documented.
+- The other files were compared by their reviewers only. In `content-browser-s6` and `media-capture-s2`, the expected values of some long tests were not compared in full.
+
+**Forecast**, with about 946,000 lines (8.1%) that count now and 318 agents left in stage 5:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 275 lines, as in this batch | about 1,034,000 | 8.9% |
+| about 391 lines, as in stage 5 so far | about 1,070,000 | 9.2% |
+
+The whole codebase can't be ported with these agents.
+
+| Slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `ash-public-s6` | 1,707 | 100% | Not accepted: 16 tests are not ported, and some of its files have not been compared with the C++ |
+| `ash-webui-s2` | 1,689 | 100% | Accepted |
+| `ash-webui-s3` | 1,575 | 89% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `chrome-browser-s27` | 1,721 | 85% | Accepted |
+| `chrome-browser-s28` | 1,740 | 100% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `chrome-browser-s31` | 1,737 | 99% | Accepted |
+| `chrome-browser-s32` | 1,748 | 68% | Not accepted: three of its files are not ported, and no reviewer has compared its files with the C++ yet |
+| `chrome-browser-s33` | 1,737 | 100% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `chrome-browser-s34` | 1,739 | 46% | Not accepted: the broker of the Nearby connections is not ported, and some of its files have not been compared with the C++ |
+| `chrome-browser-s36` | 1,748 | 96% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `chrome-browser-s37` | 1,723 | 100% | Accepted |
+| `chrome-browser-s38` | 1,738 | 96% | Not accepted: one function is not ported, and some of its files and tests have not been compared with the C++ |
+| `chrome-browser-s39` | 1,732 | 87% | Not accepted: some of its files have not been compared with the C++ after a repair |
+| `chrome-browser-s40` | 1,698 | 100% | Accepted |
+| `chromeos-ash-s44` | 1,725 | 100% | Accepted |
+| `chromeos-ash-s45` | 1,333 | 100% | Accepted |
+| `chromeos-components-s4` | 1,387 | 74% | Not accepted: two constructors of the messaging client are not ported, and most of its files have not been compared with the C++ |
+| `components-browser-apis-s1` | 1,722 | 100% | Accepted |
+| `components-contextual-tasks-s1` | 1,726 | 77% | Not accepted: some of its files are not ported, and no reviewer has compared its files with the C++ yet |
+| `components-offline-pages-s2` | 1,702 | 91% | Accepted |
+| `components-payments-s3` | 1,839 | 68% | Not accepted: the tests of the web payments table and some parts of the payment apps are not ported |
+| `components-private-insights-s1` | 1,690 | 93% | Not accepted: the message port holds a borrow while the receiver of the caller runs |
+| `components-reporting-s2` | 1,643 | 100% | Accepted |
+| `components-services-s4` | 1,619 | 69% | Not accepted: some of its files are not ported, and most have not been compared with the C++ |
+| `components-stream-transport-s1` | 1,677 | 100% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `components-translate-s1` | 1,531 | 100% | Accepted |
+| `components-webapps-s1` | 1,733 | 100% | Accepted |
+| `components-webauthn-s1` | 1,692 | 100% | Accepted |
+| `content-browser-s7` | 1,708 | 100% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `content-browser-s8` | 1,648 | 70% | Not accepted: the signing of web tokens and of HTTP messages is not ported, and some of its files have not been compared with the C++ |
+| `content-public-s10` | 1,492 | 87% | Not accepted: some functions are not ported, and no reviewer has compared its files with the C++ yet |
+| `extensions-browser-s3` | 1,688 | 100% | Accepted |
+| `media-audio-s2` | 1,176 | 100% | Accepted |
+| `media-base-s15` | 1,682 | 91% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+| `media-capabilities-s1` | 1,714 | 100% | Accepted |
+| `media-capture-s2` | 1,533 | 100% | Accepted |
+| `media-mojo-s2` | 1,638 | 83% | Not accepted: two readers of the capability traits and their tests are not ported |
+| `net-proxy-resolution-s3` | 1,587 | 100% | Not accepted: the tests of the Linux proxy settings and of the key utilities are not ported, and a part has not been compared with the C++ |
+| `net-socket-s4` | 1,702 | 80% | Accepted |
+| `pdf-s1` | 1,350 | 100% | Accepted |
+| `sandbox-linux-s6` | 1,527 | 95% | Accepted |
+| `sandbox-linux-s7` | 1,245 | 100% | Accepted |
+| `third-party-blink-s8` | 1,745 | 92% | Not accepted: the bundle of URL loader factories is not ported, and some of its files have not been compared with the C++ |
+| `third-party-blink-s9` | 665 | 91% | Accepted |
+| `ui-base-s6` | 1,692 | 88% | Accepted |
+| `ui-gfx-s9` | 1,389 | 95% | Not accepted: no reviewer has compared all of its files with the C++ yet |
+
+Slices of batch 3 that are accepted now:
+
+| Slice | Lines that count |
+|---|---:|
+| `components-url-pattern-index-s1` | 1,391 |
+| `content-browser-s5` | 1,603 |
+| `content-browser-s6` | 1,747 |
+| `ui-webui-s1` | 1,677 |
 
 ## 5. Rules for each slice
 

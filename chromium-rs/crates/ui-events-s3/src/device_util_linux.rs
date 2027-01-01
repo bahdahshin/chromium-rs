@@ -14,8 +14,10 @@ use ui_events_s1::input_device::InputDeviceType;
 fn base_name(path: &[u8]) -> Vec<u8> {
     let trimmed = strip_trailing_separators(path);
     match trimmed.iter().rposition(|&c| c == b'/') {
-        Some(index) => trimmed[index + 1..].to_vec(),
-        None => trimmed.to_vec(),
+        // A lone separator is kept, as the C++ keeps it: the separator must not
+        // be the last byte.
+        Some(index) if index + 1 < trimmed.len() => trimmed[index + 1..].to_vec(),
+        _ => trimmed.to_vec(),
     }
 }
 
@@ -112,6 +114,10 @@ mod tests {
     fn base_and_dir_names() {
         assert_eq!(base_name(b"/dev/input/event3"), b"event3".to_vec());
         assert_eq!(base_name(b"/dev/input/event3/"), b"event3".to_vec());
+        // `FilePath::BaseName()` keeps a lone separator.
+        assert_eq!(base_name(b"/"), b"/".to_vec());
+        assert_eq!(base_name(b"//"), b"/".to_vec());
+        assert_eq!(base_name(b"sys"), b"sys".to_vec());
         assert_eq!(dir_name(b"/sys/bus/usb"), b"/sys/bus".to_vec());
         assert_eq!(dir_name(b"/sys"), b"/".to_vec());
         assert_eq!(dir_name(b"/"), b"/".to_vec());

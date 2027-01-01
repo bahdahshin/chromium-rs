@@ -804,8 +804,9 @@ mod tests {
             t.legacy(frame_2b),
             "<!--framePath //<!--frame2-->--><!--framePosition-2/1-->"
         );
-        // The page state round trip (`VerifyPageStateForTargetUpdate`) is not
-        // ported yet: it needs `page_state_serialization`.
+        // The C++ `VerifyPageStateForTargetUpdate` step is not ported: it encodes
+        // a legacy version 24 page state, which this crate does not encode (see
+        // lib.rs, "Tests not ported").
     }
 
     #[test]

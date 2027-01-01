@@ -8,9 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 34 C++ tests of the
-//! throttling URL loader and the language tags are not ported, and some of its
-//! files have not been compared with the C++.
+//! This crate has not been accepted, because the tests of the throttling URL
+//! loader are not ported, and some of its files have not been compared with
+//! the C++.
 //!
 //! ## Ported
 //!

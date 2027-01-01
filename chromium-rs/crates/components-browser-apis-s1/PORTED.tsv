@@ -1,0 +1,221 @@
+# C++ file	lines	function	in Rust
+components/browser_apis/bookmarks/bookmarks_view.h	59	(file)	module bookmarks_view
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::AddObserver	add_observer
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::RemoveObserver	remove_observer
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::IsDoingExtensiveChanges	is_doing_extensive_changes
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::GetRootNode	get_root_node
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::GetChildren	get_children
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::FindNodeByUuid	find_node_by_uuid
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::IsPermanentNode	is_permanent_node
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::GetPermanentFolderType	get_permanent_folder_type
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::GetUuid	get_uuid
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::IsSynced	is_synced
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::GetEventTranslator	get_event_translator
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::AddURL	add_url
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::AddFolder	add_folder
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::Move	move_node
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::SetTitle	set_title
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::SetURL	set_url
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::Remove	remove
+components/browser_apis/bookmarks/bookmarks_view.h	59	BookmarksView::RemoveNodes	remove_nodes
+components/browser_apis/bookmarks/bookmark_event_translator.h	48	(file)	module bookmark_event_translator
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	(file)	module bookmark_event_translator
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::ConvertRootNode	convert_root_node
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::ConvertFolderNode	convert_folder_node
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::ConvertNode	convert_node
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::CreateAddedEvent	create_added_event
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::CreateRemovedEvent	create_removed_event
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::CreateMovedEvent	create_moved_event
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::CreateChangedEvent	create_changed_event
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::Clear	clear
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::Refresh	refresh
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::UpdateFolder	update_folder
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::RemoveFolderSubtree	remove_folder_subtree
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::DiffReorderedFolder	diff_reordered_folder
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::ClearAllUserBookmarks	clear_all_user_bookmarks
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::FolderSnapshot::Populate	populate
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::BookmarkEventTranslator	builtin new
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::Init	init
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::OnNodeRemoved	on_node_removed
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::OnWillReorderFolder	on_will_reorder_folder
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::OnFolderReordered	on_folder_reordered
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::OnWillRemoveAllUserBookmarks	on_will_remove_all_user_bookmarks
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::OnAllUserBookmarksRemoved	on_all_user_bookmarks_removed
+components/browser_apis/bookmarks/bookmark_event_translator.cc	241	BookmarkEventTranslator::ConvertFolderNodeWithoutChildren	convert_folder_node_without_children
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	(file)	BookmarkIdTuple
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	BookmarkIdTuple::BookmarkIdTuple	BookmarkIdTuple::new
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	BookmarkIdTuple::uuid	BookmarkIdTuple::uuid
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	BookmarkIdTuple::id	BookmarkIdTuple::id
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	BookmarkIdTuple::operator<	builtin PartialOrd
+components/browser_apis/bookmarks/bookmark_uuid_mapper.h	72	BookmarkIdTupleHash::operator()	BookmarkIdTupleHash::hash
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	(file)	BookmarkUuidMapper
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	Sha1ForBookmarkApiUuid	sha1_for_bookmark_api_uuid
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	FormatAsV5Uuid	format_as_v5_uuid
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	GetStoragePrefix	get_storage_prefix
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	DeriveApiUuid	derive_api_uuid
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkIdTuple::BookmarkIdTuple	BookmarkIdTuple::from_node
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::SetUuidOverride	BookmarkUuidMapper::set_uuid_override
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::SetUuidOverride	BookmarkUuidMapper::set_uuid_override_for_tuple
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::HasOverrideFor	BookmarkUuidMapper::has_override_for
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::HasOverrideFor	BookmarkUuidMapper::has_override_for_tuple
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::GetUuidFor	BookmarkUuidMapper::get_uuid_for
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::GetUuidFor	BookmarkUuidMapper::get_uuid_for_with
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::MaybeGetModelId	BookmarkUuidMapper::maybe_get_model_id
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::MaybeGetIdFromUuidOverride	BookmarkUuidMapper::maybe_get_id_from_uuid_override
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::RemoveNode	BookmarkUuidMapper::remove_node
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::RemoveNode	BookmarkUuidMapper::remove_tuple
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::ClearAllExcept	BookmarkUuidMapper::clear_all_except
+components/browser_apis/bookmarks/bookmark_uuid_mapper.cc	157	BookmarkUuidMapper::Clear	BookmarkUuidMapper::clear
+components/browser_apis/tab_strip/tab_strip_service.h	36	(file)	module tab_strip_service
+components/browser_apis/tab_strip/tab_strip_service.h	36	TabStripService::GetTabsWithoutObservation	get_tabs_without_observation
+components/browser_apis/tab_strip/tab_strip_service.h	36	TabStripService::AddObserver	add_observer
+components/browser_apis/tab_strip/tab_strip_service.h	36	TabStripService::RemoveObserver	remove_observer
+components/browser_apis/tab_strip/tab_strip_service.h	36	TabStripService::Accept	accept
+components/browser_apis/tab_strip/tab_strip_service.h	36	TabStripService::AcceptExperimental	accept_experimental
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.h	24	(file)	module split_tab_visual_data_mojom_traits
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	(file)	module split_tab_visual_data_mojom_traits
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	mojo::EnumTraits::ToMojom	split_layout_to_mojom
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	mojo::EnumTraits::FromMojom	split_layout_from_mojom
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	mojo::StructTraits::layout	split_tab_visual_data_layout
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	mojo::StructTraits:: split_ratio	split_tab_visual_data_split_ratio
+components/browser_apis/tab_strip/types/split_tab_visual_data_mojom_traits.cc	41	mojo::StructTraits:: Read	read_split_tab_visual_data
+components/browser_apis/tab_strip/utilities/event_filters.h	22	(file)	TabsEvent
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	(file)	filter_for_tabs_created_events
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	FilterForTabsCreatedEvents	filter_for_tabs_created_events
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	FilterForNodesClosedEvents	filter_for_nodes_closed_events
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	FilterForNodeMovedEvents	filter_for_node_moved_events
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	FilterForDataChangedEvents	filter_for_data_changed_events
+components/browser_apis/tab_strip/utilities/event_filters.cc	57	FilterForCollectionCreatedEvents	filter_for_collection_created_events
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	(file)	module action_adapter
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::OpenAppsPage	open_apps_page
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::OpenBookmark	open_bookmark
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::RecordFolderOpened	record_folder_opened
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::OpenFolderNodes	open_folder_nodes
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::CanPasteFromClipboard	can_paste_from_clipboard
+components/browser_apis/ui_controllers/bookmark_bar/adapters/action_adapter.h	35	ActionAdapter::ShowContextMenu	show_context_menu
+components/gcm_driver/gcm_app_handler.h	24	(file)	module gcm_app_handler
+components/gcm_driver/gcm_app_handler.h	24	GCMAppHandler::ShutdownHandler	shutdown_handler
+components/gcm_driver/gcm_app_handler.h	24	GCMAppHandler::OnStoreReset	on_store_reset
+components/gcm_driver/gcm_app_handler.h	24	GCMAppHandler::OnMessage	on_message
+components/gcm_driver/gcm_app_handler.h	24	GCMAppHandler::OnMessagesDeleted	on_messages_deleted
+components/gcm_driver/gcm_app_handler.h	24	GCMAppHandler::OnSendError	on_send_error
+components/gcm_driver/gcm_app_handler.cc	12	(file)	module gcm_app_handler
+components/gcm_driver/gcm_app_handler.cc	12	GCMAppHandler::OnMessageDecryptionFailed	on_message_decryption_failed
+components/gcm_driver/gcm_app_handler.cc	12	GCMAppHandler::CanHandle	can_handle
+components/gcm_driver/gcm_registration_manager.h	42	(file)	module gcm_registration_manager
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::Register	register
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::Unregister	unregister
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::GetToken	get_token
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::DeleteToken	delete_token
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::ValidateRegistration	validate_registration
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::GetRegisteredAppIds	get_registered_app_ids
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::AddInstanceIDData	add_instance_id_data
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::RemoveInstanceIDData	remove_instance_id_data
+components/gcm_driver/gcm_registration_manager.h	42	GCMRegistrationManager::GetInstanceIDData	get_instance_id_data
+components/drive/chromeos/search_metadata.h	20	(file)	FixedPatternSearch
+components/drive/chromeos/search_metadata.cc	59	(file)	find_and_highlight
+components/drive/chromeos/search_metadata.cc	59	AppendStringWithHighlight	append_string_with_highlight
+components/drive/chromeos/search_metadata.cc	59	FindAndHighlight	find_and_highlight
+components/omnibox/browser/location_bar_model.h	55	(file)	module location_bar_model
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::From	from_window
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::From	from_window
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetFormattedFullURL	get_formatted_full_url
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetURLForDisplay	get_url_for_display
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetURL	get_url
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::IsContextualTasksPage	is_contextual_tasks_page
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetContextualTasksInnerFrameURL	get_contextual_tasks_inner_frame_url
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetSecurityLevel	get_security_level
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetCertStatus	get_cert_status
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetPageClassification	get_page_classification
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetOmniboxComposeboxPageClassification	get_omnibox_compose_box_page_classification
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetVectorIcon	get_vector_icon
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetSecureDisplayText	get_secure_display_text
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::GetSecureAccessibilityText	get_secure_accessibility_text
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::ShouldDisplayURL	should_display_url
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::IsOfflinePage	is_offline_page
+components/omnibox/browser/location_bar_model.h	55	LocationBarModel::ShouldPreventElision	should_prevent_elision
+components/omnibox/browser/location_bar_model.cc	24	(file)	module location_bar_model
+components/omnibox/browser/location_bar_model.cc	24	LocationBarModel::LocationBarModel	LocationBarModelRegistration::detached
+components/omnibox/browser/location_bar_model.cc	24	LocationBarModel::~LocationBarModel	builtin drop
+components/history/core/browser/top_sites.h	53	(file)	module top_sites
+components/history/core/browser/top_sites.h	53	TopSites::GetMostVisitedURLs	get_most_visited_urls
+components/history/core/browser/top_sites.h	53	TopSites::SyncWithHistory	sync_with_history
+components/history/core/browser/top_sites.h	53	TopSites::HasBlockedUrls	has_blocked_urls
+components/history/core/browser/top_sites.h	53	TopSites::AddBlockedUrl	add_blocked_url
+components/history/core/browser/top_sites.h	53	TopSites::RemoveBlockedUrl	remove_blocked_url
+components/history/core/browser/top_sites.h	53	TopSites::IsBlocked	is_blocked
+components/history/core/browser/top_sites.h	53	TopSites::ClearBlockedUrls	clear_blocked_urls
+components/history/core/browser/top_sites.h	53	TopSites::NumBlockedSites	num_blocked_sites
+components/history/core/browser/top_sites.h	53	TopSites::IsFull	is_full
+components/history/core/browser/top_sites.h	53	TopSites::loaded	loaded
+components/history/core/browser/top_sites.h	53	TopSites::GetPrepopulatedPages	get_prepopulated_pages
+components/history/core/browser/top_sites.h	53	TopSites::OnNavigationCommitted	on_navigation_committed
+components/history/core/browser/top_sites.cc	28	(file)	module top_sites
+components/history/core/browser/top_sites.cc	28	PrepopulatedPage::PrepopulatedPage	PrepopulatedPage::empty
+components/history/core/browser/top_sites.cc	28	PrepopulatedPage::PrepopulatedPage	PrepopulatedPage::new
+components/history/core/browser/top_sites.cc	28	TopSites::AddObserver	add_observer
+components/history/core/browser/top_sites.cc	28	TopSites::RemoveObserver	remove_observer
+components/history/core/browser/top_sites.cc	28	TopSites::NotifyTopSitesLoaded	notify_top_sites_loaded
+components/history/core/browser/top_sites.cc	28	TopSites::NotifyTopSitesChanged	notify_top_sites_changed
+components/facilitated_payments/core/validation/payment_link_validator.h	24	(file)	Scheme
+components/facilitated_payments/core/validation/payment_link_validator.cc	59	(file)	PaymentLinkValidator
+components/facilitated_payments/core/validation/payment_link_validator.cc	59	PaymentLinkValidator::GetScheme	PaymentLinkValidator::get_scheme
+components/facilitated_payments/core/validation/payment_link_validator.cc	59	PaymentLinkValidator::SanitizeForPaymentAppRetrieval	PaymentLinkValidator::sanitize_for_payment_app_retrieval
+components/login_detection/login_detection_util.h	18	(file)	LOGIN_DETECTION
+components/login_detection/login_detection_util.cc	65	(file)	LOGIN_DETECTION
+components/login_detection/login_detection_util.cc	65	IsLoginDetectionFeatureEnabled	is_login_detection_feature_enabled
+components/login_detection/login_detection_util.cc	65	GetSiteNameForURL	get_site_name_for_url
+components/login_detection/login_detection_util.cc	65	GetOAuthLoginStartQueryParams	get_oauth_login_start_query_params
+components/login_detection/login_detection_util.cc	65	GetOAuthLoginCompleteQueryParams	get_oauth_login_complete_query_params
+components/login_detection/login_detection_util.cc	65	GetOAuthLoginFlowStartToCompleteLimit	get_oauth_login_flow_start_to_complete_limit
+components/login_detection/login_detection_util.cc	65	GetOauthLoggedInSitesMaxSize	get_oauth_logged_in_sites_max_size
+components/login_detection/login_detection_util.cc	65	GetLoggedInSitesFromFieldTrial	get_logged_in_sites_from_field_trial
+components/notebooks/public/features.h	13	(file)	NOTEBOOKS
+components/notebooks/public/features.cc	20	(file)	NOTEBOOK_HOME_URL
+components/notebooks/public/notebooks_network_service.h	40	(file)	module notebooks_network_service
+components/notebooks/public/notebooks_network_service.h	40	NotebooksNetworkService::CreateNotebook	create_notebook
+components/notebooks/public/notebooks_network_service.h	40	NotebooksNetworkService::CreateNotebookSource	create_notebook_source
+components/notebooks/public/notebooks_network_service.h	40	NotebooksNetworkService::ListNotebooksForUser	list_notebooks_for_user
+components/notebooks/public/notebooks_network_service.cc	10	(file)	module notebooks_network_service
+components/notebooks/public/notebooks_network_service.cc	10	NotebooksNetworkService::LoadResult::LoadResult	builtin new
+components/device_signals/core/browser/user_delegate.h	34	(file)	module user_delegate
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::SignalsDependencyDelegate::GetSignalsPolicyScope	get_signals_policy_scope
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::IsSigninContext	is_signin_context
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::IsAffiliated	is_affiliated
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::IsManagedUser	is_managed_user
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::IsSameUser	is_same_user
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::GetPrimaryAccountGaiaId	get_primary_account_gaia_id
+components/device_signals/core/browser/user_delegate.h	34	UserDelegate::GetPolicyScopesNeedingSignals	get_policy_scopes_needing_signals
+components/device_signals/core/common/platform_wrapper.h	22	(file)	module platform_wrapper
+components/device_signals/core/common/platform_wrapper.cc	29	(file)	module platform_wrapper
+components/device_signals/core/common/platform_wrapper.cc	29	PlatformWrapper::Get	get
+components/device_signals/core/common/platform_wrapper.cc	29	PlatformWrapper::Execute	execute
+components/device_signals/core/common/platform_wrapper.cc	29	PlatformWrapper::PathExists	path_exists
+components/device_signals/core/common/platform_wrapper.cc	29	PlatformWrapper::SetInstanceForTesting	set_instance_for_testing
+components/device_reauth/device_authenticator_common.h	42	(file)	module device_authenticator_common
+components/device_reauth/device_authenticator_common.h	42	DeviceAuthenticatorProxy::GetLastGoodAuthTimestamp	get_last_good_auth_timestamp
+components/device_reauth/device_authenticator_common.h	42	DeviceAuthenticatorProxy::UpdateLastGoodAuthTimestamp	update_last_good_auth_timestamp
+components/device_reauth/device_authenticator_common.h	42	DeviceAuthenticatorProxy::GetWeakPtr	get_weak_ptr
+components/device_reauth/device_authenticator_common.cc	45	(file)	module device_authenticator_common
+components/device_reauth/device_authenticator_common.cc	45	DeviceAuthenticatorCommon::DeviceAuthenticatorCommon	builtin new
+components/device_reauth/device_authenticator_common.cc	45	DeviceAuthenticatorCommon::RecordAuthenticationTimeIfSuccessful	record_authentication_time_if_successful
+components/device_reauth/device_authenticator_common.cc	45	DeviceAuthenticatorCommon::NeedsToAuthenticate	needs_to_authenticate
+components/device_reauth/device_authenticator_common.cc	45	DeviceAuthenticatorCommon::RecordAuthResultSkipped	record_auth_result_skipped
+components/webauthn/core/browser/cmtg_device_key_provider.h	37	(file)	module cmtg_device_key_provider
+components/webauthn/core/browser/cmtg_device_key_provider.h	37	CmtgDeviceKeyProvider::GetDeviceKeys	get_device_keys
+components/webauthn/core/browser/device_authorization/device_authorization_types.h	51	(file)	module device_authorization_types
+components/webauthn/core/browser/device_authorization/device_authorization_types.h	51	DeviceAuthFetchResult::status	status
+components/webauthn/core/browser/device_authorization/device_authorization_types.h	51	DeviceAuthFetchResult::keys	keys
+components/webauthn/core/browser/device_authorization/device_authorization_types.h	51	DeviceAuthFetchResult::reauth_params	reauth_params
+device/vr/util/fps_meter.h	23	(file)	FpsMeter
+device/vr/util/fps_meter.cc	29	(file)	FpsMeter
+device/vr/util/fps_meter.cc	29	FPSMeter::FPSMeter	builtin Default
+device/vr/util/fps_meter.cc	29	FPSMeter::FPSMeter	FpsMeter::with_window_size
+device/vr/util/fps_meter.cc	29	FPSMeter::GetNumFrameTimes	FpsMeter::get_num_frame_times
+device/vr/util/fps_meter.cc	29	FPSMeter::AddFrame	FpsMeter::add_frame
+device/vr/util/fps_meter.cc	29	FPSMeter::CanComputeFPS	FpsMeter::can_compute_fps
+device/vr/util/fps_meter.cc	29	FPSMeter::GetFPS	FpsMeter::get_fps
+device/vr/util/transform_utils.h	17	(file)	VrPose
+device/vr/util/transform_utils.cc	35	(file)	VrPose
+device/vr/util/transform_utils.cc	35	VrPoseToTransform	vr_pose_to_transform
+device/vr/util/transform_utils.cc	35	GfxTransformToVrPose	gfx_transform_to_vr_pose
