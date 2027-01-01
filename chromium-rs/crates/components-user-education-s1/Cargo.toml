@@ -1,0 +1,17 @@
+[package]
+name = "components-user-education-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/user_education/common/feature_promo"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-viz-s2 = { path = "../components-viz-s2" }
+ui-base-s3 = { path = "../ui-base-s3" }

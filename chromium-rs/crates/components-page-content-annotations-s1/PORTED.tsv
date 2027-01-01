@@ -1,0 +1,174 @@
+# C++ file	lines	function	in Rust
+components/page_content_annotations/content/page_context_fetcher_metrics.h	66	(file)	constants and enums of this file
+components/page_content_annotations/content/page_context_fetcher_metrics.cc	39	(file)	(file) no constants: see the functions below
+components/page_content_annotations/content/page_context_fetcher_metrics.cc	39	RecordPdfTextExtractionStatus	record_pdf_text_extraction_status
+components/page_content_annotations/content/page_context_fetcher_metrics.cc	39	RecordScreenshotCaptureStatus	record_screenshot_capture_status
+components/page_content_annotations/content/page_context_fetcher_metrics.cc	39	RecordPdfContentsRequested	record_pdf_contents_requested
+components/page_content_annotations/content/page_context_fetcher_metrics.cc	39	RecordPdfBytesExtraction	record_pdf_bytes_extraction
+components/page_content_annotations/core/page_content_annotations_switches.h	35	(file)	constants of this file
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	(file)	(file) no constants: see the functions below
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	ShouldLogPageContentAnnotationsInput	should_log_page_content_annotations_input
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	PageContentAnnotationsValidationStartupDelay	page_content_annotations_validation_startup_delay
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	PageContentAnnotationsValidationBatchSize	page_content_annotations_validation_batch_size
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	LogPageContentAnnotationsValidationToConsole	log_page_content_annotations_validation_to_console
+components/page_content_annotations/core/page_content_annotations_switches.cc	64	PageContentAnnotationsValidationWriteToFile	page_content_annotations_validation_write_to_file
+components/page_content_annotations/core/page_content_annotations_features.h	138	(file)	constants, enums and the feature objects of this file
+components/page_content_annotations/core/page_content_annotations_features.cc	276	(file)	(file) see the functions below
+components/page_content_annotations/core/page_content_annotations_features.cc	276	IsSupportedLocale	is_supported_locale
+components/page_content_annotations/core/page_content_annotations_features.cc	276	IsSupportedCountry	is_supported_country
+components/page_content_annotations/core/page_content_annotations_features.cc	276	PCAServiceWaitForTitleDelayDuration	pca_service_wait_for_title_delay_duration
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldEnablePageContentAnnotations	should_enable_page_content_annotations
+components/page_content_annotations/core/page_content_annotations_features.cc	276	MaxContentAnnotationRequestsCached	max_content_annotation_requests_cached
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldExtractRelatedSearches	should_extract_related_searches
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldExecutePageVisibilityModelOnPageContent	should_execute_page_visibility_model_on_page_content
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldExecuteOnDeviceCategoryClassifierOnPageContent	should_execute_on_device_category_classifier_on_page_content
+components/page_content_annotations/core/page_content_annotations_features.cc	276	NumBitsForRAPPORMetrics	num_bits_for_rappor_metrics
+components/page_content_annotations/core/page_content_annotations_features.cc	276	NoiseProbabilityForRAPPORMetrics	noise_probability_for_rappor_metrics
+components/page_content_annotations/core/page_content_annotations_features.cc	276	AnnotateVisitBatchSize	annotate_visit_batch_size
+components/page_content_annotations/core/page_content_annotations_features.cc	276	PageContentAnnotationValidationStartupDelay	page_content_annotation_validation_startup_delay
+components/page_content_annotations/core/page_content_annotations_features.cc	276	PageContentAnnotationsValidationBatchSize	page_content_annotations_validation_batch_size
+components/page_content_annotations/core/page_content_annotations_features.cc	276	PageContentAnnotationBatchSizeTimeoutDuration	page_content_annotation_batch_size_timeout_duration
+components/page_content_annotations/core/page_content_annotations_features.cc	276	MaxVisitAnnotationCacheSize	max_visit_annotation_cache_size
+components/page_content_annotations/core/page_content_annotations_features.cc	276	MaxRelatedSearchesCacheSize	max_related_searches_cache_size
+components/page_content_annotations/core/page_content_annotations_features.cc	276	IsAnnotatedPageContentOnCriticalPath	is_annotated_page_content_on_critical_path
+components/page_content_annotations/core/page_content_annotations_features.cc	276	GetAnnotatedPageContentCaptureDelay	get_annotated_page_content_capture_delay
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldAnnotatedPageContentStudyIncludeInnerText	should_annotated_page_content_study_include_inner_text
+components/page_content_annotations/core/page_content_annotations_features.cc	276	AnnotatedPageContentMode	annotated_page_content_mode
+components/page_content_annotations/core/page_content_annotations_features.cc	276	MaxPDFTextExtractionByteSize	max_pdf_text_extraction_byte_size
+components/page_content_annotations/core/page_content_annotations_features.cc	276	ShouldAnnotatedPageContentExcludeAdRelated	should_annotated_page_content_exclude_ad_related
+components/page_content_annotations/core/page_content_annotations_features.cc	276	GetPageContentExtractionTriggeringMode	get_page_content_extraction_triggering_mode
+components/page_content_annotations/core/page_content_annotations_features.cc	276	GetPageSettledCaptureDelay	get_page_settled_capture_delay
+components/page_content_annotations/core/page_content_annotations_features.cc	276	IsSupportedCountryForFeature	is_supported_country_for_feature
+components/stream_transport/internal/features.h	21	(file)	constants and feature objects of this file
+components/stream_transport/internal/features.cc	47	(file)	(file) see the features above
+components/stream_transport/public/common.h	69	(file)	constants and types of this file
+components/stream_transport/public/common.h	69	MatchesTypeUrl	matches_type_url
+components/stream_transport/public/common.h	69	StartClientSessionErrorFromHttpStatus	start_client_session_error_from_http_status
+components/stream_transport/internal/metrics_utils.h	153	(file)	constants and types of this file
+components/stream_transport/internal/metrics_utils.h	153	PayloadTypeToMetricSuffix	payload_type_to_metric_suffix
+components/stream_transport/internal/metrics_utils.h	153	RecordDownstreamPayloadDropped	record_downstream_payload_dropped
+components/stream_transport/internal/metrics_utils.h	153	RecordDownstreamControlCommand	record_downstream_control_command
+components/stream_transport/internal/metrics_utils.h	153	RecordInitIngressSource	record_init_ingress_source
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayEviction	record_upstream_replay_eviction
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayBufferSize	record_upstream_replay_buffer_size
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayItemDispatched	record_upstream_replay_item_dispatched
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayTombstoneReason	record_upstream_replay_tombstone_reason
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayRequestCounts	record_upstream_replay_request_counts
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayResendQueueTruncated	record_upstream_replay_resend_queue_truncated
+components/stream_transport/internal/metrics_utils.h	153	RecordUpstreamReplayResendHttpStatus	record_upstream_replay_resend_http_status
+components/stream_transport/internal/metrics_utils.h	153	UpstreamRequestLog::UpstreamRequestLog	new
+components/stream_transport/internal/metrics_utils.h	153	UpstreamRequestLog::RecordPayloadSize	record_payload_size
+components/stream_transport/internal/metrics_utils.h	153	UpstreamRequestLog::RecordResponse	record_response
+components/feedback/redaction_tool/url_parse.h	67	(file)	types of this file
+components/feedback/redaction_tool/url_parse.h	67	Component::Component	builtin Default
+components/feedback/redaction_tool/url_parse.h	67	Component::Component	new
+components/feedback/redaction_tool/url_parse.h	67	Component::end	end
+components/feedback/redaction_tool/url_parse.h	67	Component::is_valid	is_valid
+components/feedback/redaction_tool/url_parse.h	67	Component::is_empty	is_empty
+components/feedback/redaction_tool/url_parse.h	67	Component::is_nonempty	is_nonempty
+components/feedback/redaction_tool/url_parse.h	67	Component::reset	reset
+components/feedback/redaction_tool/url_parse.h	67	Parsed::inner_parsed	inner_parsed
+components/feedback/redaction_tool/url_parse.h	67	Parsed::set_inner_parsed	set_inner_parsed
+components/feedback/redaction_tool/url_parse.h	67	Parsed::clear_inner_parsed	clear_inner_parsed
+components/feedback/redaction_tool/url_parse.h	67	Parsed::Parsed	builtin Default
+components/feedback/redaction_tool/url_parse.h	67	Parsed::Parsed	builtin Clone
+components/feedback/redaction_tool/url_parse.h	67	Parsed::operator=	builtin Clone
+components/feedback/redaction_tool/url_parse.h	67	Parsed::~Parsed	builtin Drop
+components/feedback/redaction_tool/url_parse.h	67	Parsed::Length	length
+components/feedback/redaction_tool/url_parse.h	67	Parsed::CountCharactersBefore	count_characters_before
+components/feedback/redaction_tool/url_parse.h	67	Parsed::GetContent	get_content
+components/feedback/redaction_tool/url_canon.h	238	(file)	types of this file
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::Resize	resize
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::at	at
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::set	set
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::length	length
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::capacity	capacity
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::data	data
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::data	data_mut
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::set_length	set_length
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::push_back	push_back
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::Append	append
+components/feedback/redaction_tool/url_canon.h	238	CanonOutputT::Grow	grow
+components/feedback/redaction_tool/url_canon.h	238	RawCanonOutputT::RawCanonOutputT	new
+components/feedback/redaction_tool/url_canon.h	238	RawCanonOutputT::~RawCanonOutputT	builtin Drop
+components/feedback/redaction_tool/url_canon.h	238	RawCanonOutputT::Resize	resize
+components/feedback/redaction_tool/url_canon.h	238	CharsetConverter::ConvertFromUTF16	convert_from_utf16
+components/feedback/redaction_tool/url_canon.h	238	CanonHostInfo::IsIPAddress	is_ip_address
+components/feedback/redaction_tool/url_canon.h	238	CanonHostInfo::AddressLength	address_length
+components/feedback/redaction_tool/url_canon.h	238	URLComponentSource::URLComponentSource	new
+components/feedback/redaction_tool/url_canon.h	238	URLComponentSource::URLComponentSource	with_default_value
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetScheme	set_scheme
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsSchemeOverridden	is_scheme_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetUsername	set_username
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearUsername	clear_username
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsUsernameOverridden	is_username_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetPassword	set_password
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearPassword	clear_password
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsPasswordOverridden	is_password_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetHost	set_host
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearHost	clear_host
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsHostOverridden	is_host_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetPort	set_port
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearPort	clear_port
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsPortOverridden	is_port_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetPath	set_path
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearPath	clear_path
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsPathOverridden	is_path_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetQuery	set_query
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearQuery	clear_query
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsQueryOverridden	is_query_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::SetRef	set_ref
+components/feedback/redaction_tool/url_canon.h	238	Replacements::ClearRef	clear_ref
+components/feedback/redaction_tool/url_canon.h	238	Replacements::IsRefOverridden	is_ref_overridden
+components/feedback/redaction_tool/url_canon.h	238	Replacements::sources	sources
+components/feedback/redaction_tool/url_canon.h	238	Replacements::components	components
+components/feedback/redaction_tool/url_canon.h	238	Replacements::Placeholder	placeholder
+components/ownership/owner_key_util.h	62	(file)	constants and types of this file
+components/ownership/owner_key_util.h	62	PublicKey::data	data
+components/ownership/owner_key_util.h	62	PublicKey::is_empty	is_empty
+components/ownership/owner_key_util.h	62	PublicKey::is_persisted	is_persisted
+components/ownership/owner_key_util.h	62	PublicKey::mark_persisted	mark_persisted
+components/ownership/owner_key_util.h	62	PublicKey::as_string	as_string
+components/ownership/owner_key_util.h	62	PrivateKey::ExtractKey	extract_key
+components/ownership/owner_key_util.h	62	PrivateKey::key	key
+components/ownership/owner_key_util.h	62	OwnerKeyUtil::ImportPublicKey	import_public_key
+components/ownership/owner_key_util.h	62	OwnerKeyUtil::GenerateKeyPair	generate_key_pair
+components/ownership/owner_key_util.h	62	OwnerKeyUtil::FindPrivateKeyInSlot	find_private_key_in_slot
+components/ownership/owner_key_util.h	62	OwnerKeyUtil::IsPublicKeyPresent	is_public_key_present
+components/ownership/owner_key_util.cc	13	(file)	(file) see the functions below
+components/ownership/owner_key_util.cc	13	PublicKey::PublicKey	new
+components/ownership/owner_key_util.cc	13	PublicKey::clone	clone
+components/ownership/owner_key_util.cc	13	PrivateKey::PrivateKey	new
+components/ownership/owner_key_util.cc	13	PublicKey::~PublicKey	builtin Drop
+components/ownership/owner_key_util.cc	13	PrivateKey::~PrivateKey	builtin Drop
+components/ownership/owner_settings_service.h	90	(file)	constants and trait declarations of this file
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::Observer::OnSignedPolicyStored	on_signed_policy_stored
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::Observer::OnTentativeChangesInPolicy	on_tentative_changes_in_policy
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::Observer::OnServiceShutdown	on_service_shutdown
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::as_weak_ptr	as_weak_ptr
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::HandlesSetting	handles_setting
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::Set	set
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::AppendToList	append_to_list
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::RemoveFromList	remove_from_list
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::CommitTentativeDeviceSettings	commit_tentative_device_settings
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::ReloadKeypairImpl	reload_keypair_impl
+components/ownership/owner_settings_service.h	90	OwnerSettingsService::OnPostKeypairLoadedActions	on_post_keypair_loaded_actions
+components/ownership/owner_settings_service.cc	182	(file)	(file) see the functions below
+components/ownership/owner_settings_service.cc	182	SignPolicy	sign_policy
+components/ownership/owner_settings_service.cc	182	AssembleAndSignPolicy	assemble_and_sign_policy
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::OwnerSettingsService	new
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::~OwnerSettingsService	builtin Drop
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::AddObserver	add_observer
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::RemoveObserver	remove_observer
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::IsReady	is_ready
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::IsOwner	is_owner
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::IsOwnerAsync	is_owner_async
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::AssembleAndSignPolicyAsync	assemble_and_sign_policy_async
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::SetBoolean	set_boolean
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::SetInteger	set_integer
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::SetDouble	set_double
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::RunPendingIsOwnerCallbacksForTesting	run_pending_is_owner_callbacks_for_testing
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::Shutdown	shutdown
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::SetString	set_string
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::ReloadKeypair	reload_keypair
+components/ownership/owner_settings_service.cc	182	OwnerSettingsService::OnKeypairLoaded	on_keypair_loaded

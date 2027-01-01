@@ -1,0 +1,23 @@
+[package]
+name = "content-browser-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

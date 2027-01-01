@@ -1,0 +1,57 @@
+# C++ file	lines	function	in Rust
+chrome/browser/actor/enterprise_policy_checker.h	45	(file)	UrlBlockReason, ContentValidationReason, ContentValidationCallback, EnterprisePolicyChecker (trait), NullEnterprisePolicyChecker (unit struct), RenderFrameHost (empty stand-in, not ported elsewhere)
+chrome/browser/actor/enterprise_policy_checker.h	45	EnterprisePolicyChecker::Evaluate	EnterprisePolicyChecker::evaluate
+chrome/browser/actor/enterprise_policy_checker.h	45	EnterprisePolicyChecker::HasUrlPolicy	EnterprisePolicyChecker::has_url_policy
+chrome/browser/actor/enterprise_policy_checker.h	45	EnterprisePolicyChecker::ValidateContentSentToRenderer	EnterprisePolicyChecker::validate_content_sent_to_renderer
+chrome/browser/actor/enterprise_policy_checker.cc	28	(file)	NullEnterprisePolicyChecker::new, Default, Copy; the constructor and destructor are Rust's own; static NULL_ENTERPRISE_POLICY_CHECKER
+chrome/browser/actor/enterprise_policy_checker.cc	28	EnterprisePolicyChecker::IsBlockedByExplicitUrlFilter	EnterprisePolicyChecker::is_blocked_by_explicit_url_filter
+chrome/browser/actor/enterprise_policy_checker.cc	28	NullEnterprisePolicyChecker::Evaluate	NullEnterprisePolicyChecker::evaluate
+chrome/browser/actor/enterprise_policy_checker.cc	28	NullEnterprisePolicyChecker::HasUrlPolicy	NullEnterprisePolicyChecker::has_url_policy
+chrome/browser/actor/enterprise_policy_checker.cc	28	NullEnterprisePolicyChecker::ValidateContentSentToRenderer	NullEnterprisePolicyChecker::validate_content_sent_to_renderer
+chrome/browser/actor/enterprise_policy_checker.cc	28	GetNullEnterprisePolicyChecker	get_null_enterprise_policy_checker
+chrome/browser/ash/app_list/search/local_image_search/file_search_result.h	18	(file)	FileSearchResult struct with fields file_path, last_modified and relevance
+chrome/browser/ash/app_list/search/local_image_search/file_search_result.cc	14	(file)	copy and assignment are derived Clone; the destructor is Rust's own
+chrome/browser/ash/app_list/search/local_image_search/file_search_result.cc	14	FileSearchResult::FileSearchResult	FileSearchResult::new
+chrome/browser/ash/app_list/search/local_image_search/search_utils.h	43	(file)	OCR_VERSION, ICA_VERSION, IndexingSource, IcaStatus (MAX_VALUE is an associated constant); the forward declaration of FileSearchResult is not needed
+chrome/browser/ash/app_list/search/local_image_search/search_utils.cc	892	(file)	ENGLISH_STOPWORDS, the sorted list used by is_stop_word; ICA_STATUS_HISTOGRAM
+chrome/browser/ash/app_list/search/local_image_search/search_utils.cc	892	FindIntersection	find_intersection
+chrome/browser/ash/app_list/search/local_image_search/search_utils.cc	892	IsStopWord	is_stop_word
+chrome/browser/ash/app_list/search/local_image_search/search_utils.cc	892	LogIcaUma	log_ica_uma
+chrome/browser/ash/app_mode/kiosk_app_types.h	58	(file)	KioskAppType, KioskAppId (fields r#type, app_id, account_id), KioskAppInstallParams, KioskInstallResult
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	(file)	KioskAppId: Default, Clone, PartialEq (defaulted operators); KioskAppInstallParams: Clone, PartialEq; the defaulted copy, move and destructor are Rust's own
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	ToString	type_to_string
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::ForChromeApp	KioskAppId::for_chrome_app
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::ForWebApp	KioskAppId::for_web_app
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::ForIsolatedWebApp	KioskAppId::for_isolated_web_app
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::ForArcvmApp	KioskAppId::for_arcvm_app
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::KioskAppId	KioskAppId::new_chrome_app
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppId::KioskAppId	KioskAppId::new_with_type
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	operator<<	KioskAppId::fmt (Display)
+chrome/browser/ash/app_mode/kiosk_app_types.cc	80	KioskAppInstallParams::KioskAppInstallParams	KioskAppInstallParams::new
+chrome/browser/ash/arc/input_overlay/constants.h	85	(file)	all constants, enums and the UNKNOWN_BIND and DIRECTION arrays of input_overlay_constants.rs
+chrome/browser/ash/arc/tracing/arc_cpu_event.h	37	(file)	ArcCpuEventType, ArcCpuEvent, CpuEvents, AllCpuEvents
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	(file)	ArcCpuEvent: PartialEq (defaulted operator==)
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	ArcCpuEvent::ArcCpuEvent	ArcCpuEvent::new
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	AddCpuEvent	add_cpu_event
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	AddAllCpuEvent	add_all_cpu_event
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	SerializeCpuEvents	serialize_cpu_events
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	SerializeAllCpuEvents	serialize_all_cpu_events
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	LoadCpuEvents	load_cpu_events
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	LoadAllCpuEvents	load_all_cpu_events
+chrome/browser/ash/arc/tracing/arc_cpu_event.cc	179	operator<<	ArcCpuEventType::fmt (Display)
+chrome/browser/ash/arc/tracing/arc_value_event.h	37	(file)	ArcValueEventType, ArcValueEvent, ValueEvents
+chrome/browser/ash/arc/tracing/arc_value_event.cc	70	(file)	ArcValueEvent: PartialEq (defaulted operator==); ArcValueEventType::loadable is the type check of load_value_events
+chrome/browser/ash/arc/tracing/arc_value_event.cc	70	ArcValueEvent::ArcValueEvent	ArcValueEvent::new
+chrome/browser/ash/arc/tracing/arc_value_event.cc	70	SerializeValueEvents	serialize_value_events
+chrome/browser/ash/arc/tracing/arc_value_event.cc	70	LoadValueEvents	load_value_events
+chrome/browser/ash/arc/tracing/arc_value_event.cc	70	operator<<	ArcValueEventType::fmt (Display)
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.h	24	(file)	ArcValueEventTrimmer<'a> (holds the &mut list); the deleted copy operations need no Rust code
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	(file)	fields first_event, was_trimmed, last_trimmed_timestamp, last_value, type
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	ArcValueEventTrimmer::ArcValueEventTrimmer	ArcValueEventTrimmer::new
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	ArcValueEventTrimmer::~ArcValueEventTrimmer	ArcValueEventTrimmer::drop
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	ArcValueEventTrimmer::MaybeAdd	ArcValueEventTrimmer::maybe_add
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	ArcValueEventTrimmer::ArcValueEventTrimmer::ResetIfConstant	ArcValueEventTrimmer::reset_if_constant
+chrome/browser/ash/arc/tracing/arc_value_event_trimmer.cc	34	ArcValueEventTrimmer::Flush	ArcValueEventTrimmer::flush
+chrome/browser/ash/guest_os/guest_os_pref_names.h	47	(file)	all pref name constants of guest_os_pref_names.rs
+chrome/browser/ash/guest_os/guest_os_pref_names.cc	17	(file)	uses SYNCABLE_OS_PREF from components-prefs-s2
+chrome/browser/ash/guest_os/guest_os_pref_names.cc	17	RegisterProfilePrefs	register_profile_prefs

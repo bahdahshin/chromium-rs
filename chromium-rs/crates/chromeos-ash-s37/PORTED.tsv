@@ -1,0 +1,131 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/services/device_sync/group_private_key_and_better_together_metadata_status.h	28	(file)	GroupPrivateKeyStatus and BetterTogetherMetadataStatus, re-exported from chromium-mojom
+chromeos/ash/services/device_sync/group_private_key_and_better_together_metadata_status.cc	79	(file)	group_private_key_status: the two stream texts
+chromeos/ash/services/device_sync/group_private_key_and_better_together_metadata_status.cc	79	operator<<	group_private_key_status_to_string
+chromeos/ash/services/device_sync/group_private_key_and_better_together_metadata_status.cc	79	operator<<	better_together_metadata_status_to_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.h	68	(file)	cryptauth_logging: readable dictionaries and log strings, with cryptauth_v2 stand-ins
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	(file)	cryptauth_logging and cryptauth_v2: each function below
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	Encode	encode
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	TruncateStringForLogs	truncate_string_for_logs
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	TargetServiceToString	target_service_to_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	target_service_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	InvocationReasonToString	invocation_reason_to_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	invocation_reason_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	ConnectivityStatusToString	connectivity_status_to_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	connectivity_status_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	PolicyReferenceToReadableDictionary	policy_reference_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	policy_reference_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	InvokeNextToReadableDictionary	invoke_next_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	invoke_next_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	ClientDirectiveToReadableDictionary	client_directive_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	client_directive_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	DeviceMetadataPacketToReadableDictionary	device_metadata_packet_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	device_metadata_packet_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	EncryptedGroupPrivateKeyToReadableDictionary	encrypted_group_private_key_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	encrypted_group_private_key_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	SyncMetadataResponseToReadableDictionary	sync_metadata_response_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	sync_metadata_response_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	FeatureStatusToReadableDictionary	feature_status_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	feature_status_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	DeviceFeatureStatusToReadableDictionary	device_feature_status_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	device_feature_status_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	BatchGetFeatureStatusesResponseToReadableDictionary	batch_get_feature_statuses_response_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	batch_get_feature_statuses_response_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	DeviceActivityStatusToReadableDictionary	device_activity_status_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	device_activity_status_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	GetDevicesActivityStatusResponseToReadableDictionary	get_devices_activity_status_response_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	get_devices_activity_status_response_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	BeaconSeedToReadableDictionary	beacon_seed_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	beacon_seed_to_log_string
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	BetterTogetherDeviceMetadataToReadableDictionary	better_together_device_metadata_to_readable_dictionary
+chromeos/ash/services/device_sync/proto/cryptauth_logging.cc	347	operator<<	better_together_device_metadata_to_log_string
+chromeos/ash/services/device_sync/proto/enum_util.h	22	(file)	enum_util: the software feature and device type conversions
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	(file)	enum_util: each function below
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	operator<<	device_type_to_log_string
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	DeviceTypeStringToEnum	device_type_string_to_enum
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	DeviceTypeEnumToString	device_type_enum_to_string
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	operator<<	software_feature_to_log_string
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	SoftwareFeatureStringToEnum	software_feature_string_to_enum
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	SoftwareFeatureEnumToString	software_feature_enum_to_string
+chromeos/ash/services/device_sync/proto/enum_util.cc	211	SoftwareFeatureEnumToStringAllCaps	software_feature_enum_to_string_all_caps
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.h	40	(file)	prefs: the pref names, EcheSupportReceivedFromPhoneHub and the functions below
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.cc	140	(file)	prefs: the pref names, registration and checks
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.cc	140	RegisterFeaturePrefs	register_feature_prefs
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.cc	140	AreAnyMultiDeviceFeaturesAllowed	are_any_multi_device_features_allowed
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.cc	140	IsFeatureAllowed	is_feature_allowed
+chromeos/ash/services/multidevice_setup/public/cpp/prefs.cc	140	IsDefaultFeatureEnabledValue	is_default_feature_enabled_value
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.h	43	(file)	battery_notification: BatteryInfo and BatteryNotification
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	(file)	battery_notification: the constants and the functions below
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryInfo::BatteryInfo	builtin derive Default, the default constructor
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryInfo::BatteryInfo	BatteryInfo::new
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryInfo::FromByte	BatteryInfo::from_byte
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryInfo::ToByte	BatteryInfo::to_byte
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryNotification::BatteryNotification	BatteryNotification::new
+chromeos/ash/services/quick_pair/public/cpp/battery_notification.cc	70	BatteryNotification::FromBytes	BatteryNotification::from_bytes
+chromeos/ui/base/window_state_type.h	44	(file)	window_state_type: WindowStateType and WindowShowState
+chromeos/ui/base/window_state_type.cc	100	(file)	window_state_type: each function below
+chromeos/ui/base/window_state_type.cc	100	operator<<	window_state_type_to_string
+chromeos/ui/base/window_state_type.cc	100	ToWindowStateType	to_window_state_type
+chromeos/ui/base/window_state_type.cc	100	ToWindowShowState	to_window_show_state
+chromeos/ui/base/window_state_type.cc	100	IsPinnedWindowStateType	is_pinned_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsFullscreenOrPinnedWindowStateType	is_fullscreen_or_pinned_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsMaximizedOrFullscreenOrPinnedWindowStateType	is_maximized_or_fullscreen_or_pinned_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsMaximizedOrFullscreenWindowStateType	is_maximized_or_fullscreen_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsMinimizedWindowStateType	is_minimized_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsNormalWindowStateType	is_normal_window_state_type
+chromeos/ui/base/window_state_type.cc	100	IsSnappedWindowStateType	is_snapped_window_state_type
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	(file)	magic_boost_state: HMRConsentStatus, MagicBoostState trait and MagicBoostObserver
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::Observer::OnUserEligibleForGenAIFeaturesUpdated	MagicBoostObserver::on_user_eligible_for_genai_features_updated
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::Observer::OnMagicBoostEnabledUpdated	MagicBoostObserver::on_magic_boost_enabled_updated
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::Observer::OnHMREnabledUpdated	MagicBoostObserver::on_hmr_enabled_updated
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::Observer::OnHMRConsentStatusUpdated	MagicBoostObserver::on_hmr_consent_status_updated
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::Observer::OnIsDeleting	MagicBoostObserver::on_is_deleting
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::CanShowNoticeBannerForHMR	MagicBoostState::can_show_notice_banner_for_hmr
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::AsyncIncrementHMRConsentWindowDismissCount	MagicBoostState::async_increment_hmr_consent_window_dismiss_count
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::AsyncWriteConsentStatus	MagicBoostState::async_write_consent_status
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::AsyncWriteHMREnabled	MagicBoostState::async_write_hmr_enabled
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::ShouldIncludeOrcaInOptIn	MagicBoostState::should_include_orca_in_opt_in
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::ShouldIncludeOrcaInOptInSync	MagicBoostState::should_include_orca_in_opt_in_sync
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::DisableOrcaFeature	MagicBoostState::disable_orca_feature
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::DisableLobsterSettings	MagicBoostState::disable_lobster_settings
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::is_user_eligible_for_genai_features	MagicBoostState::user_eligible_for_genai_features_state
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::magic_boost_enabled	MagicBoostState::magic_boost_enabled
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::hmr_enabled	MagicBoostState::hmr_enabled
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::hmr_consent_status	MagicBoostState::hmr_consent_status
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::hmr_consent_window_dismiss_count	MagicBoostState::hmr_consent_window_dismiss_count
+chromeos/components/magic_boost/public/cpp/magic_boost_state.h	83	MagicBoostState::IsUserEligibleForGenAIFeaturesExpected	MagicBoostState::is_user_eligible_for_genai_features_expected
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	(file)	magic_boost_state: the instance, the checks and the methods below
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::Get	get
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::AssertPreconditionsOfHelpMeReadOrCrash	assert_preconditions_of_help_me_read_or_crash
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::MagicBoostState	install
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::~MagicBoostState	builtin Drop for MagicBoostStateBase, which notifies the observers
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::AddObserver	MagicBoostState::add_observer
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::RemoveObserver	MagicBoostState::remove_observer
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::ShouldShowHmrCard	MagicBoostState::should_show_hmr_card
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::IsUserEligibleForGenAIFeatures	MagicBoostState::is_user_eligible_for_genai_features
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::UpdateUserEligibleForGenAIFeatures	MagicBoostState::update_user_eligible_for_genai_features
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::UpdateMagicBoostEnabled	MagicBoostState::update_magic_boost_enabled
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::UpdateHMREnabled	MagicBoostState::update_hmr_enabled
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::UpdateHMRConsentStatus	MagicBoostState::update_hmr_consent_status
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::UpdateHMRConsentWindowDismissCount	MagicBoostState::update_hmr_consent_window_dismiss_count
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	MagicBoostState::NotifyOnIsDeleting	MagicBoostStateBase::notify_on_is_deleting
+chromeos/components/magic_boost/public/cpp/magic_boost_state.cc	109	operator<<	HMRConsentStatus::fmt
+device/gamepad/public/cpp/gamepad.h	129	(file)	gamepad: the types, with Gamepad::set_id and the constants
+device/gamepad/public/cpp/gamepad.h	129	GamepadButton::GamepadButton	GamepadButton::new
+device/gamepad/public/cpp/gamepad.h	129	Gamepad::SetID	Gamepad::set_id
+device/gamepad/gamepad_standard_mappings.h	78	(file)	gamepad_standard_mappings: the constants, types and mapping functions
+device/gamepad/gamepad_standard_mappings.h	78	GetGamepadStandardMappingFunction	missing defined in gamepad_standard_mappings_linux.cc, which is not in this slice; its device table is about 1,200 lines
+device/gamepad/gamepad_standard_mappings.cc	102	(file)	gamepad_standard_mappings: the constants and the functions below
+device/gamepad/gamepad_standard_mappings.cc	102	ValueToButton	value_to_button
+device/gamepad/gamepad_standard_mappings.cc	102	AxisToButton	axis_to_button
+device/gamepad/gamepad_standard_mappings.cc	102	AxisNegativeAsButton	axis_negative_as_button
+device/gamepad/gamepad_standard_mappings.cc	102	AxisPositiveAsButton	axis_positive_as_button
+device/gamepad/gamepad_standard_mappings.cc	102	ButtonFromButtonAndAxis	button_from_button_and_axis
+device/gamepad/gamepad_standard_mappings.cc	102	NullButton	null_button
+device/gamepad/gamepad_standard_mappings.cc	102	DpadFromAxis	dpad_from_axis
+device/gamepad/gamepad_standard_mappings.cc	102	SetStandardGamepadButtonTypes	set_standard_gamepad_button_types
+device/gamepad/gamepad_standard_mappings.cc	102	RenormalizeAndClampAxis	renormalize_and_clamp_axis
+device/gamepad/gamepad_standard_mappings.cc	102	MapperSwitchPro	mapper_switch_pro
+device/gamepad/gamepad_standard_mappings.cc	102	MapperSwitchJoyCon	mapper_switch_joy_con
+device/gamepad/gamepad_standard_mappings.cc	102	MapperSwitchComposite	mapper_switch_composite
+device/gamepad/gamepad_standard_mappings.cc	102	Mapper2Axes8Keys	mapper_2axes_8keys

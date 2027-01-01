@@ -1,0 +1,106 @@
+# C++ file	lines	function	in Rust
+components/webui/flags/feature_entry.h	87	(file)	FeatureEntry, EntryType, FeatureState, Choice, FeatureParam, FeatureVariation, Switches, FeatureBinding, PlatformFeatureName and the GENERIC_EXPERIMENT_CHOICE_* and CHROMEOS_BANNED_BASE_FEATURE_PREFIX constants (the union is one field per member)
+components/webui/flags/feature_entry.cc	276	(file)	MULTI_SEPARATOR_CHAR, testing::MULTI_SEPARATOR, the GENERIC_EXPERIMENT_CHOICE_* constants and the FeatureEntry methods
+components/webui/flags/feature_entry.cc	276	FeatureEntry::InternalNameMatches	FeatureEntry::internal_name_matches
+components/webui/flags/feature_entry.cc	276	FeatureEntry::NumOptions	FeatureEntry::num_options
+components/webui/flags/feature_entry.cc	276	FeatureEntry::NameForOption	FeatureEntry::name_for_option
+components/webui/flags/feature_entry.cc	276	FeatureEntry::DescriptionForOption	FeatureEntry::description_for_option
+components/webui/flags/feature_entry.cc	276	FeatureEntry::ChoiceForOption	FeatureEntry::choice_for_option
+components/webui/flags/feature_entry.cc	276	FeatureEntry::StateForOption	FeatureEntry::state_for_option
+components/webui/flags/feature_entry.cc	276	FeatureEntry::VariationForOption	FeatureEntry::variation_for_option
+components/webui/flags/feature_entry.cc	276	FeatureEntry::IsValid	FeatureEntry::is_valid
+components/webui/flags/feature_entry.cc	276	FeatureEntry::GetVariations	FeatureEntry::get_variations
+components/webui/version/version_ui_constants.h	86	(file)	version_ui_constants: all constants of the header, except the Windows, Android and undefined ones (see lib.rs)
+components/webui/version/version_ui_constants.cc	82	(file)	version_ui_constants: the constants of the .cc, Linux and ChromeOS, with the C++ values
+components/permissions/chooser_controller.h	67	(file)	ChooserView, ChooserController, ChooserBase and MessageId
+components/permissions/chooser_controller.h	67	ChooserController::View::OnOptionsInitialized	ChooserView::on_options_initialized
+components/permissions/chooser_controller.h	67	ChooserController::View::OnOptionAdded	ChooserView::on_option_added
+components/permissions/chooser_controller.h	67	ChooserController::View::OnOptionRemoved	ChooserView::on_option_removed
+components/permissions/chooser_controller.h	67	ChooserController::View::OnOptionUpdated	ChooserView::on_option_updated
+components/permissions/chooser_controller.h	67	ChooserController::View::OnAdapterEnabledChanged	ChooserView::on_adapter_enabled_changed
+components/permissions/chooser_controller.h	67	ChooserController::View::OnRefreshStateChanged	ChooserView::on_refresh_state_changed
+components/permissions/chooser_controller.h	67	ChooserController::GetNoOptionsText	ChooserController::get_no_options_text
+components/permissions/chooser_controller.h	67	ChooserController::GetOkButtonLabel	ChooserController::get_ok_button_label
+components/permissions/chooser_controller.h	67	ChooserController::GetThrobberLabelAndTooltip	ChooserController::get_throbber_label_and_tooltip
+components/permissions/chooser_controller.h	67	ChooserController::NumOptions	ChooserController::num_options
+components/permissions/chooser_controller.h	67	ChooserController::GetOption	ChooserController::get_option
+components/permissions/chooser_controller.h	67	ChooserController::Select	ChooserController::select
+components/permissions/chooser_controller.h	67	ChooserController::Cancel	ChooserController::cancel
+components/permissions/chooser_controller.h	67	ChooserController::Close	ChooserController::close
+components/permissions/chooser_controller.h	67	ChooserController::OpenHelpCenterUrl	ChooserController::open_help_center_url
+components/permissions/chooser_controller.h	67	ChooserController::set_view	ChooserController::set_view
+components/permissions/chooser_controller.h	67	ChooserController::view	ChooserController::view
+components/permissions/chooser_controller.h	67	ChooserController::set_title_for_testing	ChooserBase::set_title_for_testing
+components/permissions/chooser_controller.cc	81	(file)	ChooserController trait with its defaults, ChooserBase, ChooserView, MessageId
+components/permissions/chooser_controller.cc	81	ChooserController::ChooserController	ChooserBase::new
+components/permissions/chooser_controller.cc	81	ChooserController::GetTitle	ChooserController::get_title
+components/permissions/chooser_controller.cc	81	ChooserController::View::OnAdapterAuthorizationChanged	ChooserView::on_adapter_authorization_changed
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowIconBeforeText	ChooserController::should_show_icon_before_text
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowHelpButton	ChooserController::should_show_help_button
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowReScanButton	ChooserController::should_show_re_scan_button
+components/permissions/chooser_controller.cc	81	ChooserController::AllowMultipleSelection	ChooserController::allow_multiple_selection
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowSelectAllCheckbox	ChooserController::should_show_select_all_checkbox
+components/permissions/chooser_controller.cc	81	ChooserController::GetCancelButtonLabel	ChooserController::get_cancel_button_label
+components/permissions/chooser_controller.cc	81	ChooserController::GetSelectAllCheckboxLabel	ChooserController::get_select_all_checkbox_label
+components/permissions/chooser_controller.cc	81	ChooserController::BothButtonsAlwaysEnabled	ChooserController::both_buttons_always_enabled
+components/permissions/chooser_controller.cc	81	ChooserController::TableViewAlwaysDisabled	ChooserController::table_view_always_disabled
+components/permissions/chooser_controller.cc	81	ChooserController::GetSignalStrengthLevel	ChooserController::get_signal_strength_level
+components/permissions/chooser_controller.cc	81	ChooserController::IsConnected	ChooserController::is_connected
+components/permissions/chooser_controller.cc	81	ChooserController::IsPaired	ChooserController::is_paired
+components/permissions/chooser_controller.cc	81	ChooserController::RefreshOptions	ChooserController::refresh_options
+components/permissions/chooser_controller.cc	81	ChooserController::OpenAdapterOffHelpUrl	ChooserController::open_adapter_off_help_url
+components/permissions/chooser_controller.cc	81	ChooserController::OpenPermissionPreferences	ChooserController::open_permission_preferences
+components/permissions/chooser_controller.cc	81	ChooserController::OpenBluetoothPermissionHelpUrl	ChooserController::open_bluetooth_permission_help_url
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowAdapterOffView	ChooserController::should_show_adapter_off_view
+components/permissions/chooser_controller.cc	81	ChooserController::GetAdapterOffMessageId	ChooserController::get_adapter_off_message_id
+components/permissions/chooser_controller.cc	81	ChooserController::GetTurnAdapterOnLinkTextMessageId	ChooserController::get_turn_adapter_on_link_text_message_id
+components/permissions/chooser_controller.cc	81	ChooserController::ShouldShowAdapterUnauthorizedView	ChooserController::should_show_adapter_unauthorized_view
+components/permissions/chooser_controller.cc	81	ChooserController::GetBluetoothUnauthorizedMessageId	ChooserController::get_bluetooth_unauthorized_message_id
+components/permissions/chooser_controller.cc	81	ChooserController::GetAuthorizeBluetoothLinkTextMessageId	ChooserController::get_authorize_bluetooth_link_text_message_id
+components/permissions/constants.h	52	(file)	permissions_constants: CHOOSER_BLUETOOTH_OVERVIEW_URL and the other constants and lifetimes of the header
+components/permissions/constants.cc	34	(file)	permissions_constants: the constants of the .cc with their values
+components/permissions/permission_uma_constants.h	246	(file)	all enums of the header (PermissionAction ... GeolocationPromptType) and QUIET_PROMPT_DISPOSITIONS, LOUD_PROMPT_DISPOSITIONS with the static_assert
+third_party/blink/renderer/platform/windows_keyboard_codes.h	246	(file)	windows_keyboard_codes: the VK_* constants, one per #define
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	(file)	EchoCancellationMode, VoiceIsolationType, AudioProcessingProperties, EchoCancellerType, ApmLocation, EchoCanceller, EchoCancelSwitches
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::type	EchoCanceller::type_
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::IsEnabled	EchoCanceller::is_enabled
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::IsPlatformProvided	EchoCanceller::is_platform_provided
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::IsChromeProvided	EchoCanceller::is_chrome_provided
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::NeedSystemLoopback	EchoCanceller::need_system_loopback
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h	81	EchoCanceller::EchoCanceller	EchoCanceller::new
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	(file)	ECHO_CANCELLATION_MODE_ALL, ECHO_CANCELLATION_MODE_REMOTE_ONLY, VOICE_ISOLATION_DEFAULT_VALUE and the functions of the .cc
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCancellationModeToString	echo_cancellation_mode_to_string
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	AudioProcessingProperties::Disabled	AudioProcessingProperties::disabled
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	AudioProcessingProperties::HasSameSessionIdentityProperties	AudioProcessingProperties::has_same_session_identity_properties
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	AudioProcessingProperties::HasSameInterlockingProperties	AudioProcessingProperties::has_same_interlocking_properties
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	AudioProcessingProperties::ToString	AudioProcessingProperties::to_string_for_log
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::IsSystemWideAecAvailable	is_system_wide_aec_available
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::From	EchoCanceller::from_properties
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::From	EchoCanceller::from_mode
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::MakeForTesting	EchoCanceller::make_for_testing
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::GetApmLocation	EchoCanceller::get_apm_location
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::ToString	EchoCanceller::to_string_name
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::GetPreferredAec	get_preferred_aec
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::GetSystemWideAec	get_system_wide_aec
+third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.cc	138	EchoCanceller::IsPlatformAecAvailable	is_platform_aec_available
+third_party/blink/renderer/platform/scheduler/common/task_priority.h	26	(file)	TaskPriority, ProtoPriority, ThreadType, PrioritySettings, QueuePriority
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	(file)	TaskPriority, ProtoPriority, ThreadType, PrioritySettings and the mapping functions
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	ToProtoPriority	to_proto_priority
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	TaskPriorityToProto	task_priority_to_proto
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	ToThreadType	to_thread_type
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	TaskPriorityToThreadType	task_priority_to_thread_type
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	CreatePrioritySettings	create_priority_settings
+third_party/blink/renderer/platform/scheduler/common/task_priority.cc	108	TaskPriorityToString	task_priority_to_string
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	(file)	hash_int_u32, hash_int_u64, HashInt trait, hash_ints, normalize sign, float, pointer and hash-combining functions
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInt	hash_int_u32
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInt	HashInt::hash_int
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInt	HashInt::hash_int
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInt	hash_int_u64
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInts	hash_ints
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashInt	HashInt::hash_int
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	NormalizeSign	normalize_sign_f32
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashFloat	hash_float_f32
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	FloatEqualForHash	float_equal_for_hash_f32
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	HashPointer	hash_pointer
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	AddIntToHash	add_int_to_hash
+third_party/blink/renderer/platform/wtf/hash_functions.h	103	AddFloatToHash	add_float_to_hash

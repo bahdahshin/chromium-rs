@@ -1,0 +1,49 @@
+# C++ file	lines	function	in Rust
+components/domain_reliability/google_configs.h	13	(file)	google_configs.h: declarations of maybe_get_google_config and get_all_google_configs_for_testing in the crate root module google_configs
+components/domain_reliability/google_configs.cc	592	(file)	google_configs.cc: GoogleConfigParams, GOOGLE_CONFIG_TABLE, GOOGLE_STANDARD_COLLECTORS and GOOGLE_ORIGIN_SPECIFIC_COLLECTOR_PATH_STRING
+components/domain_reliability/google_configs.cc	592	GetRawGoogleConfigs	GOOGLE_CONFIG_TABLE
+components/domain_reliability/google_configs.cc	592	FindGoogleConfig	find_google_config
+components/domain_reliability/google_configs.cc	592	CreateGoogleConfig	create_google_config
+components/domain_reliability/google_configs.cc	592	MaybeGetGoogleConfig	maybe_get_google_config
+components/domain_reliability/google_configs.cc	592	GetAllGoogleConfigsForTesting	get_all_google_configs_for_testing
+components/performance_manager/public/graph/node_attached_data.h	74	(file)	node_attached_data.h: NodeAttachedData, NodeAttachedDataImpl and NodeAttachedDataStore (the map helper, as a trait)
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedData::GetKey	NodeAttachedData::get_key
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedDataImpl::GetKey	NodeAttachedDataImpl::user_data_key
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedDataImpl::UserDataKey	NodeAttachedDataImpl::user_data_key
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedDataImpl::GetOrCreate	NodeAttachedDataImpl::get_or_create
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedDataImpl::Get	NodeAttachedDataImpl::get
+components/performance_manager/public/graph/node_attached_data.h	74	NodeAttachedDataImpl::Destroy	NodeAttachedDataImpl::destroy
+components/performance_manager/public/user_tuning/prefs.h	89	(file)	prefs.h: constants, the enums, and the functions as the trait UserTuningPrefs
+components/performance_manager/public/voting/voting.h	240	(file)	voting.h: Vote, VoterId, VoteObserver, VotingChannel, VotingChannelFactory, NullableContext and VoteType
+components/performance_manager/public/voting/voting.h	240	IsNullContext	NullableContext::is_null_context
+components/performance_manager/public/voting/voting.h	240	Vote::value	Vote::value
+components/performance_manager/public/voting/voting.h	240	Vote::reason	Vote::reason
+components/performance_manager/public/voting/voting.h	240	VoteObserver::OnVoteSet	VoteObserver::on_vote_set
+components/performance_manager/public/voting/voting.h	240	VotingChannel::SubmitVote	VotingChannel::submit_vote
+components/performance_manager/public/voting/voting.h	240	VotingChannel::ChangeVote	VotingChannel::change_vote
+components/performance_manager/public/voting/voting.h	240	VotingChannel::InvalidateVote	VotingChannel::invalidate_vote
+components/performance_manager/public/voting/voting.h	240	VotingChannel::voter_id	VotingChannel::voter_id
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::voting_channels_issued	VotingChannelFactory::voting_channels_issued
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::voting_channels_outstanding	VotingChannelFactory::voting_channels_outstanding
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::GetObserver	FactoryState::observer
+components/performance_manager/public/voting/voting.h	240	Vote::Vote	Vote::new
+components/performance_manager/public/voting/voting.h	240	Vote::operator==	Vote::eq
+components/performance_manager/public/voting/voting.h	240	Vote::IsValid	Vote::is_valid
+components/performance_manager/public/voting/voting.h	240	VotingChannel::VotingChannel	VotingChannel::default
+components/performance_manager/public/voting/voting.h	240	VotingChannel::operator=	VotingChannel::take
+components/performance_manager/public/voting/voting.h	240	VotingChannel::~VotingChannel	VotingChannel::drop
+components/performance_manager/public/voting/voting.h	240	VotingChannel::SetVote	VotingChannel::set_vote
+components/performance_manager/public/voting/voting.h	240	VotingChannel::SetVote	VotingChannel::set_vote_optional
+components/performance_manager/public/voting/voting.h	240	VotingChannel::IsValid	VotingChannel::is_valid
+components/performance_manager/public/voting/voting.h	240	VotingChannel::Reset	VotingChannel::reset
+components/performance_manager/public/voting/voting.h	240	VotingChannel::VotingChannel	VotingChannel::new_for_factory
+components/performance_manager/public/voting/voting.h	240	VotingChannel::Take	VotingChannel::take
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::VotingChannelFactory	VotingChannelFactory::new
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::~VotingChannelFactory	VotingChannelFactory::drop
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::BuildVotingChannel	VotingChannelFactory::build_voting_channel
+components/performance_manager/public/voting/voting.h	240	VotingChannelFactory::OnVotingChannelDestroyed	FactoryState::on_voting_channel_destroyed
+components/visited_url_ranking/public/features.h	62	(file)	features.h: the base::Feature statics and the base::FeatureParam statics, and the key constants
+components/visited_url_ranking/public/features.cc	136	(file)	features.cc: the feature and parameter definitions with their defaults, as statics in module features
+components/visited_url_ranking/public/url_visit_schema.h	58	(file)	url_visit_schema.h: enum UrlVisitAggregateRankingModelInputSignals, FieldSchema, K_TAB_RESUMPTION_NUM_INPUTS and K_SUGGESTIONS_NUM_INPUTS
+components/visited_url_ranking/public/url_visit_schema.cc	159	(file)	url_visit_schema.cc: the K_SIGNAL_* names, K_URL_VISIT_AGGREGATE_SCHEMA and K_SUGGESTIONS_PREDICTION_SCHEMA
+components/visited_url_ranking/public/url_visit_schema.cc	159	GetNameForInput	get_name_for_input

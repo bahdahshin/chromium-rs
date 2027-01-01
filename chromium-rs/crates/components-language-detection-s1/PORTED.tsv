@@ -1,0 +1,57 @@
+# C++ file	lines	function	in Rust
+components/language_detection/core/chinese_script_classifier.h	23	(file)	ChineseScriptClassifier struct
+components/language_detection/core/chinese_script_classifier.cc	796	(file)	CHINESE_SIMPLIFIED_TAG, CHINESE_TRADITIONAL_TAG; codepoint tables in chinese_script_classifier_tables.rs
+components/language_detection/core/chinese_script_classifier.cc	796	ChineseScriptClassifier::ChineseScriptClassifier	ChineseScriptClassifier::new
+components/language_detection/core/chinese_script_classifier.cc	796	ChineseScriptClassifier::IsInitialized	ChineseScriptClassifier::is_initialized
+components/language_detection/core/chinese_script_classifier.cc	796	ChineseScriptClassifier::Classify	ChineseScriptClassifier::classify
+components/language_detection/core/chinese_script_classifier.cc	796	ChineseScriptClassifier::Classify	ChineseScriptClassifier::classify_utf16
+components/language_detection/core/chinese_script_classifier.cc	796	ChineseScriptClassifier::Classify	ChineseScriptClassifier::classify_code_units
+components/no_state_prefetch/common/no_state_prefetch_final_status.h	38	(file)	FinalStatus enum
+components/no_state_prefetch/common/no_state_prefetch_final_status.cc	82	(file)	name_from_final_status names, one per FinalStatus value
+components/no_state_prefetch/common/no_state_prefetch_final_status.cc	82	NameFromFinalStatus	name_from_final_status
+components/private_ai/features.h	41	(file)	Feature and FeatureParam statics of the Private AI features
+components/private_ai/features.cc	85	(file)	Feature and FeatureParam statics of the Private AI features
+components/private_ai/features.cc	85	GetPrivateAiServiceUrl	get_private_ai_service_url
+components/app_launch_prefetch/app_launch_prefetch.h	30	(file)	SubprocessType enum
+components/app_launch_prefetch/app_launch_prefetch.cc	121	(file)	PREFETCH_ARGUMENT table (kPrefetchArgument1 to kPrefetchArgument16)
+components/app_launch_prefetch/app_launch_prefetch.cc	121	GetPrefetchInfo	get_prefetch_info
+components/app_launch_prefetch/app_launch_prefetch.cc	121	GetPrefetchSwitch	get_prefetch_switch
+components/app_launch_prefetch/app_launch_prefetch.cc	121	GetPrefetchBucket	get_prefetch_bucket
+components/upload_list/upload_list.h	69	(file)	UploadList::UploadInfo::State and UploadInfo (upload_list.rs); UploadListSource trait for the virtual methods
+components/upload_list/upload_list.h	69	UploadList::LoadUploadList	UploadListSource::load_upload_list
+components/upload_list/upload_list.h	69	UploadList::ClearUploadList	UploadListSource::clear_upload_list
+components/upload_list/upload_list.h	69	UploadList::RequestSingleUpload	UploadListSource::request_single_upload
+components/upload_list/upload_list.cc	88	(file)	UploadInfo constructors; UploadList state and callbacks
+components/upload_list/upload_list.cc	88	UploadList::UploadInfo::UploadInfo	UploadInfo::new
+components/upload_list/upload_list.cc	88	UploadList::UploadInfo::UploadInfo	UploadInfo::local
+components/upload_list/upload_list.cc	88	UploadList::UploadInfo::UploadInfo	UploadInfo::uploaded
+components/upload_list/upload_list.cc	88	UploadList::Load	UploadList::load
+components/upload_list/upload_list.cc	88	UploadList::Clear	UploadList::clear
+components/upload_list/upload_list.cc	88	UploadList::CancelLoadCallback	UploadList::cancel_load_callback
+components/upload_list/upload_list.cc	88	UploadList::RequestSingleUploadAsync	UploadList::request_single_upload_async
+components/upload_list/upload_list.cc	88	UploadList::GetUploads	UploadList::get_uploads
+components/upload_list/upload_list.cc	88	UploadList::OnLoadComplete	on_load_complete
+components/upload_list/upload_list.cc	88	UploadList::OnClearComplete	on_clear_complete
+components/history_clusters/core/features.h	15	(file)	Feature and FeatureParam statics of history_clusters_features.rs
+components/history_clusters/core/features.cc	22	(file)	Feature and FeatureParam statics of history_clusters_features.rs
+components/history_clusters/core/config.h	51	(file)	Config struct and switches module (config.rs)
+components/history_clusters/core/config.cc	72	(file)	switches::SHOULD_SHOW_ALL_CLUSTERS_ON_PROMINENT_UI_SURFACES; Default for the member values
+components/history_clusters/core/config.cc	72	GetConfigInternal	CONFIG (thread_local static slot)
+components/history_clusters/core/config.cc	72	Config::Config	Config::new
+components/history_clusters/core/config.cc	72	SetConfigForTesting	set_config_for_testing
+components/history_clusters/core/config.cc	72	GetConfig	get_config
+components/component_updater/ash/component_manager_ash.h	69	(file)	CompatibleComponentInfo, Error, MountPolicy, UpdatePolicy, LoadCallback types; ComponentManagerAsh trait
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::Load	ComponentManagerAsh::load
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::Unload	ComponentManagerAsh::unload
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::GetVersion	ComponentManagerAsh::get_version
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::RegisterCompatiblePath	ComponentManagerAsh::register_compatible_path
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::UnregisterCompatiblePath	ComponentManagerAsh::unregister_compatible_path
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::GetCompatiblePath	ComponentManagerAsh::get_compatible_path
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::IsRegisteredMayBlock	ComponentManagerAsh::is_registered_may_block
+components/component_updater/ash/component_manager_ash.h	69	ComponentManagerAsh::RegisterInstalled	ComponentManagerAsh::register_installed
+components/component_updater/ash/component_manager_ash.cc	18	(file)	CompatibleComponentInfo default and move semantics (derive Default; moves are Rust moves)
+components/component_updater/ash/component_manager_ash.cc	18	CompatibleComponentInfo::CompatibleComponentInfo	CompatibleComponentInfo::new
+components/component_updater/component_updater_paths.h	18	(file)	PATH_START, DIR_COMPONENT_PREINSTALLED, DIR_COMPONENT_USER, DIR_COMPONENT_CLD2, DIR_RECOVERY_BASE, DIR_SWIFT_SHADER, PATH_END constants
+components/component_updater/component_updater_paths.cc	57	(file)	PathProvider struct holds the root keys (no globals)
+components/component_updater/component_updater_paths.cc	57	PathProvider	PathProvider::path
+components/component_updater/component_updater_paths.cc	57	RegisterPathProvider	register_path_provider

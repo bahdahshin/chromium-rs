@@ -1,0 +1,101 @@
+# C++ file	lines	function	in Rust
+media/base/audio_processing.h	45	(file)	AudioProcessingSettings (struct)
+media/base/audio_processing.h	45	AudioProcessingSettings::operator==	AudioProcessingSettings::eq
+media/base/audio_processing.h	45	AudioProcessingSettings::NeedWebrtcAudioProcessing	AudioProcessingSettings::need_webrtc_audio_processing
+media/base/audio_processing.cc	19	(file)	no constants or types outside the function
+media/base/audio_processing.cc	19	AudioProcessingSettings::ToString	AudioProcessingSettings::to_string_for_log
+media/base/cdm_key_information.h	45	(file)	CdmKeyInformation and KeyStatus (types), KEY_STATUS_MAX
+media/base/cdm_key_information.cc	60	(file)	no constants outside the functions
+media/base/cdm_key_information.cc	60	CdmKeyInformation::CdmKeyInformation	builtin Default (the default constructor)
+media/base/cdm_key_information.cc	60	CdmKeyInformation::CdmKeyInformation	CdmKeyInformation::new
+media/base/cdm_key_information.cc	60	CdmKeyInformation::CdmKeyInformation	CdmKeyInformation::new
+media/base/cdm_key_information.cc	60	CdmKeyInformation::CdmKeyInformation	CdmKeyInformation::new
+media/base/cdm_key_information.cc	60	CdmKeyInformation::KeyStatusToString	CdmKeyInformation::key_status_to_string
+media/base/cdm_key_information.cc	60	operator<<	KeyStatus::fmt
+media/base/cdm_key_information.cc	60	operator<<	CdmKeyInformation::fmt
+media/base/cdm_promise.h	113	(file)	CdmPromise, CdmPromiseTemplate, CdmPromiseState, DoNothingCdmPromise, Exception, SystemCode and the traits (types)
+media/base/cdm_promise.h	113	CdmPromise::reject	CdmPromise::reject
+media/base/cdm_promise.h	113	CdmPromise::GetResolveParameterType	CdmPromise::get_resolve_parameter_type
+media/base/cdm_promise.h	113	CdmPromiseTemplate::CdmPromiseTemplate	CdmPromiseState::new
+media/base/cdm_promise.h	113	CdmPromiseTemplate::~CdmPromiseTemplate	CdmPromiseState::drop
+media/base/cdm_promise.h	113	CdmPromiseTemplate::resolve	CdmPromiseTemplate::resolve
+media/base/cdm_promise.h	113	CdmPromiseTemplate::IsPromiseSettled	CdmPromiseState::is_promise_settled
+media/base/cdm_promise.h	113	CdmPromiseTemplate::MarkPromiseSettled	CdmPromiseState::mark_promise_settled
+media/base/cdm_promise.h	113	CdmPromiseTemplate::RejectPromiseOnDestruction	reject_promise_on_destruction
+media/base/cdm_promise.h	113	DoNothingCdmPromise::resolve	CdmPromiseTemplate::resolve
+media/base/cdm_promise.h	113	DoNothingCdmPromise::reject	CdmPromise::reject
+media/base/cdm_promise.cc	32	(file)	the constants kType of the traits, as ResolveParameter::TYPE
+media/base/cdm_promise.cc	32	CdmPromiseTemplate::GetResolveParameterType	ResolveParameter::TYPE
+media/base/cdm_promise.cc	32	CdmPromiseTemplate::GetResolveParameterType	ResolveParameter::TYPE
+media/base/cdm_promise.cc	32	CdmPromiseTemplate::GetResolveParameterType	ResolveParameter::TYPE
+media/base/cdm_promise.cc	32	CdmPromiseTemplate::GetResolveParameterType	ResolveParameter::TYPE
+media/base/cdm_promise_adapter.h	38	(file)	CdmPromiseAdapter (struct), ClearReason and INVALID_PROMISE_ID
+media/base/cdm_promise_adapter.cc	97	(file)	the explicit template instantiations are the generic method of the adapter
+media/base/cdm_promise_adapter.cc	97	ToSystemCode	to_system_code
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::~CdmPromiseAdapter	CdmPromiseAdapter::drop
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::SavePromise	CdmPromiseAdapter::save_promise
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::ResolvePromise	CdmPromiseAdapter::resolve_promise
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::RejectPromise	CdmPromiseAdapter::reject_promise
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::Clear	CdmPromiseAdapter::clear
+media/base/cdm_promise_adapter.cc	97	CdmPromiseAdapter::TakePromise	CdmPromiseAdapter::take_promise
+media/base/content_decryption_module.h	113	(file)	ContentDecryptionModule (trait), session types, callbacks and enums
+media/base/content_decryption_module.h	113	ContentDecryptionModule::SetServerCertificate	ContentDecryptionModule::set_server_certificate
+media/base/content_decryption_module.h	113	ContentDecryptionModule::CreateSessionAndGenerateRequest	ContentDecryptionModule::create_session_and_generate_request
+media/base/content_decryption_module.h	113	ContentDecryptionModule::LoadSession	ContentDecryptionModule::load_session
+media/base/content_decryption_module.h	113	ContentDecryptionModule::UpdateSession	ContentDecryptionModule::update_session
+media/base/content_decryption_module.h	113	ContentDecryptionModule::CloseSession	ContentDecryptionModule::close_session
+media/base/content_decryption_module.h	113	ContentDecryptionModule::RemoveSession	ContentDecryptionModule::remove_session
+media/base/content_decryption_module.h	113	ContentDecryptionModule::GetCdmContext	ContentDecryptionModule::get_cdm_context
+media/base/content_decryption_module.cc	44	(file)	no constants outside the functions
+media/base/content_decryption_module.cc	44	ContentDecryptionModule::GetStatusForPolicy	ContentDecryptionModule::get_status_for_policy
+media/base/content_decryption_module.cc	44	ContentDecryptionModule::DeleteOnCorrectThread	ContentDecryptionModule::delete_on_correct_thread
+media/base/content_decryption_module.cc	44	ContentDecryptionModuleTraits::Destruct	ContentDecryptionModuleTraits::destruct
+media/base/content_decryption_module.cc	44	MaybeHdcpVersionFromString	maybe_hdcp_version_from_string
+media/base/sample_rates.h	24	(file)	AudioSampleRate (enum), AUDIO_SAMPLE_RATE_MAX
+media/base/sample_rates.cc	52	(file)	no constants outside the function
+media/base/sample_rates.cc	52	ToAudioSampleRate	to_audio_sample_rate
+media/base/scoped_async_trace.h	29	(file)	TraceCategory, TypedScopedAsyncTrace, ScopedAsyncTrace and the category markers
+media/base/scoped_async_trace.cc	61	(file)	the categories are the TraceCategory::name match
+media/base/scoped_async_trace.cc	61	Category<TraceCategory::kMedia>::Name	TraceCategory::name
+media/base/scoped_async_trace.cc	61	Category<TraceCategory::kMediaStream>::Name	TraceCategory::name
+media/base/scoped_async_trace.cc	61	Category<TraceCategory::kVideoAndImageCapture>::Name	TraceCategory::name
+media/base/scoped_async_trace.cc	61	TypedScopedAsyncTrace::CreateIfEnabled	TypedScopedAsyncTrace::create_if_enabled
+media/base/scoped_async_trace.cc	61	TypedScopedAsyncTrace::~TypedScopedAsyncTrace	TypedScopedAsyncTrace::drop
+media/base/scoped_async_trace.cc	61	TypedScopedAsyncTrace::AddStep	TypedScopedAsyncTrace::add_step
+media/base/scoped_async_trace.cc	61	TypedScopedAsyncTrace::TypedScopedAsyncTrace	TypedScopedAsyncTrace::new
+media/base/scoped_async_trace.cc	61	TypedScopedAsyncTrace::TypedScopedAsyncTrace	TypedScopedAsyncTrace::on_track
+media/base/watch_time_keys.h	163	(file)	WatchTimeKey (enum), WATCH_TIME_KEY_MAX and the UMA name constants
+media/base/watch_time_keys.cc	253	(file)	the UMA name constants, private
+media/base/watch_time_keys.cc	253	ConvertWatchTimeKeyToStringForUma	convert_watch_time_key_to_string_for_uma
+media/mojo/services/playback_events_recorder.h	52	(file)	PlaybackEventsRecorder and the mojom trait
+media/mojo/services/playback_events_recorder.cc	103	(file)	kBitrateReportPeriod (BITRATE_REPORT_PERIOD) and the action name helpers
+media/mojo/services/playback_events_recorder.cc	103	RecordEventWithValueAt	record_event_with_value_at
+media/mojo/services/playback_events_recorder.cc	103	RecordEventWithValue	record_event_with_value
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::BitrateEstimator::BitrateEstimator	builtin Default (the default constructor)
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::BitrateEstimator::~BitrateEstimator	builtin Drop (the default destructor)
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::BitrateEstimator::Update	BitrateEstimator::update
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::BitrateEstimator::OnPause	BitrateEstimator::on_pause
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::Create	PlaybackEventsRecorder::create
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnPlaying	PlaybackEventsRecorder::on_playing
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnPaused	PlaybackEventsRecorder::on_paused
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnSeeking	PlaybackEventsRecorder::on_seeking
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnEnded	PlaybackEventsRecorder::on_ended
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnBuffering	PlaybackEventsRecorder::on_buffering
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnBufferingComplete	PlaybackEventsRecorder::on_buffering_complete
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnError	PlaybackEventsRecorder::on_error
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnNaturalSizeChanged	PlaybackEventsRecorder::on_natural_size_changed
+media/mojo/services/playback_events_recorder.cc	103	PlaybackEventsRecorder::OnPipelineStatistics	PlaybackEventsRecorder::on_pipeline_statistics
+media/gpu/chromeos/fourcc.h	65	(file)	Value (the enum of Fourcc::Value), Fourcc, VaFourccCodes and the V4L2 codes
+media/gpu/chromeos/fourcc.h	65	ComposeFourcc	compose_fourcc
+media/gpu/chromeos/fourcc.h	65	Fourcc::Fourcc	Fourcc::new
+media/gpu/chromeos/fourcc.cc	340	(file)	the static_asserts on the V4L2 codes
+media/gpu/chromeos/fourcc.cc	340	Fourcc::FromUint32	Fourcc::from_uint32
+media/gpu/chromeos/fourcc.cc	340	Fourcc::FromVideoPixelFormat	Fourcc::from_video_pixel_format
+media/gpu/chromeos/fourcc.cc	340	Fourcc::ToVideoPixelFormat	Fourcc::to_video_pixel_format
+media/gpu/chromeos/fourcc.cc	340	Fourcc::FromV4L2PixFmt	Fourcc::from_v4l2_pix_fmt
+media/gpu/chromeos/fourcc.cc	340	Fourcc::ToV4L2PixFmt	Fourcc::to_v4l2_pix_fmt
+media/gpu/chromeos/fourcc.cc	340	Fourcc::FromVAFourCC	Fourcc::from_va_fourcc
+media/gpu/chromeos/fourcc.cc	340	Fourcc::ToVAFourCC	Fourcc::to_va_fourcc
+media/gpu/chromeos/fourcc.cc	340	Fourcc::ToSinglePlanar	Fourcc::to_single_planar
+media/gpu/chromeos/fourcc.cc	340	Fourcc::IsMultiPlanar	Fourcc::is_multi_planar
+media/gpu/chromeos/fourcc.cc	340	Fourcc::ToString	Fourcc::fmt

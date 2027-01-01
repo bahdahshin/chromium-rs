@@ -1,0 +1,177 @@
+# C++ file	lines	function	in Rust
+components/viz/common/frame_sinks/begin_frame_args.h	176	(file)	begin_frame_args (module)
+components/viz/common/frame_sinks/begin_frame_args.h	176	PossibleDeadlines::empty	PossibleDeadlines::empty
+components/viz/common/frame_sinks/begin_frame_args.h	176	PossibleDeadlines::size	PossibleDeadlines::size
+components/viz/common/frame_sinks/begin_frame_args.h	176	PossibleDeadlines::os_preferred_index	PossibleDeadlines::os_preferred_index
+components/viz/common/frame_sinks/begin_frame_args.h	176	PossibleDeadlines::deadlines	PossibleDeadlines::deadlines
+components/viz/common/frame_sinks/begin_frame_args.h	176	BeginFrameArgs::DefaultInterval	BeginFrameArgs::default_interval
+components/viz/common/frame_sinks/begin_frame_args.h	176	BeginFrameArgs::MinInterval	BeginFrameArgs::min_interval
+components/viz/common/frame_sinks/begin_frame_args.h	176	BeginFrameArgs::DefaultEstimatedDisplayDrawTime	BeginFrameArgs::default_estimated_display_draw_time
+components/viz/common/frame_sinks/begin_frame_args.h	176	BeginFrameArgs::IsValid	BeginFrameArgs::is_valid
+components/viz/common/frame_sinks/begin_frame_args.cc	224	(file)	begin_frame_args (module)
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::TypeToString	BeginFrameArgsType::type_to_string
+components/viz/common/frame_sinks/begin_frame_args.cc	224	TypeToProtozeroEnum	type_to_protozero_enum
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameId::BeginFrameId	builtin Default for BeginFrameId
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameId::BeginFrameId	builtin Clone and Copy for BeginFrameId
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameId::IsNextInSequenceTo	BeginFrameId::is_next_in_sequence_to
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameId::IsSequenceValid	BeginFrameId::is_sequence_valid
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameId::ToString	BeginFrameId::to_string_json
+components/viz/common/frame_sinks/begin_frame_args.cc	224	PossibleDeadline::PossibleDeadline	PossibleDeadline::new
+components/viz/common/frame_sinks/begin_frame_args.cc	224	PossibleDeadline::SetTraceTimelineData	PossibleDeadline::set_trace_timeline_data
+components/viz/common/frame_sinks/begin_frame_args.cc	224	PossibleDeadlines::PossibleDeadlines	PossibleDeadlines::new
+components/viz/common/frame_sinks/begin_frame_args.cc	224	PossibleDeadlines::GetOSPreferredDeadline	PossibleDeadlines::get_os_preferred_deadline
+components/viz/common/frame_sinks/begin_frame_args.cc	224	PossibleDeadlines::GetDeadlineByIndex	PossibleDeadlines::get_deadline_by_index
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::BeginFrameArgs	BeginFrameArgs::new
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::BeginFrameArgs	BeginFrameArgs::with_fields
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::Create	BeginFrameArgs::create
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::AsValue	BeginFrameArgs::as_value
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::AsValueInto	BeginFrameArgs::as_value_into
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::AsProtozeroInto	BeginFrameArgs::as_protozero_into
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameArgs::ToString	BeginFrameArgs::to_string_json
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameAck::BeginFrameAck	BeginFrameAck::from_args
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameAck::BeginFrameAck	BeginFrameAck::new
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameAck::CreateManualAckWithDamage	BeginFrameAck::create_manual_ack_with_damage
+components/viz/common/frame_sinks/begin_frame_args.cc	224	BeginFrameAck::AsValueInto	BeginFrameAck::as_value_into
+components/viz/common/quads/frame_interval_inputs.h	40	(file)	frame_interval_inputs (module)
+components/viz/common/quads/frame_interval_inputs.cc	46	(file)	frame_interval_inputs (module)
+components/viz/common/quads/frame_interval_inputs.cc	46	ContentFrameIntervalTypeToString	content_frame_interval_type_to_string
+components/viz/common/quads/frame_interval_inputs.cc	46	ContentFrameIntervalInfo::AsValueInto	ContentFrameIntervalInfo::as_value_into
+components/viz/common/quads/frame_interval_inputs.cc	46	FrameIntervalInputs::AsValueInto	FrameIntervalInputs::as_value_into
+components/viz/common/resources/resource_id.h	61	(file)	resource_id (module)
+components/viz/common/resources/resource_id.h	61	ResourceIdGenerator::ResourceIdGenerator	ResourceIdGenerator::new
+components/viz/common/resources/resource_id.h	61	ResourceIdGenerator::GenerateNextId	ResourceIdGenerator::generate_next_id
+components/viz/common/resources/resource_id.h	61	ResourceIdGenerator::PeekNextValueForTesting	ResourceIdGenerator::peek_next_value_for_testing
+components/viz/common/resources/resource_id.h	61	ResourceIdHasher::operator()	ResourceIdHasher::hash
+components/viz/common/resources/resource_id.h	61	ReservedResourceIdTracker::set_next_id_for_test	ReservedResourceIdTracker::set_next_id_for_test
+components/viz/common/resources/resource_id.h	61	ReservedResourceIdTracker::id_ref_counts_size_for_testing	ReservedResourceIdTracker::id_ref_counts_size_for_testing
+components/viz/common/resources/resource_id.cc	38	(file)	resource_id (module)
+components/viz/common/resources/resource_id.cc	38	ReservedResourceIdTracker::AllocId	ReservedResourceIdTracker::alloc_id
+components/viz/common/resources/resource_id.cc	38	ReservedResourceIdTracker::RefId	ReservedResourceIdTracker::ref_id
+components/viz/common/resources/resource_id.cc	38	ReservedResourceIdTracker::UnrefId	ReservedResourceIdTracker::unref_id
+components/viz/common/resources/resource_id.cc	38	ReservedResourceIdTracker::IsTracked	ReservedResourceIdTracker::is_tracked
+components/viz/common/surfaces/frame_sink_id.h	45	(file)	frame_sink_id (module)
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::FrameSinkId	builtin Default for FrameSinkId
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::FrameSinkId	FrameSinkId::new
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::is_valid	FrameSinkId::is_valid
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::client_id	FrameSinkId::client_id
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::sink_id	FrameSinkId::sink_id
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkId::hash	FrameSinkId::hash_value
+components/viz/common/surfaces/frame_sink_id.h	45	FrameSinkIdHash::operator()	FrameSinkIdHash::hash
+components/viz/common/surfaces/frame_sink_id.cc	24	(file)	frame_sink_id (module)
+components/viz/common/surfaces/frame_sink_id.cc	24	FrameSinkId::ToString	FrameSinkId::to_string_plain
+components/viz/common/surfaces/frame_sink_id.cc	24	FrameSinkId::ToString	FrameSinkId::to_string_with_label
+components/viz/common/surfaces/frame_sink_id.cc	24	operator<<	builtin Display for FrameSinkId
+components/viz/common/surfaces/frame_sink_id.cc	24	FrameSinkId::WriteIntoTrace	FrameSinkId::write_into_trace
+components/viz/common/surfaces/local_surface_id.h	95	(file)	local_surface_id (module)
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::LocalSurfaceId	builtin Default for LocalSurfaceId
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::LocalSurfaceId	LocalSurfaceId::new
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::LocalSurfaceId	LocalSurfaceId::with_child
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::MaxSequenceId	LocalSurfaceId::max_sequence_id
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::is_valid	LocalSurfaceId::is_valid
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::parent_sequence_number	LocalSurfaceId::parent_sequence_number
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::child_sequence_number	LocalSurfaceId::child_sequence_number
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::embed_token	LocalSurfaceId::embed_token
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::embed_trace_id	LocalSurfaceId::embed_trace_id
+components/viz/common/surfaces/local_surface_id.h	95	LocalSurfaceId::submission_trace_id	LocalSurfaceId::submission_trace_id
+components/viz/common/surfaces/local_surface_id.cc	65	(file)	local_surface_id (module)
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::hash	LocalSurfaceId::hash
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::persistent_hash	LocalSurfaceId::persistent_hash
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::ToString	LocalSurfaceId::to_string_with_verbose
+components/viz/common/surfaces/local_surface_id.cc	65	operator<<	builtin Display for LocalSurfaceId
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::IsNewerThan	LocalSurfaceId::is_newer_than
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::IsNewerThanIgnoringEmbedToken	LocalSurfaceId::is_newer_than_ignoring_embed_token
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::IsNewerThanOrEmbeddingChanged	LocalSurfaceId::is_newer_than_or_embedding_changed
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::IsSameOrNewerThan	LocalSurfaceId::is_same_or_newer_than
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::ToSmallestId	LocalSurfaceId::to_smallest_id
+components/viz/common/surfaces/local_surface_id.cc	65	LocalSurfaceId::WriteIntoTrace	LocalSurfaceId::write_into_trace
+components/viz/common/traced_value.h	40	(file)	traced_value (module)
+components/viz/common/traced_value.h	40	TracedValue::Id::Id	TracedValueId::new
+components/viz/common/traced_value.cc	43	(file)	traced_value (module)
+components/viz/common/traced_value.cc	43	TracedValue::AppendIDRef	TracedValue::append_id_ref
+components/viz/common/traced_value.cc	43	TracedValue::SetIDRef	TracedValue::set_id_ref
+components/viz/common/traced_value.cc	43	TracedValue::MakeDictIntoImplicitSnapshot	TracedValue::make_dict_into_implicit_snapshot
+components/viz/common/traced_value.cc	43	TracedValue::MakeDictIntoImplicitSnapshotWithCategory	TracedValue::make_dict_into_implicit_snapshot_with_category
+components/viz/common/traced_value.cc	43	TracedValue::MakeDictIntoImplicitSnapshotWithCategory	TracedValue::make_dict_into_implicit_snapshot_with_category_and_base_type
+components/viz/service/gl/gpu_log_message_manager.h	57	(file)	gpu_log_message_manager (module)
+components/viz/service/gl/gpu_log_message_manager.h	57	GpuLogMessageManager::LogMessage::LogMessage	builtin struct fields of LogMessage
+components/viz/service/gl/gpu_log_message_manager.cc	123	(file)	gpu_log_message_manager (module)
+components/viz/service/gl/gpu_log_message_manager.cc	123	PreInitializeLogHandler	pre_initialize_log_handler
+components/viz/service/gl/gpu_log_message_manager.cc	123	PostInitializeLogHandler	post_initialize_log_handler
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::GetInstance	GpuLogMessageManager::get_instance
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::AddDeferredMessage	GpuLogMessageManager::add_deferred_message
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::RouteMessage	GpuLogMessageManager::route_message
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::FlushMessages	GpuLogMessageManager::flush_messages
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::InstallPreInitializeLogHandler	GpuLogMessageManager::install_pre_initialize_log_handler
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::InstallPostInitializeLogHandler	GpuLogMessageManager::install_post_initialize_log_handler
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::ShutdownLogging	GpuLogMessageManager::shutdown_logging_with
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::Bind	GpuLogMessageManager::bind
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::BindOnIOThread	GpuLogMessageManager::bind_on_io_thread
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::ResetLoggingOnIOThread	GpuLogMessageManager::reset_logging_on_io_thread
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::TerminateProcess	GpuLogMessageManager::terminate_process
+components/viz/service/gl/gpu_log_message_manager.cc	123	GpuLogMessageManager::TerminateProcessOnIO	terminate_process_on_io
+components/actor/core/tool_declaration.h	32	(file)	tool_declaration (module)
+components/actor/core/tool_declaration.cc	47	(file)	tool_declaration (module)
+components/actor/core/tool_declaration.cc	47	ToolDeclaration::ToolDeclaration	ToolDeclaration::new
+components/actor/core/tool_declaration.cc	47	ToolDeclaration::Clone	builtin Clone for ToolDeclaration
+components/actor/core/tool_declaration.cc	47	ToolDeclaration::ToProto	ToolDeclaration::to_proto
+components/wifi/wifi_service.h	72	(file)	wifi_service (module)
+components/wifi/wifi_service.h	72	WiFiService::Initialize	WiFiService::initialize
+components/wifi/wifi_service.h	72	WiFiService::UnInitialize	WiFiService::un_initialize
+components/wifi/wifi_service.h	72	WiFiService::GetProperties	WiFiService::get_properties
+components/wifi/wifi_service.h	72	WiFiService::GetManagedProperties	WiFiService::get_managed_properties
+components/wifi/wifi_service.h	72	WiFiService::GetState	WiFiService::get_state
+components/wifi/wifi_service.h	72	WiFiService::SetProperties	WiFiService::set_properties
+components/wifi/wifi_service.h	72	WiFiService::CreateNetwork	WiFiService::create_network
+components/wifi/wifi_service.h	72	WiFiService::GetVisibleNetworks	WiFiService::get_visible_networks
+components/wifi/wifi_service.h	72	WiFiService::RequestNetworkScan	WiFiService::request_network_scan
+components/wifi/wifi_service.h	72	WiFiService::StartConnect	WiFiService::start_connect
+components/wifi/wifi_service.h	72	WiFiService::StartDisconnect	WiFiService::start_disconnect
+components/wifi/wifi_service.h	72	WiFiService::GetKeyFromSystem	WiFiService::get_key_from_system
+components/wifi/wifi_service.h	72	WiFiService::SetEventObservers	WiFiService::set_event_observers
+components/wifi/wifi_service.h	72	WiFiService::RequestConnectedNetworkUpdate	WiFiService::request_connected_network_update
+components/wifi/wifi_service.h	72	WiFiService::GetConnectedNetworkSSID	WiFiService::get_connected_network_ssid
+components/wifi/wifi_service.h	72	WiFiService::Create	other-system Windows
+components/wifi/wifi_service.cc	12	(file)	wifi_service (module)
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.h	35	(file)	sqlite_encrypted_vfs_metrics (module)
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	(file)	sqlite_encrypted_vfs_metrics (module)
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	DatabaseActionToString	database_action_to_string
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	KeyActionToString	key_action_to_string
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	GetDatabaseActionHistogramName	get_database_action_histogram_name
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	GetDatabaseActionTimeHistogramName	get_database_action_time_histogram_name
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	GetKeyActionHistogramName	get_key_action_histogram_name
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	GetKeyActionTimeHistogramName	get_key_action_time_histogram_name
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	RecordDatabaseAction	record_database_action
+components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.cc	53	RecordKeyAction	record_key_action
+components/translate/core/browser/translate_driver.h	72	(file)	translate_driver (module)
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::LanguageDetectionObserver::OnTranslateDriverDestroyed	LanguageDetectionObserver::on_translate_driver_destroyed
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::LanguageDetectionObserver::OnLanguageDetermined	LanguageDetectionObserver::on_language_determined
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::IsLinkNavigation	TranslateDriver::is_link_navigation
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::OnTranslateEnabledChanged	TranslateDriver::on_translate_enabled_changed
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::OnIsPageTranslatedChanged	TranslateDriver::on_is_page_translated_changed
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::PrepareToTranslatePage	TranslateDriver::prepare_to_translate_page
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::TranslatePage	TranslateDriver::translate_page
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::RevertTranslation	TranslateDriver::revert_translation
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::IsIncognito	TranslateDriver::is_incognito
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::GetContentsMimeType	TranslateDriver::get_contents_mime_type
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::GetLastCommittedURL	TranslateDriver::get_last_committed_url
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::GetVisibleURL	TranslateDriver::get_visible_url
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::GetUkmSourceId	TranslateDriver::get_ukm_source_id
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::HasCurrentPage	TranslateDriver::has_current_page
+components/translate/core/browser/translate_driver.h	72	TranslateDriver::language_detection_observers	TranslateDriverBase::language_detection_observers
+components/translate/core/browser/translate_driver.h	72	ScopedObservationTraits< translate::TranslateDriver, translate::TranslateDriver::LanguageDetectionObserver>::AddObserver	TranslateDriver::add_language_detection_observer
+components/translate/core/browser/translate_driver.h	72	ScopedObservationTraits< translate::TranslateDriver, translate::TranslateDriver::LanguageDetectionObserver>::RemoveObserver	TranslateDriver::remove_language_detection_observer
+components/translate/core/browser/translate_driver.cc	17	(file)	translate_driver (module)
+components/translate/core/browser/translate_driver.cc	17	TranslateDriver::TranslateDriver	builtin Default for TranslateDriverBase
+components/translate/core/browser/translate_driver.cc	17	TranslateDriver::~TranslateDriver	TranslateDriverBase::drop
+components/translate/core/browser/translate_driver.cc	17	TranslateDriver::AddLanguageDetectionObserver	TranslateDriver::add_language_detection_observer
+components/translate/core/browser/translate_driver.cc	17	TranslateDriver::RemoveLanguageDetectionObserver	TranslateDriver::remove_language_detection_observer
+components/download/public/common/download_danger_type.h	36	(file)	download_danger_type (module)
+components/download/public/common/download_danger_type.cc	61	(file)	download_danger_type (module)
+components/download/public/common/download_danger_type.cc	61	GetDownloadDangerTypeString	get_download_danger_type_string
+components/pdf/renderer/pdf_accessibility_metrics.h	99	(file)	pdf_accessibility_metrics (module)
+components/proxy_config/proxy_prefs.h	36	(file)	proxy_prefs (module)
+components/proxy_config/proxy_prefs.cc	63	(file)	proxy_prefs (module)
+components/proxy_config/proxy_prefs.cc	63	IntToProxyMode	int_to_proxy_mode
+components/proxy_config/proxy_prefs.cc	63	StringToProxyMode	string_to_proxy_mode
+components/proxy_config/proxy_prefs.cc	63	ProxyModeToString	proxy_mode_to_string
+components/proxy_config/proxy_prefs.cc	63	ConfigStateToDebugString	config_state_to_debug_string

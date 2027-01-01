@@ -1,0 +1,18 @@
+[package]
+name = "gpu-ipc-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's gpu/ipc/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-viz-s1 = { path = "../components-viz-s1" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+gpu-config-s1 = { path = "../gpu-config-s1" }
+third-party-api = { path = "../third-party-api" }

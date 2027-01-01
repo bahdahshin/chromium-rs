@@ -1,0 +1,53 @@
+# C++ file	lines	function	in Rust
+ash/constants/ash_extension_constants.h	91	(file)	ash_extension_constants: every constant of extension_misc
+ash/constants/ash_login_pref_names.h	82	(file)	ash_login_pref_names: every constant of ash::prefs
+ash/constants/chrome_webui_url_constants.h	37	(file)	chrome_webui_url_constants: every constant of ash::chrome_urls
+ash/constants/notifier_catalogs.h	284	(file)	notifier_catalogs: the three catalog enums with their MAX_VALUE; deprecated values left out
+ash/constants/url_constants.h	136	(file)	url_constants: every constant of ash::external_urls
+ash/constants/web_app_id_constants.h	82	(file)	web_app_id_constants: every constant, including kSampleSystemWebAppId
+ash/constants/webui_url_constants.h	145	(file)	webui_url_constants: every constant, and the host list used by is_system_web_ui_host
+ash/constants/webui_url_constants.cc	40	(file)	webui_url_constants: IsSystemWebUIHost as is_system_web_ui_host
+ash/constants/webui_url_constants.cc	40	IsSystemWebUIHost	is_system_web_ui_host
+ash/capture_mode/capture_mode_types.h	93	(file)	capture_mode_types: every enum, ActionButtonRank and to_int
+ash/capture_mode/capture_mode_types.h	93	ToInt	to_int
+ash/capture_mode/capture_mode_types.h	93	ActionButtonRank::ActionButtonRank	ActionButtonRank::new
+ash/capture_mode/capture_mode_types.h	93	ActionButtonRank::operator<	ActionButtonRank::partial_cmp
+ash/wm/desks/desks_histogram_enums.h	92	(file)	desks_histogram_enums: the three enums and every histogram name
+ash/wm/wm_metrics.h	57	(file)	wm_metrics: WindowSnapActionSource and every histogram name
+ash/wm/wm_metrics.cc	41	(file)	wm_metrics: operator<< as the fmt::Display of WindowSnapActionSource
+ash/wm/wm_metrics.cc	41	operator<<	WindowSnapActionSource::fmt
+ash/hud_display/memory_status.h	70	(file)	memory_status: MemoryStatus, its accessors and the two counter types
+ash/hud_display/memory_status.h	70	MemoryStatus::total_ram_size	MemoryStatus::total_ram_size
+ash/hud_display/memory_status.h	70	MemoryStatus::total_free	MemoryStatus::total_free
+ash/hud_display/memory_status.h	70	MemoryStatus::gpu_kernel	MemoryStatus::gpu_kernel
+ash/hud_display/memory_status.h	70	MemoryStatus::browser_rss	MemoryStatus::browser_rss
+ash/hud_display/memory_status.h	70	MemoryStatus::browser_rss_shared	MemoryStatus::browser_rss_shared
+ash/hud_display/memory_status.h	70	MemoryStatus::arc_rss	MemoryStatus::arc_rss
+ash/hud_display/memory_status.h	70	MemoryStatus::arc_rss_shared	MemoryStatus::arc_rss_shared
+ash/hud_display/memory_status.h	70	MemoryStatus::gpu_rss	MemoryStatus::gpu_rss
+ash/hud_display/memory_status.h	70	MemoryStatus::gpu_rss_shared	MemoryStatus::gpu_rss_shared
+ash/hud_display/memory_status.h	70	MemoryStatus::renderers_rss	MemoryStatus::renderers_rss
+ash/hud_display/memory_status.h	70	MemoryStatus::renderers_rss_shared	MemoryStatus::renderers_rss_shared
+ash/hud_display/memory_status.h	70	MemoryStatus::ProcessMemoryCountersByFlag::rss	ProcessMemoryCountersByFlag::rss
+ash/hud_display/memory_status.h	70	MemoryStatus::ProcessMemoryCountersByFlag::rss_shared	ProcessMemoryCountersByFlag::rss_shared
+ash/hud_display/memory_status.h	70	MemoryStatus::ProcessMemoryCountersByCgroup::rss	ProcessMemoryCountersByCgroup::rss
+ash/hud_display/memory_status.h	70	MemoryStatus::ProcessMemoryCountersByCgroup::rss_shared	ProcessMemoryCountersByCgroup::rss_shared
+ash/hud_display/memory_status.cc	135	(file)	memory_status: the /proc readers and the counting, with the system calls behind MemoryStatusSource
+ash/hud_display/memory_status.cc	135	GetProcPidDir	get_proc_pid_dir
+ash/hud_display/memory_status.cc	135	ReadProcFile	read_proc_file
+ash/hud_display/memory_status.cc	135	GetProcCmdline	get_proc_cmdline
+ash/hud_display/memory_status.cc	135	GetProcVM_RSS	get_proc_vm_rss
+ash/hud_display/memory_status.cc	135	GetProcVM_SHARED	get_proc_vm_shared
+ash/hud_display/memory_status.cc	135	MemoryStatus::ProcessMemoryCountersByFlag::ProcessMemoryCountersByFlag	ProcessMemoryCountersByFlag::new
+ash/hud_display/memory_status.cc	135	MemoryStatus::ProcessMemoryCountersByFlag::TryRead	ProcessMemoryCountersByFlag::try_read
+ash/hud_display/memory_status.cc	135	MemoryStatus::ProcessMemoryCountersByCgroup::ProcessMemoryCountersByCgroup	ProcessMemoryCountersByCgroup::new
+ash/hud_display/memory_status.cc	135	MemoryStatus::ProcessMemoryCountersByCgroup::TryRead	ProcessMemoryCountersByCgroup::try_read
+ash/hud_display/memory_status.cc	135	MemoryStatus::MemoryStatus	MemoryStatus::new
+ash/hud_display/memory_status.cc	135	MemoryStatus::UpdatePerProcessStat	MemoryStatus::update_per_process_stat
+ash/hud_display/memory_status.cc	135	MemoryStatus::UpdateMeminfo	MemoryStatus::update_meminfo
+ash/quick_pair/common/account_key_failure.h	23	(file)	account_key_failure: the AccountKeyFailure enum
+ash/quick_pair/common/account_key_failure.cc	42	(file)	account_key_failure: operator<< as the fmt::Display of AccountKeyFailure
+ash/quick_pair/common/account_key_failure.cc	42	operator<<	AccountKeyFailure::fmt
+ash/quick_pair/common/pair_failure.h	46	(file)	pair_failure: the PairFailure enum
+ash/quick_pair/common/pair_failure.cc	123	(file)	pair_failure: operator<< as the fmt::Display of PairFailure
+ash/quick_pair/common/pair_failure.cc	123	operator<<	PairFailure::fmt

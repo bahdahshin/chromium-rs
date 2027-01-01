@@ -1,0 +1,14 @@
+# C++ file	lines	function	in Rust
+sandbox/linux/system_headers/linux_seccomp.h	150	(file)	linux_seccomp: the constants, the seccomp structures, the ioctl numbers (ioc, seccomp_io, seccomp_ior, seccomp_iow, seccomp_iowr and the SECCOMP_IOCTL_* constants)
+sandbox/linux/bpf_dsl/seccomp_macros.h	284	(file)	seccomp_macros: SECCOMP_MAX_PROGRAM_SIZE, the offset constants and functions, RegisterSlots with the register tables UCONTEXT and USER_REGS of each architecture, the host selection, StackMemory
+sandbox/linux/system_headers/arm64_linux_syscalls.h	958	(file)	arm64_linux_syscalls: the NR_* constants (318 numbers) and ALL, in the order of the C++ file
+remoting/host/chromeos/chromeos_enterprise_params.h	47	(file)	chromeos_enterprise_params: ChromeOsEnterpriseRequestOrigin, ChromeOsEnterpriseAudioPlayback, ChromeOsEnterpriseParams with its fields and Default; the copy, assignment, equality and destructor are derives
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	(file)	chromeos_enterprise_params: the key constants of the anonymous namespace and the string values, as private constants
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ConvertStringToChromeOsEnterpriseRequestOrigin	convert_string_to_chrome_os_enterprise_request_origin (gives None for unknown text)
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ConvertChromeOsEnterpriseRequestOriginToString	convert_chrome_os_enterprise_request_origin_to_string
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	GetRequestOriginOrDefault	get_request_origin_or_default
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ConvertStringToChromeOsEnterpriseAudioPlayback	convert_string_to_chrome_os_enterprise_audio_playback (gives None for unknown text)
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	GetAudioPlaybackOrDefault	get_audio_playback_or_default
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ConvertChromeOsEnterpriseAudioPlaybackToString	convert_chrome_os_enterprise_audio_playback_to_string
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ChromeOsEnterpriseParams::FromDict	ChromeOsEnterpriseParams::from_dict
+remoting/host/chromeos/chromeos_enterprise_params.cc	171	ChromeOsEnterpriseParams::ToDict	ChromeOsEnterpriseParams::to_dict

@@ -1,0 +1,60 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ui/browser_window/public/browser_window_features.h	415	(file)	trait BrowserWindowFeatures
+chrome/browser/ui/tabs/tab_enums.h	101	(file)	TabMutedReason, CloseTabSource, TabCloseTypes, AddTabTypes, NewTabTypes, TabActivationTypes, VerticalTabStripCollapseState, TabGroupFocusEntryPoint, TabGroupFocusExitReason, FreezingVoteReason, tabs::AgentActivityState, tabs::AgentIndicatorState, tabs::AgentTabIndicatorStyle
+chrome/browser/ui/toasts/api/toast_id.h	80	(file)	ToastId enum with MIN_VALUE and MAX_VALUE
+chrome/browser/ui/toasts/api/toast_id.cc	149	(file)	get_toast_name (the names of the switch, as match arms)
+chrome/browser/ui/toasts/api/toast_id.cc	149	GetToastName	get_toast_name
+chrome/browser/ui/view_ids.h	73	(file)	ViewId newtype with one associated constant per ViewID value
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	(file)	AuthenticatorRequestSheetModel trait, IllustrationPair, AcceptButtonState, SheetIllustrations
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::IllustrationPair::IllustrationPair	new
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::IllustrationPair::get	get
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::IsActivityIndicatorVisible	is_activity_indicator_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::IsCancelButtonVisible	is_cancel_button_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::GetCancelButtonLabel	get_cancel_button_label
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::GetAcceptButtonState	get_accept_button_state
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::GetAcceptButtonLabel	get_accept_button_label
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::GetStepTitle	get_step_title
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::GetStepDescription	get_step_description
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::OnBack	on_back
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::OnAccept	on_accept
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::OnCancel	on_cancel
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::lottie_illustrations	lottie_illustrations
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.h	56	AuthenticatorRequestSheetModel::vector_illustrations	vector_illustrations
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	(file)	default methods of the AuthenticatorRequestSheetModel trait
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::GetAdditionalDescriptions	get_additional_descriptions
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::GetError	get_error
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::GetHint	get_hint
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::IsGpmSettingsButtonVisible	is_gpm_settings_button_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::IsOtherMechanismButtonVisible	is_other_mechanism_button_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::IsForgotGPMPinButtonVisible	is_forgot_gpm_pin_button_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::IsGPMPinOptionsButtonVisible	is_gpm_pin_options_button_visible
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::GetOtherMechanismButtonLabel	get_other_mechanism_button_label
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::OnOpenGpmSettingsButtonPressed	on_open_gpm_settings_button_pressed
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::OnForgotGPMPin	on_forgot_gpm_pin
+chrome/browser/ui/webauthn/authenticator_request_sheet_model.cc	33	AuthenticatorRequestSheetModel::OnGPMPinOptionChosen	on_gpm_pin_option_chosen
+chrome/browser/ui/webui/management/management_ui_constants.h	100	(file)	string constants of management_ui_constants (all declared ones except kPolicyKeyReportDlpEvents)
+chrome/browser/ui/webui/management/management_ui_constants.cc	136	(file)	string constants of management_ui_constants, with their values
+chrome/browser/vr/elements/ui_element_name.h	42	(file)	UiElementName enum and NUM_UI_ELEMENT_NAMES
+chrome/browser/vr/elements/ui_element_name.cc	44	(file)	ui_element_name_to_string and the name table in its match
+chrome/browser/vr/elements/ui_element_name.cc	44	UiElementNameToString	ui_element_name_to_string
+chrome/browser/vr/ui_scene_constants.h	236	(file)	scene constants of ui_scene_constants, f32 and i32, with deg_to_rad
+chrome/browser/web_applications/file_utils_wrapper.h	39	(file)	FileUtils trait, FileUtilsWrapper, FileInfo, TestFileUtils marker trait
+chrome/browser/web_applications/file_utils_wrapper.cc	46	(file)	default bodies of FileUtils and the inherent methods of FileUtilsWrapper
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::PathExists	path_exists
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::DirectoryExists	directory_exists
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::CreateDirectory	create_directory
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::GetFileInfo	get_file_info
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::WriteFile	write_file
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::Move	move_path
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::IsDirectoryEmpty	is_directory_empty
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::ReadFileToString	read_file_to_string
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::DeleteFile	delete_file
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::DeleteFileRecursively	delete_file_recursively
+chrome/browser/web_applications/file_utils_wrapper.cc	46	FileUtilsWrapper::AsTestFileUtils	as_test_file_utils
+chrome/browser/web_applications/user_display_mode.h	19	(file)	UserDisplayMode enum (the mojom values) and the functions of this header
+chrome/browser/web_applications/user_display_mode.cc	61	(file)	function bodies of user_display_mode, with the ChromeOS and Linux branches as _for_platform
+chrome/browser/web_applications/user_display_mode.cc	61	ToWebAppSpecificsUserDisplayMode	to_web_app_specifics_user_display_mode
+chrome/browser/web_applications/user_display_mode.cc	61	ToMojomUserDisplayMode	to_mojom_user_display_mode
+chrome/browser/web_applications/user_display_mode.cc	61	ResolvePlatformSpecificUserDisplayMode	resolve_platform_specific_user_display_mode
+chrome/browser/web_applications/user_display_mode.cc	61	SetPlatformSpecificUserDisplayMode	set_platform_specific_user_display_mode
+chrome/browser/web_applications/user_display_mode.cc	61	HasCurrentPlatformUserDisplayMode	has_current_platform_user_display_mode

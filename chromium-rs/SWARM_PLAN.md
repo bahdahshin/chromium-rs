@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196. Stage 5 has begun, by decision: it takes code from all of Chromium and has 1,000 agents. [Its first batch](#stage-5-batch-1) counts 764 lines for each agent, or 326 with the agents of a run that was cut short.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-last-repair-round) is in the section on the last repair round of stage 4.
+The [current forecast](#stage-5-batch-1) is in the section on batch 1 of stage 5.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1355,6 +1355,93 @@ After that, every change of this round to the production code of the accepted sl
 | about 300 lines, as in stage 4 so far | about 708,000 | 6.0% |
 
 The upper number is unlikely, because almost no ordinary code is left.
+
+### Stage 5, batch 1
+
+Stage 5 takes its slices from all of Chromium. New are `chrome/browser`, `content`, `ash`, `ui`, `extensions`, `sandbox` and Blink. About 1.2 million lines there are ready, which means that everything they need is ported. Files for other systems, generated files and test helpers stay out.
+
+This batch ported 50 slices, and 49 of them are accepted:
+
+| | Lines |
+|---|---:|
+| Handled | 80,882 |
+| Fully ported | 78,017 |
+| **Fully ported and accepted: these count** | **75,626** |
+
+**Cost:** 99 agents and 22.5 million tokens, about 227,000 for each. That is 764 lines that count for each agent, more than in any batch before. Two things explain it:
+
+- Most files of this batch hold constants, enums, tables and small classes, with few C++ tests.
+- A first run was cut short, because its agents could not write any more. It used 133 agents and 10.5 million tokens, and left 17 finished ports that this run only had to review. With those agents it is 326 lines for each agent.
+
+How the results were checked:
+
+- **By script:** every system call number for x86-64, ARM, ARM64 and MIPS64, 502 key symbols, 733 entries of the table from keys to characters, both lists of Chinese characters, and nearly all strings of the 50 slices.
+- **By hand, next to the C++:** the stored registrations of GCM, the messages of its connection, the pickle traits, the GPU structures from other processes, the network settings that a rollback keeps, the reasons for a disabled extension, and the sync metadata of bookmarks. No difference was found that is not documented.
+- The other files were compared by their reviewers only.
+
+Parts that only Windows, macOS, iOS or Android compile are left out, also inside files that count. The `src/lib.rs` of each crate lists them.
+
+**Forecast**, with about 755,000 lines (6.5%) that count now and 768 agents left in stage 5:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 326 lines, as in this batch with the first run | about 1,005,000 | 8.6% |
+| about 764 lines, as in this batch without it | about 1,342,000 | 11.5% |
+
+The upper number is unlikely, because the next slices have about four times as many C++ test lines for their size. The whole codebase can't be ported with these agents.
+
+| Slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `ash-constants-s3` | 1,619 | 100% | Accepted |
+| `ash-public-s1` | 1,701 | 100% | Accepted |
+| `ash-public-s2` | 1,563 | 100% | Accepted |
+| `ash-system-s1` | 1,740 | 94% | Accepted |
+| `cc-base-s1` | 1,697 | 97% | Accepted |
+| `chrome-browser-s1` | 1,708 | 100% | Accepted |
+| `chrome-browser-s10` | 1,654 | 91% | Accepted |
+| `chrome-browser-s2` | 1,738 | 100% | Accepted |
+| `chrome-browser-s3` | 1,747 | 100% | Accepted |
+| `chrome-browser-s4` | 1,743 | 82% | Accepted |
+| `chrome-browser-s5` | 1,703 | 100% | Accepted |
+| `chrome-browser-s6` | 1,738 | 100% | Accepted |
+| `chrome-browser-s7` | 1,723 | 100% | Accepted |
+| `chrome-browser-s8` | 1,689 | 100% | Accepted |
+| `chrome-browser-s9` | 1,630 | 100% | Accepted |
+| `chromeos-ash-s36` | 1,695 | 83% | Accepted |
+| `chromeos-ash-s37` | 1,693 | 95% | Accepted |
+| `components-compose-s1` | 1,691 | 100% | Accepted |
+| `components-domain-reliability-s2` | 1,423 | 100% | Accepted |
+| `components-enterprise-s1` | 1,587 | 100% | Accepted |
+| `components-language-detection-s1` | 1,695 | 100% | Accepted |
+| `components-page-content-annotations-s1` | 1,560 | 100% | Accepted |
+| `components-payments-s1` | 1,690 | 100% | Accepted |
+| `components-services-s2` | 1,679 | 100% | Accepted |
+| `components-speech-s1` | 1,660 | 100% | Accepted |
+| `components-user-education-s1` | 1,014 | 100% | Accepted |
+| `components-viz-s2` | 1,712 | 96% | Accepted |
+| `components-webui-s1` | 1,713 | 100% | Accepted |
+| `content-browser-s1` | 1,678 | 88% | Accepted |
+| `content-public-s5` | 1,745 | 100% | Accepted |
+| `content-public-s6` | 1,035 | 75% | Accepted |
+| `extensions-browser-s1` | 1,726 | 100% | Accepted |
+| `extensions-common-s1` | 1,427 | 100% | Accepted |
+| `extensions-common-s2` | 1,230 | 92% | Accepted |
+| `google-apis-youtube-music-s1` | 1,740 | 74% | Accepted |
+| `gpu-ipc-s1` | 1,722 | 100% | Accepted |
+| `media-audio-s1` | 977 | 100% | Accepted |
+| `media-base-s11` | 1,748 | 100% | Accepted |
+| `sandbox-linux-s1` | 1,610 | 100% | Accepted |
+| `sandbox-linux-s2` | 1,275 | 100% | Accepted |
+| `sandbox-linux-s3` | 1,690 | 100% | Accepted |
+| `sandbox-linux-s4` | 1,614 | 100% | Accepted |
+| `third-party-blink-s1` | 2,607 | 92% | Not accepted: the throttling URL loader with its 34 C++ tests, the 19 tests of the manifest and the checks of language tags are not ported, and some of its files have not been compared with the C++ |
+| `third-party-blink-s2` | 1,733 | 100% | Accepted |
+| `ui-accessibility-s1` | 1,618 | 100% | Accepted |
+| `ui-base-s3` | 1,740 | 96% | Accepted |
+| `ui-display-s1` | 1,338 | 100% | Accepted |
+| `ui-events-s1` | 1,724 | 70% | Accepted |
+| `ui-events-s2` | 969 | 100% | Accepted |
+| `ui-gfx-s6` | 1,731 | 100% | Accepted |
 
 ## 5. Rules for each slice
 

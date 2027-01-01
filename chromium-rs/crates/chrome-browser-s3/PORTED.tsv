@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	(file)	AppRestriction AppState AppNotification ChromeAppActivityState AppId PauseAppInfo AppLimit AppActivity ActiveTime
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppId::app_type	AppId::app_type
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppId::app_id	AppId::app_id
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppLimit::restriction	AppLimit::restriction
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppLimit::last_updated	AppLimit::last_updated
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppLimit::daily_limit	AppLimit::daily_limit
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::ActiveTime::active_from	ActiveTime::active_from
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::ActiveTime::active_to	ActiveTime::active_to
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::is_active	AppActivity::is_active
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::app_state	AppActivity::app_state
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::active_times	AppActivity::active_times
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::last_notification	AppActivity::last_notification
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::set_last_notification	AppActivity::set_last_notification
+chrome/browser/ash/child_accounts/time_limits/app_types.h	134	AppActivity::set_running_active_time	AppActivity::set_running_active_time
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	(file)	ActiveTime::MERGE_PRECISION
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppTypeToString	app_type_to_string
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	CanMerge	can_merge
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppId::AppId	AppId::new
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppId::operator<	builtin Ord
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	operator<<	builtin Display
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	PauseAppInfo::PauseAppInfo	PauseAppInfo::new
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppLimit::AppLimit	AppLimit::new
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::Merge	ActiveTime::merge
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::ActiveTime	ActiveTime::new
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::operator==	builtin PartialEq
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::operator!=	builtin PartialEq
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::Contains	ActiveTime::contains
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::IsEarlierThan	ActiveTime::is_earlier_than
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::IsLaterThan	ActiveTime::is_later_than
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::set_active_from	ActiveTime::set_active_from
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ActiveTime::set_active_to	ActiveTime::set_active_to
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::AppActivity	AppActivity::new
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::AppActivity	AppActivity::with_running_active_time
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::SetAppState	AppActivity::set_app_state
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::SetAppActive	AppActivity::set_app_active
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::SetAppInactive	AppActivity::set_app_inactive
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::ResetRunningActiveTime	AppActivity::reset_running_active_time
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::RunningActiveTime	AppActivity::running_active_time
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::CaptureOngoingActivity	AppActivity::capture_ongoing_activity
+chrome/browser/ash/child_accounts/time_limits/app_types.cc	195	AppActivity::TakeActiveTimes	AppActivity::take_active_times
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.h	46	(file)	constants URL_LIST to ACTIVITY_REPORTING_ENABLED and the functions below
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	(file)	constants URL_LIST to ACTIVITY_REPORTING_ENABLED
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	PolicyStringToAppType	policy_string_to_app_type
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppTypeToPolicyString	app_type_to_policy_string
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	PolicyStringToAppRestriction	policy_string_to_app_restriction
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppRestrictionToPolicyString	app_restriction_to_policy_string
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppIdFromDict	app_id_from_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppIdToDict	app_id_to_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppIdFromAppInfoDict	app_id_from_app_info_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppLimitFromDict	app_limit_from_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppLimitToDict	app_limit_to_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	ResetTimeFromDict	reset_time_from_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	ResetTimeToDict	reset_time_to_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	ActivityReportingEnabledFromDict	activity_reporting_enabled_from_dict
+chrome/browser/ash/child_accounts/time_limits/app_time_policy_helpers.cc	251	AppLimitsFromDict	app_limits_from_dict
+chrome/browser/ash/crostini/crostini_simple_types.h	168	(file)	CrostiniResult RestartSource VmState DiskImageProgressStatus ImportContainerProgressStatus ContainerVersion StreamingExportStatus ContainerInfo CorruptionStates CrostiniDiskImageType ContainerOsVersion CrostiniSuccessCallback
+chrome/browser/ash/crostini/crostini_simple_types.cc	107	(file)	CrostiniResult::name
+chrome/browser/ash/crostini/crostini_simple_types.cc	107	CrostiniResultString	crostini_result_string
+chrome/browser/ash/crostini/crostini_simple_types.cc	107	ContainerInfo::ContainerInfo	ContainerInfo::new
+chrome/browser/ash/guest_os/guest_id.h	53	(file)	GuestId and the VmTypeNumbers trait for the proto enum, and the functions below
+chrome/browser/ash/guest_os/guest_id.cc	247	(file)	PROPERTIES_ALLOW_LIST and is_allowed_property
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::GuestId	GuestId::new
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::GuestId	GuestId::with_unknown_type
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::GuestId	GuestId::from_value
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::ToMap	GuestId::to_map
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::ToDictValue	GuestId::to_dict_value
+chrome/browser/ash/guest_os/guest_id.cc	247	operator<	builtin Ord
+chrome/browser/ash/guest_os/guest_id.cc	247	operator==	builtin PartialEq
+chrome/browser/ash/guest_os/guest_id.cc	247	operator<<	GuestId::describe
+chrome/browser/ash/guest_os/guest_id.cc	247	GuestId::Serialize	GuestId::serialize
+chrome/browser/ash/guest_os/guest_id.cc	247	Deserialize	deserialize
+chrome/browser/ash/guest_os/guest_id.cc	247	MatchContainerDict	match_container_dict
+chrome/browser/ash/guest_os/guest_id.cc	247	GetContainers	get_containers
+chrome/browser/ash/guest_os/guest_id.cc	247	AddContainerToPrefs	add_container_to_prefs
+chrome/browser/ash/guest_os/guest_id.cc	247	RemoveContainerFromPrefs	remove_container_from_prefs
+chrome/browser/ash/guest_os/guest_id.cc	247	RemoveVmFromPrefs	remove_vm_from_prefs
+chrome/browser/ash/guest_os/guest_id.cc	247	GetContainerPrefValue	get_container_pref_value
+chrome/browser/ash/guest_os/guest_id.cc	247	UpdateContainerPref	update_container_pref
+chrome/browser/ash/guest_os/guest_id.cc	247	GetContainerVmType	get_container_vm_type
+chrome/browser/ash/guest_os/guest_id.cc	247	UpdateContainerVmType	update_container_vm_type
+chrome/browser/ash/guest_os/guest_id.cc	247	MergeContainerPref	merge_container_pref
+chrome/browser/ash/guest_os/guest_id.cc	247	VmTypeFromPref	vm_type_from_pref
+chrome/browser/ash/input_method/autocorrect_enums.h	110	(file)	AutocorrectActions AutocorrectCompatibilitySummary AutocorrectInternalStates AutocorrectPreference AutocorrectPrefStateTransition AutocorrectQualityBreakdown AutocorrectRejectionBreakdown with MAX_VALUE
+chrome/browser/ash/input_method/input_method_settings_consts.h	156	(file)	all constants, in SCREAMING_SNAKE_CASE
+chrome/browser/ash/login/configuration_keys.h	39	(file)	ConfigurationHandlerSide and the constants
+chrome/browser/ash/login/configuration_keys.cc	107	(file)	the constants and the table ALL_CONFIGURATION_KEYS
+chrome/browser/ash/login/configuration_keys.cc	107	ValidateConfiguration	validate_configuration
+chrome/browser/ash/login/configuration_keys.cc	107	FilterConfiguration	filter_configuration
+chrome/browser/ash/login/oobe_screen.h	44	(file)	OobeScreenPriority StaticOobeScreenId OobeScreenId ScreenSummary OOBE_SCREEN_UNKNOWN
+chrome/browser/ash/login/oobe_screen.cc	25	(file)	ScreenSummary::new and the conversions below
+chrome/browser/ash/login/oobe_screen.cc	25	OobeScreenId::OobeScreenId	OobeScreenId::new
+chrome/browser/ash/login/oobe_screen.cc	25	OobeScreenId::OobeScreenId	builtin From
+chrome/browser/ash/login/oobe_screen.cc	25	OobeScreenId::operator==	builtin PartialEq
+chrome/browser/ash/login/oobe_screen.cc	25	OobeScreenId::operator<	builtin Ord
+chrome/browser/ash/login/oobe_screen.cc	25	operator<<	builtin Display
+chrome/browser/ash/login/oobe_screen.cc	25	StaticOobeScreenId::AsId	StaticOobeScreenId::as_id
+chrome/browser/devtools/visual_logging.h	62	(file)	the event structs with their defaults, and SessionTag
+chrome/browser/devtools/visual_logging.cc	3	(file)	builtin Default for ImpressionEvent

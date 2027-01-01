@@ -1,0 +1,210 @@
+# C++ file	lines	function	in Rust
+cc/base/completion_event.h	64	(file)	ResetPolicy CompletionEvent
+cc/base/completion_event.h	64	CompletionEvent::CompletionEvent	CompletionEvent::new
+cc/base/completion_event.h	64	CompletionEvent::~CompletionEvent	CompletionEvent::drop
+cc/base/completion_event.h	64	CompletionEvent::Wait	CompletionEvent::wait
+cc/base/completion_event.h	64	CompletionEvent::TimedWait	CompletionEvent::timed_wait
+cc/base/completion_event.h	64	CompletionEvent::IsSignaled	CompletionEvent::is_signaled
+cc/base/completion_event.h	64	CompletionEvent::Signal	CompletionEvent::signal
+cc/base/devtools_instrumentation.h	202	(file)	internal::CategoryName internal constants ImageType DecodeType TaskType PAINT_SETUP UPDATE_LAYER
+cc/base/devtools_instrumentation.h	202	ScopedImageTask::ScopedImageTask	ScopedImageTask::new
+cc/base/devtools_instrumentation.h	202	ScopedImageTask::SuppressMetrics	ScopedImageTask::suppress_metrics
+cc/base/devtools_instrumentation.h	202	ScopedLayerTreeTask::ScopedLayerTreeTask	ScopedLayerTreeTask::new
+cc/base/devtools_instrumentation.h	202	ScopedLayerTreeTask::~ScopedLayerTreeTask	builtin Drop, trace end only
+cc/base/devtools_instrumentation.h	202	ScopedCommitTrace::ScopedCommitTrace	ScopedCommitTrace::new
+cc/base/devtools_instrumentation.h	202	ScopedCommitTrace::~ScopedCommitTrace	builtin Drop, trace end only
+cc/base/devtools_instrumentation.h	202	ScopedLayerObjectTracker::ScopedLayerObjectTracker	ScopedLayerObjectTracker::new
+cc/base/devtools_instrumentation.h	202	ScopedLayerObjectTracker::~ScopedLayerObjectTracker	builtin Drop, trace end only
+cc/base/devtools_instrumentation.h	202	DidActivateLayerTree	did_activate_layer_tree
+cc/base/devtools_instrumentation.h	202	DidBeginFrame	did_begin_frame
+cc/base/devtools_instrumentation.h	202	DidDrawFrame	did_draw_frame
+cc/base/devtools_instrumentation.h	202	DidRequestMainThreadFrame	did_request_main_thread_frame
+cc/base/devtools_instrumentation.h	202	DidDropSmoothnessFrame	did_drop_smoothness_frame
+cc/base/devtools_instrumentation.h	202	BeginMainThreadFrameData	begin_main_thread_frame_data
+cc/base/devtools_instrumentation.h	202	WillBeginMainThreadFrame	will_begin_main_thread_frame
+cc/base/devtools_instrumentation.h	202	NeedsBeginFrameData	needs_begin_frame_data
+cc/base/devtools_instrumentation.h	202	NeedsBeginFrameChanged	needs_begin_frame_changed
+cc/base/devtools_instrumentation.cc	101	(file)	internal constants and histogram names of ScopedImageDecodeTask
+cc/base/devtools_instrumentation.cc	101	RecordMicrosecondTimesUmaByDecodeType	record_microsecond_times_uma_by_decode_type
+cc/base/devtools_instrumentation.cc	101	ScopedImageUploadTask::ScopedImageUploadTask	ScopedImageUploadTask::new
+cc/base/devtools_instrumentation.cc	101	ScopedImageUploadTask::~ScopedImageUploadTask	builtin Drop, trace end only
+cc/base/devtools_instrumentation.cc	101	ScopedImageDecodeTask::ScopedImageDecodeTask	ScopedImageDecodeTask::new
+cc/base/devtools_instrumentation.cc	101	ScopedImageDecodeTask::~ScopedImageDecodeTask	ScopedImageDecodeTask::drop
+cc/base/list_container_helper.h	112	(file)	ListContainerHelper CharAllocator PositionInCharAllocator ListIterator ConstIterator ReverseIterator ConstReverseIterator
+cc/base/list_container_helper.cc	440	(file)	DEFAULT_NUM_ELEMENT_TYPES_TO_RESERVE InnerList CharAllocator
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::InnerList	InnerList::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::Erase	InnerList::erase
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::InsertBefore	InnerList::insert_before
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::IsEmpty	InnerList::is_empty
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::IsFull	InnerList::is_full
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::NumElementsAvailable	InnerList::num_elements_available
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::AddElement	InnerList::add_element
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::RemoveLast	InnerList::remove_last
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::Begin	InnerList::begin
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::End	InnerList::end
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::LastElement	InnerList::last_element
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::LastElementOffset	InnerList::last_element_offset
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::ElementAt	InnerList::element_at
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::ElementOffset	InnerList::element_offset
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerList::ElementAtOffset	InnerList::element_at_offset
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::CharAllocator	CharAllocator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::last_list	CharAllocator::last_list_mut
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::last_list	CharAllocator::last_list
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::Allocate	CharAllocator::allocate
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::alignment	CharAllocator::alignment
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::element_size	CharAllocator::element_size
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::list_count	CharAllocator::list_count
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::size	CharAllocator::size
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::IsEmpty	CharAllocator::is_empty
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::Capacity	CharAllocator::capacity
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::Clear	CharAllocator::clear
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::RemoveLast	CharAllocator::remove_last
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::Erase	CharAllocator::erase
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InsertBefore	CharAllocator::insert_before
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::InnerListById	CharAllocator::inner_list_by_id
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::FirstInnerListId	CharAllocator::first_inner_list_id
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::LastInnerListId	CharAllocator::last_inner_list_id
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::NumAvailableElementsInLastList	CharAllocator::num_available_elements_in_last_list
+cc/base/list_container_helper.cc	440	ListContainerHelper::CharAllocator::AllocateNewList	CharAllocator::allocate_new_list
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::PositionInCharAllocator	PositionInCharAllocator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::operator==	builtin derive PartialEq
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::operator!=	builtin derive PartialEq
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::item	PositionInCharAllocator::item
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::Increment	PositionInCharAllocator::increment
+cc/base/list_container_helper.cc	440	ListContainerHelper::PositionInCharAllocator::ReverseIncrement	PositionInCharAllocator::reverse_increment
+cc/base/list_container_helper.cc	440	ListContainerHelper::ListContainerHelper	ListContainerHelper::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::RemoveLast	ListContainerHelper::remove_last
+cc/base/list_container_helper.cc	440	ListContainerHelper::EraseAndInvalidateAllPointers	ListContainerHelper::erase_and_invalidate_all_pointers
+cc/base/list_container_helper.cc	440	ListContainerHelper::InsertBeforeAndInvalidateAllPointers	ListContainerHelper::insert_before_and_invalidate_all_pointers
+cc/base/list_container_helper.cc	440	ListContainerHelper::crbegin	ListContainerHelper::crbegin
+cc/base/list_container_helper.cc	440	ListContainerHelper::crend	ListContainerHelper::crend
+cc/base/list_container_helper.cc	440	ListContainerHelper::rbegin	ListContainerHelper::rbegin
+cc/base/list_container_helper.cc	440	ListContainerHelper::rend	ListContainerHelper::rend
+cc/base/list_container_helper.cc	440	ListContainerHelper::cbegin	ListContainerHelper::cbegin
+cc/base/list_container_helper.cc	440	ListContainerHelper::cend	ListContainerHelper::cend
+cc/base/list_container_helper.cc	440	ListContainerHelper::begin	ListContainerHelper::begin
+cc/base/list_container_helper.cc	440	ListContainerHelper::end	ListContainerHelper::end
+cc/base/list_container_helper.cc	440	ListContainerHelper::IteratorAt	ListContainerHelper::iterator_at
+cc/base/list_container_helper.cc	440	ListContainerHelper::IteratorAt	ListContainerHelper::const_iterator_at
+cc/base/list_container_helper.cc	440	ListContainerHelper::Allocate	ListContainerHelper::allocate
+cc/base/list_container_helper.cc	440	ListContainerHelper::size	ListContainerHelper::size
+cc/base/list_container_helper.cc	440	ListContainerHelper::empty	ListContainerHelper::empty
+cc/base/list_container_helper.cc	440	ListContainerHelper::MaxSizeForDerivedClass	ListContainerHelper::max_size_for_derived_class
+cc/base/list_container_helper.cc	440	ListContainerHelper::GetCapacityInBytes	ListContainerHelper::get_capacity_in_bytes
+cc/base/list_container_helper.cc	440	ListContainerHelper::clear	ListContainerHelper::clear
+cc/base/list_container_helper.cc	440	ListContainerHelper::AvailableSizeWithoutAnotherAllocationForTesting	ListContainerHelper::available_size_without_another_allocation_for_testing
+cc/base/list_container_helper.cc	440	ListContainerHelper::Iterator::Iterator	ListIterator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::Iterator::operator==	builtin derive PartialEq
+cc/base/list_container_helper.cc	440	ListContainerHelper::Iterator::operator!=	builtin derive PartialEq
+cc/base/list_container_helper.cc	440	ListContainerHelper::Iterator::index	ListIterator::index
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstIterator::ConstIterator	builtin From<ListIterator>
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstIterator::ConstIterator	ConstIterator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstIterator::index	ConstIterator::index
+cc/base/list_container_helper.cc	440	ListContainerHelper::ReverseIterator::ReverseIterator	ReverseIterator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::ReverseIterator::index	ReverseIterator::index
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstReverseIterator::ConstReverseIterator	builtin From<ReverseIterator>
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstReverseIterator::ConstReverseIterator	ConstReverseIterator::new
+cc/base/list_container_helper.cc	440	ListContainerHelper::ConstReverseIterator::index	ConstReverseIterator::index
+cc/base/protected_sequence_synchronizer.h	147	(file)	ProtectedSequenceForbidden ProtectedSequenceReadable ProtectedSequenceWritable and their Unique forms
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceSynchronizer::IsOwnerThread	ProtectedSequenceSynchronizer::is_owner_thread
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceSynchronizer::InProtectedSequence	ProtectedSequenceSynchronizer::in_protected_sequence
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceSynchronizer::WaitForProtectedSequenceCompletion	ProtectedSequenceSynchronizer::wait_for_protected_sequence_completion
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden::ProtectedSequenceForbidden	ProtectedSequenceForbidden::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden::Read	ProtectedSequenceForbidden::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden::Write	ProtectedSequenceForbidden::write
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable::ProtectedSequenceReadable	ProtectedSequenceReadable::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable::Read	ProtectedSequenceReadable::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable::Write	ProtectedSequenceReadable::write
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable::ProtectedSequenceWritable	ProtectedSequenceWritable::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable::Read	ProtectedSequenceWritable::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable::Write	ProtectedSequenceWritable::write
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden<std::unique_ptr<T>>::ProtectedSequenceForbidden	ProtectedSequenceForbiddenUnique::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden<std::unique_ptr<T>>::Read	ProtectedSequenceForbiddenUnique::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceForbidden<std::unique_ptr<T>>::Write	ProtectedSequenceForbiddenUnique::write
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable<std::unique_ptr<T>>::ProtectedSequenceReadable	ProtectedSequenceReadableUnique::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable<std::unique_ptr<T>>::Read	ProtectedSequenceReadableUnique::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceReadable<std::unique_ptr<T>>::Write	ProtectedSequenceReadableUnique::write
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable<std::unique_ptr<T>>::ProtectedSequenceWritable	ProtectedSequenceWritableUnique::new
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable<std::unique_ptr<T>>::Read	ProtectedSequenceWritableUnique::read
+cc/base/protected_sequence_synchronizer.h	147	ProtectedSequenceWritable<std::unique_ptr<T>>::Write	ProtectedSequenceWritableUnique::write
+cc/base/switches.h	43	(file)	missing kStrictLayerPropertyChangeChecking: declared in the header, defined in no file of the source tree; the other constants are in switches.rs
+cc/base/switches.cc	44	(file)	all constants of switches.rs, same names and strings, except the one missing above
+cc/base/synced_property.h	118	(file)	PropertyGroup AdditionGroup ScaleGroup SyncedProperty
+cc/base/synced_property.h	118	SyncedProperty::Current	SyncedProperty::current
+cc/base/synced_property.h	118	SyncedProperty::SetCurrent	SyncedProperty::set_current
+cc/base/synced_property.h	118	SyncedProperty::Delta	SyncedProperty::delta
+cc/base/synced_property.h	118	SyncedProperty::PullDeltaForMainThread	SyncedProperty::pull_delta_for_main_thread
+cc/base/synced_property.h	118	SyncedProperty::PushMainToPending	SyncedProperty::push_main_to_pending
+cc/base/synced_property.h	118	SyncedProperty::PushPendingToActive	SyncedProperty::push_pending_to_active
+cc/base/synced_property.h	118	SyncedProperty::AbortCommit	SyncedProperty::abort_commit
+cc/base/synced_property.h	118	SyncedProperty::reflected_delta_in_main_tree	SyncedProperty::reflected_delta_in_main_tree
+cc/base/synced_property.h	118	SyncedProperty::next_reflected_delta_in_main_tree	SyncedProperty::next_reflected_delta_in_main_tree
+cc/base/synced_property.h	118	SyncedProperty::PendingBase	SyncedProperty::pending_base
+cc/base/synced_property.h	118	SyncedProperty::ActiveBase	SyncedProperty::active_base
+cc/base/synced_property.h	118	SyncedProperty::PendingDelta	SyncedProperty::pending_delta
+cc/base/synced_property.h	118	SyncedProperty::UnsentDelta	SyncedProperty::unsent_delta
+cc/base/synced_property.h	118	SyncedProperty::set_clobber_active_value	SyncedProperty::set_clobber_active_value
+cc/base/synced_property.h	118	AdditionGroup::IdentityBase	AdditionGroup::identity_base
+cc/base/synced_property.h	118	AdditionGroup::IdentityDelta	AdditionGroup::identity_delta
+cc/base/synced_property.h	118	AdditionGroup::ApplyDelta	AdditionGroup::apply_delta
+cc/base/synced_property.h	118	AdditionGroup::DeltaBetweenBases	AdditionGroup::delta_between_bases
+cc/base/synced_property.h	118	AdditionGroup::DeltaBetweenDeltas	AdditionGroup::delta_between_deltas
+cc/base/synced_property.h	118	AdditionGroup::CombineDeltas	AdditionGroup::combine_deltas
+cc/base/synced_property.h	118	ScaleGroup::IdentityBase	ScaleGroup::identity_base
+cc/base/synced_property.h	118	ScaleGroup::IdentityDelta	ScaleGroup::identity_delta
+cc/base/synced_property.h	118	ScaleGroup::ApplyDelta	ScaleGroup::apply_delta
+cc/base/synced_property.h	118	ScaleGroup::DeltaBetweenBases	ScaleGroup::delta_between_bases
+cc/base/synced_property.h	118	ScaleGroup::DeltaBetweenDeltas	ScaleGroup::delta_between_deltas
+cc/base/synced_property.h	118	ScaleGroup::CombineDeltas	ScaleGroup::combine_deltas
+cc/metrics/begin_main_frame_metrics.h	69	(file)	BeginMainFrameReason BeginMainFrameMetrics
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::BeginMainFrameReasons	builtin From<BeginMainFrameReason>
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::size	BeginMainFrameReasons::size
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::to_ulong	BeginMainFrameReasons::to_ulong
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::reset	BeginMainFrameReasons::reset
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::operator|=	BeginMainFrameReasons::bitor_assign
+cc/metrics/begin_main_frame_metrics.h	69	BeginMainFrameReasons::operator|	BeginMainFrameReasons::bitor
+cc/metrics/begin_main_frame_metrics.cc	8	(file)	BeginMainFrameMetrics derives Default, Clone, Copy and PartialEq
+cc/layers/deadline_policy.h	44	(file)	DeadlinePolicyType DeadlinePolicy
+cc/layers/deadline_policy.h	44	DeadlinePolicy::use_existing_deadline	DeadlinePolicy::is_use_existing_deadline
+cc/layers/deadline_policy.h	44	DeadlinePolicy::deadline_in_frames	DeadlinePolicy::deadline_in_frames
+cc/layers/deadline_policy.h	44	DeadlinePolicy::policy_type	DeadlinePolicy::policy_type
+cc/layers/deadline_policy.cc	44	(file)	DeadlinePolicyType variant names and DeadlinePolicy constructors
+cc/layers/deadline_policy.cc	44	PolicyToString	policy_to_string
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::UseExistingDeadline	DeadlinePolicy::use_existing_deadline
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::UseDefaultDeadline	DeadlinePolicy::use_default_deadline
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::UseSpecifiedDeadline	DeadlinePolicy::use_specified_deadline
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::UseInfiniteDeadline	DeadlinePolicy::use_infinite_deadline
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::DeadlinePolicy	DeadlinePolicy::new
+cc/layers/deadline_policy.cc	44	DeadlinePolicy::ToString	DeadlinePolicy::fmt
+cc/paint/element_id.h	59	(file)	ElementId ElementIdHash ELEMENT_ID_RESERVED_BIT_COUNT
+cc/paint/element_id.h	59	ElementId::ElementId	builtin Default
+cc/paint/element_id.h	59	ElementId::ElementId	ElementId::new
+cc/paint/element_id.h	59	ElementId::DeletedValue	ElementId::deleted_value
+cc/paint/element_id.h	59	ElementId::operator<	builtin derive PartialOrd
+cc/paint/element_id.h	59	ElementId::GetInternalValue	ElementId::get_internal_value
+cc/paint/element_id.h	59	ElementId::IsValidInternalValue	ElementId::is_valid_internal_value
+cc/paint/element_id.h	59	ElementId::AbslHashValue	builtin derive Hash
+cc/paint/element_id.cc	30	(file)	ElementId ElementIdHash and the id helpers
+cc/paint/element_id.cc	30	LayerIdToElementIdForTesting	layer_id_to_element_id_for_testing
+cc/paint/element_id.cc	30	ElementId::AddToTracedValue	ElementId::add_to_traced_value
+cc/paint/element_id.cc	30	ElementId::ToString	ElementId::fmt
+cc/paint/element_id.cc	30	ElementIdHash::operator()	ElementIdHash::hash_of
+cc/paint/element_id.cc	30	operator<<	builtin Display
+cc/paint/element_id.cc	30	RemapElementIdToCcNamespace	remap_element_id_to_cc_namespace
+cc/trees/task_runner_provider.h	93	(file)	SingleThreadTaskRunner TaskRunnerProvider DebugScopedSetMainThreadBlocked
+cc/trees/task_runner_provider.h	93	TaskRunnerProvider::Create	TaskRunnerProvider::create
+cc/trees/task_runner_provider.h	93	TaskRunnerProvider::CreateForDisplayTree	TaskRunnerProvider::create_for_display_tree
+cc/trees/task_runner_provider.h	93	DebugScopedSetMainThreadBlocked::DebugScopedSetMainThreadBlocked	DebugScopedSetMainThreadBlocked::new
+cc/trees/task_runner_provider.h	93	DebugScopedSetMainThreadBlocked::~DebugScopedSetMainThreadBlocked	DebugScopedSetMainThreadBlocked::drop
+cc/trees/task_runner_provider.h	93	DebugScopedSetMainThreadBlocked::DebugScopedSetMainThreadBlocked	DebugScopedSetMainThreadBlocked::new
+cc/trees/task_runner_provider.h	93	DebugScopedSetMainThreadBlocked::~DebugScopedSetMainThreadBlocked	DebugScopedSetMainThreadBlocked::drop
+cc/trees/task_runner_provider.cc	79	(file)	TaskRunnerProvider methods
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::MainThreadTaskRunner	TaskRunnerProvider::main_thread_task_runner
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::HasImplThread	TaskRunnerProvider::has_impl_thread
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::ImplThreadTaskRunner	TaskRunnerProvider::impl_thread_task_runner
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::IsMainThread	TaskRunnerProvider::is_main_thread
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::IsImplThread	TaskRunnerProvider::is_impl_thread
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::SetCurrentThreadIsImplThread	TaskRunnerProvider::set_current_thread_is_impl_thread
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::IsMainThreadBlocked	TaskRunnerProvider::is_main_thread_blocked
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::SetMainThreadBlocked	TaskRunnerProvider::set_main_thread_blocked
+cc/trees/task_runner_provider.cc	79	TaskRunnerProvider::~TaskRunnerProvider	TaskRunnerProvider::drop

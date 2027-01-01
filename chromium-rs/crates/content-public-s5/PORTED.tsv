@@ -1,0 +1,247 @@
+# C++ file	lines	function	in Rust
+content/public/browser/browsing_data_remover.h	268	(file)	trait BrowsingDataRemover, trait BrowsingDataRemoverObserver, DataType and OriginType masks as constants DATA_TYPE_* and ORIGIN_TYPE_*
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::Observer::OnBrowsingDataRemoverDone	BrowsingDataRemoverObserver::on_browsing_data_remover_done
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::Observer::~Observer	builtin Drop
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::SetEmbedderDelegate	BrowsingDataRemover::set_embedder_delegate
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::DoesOriginMatchMaskForTesting	BrowsingDataRemover::does_origin_match_mask_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::Remove	BrowsingDataRemover::remove
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::RemoveWithFilter	BrowsingDataRemover::remove_with_filter
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::RemoveAndReply	BrowsingDataRemover::remove_and_reply
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::RemoveWithFilterAndReply	BrowsingDataRemover::remove_with_filter_and_reply
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::AddObserver	BrowsingDataRemover::add_observer
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::RemoveObserver	BrowsingDataRemover::remove_observer
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::SetWouldCompleteCallbackForTesting	BrowsingDataRemover::set_would_complete_callback_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::GetLastUsedBeginTimeForTesting	BrowsingDataRemover::get_last_used_begin_time_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::GetLastUsedRemovalMaskForTesting	BrowsingDataRemover::get_last_used_removal_mask_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::GetLastUsedOriginTypeMaskForTesting	BrowsingDataRemover::get_last_used_origin_type_mask_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::GetLastUsedStoragePartitionConfigForTesting	BrowsingDataRemover::get_last_used_storage_partition_config_for_testing
+content/public/browser/browsing_data_remover.h	268	BrowsingDataRemover::GetPendingTaskCountForTesting	BrowsingDataRemover::get_pending_task_count_for_testing
+content/public/browser/keep_alive_request_tracker.h	159	(file)	enums RequestType and RequestStageType, struct RequestStage, trait KeepAliveStageMetrics, struct KeepAliveRequestTracker<M>
+content/public/browser/keep_alive_request_tracker.h	159	KeepAliveRequestTracker::AddStageMetrics	KeepAliveStageMetrics::add_stage_metrics
+content/public/browser/keep_alive_request_tracker.cc	185	(file)	constructors, Display of RequestStageType (operator<<), and the methods of KeepAliveRequestTracker
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::KeepAliveRequestTracker	KeepAliveRequestTracker::new
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::RequestStage::RequestStage	RequestStage::new
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::RequestStage::RequestStage	RequestStage::without_status
+content/public/browser/keep_alive_request_tracker.cc	185	operator<<	RequestStageType::fmt
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::AdvanceToNextStage	KeepAliveRequestTracker::advance_to_next_stage
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::GetCurrentStage	KeepAliveRequestTracker::current_stage
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::GetPreviousStage	KeepAliveRequestTracker::previous_stage
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::GetNextRedirectStageType	KeepAliveRequestTracker::next_redirect_stage_type
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::GetNumRedirects	KeepAliveRequestTracker::num_redirects
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::IncreaseNumRedirects	KeepAliveRequestTracker::increase_num_redirects
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::GetNumRetries	KeepAliveRequestTracker::num_retries
+content/public/browser/keep_alive_request_tracker.cc	185	KeepAliveRequestTracker::IncreaseNumRetries	KeepAliveRequestTracker::increase_num_retries
+content/public/browser/media_session.h	215	(file)	trait MediaSession (supertrait media_session::mojom::MediaSession), trait MediaSessionStatics
+content/public/browser/media_session.h	215	MediaSession::DidReceiveAction	MediaSession::did_receive_action
+content/public/browser/media_session.h	215	MediaSession::AddPlayer	MediaSession::add_player
+content/public/browser/media_session.h	215	MediaSession::RemovePlayer	MediaSession::remove_player
+content/public/browser/media_session.h	215	MediaSession::OnPlayerPaused	MediaSession::on_player_paused
+content/public/browser/media_session.h	215	MediaSession::RebuildAndNotifyMediaPositionChanged	MediaSession::rebuild_and_notify_media_position_changed
+content/public/browser/media_session.h	215	MediaSession::SetDuckingVolumeMultiplier	MediaSession::set_ducking_volume_multiplier
+content/public/browser/media_session.h	215	MediaSession::SetAudioFocusGroupId	MediaSession::set_audio_focus_group_id
+content/public/browser/media_session.h	215	MediaSession::GetRoutedFrame	MediaSession::get_routed_frame
+content/public/browser/media_session.h	215	MediaSession::GetMediaSessionInfoSync	MediaSession::get_media_session_info_sync
+content/public/browser/media_session.h	215	MediaSession::GetMediaSessionPosition	MediaSession::get_media_session_position
+content/public/browser/media_session.h	215	MediaSession::GetMediaSessionMetadata	MediaSession::get_media_session_metadata
+content/public/browser/media_session.h	215	MediaSession::GetMediaSessionActionsSync	MediaSession::get_media_session_actions_sync
+content/public/browser/media_session.h	215	MediaSession::ReportAutoPictureInPictureInfoChanged	MediaSession::report_auto_picture_in_picture_info_changed
+content/public/browser/media_session.h	215	MediaSession::RebuildAndNotifyMetadataChanged	MediaSession::rebuild_and_notify_metadata_changed
+content/public/browser/media_session.h	215	MediaSession::Suspend	mojom::MediaSession::suspend
+content/public/browser/media_session.h	215	MediaSession::Resume	mojom::MediaSession::resume
+content/public/browser/media_session.h	215	MediaSession::StartDucking	mojom::MediaSession::start_ducking
+content/public/browser/media_session.h	215	MediaSession::StopDucking	mojom::MediaSession::stop_ducking
+content/public/browser/media_session.h	215	MediaSession::GetMediaSessionInfo	mojom::MediaSession::get_media_session_info
+content/public/browser/media_session.h	215	MediaSession::GetDebugInfo	mojom::MediaSession::get_debug_info
+content/public/browser/media_session.h	215	MediaSession::AddObserver	mojom::MediaSession::add_observer
+content/public/browser/media_session.h	215	MediaSession::PreviousTrack	mojom::MediaSession::previous_track
+content/public/browser/media_session.h	215	MediaSession::NextTrack	mojom::MediaSession::next_track
+content/public/browser/media_session.h	215	MediaSession::SkipAd	mojom::MediaSession::skip_ad
+content/public/browser/media_session.h	215	MediaSession::Seek	mojom::MediaSession::seek
+content/public/browser/media_session.h	215	MediaSession::Stop	mojom::MediaSession::stop
+content/public/browser/media_session.h	215	MediaSession::GetMediaImageBitmap	mojom::MediaSession::get_media_image_bitmap
+content/public/browser/media_session.h	215	MediaSession::SeekTo	mojom::MediaSession::seek_to
+content/public/browser/media_session.h	215	MediaSession::ScrubTo	mojom::MediaSession::scrub_to
+content/public/browser/media_session.h	215	MediaSession::EnterPictureInPicture	mojom::MediaSession::enter_picture_in_picture
+content/public/browser/media_session.h	215	MediaSession::ExitPictureInPicture	mojom::MediaSession::exit_picture_in_picture
+content/public/browser/media_session.h	215	MediaSession::GetVisibility	mojom::MediaSession::get_visibility
+content/public/browser/media_session.h	215	MediaSession::SaveVideoFrame	mojom::MediaSession::save_video_frame
+content/public/browser/payment_app_provider.h	122	(file)	trait PaymentAppProvider with its callbacks as Box<dyn FnOnce>
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::InvokePaymentApp	PaymentAppProvider::invoke_payment_app
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::InstallAndInvokePaymentApp	PaymentAppProvider::install_and_invoke_payment_app
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::UpdatePaymentAppMetadata	PaymentAppProvider::update_payment_app_metadata
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::CanMakePayment	PaymentAppProvider::can_make_payment
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::AbortPayment	PaymentAppProvider::abort_payment
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::SetOpenedWindow	PaymentAppProvider::set_opened_window
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::CloseOpenedWindow	PaymentAppProvider::close_opened_window
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::OnClosingOpenedWindow	PaymentAppProvider::on_closing_opened_window
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::SetRegistrationId	PaymentAppProvider::set_registration_id
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::OnPaymentHandlerDisconnected	PaymentAppProvider::on_payment_handler_disconnected
+content/public/browser/payment_app_provider.h	122	PaymentAppProvider::InstallPaymentAppForTesting	PaymentAppProvider::install_payment_app_for_testing
+content/public/browser/process_allocation_context.h	104	(file)	enums ProcessAllocationSource and ProcessAllocationNavigationStage, structs NavigationProcessAllocationContext, ProcessAllocationContext, newtypes RequiresNewProcessForCoop and IsOutermostMainFrame
+content/public/browser/process_allocation_context.h	104	NavigationProcessAllocationContext::NavigationProcessAllocationContext	NavigationProcessAllocationContext::new
+content/public/browser/process_allocation_context.cc	50	(file)	TREAT_RFH_INIT_ROOT_AS_FOR_NAVIGATION feature, is_for_navigation, create_for_navigation_request
+content/public/browser/process_allocation_context.cc	50	ProcessAllocationContext::IsForNavigation	ProcessAllocationContext::is_for_navigation
+content/public/browser/process_allocation_context.cc	50	ProcessAllocationContext::CreateForNavigationRequest	ProcessAllocationContext::create_for_navigation_request
+content/public/browser/storage_partition.h	405	(file)	trait StoragePartition with associated types for other slices, trait DataRemovalObserver, REMOVE_DATA_MASK_* constants, matcher type aliases
+content/public/browser/storage_partition.h	405	StoragePartition::GetConfig	StoragePartition::get_config
+content/public/browser/storage_partition.h	405	StoragePartition::GetPath	StoragePartition::get_path
+content/public/browser/storage_partition.h	405	StoragePartition::GetNetworkContext	StoragePartition::get_network_context
+content/public/browser/storage_partition.h	405	StoragePartition::IsNetworkContextInitialized	StoragePartition::is_network_context_initialized
+content/public/browser/storage_partition.h	405	StoragePartition::GetCertVerifierServiceUpdater	StoragePartition::get_cert_verifier_service_updater
+content/public/browser/storage_partition.h	405	StoragePartition::GetURLLoaderFactoryForBrowserProcess	StoragePartition::get_url_loader_factory_for_browser_process
+content/public/browser/storage_partition.h	405	StoragePartition::GetURLLoaderFactoryForBrowserProcessIOThread	StoragePartition::get_url_loader_factory_for_browser_process_io_thread
+content/public/browser/storage_partition.h	405	StoragePartition::GetCookieManagerForBrowserProcess	StoragePartition::get_cookie_manager_for_browser_process
+content/public/browser/storage_partition.h	405	StoragePartition::CreateTrustTokenQueryAnswerer	StoragePartition::create_trust_token_query_answerer
+content/public/browser/storage_partition.h	405	StoragePartition::CreateURLLoaderNetworkObserverForFrame	StoragePartition::create_url_loader_network_observer_for_frame
+content/public/browser/storage_partition.h	405	StoragePartition::CreateURLLoaderNetworkObserverForNavigationRequest	StoragePartition::create_url_loader_network_observer_for_navigation_request
+content/public/browser/storage_partition.h	405	StoragePartition::GetQuotaManager	StoragePartition::get_quota_manager
+content/public/browser/storage_partition.h	405	StoragePartition::GetQuotaManagerProxy	StoragePartition::get_quota_manager_proxy
+content/public/browser/storage_partition.h	405	StoragePartition::GetBackgroundSyncContext	StoragePartition::get_background_sync_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetFileSystemContext	StoragePartition::get_file_system_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetDOMStorageContext	StoragePartition::get_dom_storage_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetLocalStorageControl	StoragePartition::get_local_storage_control
+content/public/browser/storage_partition.h	405	StoragePartition::GetIndexedDBControl	StoragePartition::get_indexed_db_control
+content/public/browser/storage_partition.h	405	StoragePartition::GetFileSystemAccessEntryFactory	StoragePartition::get_file_system_access_entry_factory
+content/public/browser/storage_partition.h	405	StoragePartition::GetServiceWorkerContext	StoragePartition::get_service_worker_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetDedicatedWorkerService	StoragePartition::get_dedicated_worker_service
+content/public/browser/storage_partition.h	405	StoragePartition::GetSharedWorkerService	StoragePartition::get_shared_worker_service
+content/public/browser/storage_partition.h	405	StoragePartition::GetCacheStorageControl	StoragePartition::get_cache_storage_control
+content/public/browser/storage_partition.h	405	StoragePartition::GetGeneratedCodeCacheContext	StoragePartition::get_generated_code_cache_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetDevToolsBackgroundServicesContext	StoragePartition::get_dev_tools_background_services_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetContentIndexContext	StoragePartition::get_content_index_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetHostZoomMap	StoragePartition::get_host_zoom_map
+content/public/browser/storage_partition.h	405	StoragePartition::GetHostZoomLevelContext	StoragePartition::get_host_zoom_level_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetZoomLevelDelegate	StoragePartition::get_zoom_level_delegate
+content/public/browser/storage_partition.h	405	StoragePartition::GetPlatformNotificationContext	StoragePartition::get_platform_notification_context
+content/public/browser/storage_partition.h	405	StoragePartition::GetCdmStorageDataModel	StoragePartition::get_cdm_storage_data_model
+content/public/browser/storage_partition.h	405	StoragePartition::GetDeviceBoundSessionManager	StoragePartition::get_device_bound_session_manager
+content/public/browser/storage_partition.h	405	StoragePartition::OverrideDeviceBoundSessionManagerForTesting	StoragePartition::override_device_bound_session_manager_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::DeleteStaleSessionData	StoragePartition::delete_stale_session_data
+content/public/browser/storage_partition.h	405	StoragePartition::GetProtoDatabaseProvider	StoragePartition::get_proto_database_provider
+content/public/browser/storage_partition.h	405	StoragePartition::SetProtoDatabaseProvider	StoragePartition::set_proto_database_provider
+content/public/browser/storage_partition.h	405	StoragePartition::ClearDataForOrigin	StoragePartition::clear_data_for_origin
+content/public/browser/storage_partition.h	405	StoragePartition::ClearDataForBuckets	StoragePartition::clear_data_for_buckets
+content/public/browser/storage_partition.h	405	StoragePartition::DataRemovalObserver::OnStorageKeyDataCleared	DataRemovalObserver::on_storage_key_data_cleared
+content/public/browser/storage_partition.h	405	StoragePartition::ClearData	StoragePartition::clear_data
+content/public/browser/storage_partition.h	405	StoragePartition::ClearData	StoragePartition::clear_data_with_filter
+content/public/browser/storage_partition.h	405	StoragePartition::ClearCodeCaches	StoragePartition::clear_code_caches
+content/public/browser/storage_partition.h	405	StoragePartition::Flush	StoragePartition::flush
+content/public/browser/storage_partition.h	405	StoragePartition::ResetURLLoaderFactories	StoragePartition::reset_url_loader_factories
+content/public/browser/storage_partition.h	405	StoragePartition::ClearBluetoothAllowedDevicesMap	StoragePartition::clear_bluetooth_allowed_devices_map
+content/public/browser/storage_partition.h	405	StoragePartition::ClearBluetoothAllowedDevicesMapForOrigin	StoragePartition::clear_bluetooth_allowed_devices_map_for_origin
+content/public/browser/storage_partition.h	405	StoragePartition::IsGuest	StoragePartition::is_guest
+content/public/browser/storage_partition.h	405	StoragePartition::AddObserver	StoragePartition::add_observer
+content/public/browser/storage_partition.h	405	StoragePartition::RemoveObserver	StoragePartition::remove_observer
+content/public/browser/storage_partition.h	405	StoragePartition::FlushNetworkInterfaceForTesting	StoragePartition::flush_network_interface_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::FlushCertVerifierInterfaceForTesting	StoragePartition::flush_cert_verifier_interface_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::WaitForDeletionTasksForTesting	StoragePartition::wait_for_deletion_tasks_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::SetNetworkContextForTesting	StoragePartition::set_network_context_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::GetProtoDatabaseProviderForTesting	StoragePartition::get_proto_database_provider_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::OverrideDeleteStaleSessionCleanupDelayForTesting	StoragePartition::override_delete_stale_session_cleanup_delay_for_testing
+content/public/browser/storage_partition.h	405	StoragePartition::~StoragePartition	builtin Drop
+content/public/browser/tracing_controller.h	157	(file)	trait TracingController, trait TraceDataEndpoint, callback type aliases
+content/public/browser/tracing_controller.h	157	TracingController::TraceDataEndpoint::ReceiveTraceChunk	TraceDataEndpoint::receive_trace_chunk
+content/public/browser/tracing_controller.h	157	TracingController::TraceDataEndpoint::ReceivedTraceFinalContents	TraceDataEndpoint::received_trace_final_contents
+content/public/browser/tracing_controller.h	157	TracingController::TraceDataEndpoint::~TraceDataEndpoint	builtin Drop
+content/public/browser/tracing_controller.h	157	TracingController::GetCategories	TracingController::get_categories
+content/public/browser/tracing_controller.h	157	TracingController::GetTrackEventDescriptor	TracingController::get_track_event_descriptor
+content/public/browser/tracing_controller.h	157	TracingController::StartTracing	TracingController::start_tracing
+content/public/browser/tracing_controller.h	157	TracingController::StopTracing	TracingController::stop_tracing
+content/public/browser/tracing_controller.h	157	TracingController::StopTracing	TracingController::stop_tracing_with_agent_label
+content/public/browser/tracing_controller.h	157	TracingController::GetTraceBufferUsage	TracingController::get_trace_buffer_usage
+content/public/browser/tracing_controller.h	157	TracingController::IsTracing	TracingController::is_tracing
+content/public/browser/tracing_controller.h	157	TracingController::~TracingController	builtin Drop
+content/public/browser/tracing_controller.h	157	TracingController::StartTracingImpl	TracingController::start_tracing_impl
+content/public/browser/tts_utterance.h	152	(file)	enum TtsEventType, struct UtteranceContinuousParameters, traits UtteranceEventDelegate and TtsUtterance, SPEECH_SYNTHESIS_DOUBLE_PREF_NOT_SET
+content/public/browser/tts_utterance.h	152	UtteranceEventDelegate::OnTtsEvent	UtteranceEventDelegate::on_tts_event
+content/public/browser/tts_utterance.h	152	TtsUtterance::OnTtsEvent	TtsUtterance::on_tts_event
+content/public/browser/tts_utterance.h	152	TtsUtterance::Finish	TtsUtterance::finish
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetText	TtsUtterance::set_text
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetText	TtsUtterance::get_text
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetOptions	TtsUtterance::set_options
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetOptions	TtsUtterance::get_options
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetSrcId	TtsUtterance::set_src_id
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetSrcId	TtsUtterance::get_src_id
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetSrcUrl	TtsUtterance::set_src_url
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetSrcUrl	TtsUtterance::get_src_url
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetVoiceName	TtsUtterance::set_voice_name
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetVoiceName	TtsUtterance::get_voice_name
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetLang	TtsUtterance::set_lang
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetLang	TtsUtterance::get_lang
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetContinuousParameters	TtsUtterance::set_continuous_parameters
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetContinuousParameters	TtsUtterance::get_continuous_parameters
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetShouldClearQueue	TtsUtterance::set_should_clear_queue
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetShouldClearQueue	TtsUtterance::get_should_clear_queue
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetRequiredEventTypes	TtsUtterance::set_required_event_types
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetRequiredEventTypes	TtsUtterance::get_required_event_types
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetDesiredEventTypes	TtsUtterance::set_desired_event_types
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetDesiredEventTypes	TtsUtterance::get_desired_event_types
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetEngineId	TtsUtterance::set_engine_id
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetEngineId	TtsUtterance::get_engine_id
+content/public/browser/tts_utterance.h	152	TtsUtterance::SetEventDelegate	TtsUtterance::set_event_delegate
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetEventDelegate	TtsUtterance::get_event_delegate
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetBrowserContext	TtsUtterance::get_browser_context
+content/public/browser/tts_utterance.h	152	TtsUtterance::ClearBrowserContext	TtsUtterance::clear_browser_context
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetId	TtsUtterance::get_id
+content/public/browser/tts_utterance.h	152	TtsUtterance::IsFinished	TtsUtterance::is_finished
+content/public/browser/tts_utterance.h	152	TtsUtterance::GetWebContents	TtsUtterance::get_web_contents
+content/public/browser/tts_utterance.h	152	TtsUtterance::ShouldAlwaysBeSpoken	TtsUtterance::should_always_be_spoken
+content/public/browser/tts_controller.h	282	(file)	structs VoiceData and enum LanguageInstallStatus, traits TtsEngineDelegate, VoicesChangedDelegate, UpdateLanguageStatusDelegate and TtsController
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::~TtsEngineDelegate	builtin Drop
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::GetVoices	TtsEngineDelegate::get_voices
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::Speak	TtsEngineDelegate::speak
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::Stop	TtsEngineDelegate::stop
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::Pause	TtsEngineDelegate::pause
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::Resume	TtsEngineDelegate::resume
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::UninstallLanguageRequest	TtsEngineDelegate::uninstall_language_request
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::InstallLanguageRequest	TtsEngineDelegate::install_language_request
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::LanguageStatusRequest	TtsEngineDelegate::language_status_request
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::LoadBuiltInTtsEngine	TtsEngineDelegate::load_built_in_tts_engine
+content/public/browser/tts_controller.h	282	TtsEngineDelegate::IsBuiltInTtsEngineInitialized	TtsEngineDelegate::is_built_in_tts_engine_initialized
+content/public/browser/tts_controller.h	282	VoicesChangedDelegate::OnVoicesChanged	VoicesChangedDelegate::on_voices_changed
+content/public/browser/tts_controller.h	282	UpdateLanguageStatusDelegate::OnUpdateLanguageStatus	UpdateLanguageStatusDelegate::on_update_language_status
+content/public/browser/tts_controller.h	282	TtsController::IsSpeaking	TtsController::is_speaking
+content/public/browser/tts_controller.h	282	TtsController::SpeakOrEnqueue	TtsController::speak_or_enqueue
+content/public/browser/tts_controller.h	282	TtsController::Stop	TtsController::stop
+content/public/browser/tts_controller.h	282	TtsController::Stop	TtsController::stop_for_source
+content/public/browser/tts_controller.h	282	TtsController::Pause	TtsController::pause
+content/public/browser/tts_controller.h	282	TtsController::Resume	TtsController::resume
+content/public/browser/tts_controller.h	282	TtsController::UpdateLanguageStatus	TtsController::update_language_status
+content/public/browser/tts_controller.h	282	TtsController::AddUpdateLanguageStatusDelegate	TtsController::add_update_language_status_delegate
+content/public/browser/tts_controller.h	282	TtsController::RemoveUpdateLanguageStatusDelegate	TtsController::remove_update_language_status_delegate
+content/public/browser/tts_controller.h	282	TtsController::UninstallLanguageRequest	TtsController::uninstall_language_request
+content/public/browser/tts_controller.h	282	TtsController::InstallLanguageRequest	TtsController::install_language_request
+content/public/browser/tts_controller.h	282	TtsController::LanguageStatusRequest	TtsController::language_status_request
+content/public/browser/tts_controller.h	282	TtsController::OnTtsEvent	TtsController::on_tts_event
+content/public/browser/tts_controller.h	282	TtsController::OnTtsUtteranceBecameInvalid	TtsController::on_tts_utterance_became_invalid
+content/public/browser/tts_controller.h	282	TtsController::GetVoices	TtsController::get_voices
+content/public/browser/tts_controller.h	282	TtsController::VoicesChanged	TtsController::voices_changed
+content/public/browser/tts_controller.h	282	TtsController::AddVoicesChangedDelegate	TtsController::add_voices_changed_delegate
+content/public/browser/tts_controller.h	282	TtsController::RemoveVoicesChangedDelegate	TtsController::remove_voices_changed_delegate
+content/public/browser/tts_controller.h	282	TtsController::RemoveUtteranceEventDelegate	TtsController::remove_utterance_event_delegate
+content/public/browser/tts_controller.h	282	TtsController::SetTtsEngineDelegate	TtsController::set_tts_engine_delegate
+content/public/browser/tts_controller.h	282	TtsController::GetTtsEngineDelegate	TtsController::get_tts_engine_delegate
+content/public/browser/tts_controller.h	282	TtsController::RefreshVoices	TtsController::refresh_voices
+content/public/browser/tts_controller.h	282	TtsController::SetTtsPlatform	TtsController::set_tts_platform
+content/public/browser/tts_controller.h	282	TtsController::QueueSize	TtsController::queue_size
+content/public/browser/tts_controller.h	282	TtsController::StripSSML	TtsController::strip_ssml
+content/public/browser/tts_controller.h	282	TtsController::~TtsController	builtin Drop
+content/public/browser/tts_controller.h	282	ScopedObservationTraits<content::TtsController, content::VoicesChangedDelegate>::AddObserver	scoped_observation_add_observer
+content/public/browser/tts_controller.h	282	ScopedObservationTraits<content::TtsController, content::VoicesChangedDelegate>::RemoveObserver	scoped_observation_remove_observer
+content/public/browser/web_contents_media_capture_id.h	58	(file)	struct WebContentsMediaCaptureId, WEB_CONTENTS_CAPTURE_SCHEME
+content/public/browser/web_contents_media_capture_id.h	58	WebContentsMediaCaptureId::WebContentsMediaCaptureId	WebContentsMediaCaptureId::new
+content/public/browser/web_contents_media_capture_id.h	58	WebContentsMediaCaptureId::WebContentsMediaCaptureId	WebContentsMediaCaptureId::with_disable_local_echo
+content/public/browser/web_contents_media_capture_id.cc	117	(file)	WEB_CONTENTS_CAPTURE_SCHEME, extract_tab_capture_target, extract_options, is_null, Display (ToString), parse
+content/public/browser/web_contents_media_capture_id.cc	117	ExtractTabCaptureTarget	extract_tab_capture_target
+content/public/browser/web_contents_media_capture_id.cc	117	ExtractOptions	extract_options
+content/public/browser/web_contents_media_capture_id.cc	117	WebContentsMediaCaptureId::is_null	WebContentsMediaCaptureId::is_null
+content/public/browser/web_contents_media_capture_id.cc	117	WebContentsMediaCaptureId::ToString	WebContentsMediaCaptureId::fmt
+content/public/browser/web_contents_media_capture_id.cc	117	WebContentsMediaCaptureId::Parse	WebContentsMediaCaptureId::parse
+content/public/common/result_codes.h	69	(file)	enum ResultCode with const assertions
+content/public/common/result_codes.cc	424	(file)	crash_exit_code_to_string
+content/public/common/result_codes.cc	424	CrashExitCodeToString	crash_exit_code_to_string
+content/common/background_fetch/background_fetch_types.h	25	(file)	struct BackgroundFetchSettledFetch, trait RequestBodyShare
+content/common/background_fetch/background_fetch_types.cc	89	(file)	clone_serialized_blob, BackgroundFetchSettledFetch::clone_response and clone_request
+content/common/background_fetch/background_fetch_types.cc	89	CloneSerializedBlob	clone_serialized_blob
+content/common/background_fetch/background_fetch_types.cc	89	BackgroundFetchSettledFetch::CloneResponse	BackgroundFetchSettledFetch::clone_response
+content/common/background_fetch/background_fetch_types.cc	89	BackgroundFetchSettledFetch::CloneRequest	BackgroundFetchSettledFetch::clone_request

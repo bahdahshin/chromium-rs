@@ -1,0 +1,27 @@
+[package]
+name = "components-enterprise-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/enterprise/browser/reporting"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s7 = { path = "../components-sync-s7" }
+components-sync-s9 = { path = "../components-sync-s9" }
+net-base-s2 = { path = "../net-base-s2" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+url-4 = { path = "../url-4" }
+url-s1 = { path = "../url-s1" }
+url-s3 = { path = "../url-s3" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+third-party-api = { path = "../third-party-api" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+net-base-s4 = { path = "../net-base-s4" }

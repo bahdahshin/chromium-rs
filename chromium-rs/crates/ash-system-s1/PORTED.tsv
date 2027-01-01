@@ -1,0 +1,94 @@
+# C++ file	lines	function	in Rust
+ash/system/input_device_settings/input_device_settings_pref_names.h	165	(file)	module input_device_settings_pref_names: constants
+ash/system/phonehub/phone_hub_metrics.h	103	(file)	module phone_hub_metrics: enums and constants
+ash/system/phonehub/phone_hub_metrics.cc	216	(file)	module phone_hub_metrics: histogram names
+ash/system/phonehub/phone_hub_metrics.cc	216	GetInterstitialScreenEventHistogramName	get_interstitial_screen_event_histogram_name
+ash/system/phonehub/phone_hub_metrics.cc	216	LogInterstitialScreenEvent	log_interstitial_screen_event
+ash/system/phonehub/phone_hub_metrics.cc	216	LogScreenOnBubbleOpen	log_screen_on_bubble_open
+ash/system/phonehub/phone_hub_metrics.cc	216	LogScreenOnBubbleClose	log_screen_on_bubble_close
+ash/system/phonehub/phone_hub_metrics.cc	216	LogScreenOnSettingsButtonClicked	log_screen_on_settings_button_clicked
+ash/system/phonehub/phone_hub_metrics.cc	216	LogTabContinuationChipClicked	log_tab_continuation_chip_clicked
+ash/system/phonehub/phone_hub_metrics.cc	216	LogQuickActionClick	log_quick_action_click
+ash/system/phonehub/phone_hub_metrics.cc	216	LogNotificationCount	log_notification_count
+ash/system/phonehub/phone_hub_metrics.cc	216	LogNotificationInteraction	log_notification_interaction
+ash/system/phonehub/phone_hub_metrics.cc	216	LogNotificationMessageLength	log_notification_message_length
+ash/system/phonehub/phone_hub_metrics.cc	216	GetCameraRollMediaTypeSubcategoryName	get_camera_roll_media_type_subcategory_name
+ash/system/phonehub/phone_hub_metrics.cc	216	LogCameraRollContentShown	log_camera_roll_content_shown
+ash/system/phonehub/phone_hub_metrics.cc	216	LogCameraRollContentClicked	log_camera_roll_content_clicked
+ash/system/phonehub/phone_hub_metrics.cc	216	LogCameraRollContextMenuDownload	log_camera_roll_context_menu_download
+ash/system/phonehub/phone_hub_metrics.cc	216	LogCameraRollContentPresent	log_camera_roll_content_present
+ash/system/phonehub/phone_hub_metrics.cc	216	LogMoreAppsButtonAnimationOnShow	log_more_apps_button_animation_on_show
+ash/system/phonehub/phone_hub_metrics.cc	216	LogMoreAppsButtonFullAppsLatency	log_more_apps_button_full_apps_latency
+ash/system/phonehub/phone_hub_metrics.cc	216	LogRecentAppsStateOnBubbleOpened	log_recent_apps_state_on_bubble_opened
+ash/system/phonehub/phone_hub_metrics.cc	216	LogRecentAppsTransitionToFailedLatency	log_recent_apps_transition_to_failed_latency
+ash/system/phonehub/phone_hub_metrics.cc	216	LogRecentAppsTransitionToSuccessLatency	log_recent_apps_transition_to_success_latency
+ash/system/phonehub/phone_hub_metrics.cc	216	LogMultiDeviceSetupNotificationInteraction	log_multi_device_setup_notification_interaction
+ash/system/tray/tray_constants.h	163	(file)	module tray_constants: constants
+ash/system/tray/tray_constants.cc	9	(file)	module tray_constants: static_assert as a test
+ash/system/video_conference/video_conference_common.h	123	(file)	module video_conference_common: types and constants
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerClient::GetMediaApps	VideoConferenceManagerClient::get_media_apps
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerClient::ReturnToApp	VideoConferenceManagerClient::return_to_app
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerClient::SetSystemMediaDeviceStatus	VideoConferenceManagerClient::set_system_media_device_status
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerBase::GetMediaApps	VideoConferenceManagerBase::get_media_apps
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerBase::ReturnToApp	VideoConferenceManagerBase::return_to_app
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerBase::SetSystemMediaDeviceStatus	VideoConferenceManagerBase::set_system_media_device_status
+ash/system/video_conference/video_conference_common.h	123	VideoConferenceManagerBase::CreateBackgroundImage	VideoConferenceManagerBase::create_background_image
+ash/system/video_conference/video_conference_common.cc	51	(file)	module video_conference_common: defaulted special members are derives
+ash/system/video_conference/video_conference_common.cc	51	VideoConferenceClientUpdate::VideoConferenceClientUpdate	VideoConferenceClientUpdate::new
+ash/system/video_conference/video_conference_common.cc	51	VideoConferenceMediaUsageStatus::VideoConferenceMediaUsageStatus	VideoConferenceMediaUsageStatus::new
+third_party/blink/renderer/platform/wtf/casting.h	112	(file)	module casting: DowncastTraits and the casts
+third_party/blink/renderer/platform/wtf/casting.h	112	DowncastTraitsHelper<Derived, Base>::AllowFrom	DowncastTraits::allow_from
+third_party/blink/renderer/platform/wtf/casting.h	112	DowncastTraitsHelper<Derived, Base>::AllowFrom	missing Rust has no is_base_of, so a base class needs a DowncastTraits impl written by the caller
+third_party/blink/renderer/platform/wtf/casting.h	112	IsA	is_a
+third_party/blink/renderer/platform/wtf/casting.h	112	IsA	is_a_ptr
+third_party/blink/renderer/platform/wtf/casting.h	112	IsA	is_a_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	IsA	is_a_ptr_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	To	to
+third_party/blink/renderer/platform/wtf/casting.h	112	To	to_ptr
+third_party/blink/renderer/platform/wtf/casting.h	112	To	to_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	To	to_ptr_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	DynamicTo	dynamic_to_ptr
+third_party/blink/renderer/platform/wtf/casting.h	112	DynamicTo	dynamic_to
+third_party/blink/renderer/platform/wtf/casting.h	112	DynamicTo	dynamic_to_ptr_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	DynamicTo	dynamic_to_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	UnsafeTo	unsafe_to
+third_party/blink/renderer/platform/wtf/casting.h	112	UnsafeTo	unsafe_to_ptr
+third_party/blink/renderer/platform/wtf/casting.h	112	UnsafeTo	unsafe_to_mut
+third_party/blink/renderer/platform/wtf/casting.h	112	UnsafeTo	unsafe_to_ptr_mut
+media/capture/video/chromeos/camera_metadata_utils.h	96	(file)	module camera_metadata_utils: Rational and the traits of the values
+media/capture/video/chromeos/camera_metadata_utils.h	96	GetMetadataEntryAsSpan	get_metadata_entry_as_span
+media/capture/video/chromeos/camera_metadata_utils.h	96	SerializeMetadataValueFromSpan	serialize_metadata_value_from_span
+media/capture/video/chromeos/camera_metadata_utils.h	96	BuildMetadataEntry	build_metadata_entry
+media/capture/video/chromeos/camera_metadata_utils.cc	116	(file)	module camera_metadata_utils: the functions
+media/capture/video/chromeos/camera_metadata_utils.cc	116	GetMetadataEntry	get_metadata_entry
+media/capture/video/chromeos/camera_metadata_utils.cc	116	AddOrUpdateMetadataEntry	add_or_update_metadata_entry
+media/capture/video/chromeos/camera_metadata_utils.cc	116	SortCameraMetadata	sort_camera_metadata
+media/capture/video/chromeos/camera_metadata_utils.cc	116	MergeMetadata	merge_metadata
+media/capture/video/chromeos/vendor_tag_ops_delegate.h	50	(file)	module vendor_tag_ops_delegate: VendorTagInfo and the delegate
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	(file)	module vendor_tag_ops_delegate: the delegate
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::VendorTagOpsDelegate	VendorTagOpsDelegate::new
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::MakeReceiver	VendorTagOpsDelegate::make_receiver
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::Initialize	VendorTagOpsDelegate::initialize
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::Reset	VendorTagOpsDelegate::reset
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::StopInitialization	stop_initialization
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::RemovePending	remove_pending
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::OnGotTagCount	on_got_tag_count
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::OnGotAllTags	on_got_all_tags
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::OnGotSectionName	on_got_section_name
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::OnGotTagName	on_got_tag_name
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::OnGotTagType	on_got_tag_type
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::GetInfoByName	VendorTagOpsDelegate::get_info_by_name
+media/capture/video/chromeos/vendor_tag_ops_delegate.cc	151	VendorTagOpsDelegate::GetInfoByTag	VendorTagOpsDelegate::get_info_by_tag
+media/capture/video_capture_types.h	278	(file)	module video_capture_types: enums and VideoCaptureFormat and VideoCaptureParams
+media/capture/video_capture_types.h	278	VideoCaptureParams::operator==	VideoCaptureParams::eq
+media/capture/video_capture_types.cc	107	(file)	module video_capture_types: the table of formats
+media/capture/video_capture_types.cc	107	VideoCaptureFormat::VideoCaptureFormat	builtin Default
+media/capture/video_capture_types.cc	107	VideoCaptureFormat::VideoCaptureFormat	VideoCaptureFormat::new
+media/capture/video_capture_types.cc	107	VideoCaptureFormat::IsValid	VideoCaptureFormat::is_valid
+media/capture/video_capture_types.cc	107	VideoCaptureFormat::ToString	VideoCaptureFormat::to_string
+media/capture/video_capture_types.cc	107	VideoCaptureFormat::ComparePixelFormatPreference	VideoCaptureFormat::compare_pixel_format_preference
+media/capture/video_capture_types.cc	107	VideoCaptureParams::VideoCaptureParams	builtin Default
+media/capture/video_capture_types.cc	107	VideoCaptureParams::IsValid	VideoCaptureParams::is_valid
+media/capture/video_capture_types.cc	107	VideoCaptureParams::SuggestedConstraints::ToString	SuggestedConstraints::fmt
+media/capture/video_capture_types.cc	107	VideoCaptureParams::SuggestConstraints	VideoCaptureParams::suggest_constraints
+media/capture/video_capture_types.cc	107	operator<<	SuggestedConstraints::fmt

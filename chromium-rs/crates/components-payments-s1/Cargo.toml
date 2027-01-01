@@ -1,0 +1,16 @@
+[package]
+name = "components-payments-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/payments/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }

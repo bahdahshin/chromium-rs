@@ -1,0 +1,16 @@
+[package]
+name = "ui-display-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/display/mojom"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

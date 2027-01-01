@@ -1,0 +1,25 @@
+[package]
+name = "third-party-blink-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's third_party/blink/public/common/messaging"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s5 = { path = "../services-network-s5" }
+services-network-s6 = { path = "../services-network-s6" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+net-extras-s1 = { path = "../net-extras-s1" }
+services-service-manager-public-cpp-1 = { path = "../services-service-manager-public-cpp-1" }

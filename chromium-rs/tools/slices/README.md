@@ -9,7 +9,7 @@
   checkout. `pilot.tsv` lists the files of the pilot and whether each was fully
   ported.
 - `order.py CHROMIUM_SRC MANIFEST LIST CRATES_DIR > order.tsv` makes slices in dependency
-  order: each needs only slices that come before it.
+  order: each needs only slices that come before it. Includes of Blink count too.
 - `scaffold.py CHROMIUM_SRC MANIFEST order.tsv CRATES_DIR SLICE...` creates an
   empty crate for each slice, with its dependencies and its `PORTED.tsv`.
 - `functions.py` writes and checks `PORTED.tsv`, which says for every C++ function

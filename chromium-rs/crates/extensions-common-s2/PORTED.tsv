@@ -1,0 +1,54 @@
+# C++ file	lines	function	in Rust
+extensions/common/manifest_constants.h	725	(file)	constants of modules manifest_keys, manifest_values and manifest_errors
+extensions/renderer/bindings/api_invocation_errors.h	49	(file)	TYPE_* constants and the functions below
+extensions/renderer/bindings/api_invocation_errors.cc	100	(file)	TYPE_* constants
+extensions/renderer/bindings/api_invocation_errors.cc	100	InvalidEnumValue	invalid_enum_value
+extensions/renderer/bindings/api_invocation_errors.cc	100	MissingRequiredProperty	missing_required_property
+extensions/renderer/bindings/api_invocation_errors.cc	100	UnexpectedProperty	unexpected_property
+extensions/renderer/bindings/api_invocation_errors.cc	100	TooFewArrayItems	too_few_array_items
+extensions/renderer/bindings/api_invocation_errors.cc	100	TooManyArrayItems	too_many_array_items
+extensions/renderer/bindings/api_invocation_errors.cc	100	TooFewStringChars	too_few_string_chars
+extensions/renderer/bindings/api_invocation_errors.cc	100	TooManyStringChars	too_many_string_chars
+extensions/renderer/bindings/api_invocation_errors.cc	100	NumberTooSmall	number_too_small
+extensions/renderer/bindings/api_invocation_errors.cc	100	NumberTooLarge	number_too_large
+extensions/renderer/bindings/api_invocation_errors.cc	100	NumberIsNaNOrInfinity	number_is_nan_or_infinity
+extensions/renderer/bindings/api_invocation_errors.cc	100	InvalidType	invalid_type
+extensions/renderer/bindings/api_invocation_errors.cc	100	NotAnInstance	not_an_instance
+extensions/renderer/bindings/api_invocation_errors.cc	100	InvalidChoice	invalid_choice
+extensions/renderer/bindings/api_invocation_errors.cc	100	UnserializableValue	unserializable_value
+extensions/renderer/bindings/api_invocation_errors.cc	100	ScriptThrewError	script_threw_error
+extensions/renderer/bindings/api_invocation_errors.cc	100	TooManyArguments	too_many_arguments
+extensions/renderer/bindings/api_invocation_errors.cc	100	NoMatchingSignature	no_matching_signature
+extensions/renderer/bindings/api_invocation_errors.cc	100	MissingRequiredArgument	missing_required_argument
+extensions/renderer/bindings/api_invocation_errors.cc	100	IndexError	index_error
+extensions/renderer/bindings/api_invocation_errors.cc	100	PropertyError	property_error
+extensions/renderer/bindings/api_invocation_errors.cc	100	ArgumentError	argument_error
+extensions/renderer/bindings/api_invocation_errors.cc	100	InvocationError	invocation_error
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	(file)	WebViewInfo, WebViewPartitionInfo and WebViewRendererState types
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	WebViewRendererState::guest_count_for_testing	guest_count_for_testing
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	WebViewRendererState::AddGuestForTesting	add_guest_for_testing
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	WebViewRendererState::RemoveGuestForTesting	remove_guest_for_testing
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	WebViewRendererState::WebViewPartitionInfo::WebViewPartitionInfo	builtin Default
+extensions/browser/guest_view/web_view/web_view_renderer_state.h	79	WebViewRendererState::WebViewPartitionInfo::WebViewPartitionInfo	new
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	(file)	WebViewInfo and WebViewRendererState defaults; the singleton is a OnceLock static; the locks are Mutex values
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::GetInstance	get_instance
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::IsGuest	is_guest
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::AddGuest	add_guest
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::RemoveGuest	remove_guest
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::GetInfo	get_info
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::GetOwnerInfo	get_owner_info
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::GetPartitionID	get_partition_id
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::GetContentScriptIDsForProcess	get_content_script_ids_for_process
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::AddContentScriptIDs	add_content_script_ids
+extensions/browser/guest_view/web_view/web_view_renderer_state.cc	136	WebViewRendererState::RemoveContentScriptIDs	remove_content_script_ids
+extensions/browser/install/crx_install_error.h	69	(file)	CrxInstallErrorType and CrxInstallErrorDetail enums; CrxInstallError struct
+extensions/browser/install/crx_install_error.h	69	CrxInstallError::type	error_type
+extensions/browser/install/crx_install_error.h	69	CrxInstallError::message	message
+extensions/browser/install/crx_install_error.cc	72	(file)	CrxInstallError defaulted copy, move and destructor are derive(Clone) and drop glue; VERIFICATION_FAILURE_REASONS
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::CrxInstallError	new
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::CrxInstallError	without_message
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::CrxInstallError	from_sandbox_failure_reason
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::detail	detail
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::sandbox_failure_detail	sandbox_failure_detail
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::IsCrxVerificationFailedError	is_crx_verification_failed_error
+extensions/browser/install/crx_install_error.cc	72	CrxInstallError::IsCrxExpectationsFailedError	is_crx_expectations_failed_error

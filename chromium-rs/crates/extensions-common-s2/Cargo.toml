@@ -1,0 +1,15 @@
+[package]
+name = "extensions-common-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's extensions/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+content-public-s1 = { path = "../content-public-s1" }
+extensions-browser-s1 = { path = "../extensions-browser-s1" }

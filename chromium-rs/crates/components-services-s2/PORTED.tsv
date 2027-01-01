@@ -1,0 +1,75 @@
+# C++ file	lines	function	in Rust
+components/services/app_service/public/cpp/macros.h	158	(file)	macro_rules in macros.rs: set_optional_value, get_value and the other macros
+components/services/app_service/public/cpp/app_types.h	115	(file)	enums AppType, PackageType, Readiness, InstallReason, InstallSource, UninstallSource, WindowMode with their MAX_VALUE constants in app_types.rs
+components/services/app_service/public/cpp/app_types.cc	259	(file)	Display impls and convert functions in app_types.rs
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for AppType
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for PackageType
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for Readiness
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for InstallReason
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for InstallSource
+components/services/app_service/public/cpp/app_types.cc	259	operator<<	builtin Display for WindowMode
+components/services/app_service/public/cpp/app_types.cc	259	ConvertAppTypeToProtoApplicationType	convert_app_type_to_proto_application_type
+components/services/app_service/public/cpp/app_types.cc	259	ConvertPackageTypeToAppType	convert_package_type_to_app_type
+components/services/app_service/public/cpp/app_types.cc	259	ConvertAppTypeToPackageType	convert_app_type_to_package_type
+components/services/app_service/public/cpp/app_types.cc	259	ConvertInstallReasonToProtoApplicationInstallReason	convert_install_reason_to_proto_application_install_reason
+components/services/app_service/public/cpp/app_types.cc	259	ConvertInstallSourceToProtoApplicationInstallSource	convert_install_source_to_proto_application_install_source
+components/services/app_service/public/cpp/app_types.cc	259	ConvertUninstallSourceToProtoApplicationUninstallSource	convert_uninstall_source_to_proto_application_uninstall_source
+components/services/app_service/public/cpp/app_launch_util.h	77	(file)	LaunchSource, LaunchContainer, WindowInfoPtr in app_launch_util.rs
+components/services/app_service/public/cpp/app_launch_util.cc	111	(file)	WindowInfo Default impl and MAX_VALUE constants in app_launch_util.rs
+components/services/app_service/public/cpp/app_launch_util.cc	111	WindowInfo::WindowInfo	WindowInfo::new
+components/services/app_service/public/cpp/app_launch_util.cc	111	ConvertLaunchSourceToProtoApplicationLaunchSource	convert_launch_source_to_proto_application_launch_source
+components/services/app_service/public/cpp/file_handler.h	47	(file)	AcceptEntry, LaunchType, FileHandler and FileHandlers in file_handler.rs
+components/services/app_service/public/cpp/file_handler.cc	72	(file)	Default and Clone derives in file_handler.rs
+components/services/app_service/public/cpp/file_handler.cc	72	FileHandler::AcceptEntry::AsDebugValue	AcceptEntry::as_debug_value
+components/services/app_service/public/cpp/file_handler.cc	72	FileHandler::AsDebugValue	FileHandler::as_debug_value
+components/services/app_service/public/cpp/file_handler.cc	72	GetMimeTypesFromFileHandlers	get_mime_types_from_file_handlers
+components/services/app_service/public/cpp/file_handler.cc	72	GetMimeTypesFromFileHandler	get_mime_types_from_file_handler
+components/services/app_service/public/cpp/file_handler.cc	72	GetFileExtensionsFromFileHandlers	get_file_extensions_from_file_handlers
+components/services/app_service/public/cpp/file_handler.cc	72	GetFileExtensionsFromFileHandler	get_file_extensions_from_file_handler
+components/services/app_service/public/cpp/intent_filter.h	100	(file)	IntentFilterMatchLevel, ConditionType, PatternMatchType, ConditionValue, Condition and IntentFilter in intent_filter.rs
+components/services/app_service/public/cpp/intent_filter.cc	236	(file)	ConditionType::enum_to_string from app_enum_to_string! in intent_filter.rs
+components/services/app_service/public/cpp/intent_filter.cc	236	ConditionValue::ConditionValue	ConditionValue::new
+components/services/app_service/public/cpp/intent_filter.cc	236	ConditionValue::ToString	ConditionValue::to_string_debug
+components/services/app_service/public/cpp/intent_filter.cc	236	Condition::Condition	Condition::new
+components/services/app_service/public/cpp/intent_filter.cc	236	Condition::operator==	builtin PartialEq derive for Condition
+components/services/app_service/public/cpp/intent_filter.cc	236	Condition::Clone	Condition::clone_condition
+components/services/app_service/public/cpp/intent_filter.cc	236	Condition::ToString	Condition::to_string_debug
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::operator==	builtin PartialEq derive for IntentFilter
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::Clone	IntentFilter::clone_intent_filter
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::AddSingleValueCondition	IntentFilter::add_single_value_condition
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::GetFilterMatchLevel	IntentFilter::get_filter_match_level
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::GetMimeTypesAndExtensions	IntentFilter::get_mime_types_and_extensions
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::IsBrowserFilter	IntentFilter::is_browser_filter
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::IsFileExtensionsFilter	IntentFilter::is_file_extensions_filter
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::FilterNeedsUpgrade	IntentFilter::filter_needs_upgrade
+components/services/app_service/public/cpp/intent_filter.cc	236	IntentFilter::ToString	IntentFilter::to_string_debug
+components/services/app_service/public/cpp/intent_filter.cc	236	CloneIntentFilters	clone_intent_filters
+components/services/app_service/public/cpp/intent_filter.cc	236	CloneIntentFiltersMap	clone_intent_filters_map
+components/services/app_service/public/cpp/intent_filter.cc	236	IsEqual	is_equal
+components/services/app_service/public/cpp/intent_filter.cc	236	IsEqual	is_equal_optional
+components/services/app_service/public/cpp/intent_filter.cc	236	Contains	contains
+components/services/app_service/public/cpp/share_target.h	60	(file)	Method, Enctype, Files, Params and ShareTarget in share_target.rs
+components/services/app_service/public/cpp/share_target.cc	69	(file)	Default derives in share_target.rs
+components/services/app_service/public/cpp/share_target.cc	69	ShareTarget::Files::AsDebugValue	Files::as_debug_value
+components/services/app_service/public/cpp/share_target.cc	69	ShareTarget::Params::AsDebugValue	Params::as_debug_value
+components/services/app_service/public/cpp/share_target.cc	69	ShareTarget::MethodToString	ShareTarget::method_to_string
+components/services/app_service/public/cpp/share_target.cc	69	ShareTarget::EnctypeToString	ShareTarget::enctype_to_string
+components/services/app_service/public/cpp/share_target.cc	69	ShareTarget::AsDebugValue	ShareTarget::as_debug_value
+components/services/app_service/public/cpp/types_util.h	13	(file)	functions in types_util.rs (no types)
+components/services/app_service/public/cpp/types_util.cc	107	(file)	functions in types_util.rs
+components/services/app_service/public/cpp/types_util.cc	107	IsInstalled	is_installed
+components/services/app_service/public/cpp/types_util.cc	107	IsDisabled	is_disabled
+components/services/app_service/public/cpp/types_util.cc	107	IsHumanLaunch	is_human_launch
+components/services/app_service/public/cpp/types_util.cc	107	AppTypeUsesWebContents	app_type_uses_web_contents
+components/services/storage/dom_storage/features.h	39	(file)	feature constants, feature params and DomStorageSqliteRolloutStage in dom_storage_features.rs
+components/services/storage/dom_storage/features.cc	68	(file)	feature constants and the stage table in dom_storage_features.rs
+components/services/storage/dom_storage/features.cc	68	GetSqliteRolloutStage	get_sqlite_rollout_stage
+components/services/storage/dom_storage/features.cc	68	IsExperimentalRolloutStage	is_experimental_rollout_stage
+components/services/storage/dom_storage/features.cc	68	ShouldUseSqlite	should_use_sqlite
+components/services/storage/dom_storage/features.cc	68	ShouldWriteExpTag	should_write_exp_tag
+components/error_page/common/net_error_info.h	38	(file)	NetworkErrorPageEvent, DnsProbeStatus, NETWORK_ERROR_PAGE_EVENT_MAX and DNS_PROBE_MAX in net_error_info.rs
+components/error_page/common/net_error_info.cc	34	(file)	NET_ERROR_PAGE_COUNTS_HISTOGRAM in net_error_info.rs
+components/error_page/common/net_error_info.cc	34	DnsProbeStatusToString	dns_probe_status_to_string
+components/error_page/common/net_error_info.cc	34	DnsProbeStatusIsFinished	dns_probe_status_is_finished
+components/error_page/common/net_error_info.cc	34	RecordEvent	record_event
+components/reporting/util/reporting_errors.h	76	(file)	UnavailableErrorReason, DataLossErrorReason and the UMA_ constants in reporting_errors.rs

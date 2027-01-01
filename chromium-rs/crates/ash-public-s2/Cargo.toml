@@ -1,0 +1,23 @@
+[package]
+name = "ash-public-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/public/mojom"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-public-s1 = { path = "../ash-public-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-variations-s2 = { path = "../components-variations-s2" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }

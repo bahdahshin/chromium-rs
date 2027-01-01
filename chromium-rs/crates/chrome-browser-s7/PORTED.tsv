@@ -1,0 +1,118 @@
+# C++ file	lines	function	in Rust
+chrome/browser/media/remoting_bridge.h	93	(file)	remoting_bridge: traits Client and types RemotingBridge, ClientEntry
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::RegisterBridge	Client::register_bridge
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::DeregisterBridge	Client::deregister_bridge
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::StartRemoting	Client::start_remoting
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::StartRemotingDataStreams	Client::start_remoting_data_streams
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::StopRemoting	Client::stop_remoting
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::SendMessageToSink	Client::send_message_to_sink
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::OnClientActivated	Client::on_client_activated
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::Client::OnClientDeactivated	Client::on_client_deactivated
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::render_frame_host_id	RemotingBridge::render_frame_host_id
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::ClientEntry::is_ready	ClientEntry::is_ready
+chrome/browser/media/remoting_bridge.h	93	RemotingBridge::ClientEntry::Reset	ClientEntry::reset
+chrome/browser/media/remoting_bridge.cc	156	(file)	remoting_bridge: the functions below, and the Remoter receiver target ReceiverTarget
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::RemotingBridge	RemotingBridge::new
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::~RemotingBridge	RemotingBridge::drop
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::CreateMediaRemoter	RemotingBridge::create_media_remoter
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnSinkAvailable	RemotingBridge::on_sink_available
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnSinkGone	RemotingBridge::on_sink_gone
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnStarted	RemotingBridge::on_started
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnStartFailed	RemotingBridge::on_start_failed
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnMessageFromSink	RemotingBridge::on_message_from_sink
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnStopped	RemotingBridge::on_stopped
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::OnClientDestroyed	RemotingBridge::on_client_destroyed
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::SetClientAvailable	RemotingBridge::set_client_available
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::GetEntry	RemotingBridge::entry_index
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::UpdateActiveClient	RemotingBridge::update_active_client
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::Start	Remoter::start
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::StartDataStreams	Remoter::start_data_streams
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::Stop	Remoter::stop
+chrome/browser/media/remoting_bridge.cc	156	RemotingBridge::SendMessageToSink	Remoter::send_message_to_sink
+chrome/browser/metrics/critical_user_journeys/features.h	63	(file)	critical_user_journeys_features: feature constants, TimeDeltaParam for the TimeDelta parameters, HaTS trigger names
+chrome/browser/metrics/critical_user_journeys/features.cc	94	(file)	critical_user_journeys_features: feature constants with their defaults and parameter names
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	(file)	nearby_share_contact_manager: traits NearbyShareContactManager and NearbyShareContactManagerObserver, ContactManagerState
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::Observer::OnContactsDownloaded	NearbyShareContactManagerObserver::on_contacts_downloaded
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::Observer::OnContactsUploaded	NearbyShareContactManagerObserver::on_contacts_uploaded
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::is_running	NearbyShareContactManager::is_running
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::DownloadContacts	NearbyShareContactManager::download_contacts
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::SetAllowedContacts	NearbyShareContactManager::set_allowed_contact_ids
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::GetAllowedContacts	NearbyShareContactManager::get_allowed_contacts
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::Bind	NearbyShareContactManager::bind
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::OnStart	NearbyShareContactManager::on_start
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.h	49	NearbyShareContactManager::OnStop	NearbyShareContactManager::on_stop
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	(file)	nearby_share_contact_manager: the default methods of NearbyShareContactManager
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::AddObserver	NearbyShareContactManager::add_observer
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::RemoveObserver	NearbyShareContactManager::remove_observer
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::Start	NearbyShareContactManager::start
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::Stop	NearbyShareContactManager::stop
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::SetAllowedContacts	NearbyShareContactManager::set_allowed_contacts
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::NotifyContactsDownloaded	NearbyShareContactManager::notify_contacts_downloaded
+chrome/browser/nearby_sharing/contacts/nearby_share_contact_manager.cc	41	NearbyShareContactManager::NotifyContactsUploaded	NearbyShareContactManager::notify_contacts_uploaded
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.h	37	(file)	proto_to_dictionary_conversion: the public conversion functions, with the plain structs of nearby_share_protos
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	(file)	proto_to_dictionary_conversion: DictBuilder for the Set() calls
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	Encode	encode
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	TruncateString	truncate_string
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ListPublicCertificatesRequestToReadableDictionary	list_public_certificates_request_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ListPublicCertificatesResponseToReadableDictionary	list_public_certificates_response_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	PublicCertificateToReadableDictionary	public_certificate_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	TimestampToReadableDictionary	timestamp_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ListContactPeopleRequestToReadableDictionary	list_contact_people_request_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ListContactPeopleResponseToReadableDictionary	list_contact_people_response_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ContactRecordToReadableDictionary	contact_record_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	IdentifierToReadableDictionary	identifier_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	UpdateDeviceRequestToReadableDictionary	update_device_request_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	DeviceToReadableDictionary	device_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	ContactToReadableDictionary	contact_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	FieldMaskToReadableDictionary	field_mask_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	UpdateDeviceResponseToReadableDictionary	update_device_response_to_readable_dictionary
+chrome/browser/nearby_sharing/logging/proto_to_dictionary_conversion.cc	163	EncryptedMetadataToReadableDictionary	encrypted_metadata_to_readable_dictionary
+chrome/browser/nearby_sharing/nearby_share_error.h	104	(file)	nearby_share_error: enum NearbyShareError, with the values of the C++ enum
+chrome/browser/nearby_sharing/transfer_metadata.h	70	(file)	transfer_metadata: enums TransferStatus, TransferResult, MojoTransferStatus, structs TransferMetadata and MojoTransferMetadata
+chrome/browser/nearby_sharing/transfer_metadata.h	70	TransferMetadata::status	TransferMetadata::status
+chrome/browser/nearby_sharing/transfer_metadata.h	70	TransferMetadata::progress	TransferMetadata::progress
+chrome/browser/nearby_sharing/transfer_metadata.h	70	TransferMetadata::token	TransferMetadata::token
+chrome/browser/nearby_sharing/transfer_metadata.h	70	TransferMetadata::is_original	TransferMetadata::is_original
+chrome/browser/nearby_sharing/transfer_metadata.h	70	TransferMetadata::is_final_status	TransferMetadata::is_final_status
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	(file)	transfer_metadata: the TransferStatus methods and the TransferMetadata methods
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::IsFinalStatus	TransferStatus::is_final_status
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::ToResult	TransferStatus::to_result
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::StatusToString	TransferStatus::status_to_string
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::StatusToMojo	TransferStatus::to_mojo
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::ToMojo	TransferMetadata::to_mojo
+chrome/browser/nearby_sharing/transfer_metadata.cc	219	TransferMetadata::TransferMetadata	TransferMetadata::new
+chrome/browser/notifications/notification_handler.h	60	(file)	notification_handler: trait NotificationHandler, enum NotificationType
+chrome/browser/notifications/notification_handler.cc	54	(file)	notification_handler: the default methods of NotificationHandler
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::OnShow	NotificationHandler::on_show
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::OnClose	NotificationHandler::on_close
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::OnClick	NotificationHandler::on_click
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::DisableNotifications	NotificationHandler::disable_notifications
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::OpenSettings	NotificationHandler::open_settings
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::ReportNotificationAsSafe	NotificationHandler::report_notification_as_safe
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::ReportWarnedNotificationAsSpam	NotificationHandler::report_warned_notification_as_spam
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::ReportUnwarnedNotificationAsSpam	NotificationHandler::report_unwarned_notification_as_spam
+chrome/browser/notifications/notification_handler.cc	54	NotificationHandler::OnShowOriginalNotification	NotificationHandler::on_show_original_notification
+chrome/browser/notifications/scheduler/public/notification_scheduler_types.h	72	(file)	notification_scheduler_types: enums SchedulerClientType, UserFeedback, ImpressionResult, UserActionType, ActionButtonType, IconType, structs ButtonClickInfo and UserActionData
+chrome/browser/notifications/scheduler/public/notification_scheduler_types.cc	13	(file)	notification_scheduler_types: the constructor and equality of UserActionData
+chrome/browser/notifications/scheduler/public/notification_scheduler_types.cc	13	UserActionData::UserActionData	UserActionData::new
+chrome/browser/notifications/scheduler/public/notification_scheduler_types.cc	13	UserActionData::operator==	PartialEq::eq
+chrome/browser/predictors/predictors_features.h	23	(file)	predictors_features: feature constants, PrefetchSubresourceType, parameters
+chrome/browser/predictors/predictors_features.cc	53	(file)	predictors_features: feature constants with their defaults, parameter names and options
+chrome/browser/predictors/predictors_features.cc	53	ShouldUseLocalPredictions	should_use_local_predictions
+chrome/browser/predictors/predictors_features.cc	53	ShouldUseOptimizationGuidePredictions	should_use_optimization_guide_predictions
+chrome/browser/predictors/predictors_features.cc	53	ShouldAlwaysRetrieveOptimizationGuidePredictions	should_always_retrieve_optimization_guide_predictions
+chrome/browser/preloading/preloading_features.h	21	(file)	preloading_features: feature constants and parameters
+chrome/browser/preloading/preloading_features.cc	46	(file)	preloading_features: feature constants with their defaults and parameter names
+chrome/browser/profiles/keep_alive/profile_keep_alive_types.h	52	(file)	profile_keep_alive_types: enum ProfileKeepAliveOrigin
+chrome/browser/profiles/keep_alive/profile_keep_alive_types.cc	92	(file)	profile_keep_alive_types: the Display impl and the names of the origins
+chrome/browser/profiles/keep_alive/profile_keep_alive_types.cc	92	operator<<	ProfileKeepAliveOrigin::fmt
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	(file)	bound_session_refresh_cookie_fetcher: trait BoundSessionRefreshCookieFetcher, enums RefreshResult and RefreshTrigger, header constants
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	BoundSessionRefreshCookieFetcher::Start	BoundSessionRefreshCookieFetcher::start
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	BoundSessionRefreshCookieFetcher::IsChallengeReceived	BoundSessionRefreshCookieFetcher::is_challenge_received
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	BoundSessionRefreshCookieFetcher::TakeSecSessionChallengeResponseIfAny	BoundSessionRefreshCookieFetcher::take_sec_session_challenge_response_if_any
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	BoundSessionRefreshCookieFetcher::GetNonRefreshedCookieNames	BoundSessionRefreshCookieFetcher::get_non_refreshed_cookie_names
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.h	59	BoundSessionRefreshCookieFetcher::GetTrigger	BoundSessionRefreshCookieFetcher::get_trigger
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.cc	89	(file)	bound_session_refresh_cookie_fetcher: the RefreshResult methods and the Display impl. kTrafficAnnotation is TRAFFIC_ANNOTATION, with its proto text
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.cc	89	BoundSessionRefreshCookieFetcher::IsPersistentError	RefreshResult::is_persistent_error
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.cc	89	BoundSessionRefreshCookieFetcher::IsTransientError	RefreshResult::is_transient_error
+chrome/browser/signin/bound_session_credentials/bound_session_refresh_cookie_fetcher.cc	89	operator<<	RefreshResult::fmt

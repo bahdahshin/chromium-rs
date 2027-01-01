@@ -1,0 +1,95 @@
+# C++ file	lines	function	in Rust
+components/enterprise/browser/reporting/common_pref_names.h	33	(file)	constants in common_pref_names
+components/enterprise/browser/reporting/common_pref_names.cc	49	(file)	constants in common_pref_names
+components/enterprise/client_certificates/core/private_key_types.h	21	(file)	enum PrivateKeySource and ProtoPrivateKeySource in private_key_types
+components/enterprise/client_certificates/core/private_key_types.cc	57	(file)	no code of its own beyond the functions: PrivateKeySource in private_key_types
+components/enterprise/client_certificates/core/private_key_types.cc	57	ToPrivateKeySource	private_key_source_from_proto
+components/enterprise/client_certificates/core/private_key_types.cc	57	ToProtoKeySource	proto_key_source_from_private
+components/enterprise/client_certificates/core/private_key_types.cc	57	ToPrivateKeySource	private_key_source_from_pref
+components/enterprise/connectors/core/reporting_constants.h	134	(file)	constants and enum in reporting_constants
+components/enterprise/data_controls/core/browser/component.h	38	(file)	enum Component, constants and ALL_COMPONENTS in data_controls_component
+components/enterprise/data_controls/core/browser/component.cc	50	(file)	DlpComponent enum in data_controls_component
+components/enterprise/data_controls/core/browser/component.cc	50	GetComponentMapping	component_from_str
+components/enterprise/data_controls/core/browser/component.cc	50	GetComponentMapping	component_to_string
+components/enterprise/data_controls/core/browser/component.cc	50	GetComponentProtoMapping	component_proto_mapping
+components/enterprise/net/core/features.h	41	(file)	feature flags, parameters and constants in enterprise_net_features
+components/enterprise/net/core/features.cc	109	(file)	feature flags, parameters and constants in enterprise_net_features
+components/enterprise/net/core/types.h	112	(file)	enums and structs in enterprise_net_types
+components/enterprise/net/core/types.cc	112	(file)	defaulted special members are derives in enterprise_net_types
+components/enterprise/net/core/types.cc	112	ProxyExtraHeader::ProxyExtraHeader	ProxyExtraHeader::new
+components/enterprise/net/core/types.cc	112	ProvisioningDomainProxyConfig::ProxyEndpoint::ProxyEndpoint	ProxyEndpoint::new
+components/enterprise/net/core/types.cc	112	ProvisioningDomainProxyConfig::ProxyEndpoint::ProxyEndpoint	ProxyEndpoint::with_auth
+components/enterprise/net/core/types.cc	112	ProvisioningDomainProxyConfig::RoutingRule::RoutingRule	RoutingRule::new
+components/enterprise/net/core/types.cc	112	ProvisioningDomainProxyConfig::ToDynamicRoutingConfig	ProvisioningDomainProxyConfig::to_dynamic_routing_config
+components/themes/cross_device/theme_comparer.h	193	(file)	ThemeComparer and internal module in theme_comparer
+components/themes/cross_device/theme_comparer.h	193	Equals	user_color_theme_equals
+components/themes/cross_device/theme_comparer.h	193	Equals	ntp_custom_background_equals
+components/themes/cross_device/theme_comparer.h	193	ThemeComparer<sync_pb::ThemeSpecifics>::Equals	ThemeComparer::equals
+components/themes/cross_device/theme_comparer.h	193	ThemeComparer<sync_pb::ThemeAndroidSpecifics>::Equals	ThemeComparer::equals
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	(file)	struct SyncedBookmarkTrackerEntity and PassKey in synced_bookmark_tracker_entity
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::bookmark_node	bookmark_node
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::metadata	metadata
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::commit_may_have_started	commit_may_have_started
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::MarkCommitMayHaveStarted	mark_commit_may_have_started
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::clear_bookmark_node	clear_bookmark_node
+components/sync_bookmarks/synced_bookmark_tracker_entity.h	78	SyncedBookmarkTrackerEntity::set_bookmark_node	set_bookmark_node
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	(file)	methods of SyncedBookmarkTrackerEntity in synced_bookmark_tracker_entity
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::SyncedBookmarkTrackerEntity	new
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::IsDeleted	is_deleted
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::IsUnsynced	is_unsynced
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::IsUnsyncedLocalCreation	is_unsynced_local_creation
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::IsVersionAlreadyKnown	is_version_already_known
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::MatchesData	matches_data
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::MatchesBaseData	matches_base_data
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::MatchesSpecificsHash	matches_specifics_hash
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::MatchesFaviconHash	matches_favicon_hash
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::GetClientTagHash	get_client_tag_hash
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::EstimateMemoryUsage	estimate_memory_usage
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordAcceptedRemoteUpdate	record_accepted_remote_update
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordForcedRemoteUpdate	record_forced_remote_update
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordIgnoredRemoteUpdate	record_ignored_remote_update
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::OverrideServerMetadata	override_server_metadata
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordLocalUpdate	record_local_update
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordCommitResponse	record_commit_response
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::RecordLocalDeletion	record_local_deletion
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::IncrementSequenceNumber	increment_sequence_number
+components/sync_bookmarks/synced_bookmark_tracker_entity.cc	126	SyncedBookmarkTrackerEntity::UndeleteTombstoneForBookmarkNode	undelete_tombstone_for_bookmark_node
+components/passage_embeddings/core/passage_embeddings_types.h	113	(file)	constants, enums, traits and structs in passage_embeddings_types
+components/passage_embeddings/core/passage_embeddings_types.h	113	EmbedderMetadataObserver::EmbedderMetadataUpdated	embedder_metadata_updated
+components/passage_embeddings/core/passage_embeddings_types.h	113	EmbedderMetadataProvider::AddObserver	add_observer
+components/passage_embeddings/core/passage_embeddings_types.h	113	EmbedderMetadataProvider::RemoveObserver	remove_observer
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedding::GetData	get_data
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedder::Job::id	id
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedder::ComputePassagesEmbeddings	compute_passages_embeddings
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedder::GetWeakPtr	get_weak_ptr
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedder::ReprioritizeJobs	reprioritize_jobs
+components/passage_embeddings/core/passage_embeddings_types.h	113	Embedder::TryCancel	try_cancel
+components/passage_embeddings/core/passage_embeddings_types.cc	102	(file)	constants and defaulted members in passage_embeddings_types
+components/passage_embeddings/core/passage_embeddings_types.cc	102	GetMagnitude	get_magnitude
+components/passage_embeddings/core/passage_embeddings_types.cc	102	EmbedderMetadata::EmbedderMetadata	EmbedderMetadata::new
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedding::Embedding	Embedding::new
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedding::Normalize	normalize
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedding::ScoreWith	score_with
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::Job::Job	Job::new
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::Job::Job	builtin move constructor: Job is move-only by Rust moves
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::Job::operator=	builtin move assignment: Rust moves Job by value
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::Job::~Job	Job::drop
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::Job::Reprioritize	reprioritize
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::JobIdComparator::operator()	JobIdComparator::compare
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::JobIdComparator::operator()	compare_job_to_id
+components/passage_embeddings/core/passage_embeddings_types.cc	102	Embedder::JobIdComparator::operator()	compare_id_to_job
+components/url_pattern/url_pattern_util.h	33	(file)	declarations in url_pattern_util
+components/url_pattern/url_pattern_util.cc	186	(file)	namespace and constants in url_pattern_util
+components/url_pattern/url_pattern_util.cc	186	StdStringFromCanonOutput	string_from_canon_output
+components/url_pattern/url_pattern_util.cc	186	ContainsForbiddenHostnameCodePoint	contains_forbidden_hostname_code_point
+components/url_pattern/url_pattern_util.cc	186	ProtocolEncodeCallback	protocol_encode_callback
+components/url_pattern/url_pattern_util.cc	186	UsernameEncodeCallback	username_encode_callback
+components/url_pattern/url_pattern_util.cc	186	PasswordEncodeCallback	password_encode_callback
+components/url_pattern/url_pattern_util.cc	186	IPv6HostnameEncodeCallback	ipv6_hostname_encode_callback
+components/url_pattern/url_pattern_util.cc	186	HostnameEncodeCallback	hostname_encode_callback
+components/url_pattern/url_pattern_util.cc	186	PortEncodeCallback	port_encode_callback
+components/url_pattern/url_pattern_util.cc	186	StandardURLPathnameEncodeCallback	standard_url_pathname_encode_callback
+components/url_pattern/url_pattern_util.cc	186	PathURLPathnameEncodeCallback	path_url_pathname_encode_callback
+components/url_pattern/url_pattern_util.cc	186	SearchEncodeCallback	search_encode_callback
+components/url_pattern/url_pattern_util.cc	186	HashEncodeCallback	hash_encode_callback
+components/url_pattern/url_pattern_util.cc	186	TreatAsIPv6Hostname	treat_as_ipv6_hostname
