@@ -87,7 +87,7 @@ pub trait ChromeResetReport {
 #[derive(Default)]
 struct Loaders {
     next_id: u64,
-    loaders: VecDeque<(u64, SimpleURLLoader)>,
+    loaders: VecDeque<(u64, Rc<SimpleURLLoader>)>,
 }
 
 /// Service whose job is to upload `ChromeResetReport`s.
@@ -160,8 +160,11 @@ impl ResetReportUploader {
             unique_id_hash_code: PROFILE_RESETTER_UPLOAD_TRAFFIC_ANNOTATION.unique_id_hash_code
                 as u32,
         };
-        let simple_url_loader =
-            SimpleURLLoader::create(self.queue.clone(), resource_request, traffic_annotation);
+        let simple_url_loader = Rc::new(SimpleURLLoader::create(
+            self.queue.clone(),
+            resource_request,
+            traffic_annotation,
+        ));
         simple_url_loader
             .attach_string_for_upload(request_data.to_vec(), Some(b"application/octet-stream"));
 
@@ -169,6 +172,10 @@ impl ResetReportUploader {
             let mut loaders = self.simple_url_loaders.borrow_mut();
             let id = loaders.next_id;
             loaders.next_id += 1;
+            // The loader is in the list before the download starts, as in the C++.
+            loaders
+                .loaders
+                .push_front((id, Rc::clone(&simple_url_loader)));
             id
         };
         let weak: Weak<RefCell<Loaders>> = Rc::downgrade(&self.simple_url_loaders);
@@ -181,12 +188,6 @@ impl ResetReportUploader {
                 }
             }),
         );
-        // The completion is delivered later on `queue`, so the loader is kept
-        // after the download has started, as in the C++.
-        self.simple_url_loaders
-            .borrow_mut()
-            .loaders
-            .push_front((id, simple_url_loader));
     }
 
     /// The number of loaders that are in progress.
@@ -217,14 +218,70 @@ pub fn get_client_report_url_for_testing(api_key_cache: &dyn ApiKeyCache) -> GUR
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chromium_mojom::bindings::{DataPipeConsumer, DataPipeProducer};
     use chromium_mojom::bindings::{PendingReceiver, PendingRemote};
+    use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeaders;
     use chromium_mojom::services::network::public::mojom::url_loader::{
         URLLoader, URLLoaderClient,
     };
     use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory as MojomUrlLoaderFactory;
     use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+    use chromium_mojom::url::mojom::url::Url as MojomUrl;
     use google_apis_gaia_s1::google_api_keys::OAuth2Client;
     use services_network_s1::shared_url_loader_factory::PendingSharedURLLoaderFactory;
+    use services_network_s7::simple_url_loader::environment::SimpleUrlLoaderEnvironment;
+    use services_network_s7::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
+    use std::cell::Cell;
+
+    /// A watcher that never reports a pipe as ready.
+    struct NoWatcher;
+
+    impl SimpleWatcher for NoWatcher {
+        fn arm_or_notify(&self) {}
+    }
+
+    struct NoWatchers;
+
+    impl SimpleWatcherFactory for NoWatchers {
+        fn watch_consumer(
+            &self,
+            _pipe: &DataPipeConsumer,
+            _on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            Box::new(NoWatcher)
+        }
+
+        fn watch_producer(
+            &self,
+            _pipe: &DataPipeProducer,
+            _on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            Box::new(NoWatcher)
+        }
+    }
+
+    /// The environment of the loaders in the tests. Each request is converted
+    /// to its mojom form, so that the factory is called as it is in Chrome.
+    struct TestEnvironment;
+
+    impl SimpleUrlLoaderEnvironment for TestEnvironment {
+        fn watcher_factory(&self) -> Rc<dyn SimpleWatcherFactory> {
+            Rc::new(NoWatchers)
+        }
+
+        fn to_mojom_url_request(&self, request: &ResourceRequest) -> Option<URLRequest> {
+            Some(URLRequest {
+                method: String::from_utf8(request.method.clone()).ok()?,
+                url: MojomUrl {
+                    url: String::from_utf8(request.url.spec().to_vec()).ok()?,
+                },
+                headers: HttpRequestHeaders::default(),
+                load_flags: request.load_flags,
+                credentials_mode: request.credentials_mode,
+                ..URLRequest::default()
+            })
+        }
+    }
 
     /// A factory that accepts requests and never answers them. The tests do not
     /// run the task queue, so the loaders never complete.
@@ -248,6 +305,40 @@ mod tests {
     }
 
     impl SharedURLLoaderFactory for SilentFactory {
+        fn clone_pending(&self) -> Box<dyn PendingSharedURLLoaderFactory> {
+            unreachable!("the uploader does not clone the factory")
+        }
+    }
+
+    /// A factory that records how many loaders the uploader holds when a
+    /// request starts.
+    struct RecordingFactory {
+        list: Rc<RefCell<Weak<RefCell<Loaders>>>>,
+        count_at_start: Rc<Cell<Option<usize>>>,
+    }
+
+    impl MojomUrlLoaderFactory for RecordingFactory {
+        fn create_loader_and_start(
+            &self,
+            _loader: PendingReceiver<dyn URLLoader>,
+            _request_id: i32,
+            _options: u32,
+            _request: URLRequest,
+            _client: PendingRemote<dyn URLLoaderClient>,
+            _traffic_annotation: MutableNetworkTrafficAnnotationTag,
+        ) {
+            let list = self.list.borrow().upgrade();
+            if let Some(list) = list {
+                self.count_at_start.set(Some(list.borrow().loaders.len()));
+            }
+        }
+
+        fn clone(&self, _factory: PendingReceiver<dyn MojomUrlLoaderFactory>) {
+            unreachable!("the uploader does not clone the factory")
+        }
+    }
+
+    impl SharedURLLoaderFactory for RecordingFactory {
         fn clone_pending(&self) -> Box<dyn PendingSharedURLLoaderFactory> {
             unreachable!("the uploader does not clone the factory")
         }
@@ -327,6 +418,7 @@ mod tests {
 
     #[test]
     fn no_crash() {
+        SimpleURLLoader::set_environment(Rc::new(TestEnvironment));
         let uploader = ResetReportUploader::new(
             TaskQueue::default(),
             Rc::new(SilentFactory),
@@ -338,7 +430,28 @@ mod tests {
     }
 
     #[test]
+    fn loader_is_kept_before_the_download_starts() {
+        SimpleURLLoader::set_environment(Rc::new(TestEnvironment));
+        let list_slot = Rc::new(RefCell::new(Weak::new()));
+        let count_at_start = Rc::new(Cell::new(None));
+        let uploader = ResetReportUploader::new(
+            TaskQueue::default(),
+            Rc::new(RecordingFactory {
+                list: Rc::clone(&list_slot),
+                count_at_start: Rc::clone(&count_at_start),
+            }),
+            Rc::new(NoKeys),
+        );
+        *list_slot.borrow_mut() = Rc::downgrade(&uploader.simple_url_loaders);
+
+        uploader.dispatch_report_internal(b"report");
+
+        assert_eq!(count_at_start.get(), Some(1));
+    }
+
+    #[test]
     fn dispatch_report_starts_a_request() {
+        SimpleURLLoader::set_environment(Rc::new(TestEnvironment));
         let uploader = ResetReportUploader::new(
             TaskQueue::default(),
             Rc::new(SilentFactory),
@@ -351,6 +464,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "CHECK(report.SerializeToString(&request_data)) failed")]
     fn dispatch_report_checks_serialization() {
+        SimpleURLLoader::set_environment(Rc::new(TestEnvironment));
         let uploader = ResetReportUploader::new(
             TaskQueue::default(),
             Rc::new(SilentFactory),

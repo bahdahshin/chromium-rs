@@ -6,12 +6,12 @@
 //!
 //! `rgbkbd::RgbKeyboardCapabilities` is declared in
 //! `third_party/cros_system_api/dbus/rgbkbd/dbus-constants.h`, which is not in
-//! the source tree. Its five names are the ones that the C++ code uses, and
-//! [`RgbKeyboardCapabilities`] has them without numbers. The C++ converts the
-//! value to [`RgbKeyboardCapabilityType`] by its integer value. The port maps
-//! each name to the histogram value with the same name. The two agree if the
-//! dbus constants have the values of the histogram enum, as the header comment
-//! of the C++ requires, but that header cannot be compared here.
+//! the source tree. Its names are the ones that the C++ code uses, and
+//! [`RgbKeyboardCapabilities`] has them without numbers. The integer value of
+//! the C++ enum is not known here, so [`emit_rgb_keyboard_capability_type`]
+//! takes it from the caller and records it unchanged, as the C++ casts the enum
+//! to `RgbKeyboardCapabilityType`. The histogram enum itself, with its values
+//! 0 to 4, is in this file.
 
 use chromium_base::metrics::Histograms;
 
@@ -79,26 +79,13 @@ pub fn get_capability_type_str(capabilities: RgbKeyboardCapabilities) -> &'stati
     }
 }
 
-/// The histogram value of `capabilities`, which the C++ converts by integer
-/// value. Each name maps to the value with the same name.
-fn capability_type(capabilities: RgbKeyboardCapabilities) -> RgbKeyboardCapabilityType {
-    match capabilities {
-        RgbKeyboardCapabilities::None => RgbKeyboardCapabilityType::None,
-        RgbKeyboardCapabilities::IndividualKey => RgbKeyboardCapabilityType::IndividualKey,
-        RgbKeyboardCapabilities::FourZoneFortyLed => RgbKeyboardCapabilityType::FourZoneFortyLed,
-        RgbKeyboardCapabilities::FourZoneTwelveLed => RgbKeyboardCapabilityType::FourZoneTwelveLed,
-        RgbKeyboardCapabilities::FourZoneFourLed => RgbKeyboardCapabilityType::FourZoneFourLed,
-    }
-}
-
-/// `EmitRgbKeyboardCapabilityType()`: records the capabilities.
-pub fn emit_rgb_keyboard_capability_type(
-    histograms: &Histograms,
-    capabilities: RgbKeyboardCapabilities,
-) {
+/// `EmitRgbKeyboardCapabilityType()`: records `capabilities_value`, the integer
+/// value of the `rgbkbd::RgbKeyboardCapabilities` that the caller holds, as the
+/// C++ records `RgbKeyboardCapabilityType(capabilities)`.
+pub fn emit_rgb_keyboard_capability_type(histograms: &Histograms, capabilities_value: i64) {
     histograms.record(
         RGB_KEYBOARD_CAPABILITY_TYPE_HISTOGRAM_NAME,
-        capability_type(capabilities) as i64,
+        capabilities_value,
     );
 }
 
@@ -154,8 +141,8 @@ mod tests {
     #[test]
     fn emits_capability_type() {
         let histograms = Histograms::default();
-        emit_rgb_keyboard_capability_type(&histograms, RgbKeyboardCapabilities::FourZoneTwelveLed);
-        emit_rgb_keyboard_capability_type(&histograms, RgbKeyboardCapabilities::None);
+        emit_rgb_keyboard_capability_type(&histograms, 3);
+        emit_rgb_keyboard_capability_type(&histograms, 0);
         assert_eq!(
             vec![3, 0],
             histograms.samples(RGB_KEYBOARD_CAPABILITY_TYPE_HISTOGRAM_NAME)

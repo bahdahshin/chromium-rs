@@ -35,27 +35,27 @@ media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::
 media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::TryGetAudioBus	ReconfigurableAudioBusPoolImpl::try_get_audio_bus
 media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::InsertAudioBus	ReconfigurableAudioBusPoolImpl::insert_audio_bus
 media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::Reconfigure	ReconfigurableAudioBusPoolImpl::reconfigure
-media/renderers/decrypting_renderer.h	64	(file)	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	(file)	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::DecryptingRenderer	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::~DecryptingRenderer	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Initialize	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetCdm	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetLatencyHint	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPreservesPitch	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetWasPlayedWithUserActivationAndHighMediaEngagement	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Flush	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::StartPlayingFrom	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPlaybackRate	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetVolume	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetMediaTime	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnTracksChanged	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetRendererType	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::CreateAndInitializeDecryptingMediaResource	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::InitializeRenderer	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasEncryptedStream	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasDecryptingMediaResourceForTesting	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
-media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnWaiting	missing DecryptingMediaResource is not a MediaResource in this port; see lib.rs
+media/renderers/decrypting_renderer.h	64	(file)	decrypting_renderer.rs: DecryptingRenderer
+media/renderers/decrypting_renderer.cc	146	(file)	decrypting_renderer.rs: DecryptingRenderer
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::DecryptingRenderer	DecryptingRenderer::new
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::~DecryptingRenderer	builtin Drop
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Initialize	DecryptingRenderer::initialize
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetCdm	DecryptingRenderer::set_cdm
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetLatencyHint	DecryptingRenderer::set_latency_hint
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPreservesPitch	DecryptingRenderer::set_preserves_pitch
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetWasPlayedWithUserActivationAndHighMediaEngagement	DecryptingRenderer::set_was_played_with_user_activation_and_high_media_engagement
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Flush	DecryptingRenderer::flush
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::StartPlayingFrom	DecryptingRenderer::start_playing_from
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPlaybackRate	DecryptingRenderer::set_playback_rate
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetVolume	DecryptingRenderer::set_volume
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetMediaTime	DecryptingRenderer::get_media_time
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnTracksChanged	DecryptingRenderer::on_tracks_changed
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetRendererType	DecryptingRenderer::get_renderer_type
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::CreateAndInitializeDecryptingMediaResource	create_and_initialize
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::InitializeRenderer	initialize_renderer
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasEncryptedStream	has_encrypted_stream
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasDecryptingMediaResourceForTesting	DecryptingRenderer::has_decrypting_media_resource_for_testing
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnWaiting	on_waiting
 cc/tiles/mipmap_util.h	18	(file)	mipmap_util.rs: MipMapUtil
 cc/tiles/mipmap_util.cc	68	(file)	mipmap_util.rs: scale_axis_to_mip_level (private) and the MipMapUtil type
 cc/tiles/mipmap_util.cc	68	ScaleAxisToMipLevel	scale_axis_to_mip_level
@@ -91,10 +91,10 @@ media/mojo/mojom/overlay_info_mojom_traits.h	25	StructTraits<media::mojom::Overl
 media/mojo/mojom/overlay_info_mojom_traits.h	25	StructTraits<media::mojom::OverlayInfoDataView, media::OverlayInfo>::is_persistent_video	to_mojom
 media/mojo/mojom/overlay_info_mojom_traits.cc	13	(file)	overlay_info_mojom_traits.rs: from_mojom
 media/mojo/mojom/overlay_info_mojom_traits.cc	13	StructTraits::Read	from_mojom
-media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	(file)	missing VideoAspectRatio has no accessors or from-parts constructor in media-base-s3 (outside this slice)
-media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::type	missing VideoAspectRatio has no accessors or from-parts constructor in media-base-s3 (outside this slice)
-media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::value	missing VideoAspectRatio has no accessors or from-parts constructor in media-base-s3 (outside this slice)
-media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::Read	missing VideoAspectRatio has no accessors or from-parts constructor in media-base-s3 (outside this slice)
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	(file)	video_aspect_ratio_mojom_traits.rs: to_mojom, from_mojom, VideoAspectRatioParts (the impl for media_base_s3::VideoAspectRatio is missing: no accessors)
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::type	to_mojom_type
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::value	to_mojom_value
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::Read	from_mojom
 media/mojo/mojom/video_color_space_mojom_traits.h	35	(file)	video_color_space_mojom_traits.rs: to_mojom, from_mojom
 media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::primaries	to_mojom
 media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::transfer	to_mojom

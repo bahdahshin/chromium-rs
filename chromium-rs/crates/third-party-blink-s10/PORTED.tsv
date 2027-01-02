@@ -1,7 +1,7 @@
 # C++ file	lines	function	in Rust
 third_party/blink/public/common/context_menu_data/menu_item_info.h	32	(file)	menu_item_info::MenuItemInfo, AcceleratorContainer and MenuItemType
-third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	(file)	missing UntrustworthyContextMenuParams is declared in context_menu.mojom but is not generated in chromium-mojom, and its Rust type is not written yet
-third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	StructTraits:: Read	missing UntrustworthyContextMenuParams is declared in context_menu.mojom but is not generated in chromium-mojom, and its Rust type is not written yet
+third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	(file)	context_menu_mojom_traits (module), with the trait UntrustworthyContextMenuParamsDataView; the struct is untrustworthy_context_menu_params::UntrustworthyContextMenuParams
+third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	StructTraits:: Read	context_menu_mojom_traits::read
 third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	(file)	frame_visual_properties_mojom_traits::FrameVisualPropertiesDataView (the reads and getters)
 third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	StructTraits:: Read	frame_visual_properties_mojom_traits::read
 third_party/blink/common/frame/user_activation_state.cc	93	(file)	missing already in third-party-blink-s3 (user_activation_state.rs); a copy here would count twice
@@ -53,13 +53,20 @@ third_party/blink/common/service_worker/service_worker_router_rule.cc	53	Service
 third_party/blink/public/common/manifest/manifest_icon_selector.h	42	(file)	manifest_icon_selector::ManifestIconSelectorResult, ManifestIconSelectorParams and AnySizeSvgHandling
 third_party/blink/public/common/manifest/manifest_icon_selector.h	42	ManifestIconSelector::FindBestMatchingIcon	manifest_icon_selector::find_best_matching_icon (defined in manifest_icon_selector.cc, which is not in this slice; ported here)
 third_party/blink/public/common/manifest/manifest_icon_selector.h	42	ManifestIconSelector::IsIconSvg	manifest_icon_selector::is_icon_svg (defined in manifest_icon_selector.cc, which is not in this slice; ported here)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	(file)	missing the functions are in third_party/blink/common/service_worker/service_worker_loader_helpers.cc (291 lines), not ported in this round: it needs the fields of FetchAPIResponse and URLResponseHead, net HttpResponseHeaders::Builder, net RedirectInfo, and a trait for the blob reader and its data pipe
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::SaveResponseInfo	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::GetHttpResponseHeaders	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ComputeRedirectInfo	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ReadBlobResponseBody	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::IsMainRequestDestination	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::FetchResponseSourceToSuffix	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	(file)	service_worker_loader_helpers (module): BlobReader trait and BlobCompleteCaller
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::SaveResponseInfo	save_response_info
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::GetHttpResponseHeaders	get_http_response_headers
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ComputeRedirectInfo	missing not ported in this crate: it calls net::RedirectInfo::ComputeRedirectInfo with the request method as a std::string, and needs GURL::Resolve of the new location and a RedirectInfoDeps implementation from the caller
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ReadBlobResponseBody	read_blob_response_body
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::IsMainRequestDestination	is_main_request_destination
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::FetchResponseSourceToSuffix	fetch_response_source_to_suffix
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	(file)	service_worker_loader_helpers (module): BlobCompleteCaller and the helpers of the anonymous namespace
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	IsCorsExposedResponseHeader	is_cors_exposed_response_header (with is_cors_safelisted_response_header_name)
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	BlobCompleteCaller::BlobCompleteCaller	BlobCompleteCaller::new
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	BlobCompleteCaller::~BlobCompleteCaller	builtin Drop: the callback is dropped with the client
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	BlobCompleteCaller::OnCalculatedSize	BlobCompleteCaller::on_calculated_size
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	BlobCompleteCaller::OnComplete	BlobCompleteCaller::on_complete
+third_party/blink/common/service_worker/service_worker_loader_helpers.cc	291	SaveResponseHeaders	save_response_headers
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	(file)	storage_key_mojom_traits::origin, top_level_site, nonce, ancestor_chain_bit and the two _if_third_party_enabled readers
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::origin	origin
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::top_level_site	top_level_site
@@ -68,8 +75,8 @@ third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	Struct
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::top_level_site_if_third_party_enabled	top_level_site_if_third_party_enabled
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::ancestor_chain_bit_if_third_party_enabled	ancestor_chain_bit_if_third_party_enabled
 third_party/blink/public/platform/browser_interface_broker_proxy.h	34	(file)	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy (trait) and GenericPendingReceiver
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	GetEmptyBrowserInterfaceBroker	missing defined in browser_interface_broker_proxy.cc, which is not in the source tree and in no crate
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::BrowserInterfaceBrokerProxy	missing defined in browser_interface_broker_proxy.cc, which is not in the source tree and in no crate
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	GetEmptyBrowserInterfaceBroker	browser_interface_broker_proxy::with_empty_browser_interface_broker (defined in third_party/blink/renderer/platform/mojo/browser_interface_broker_proxy_impl.cc, ported here)
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::BrowserInterfaceBrokerProxy	builtin the trait has no state; the empty broker is EmptyBrowserInterfaceBrokerProxy::default
 third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::Reset	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::reset
 third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::get_interface
 third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::get_interface_by_name
@@ -110,7 +117,7 @@ ui/base/accelerators/menu_label_accelerator_util_linux.cc	33	RemoveWindowsStyleA
 ui/base/ime/ash/typing_session_manager.h	24	(file)	typing_session_manager::TypingSessionManager and the constants
 ui/base/ime/ash/typing_session_manager.cc	58	(file)	typing_session_manager: the constants and DefaultClock
 ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::TypingSessionManager	TypingSessionManager::new
-ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::TypingSessionManager	missing copy constructor: the C++ leaves every member unset, which Rust cannot express; see suspected_cpp_bugs
+ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::TypingSessionManager	missing copy constructor: the C++ copy constructor has an empty body and sets no member, so the Rust type has no copy function
 ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::~TypingSessionManager	TypingSessionManager::drop
 ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::Heartbeat	TypingSessionManager::heartbeat
 ui/base/ime/ash/typing_session_manager.cc	58	TypingSessionManager::CommitCharacters	TypingSessionManager::commit_characters
@@ -124,7 +131,7 @@ ui/base/interaction/anchored_dialog_registry.cc	29	(file)	anchored_dialog_regist
 ui/base/interaction/anchored_dialog_registry.cc	29	AnchoredDialogRegistry::GetInstance	AnchoredDialogRegistry::with_instance
 ui/base/interaction/anchored_dialog_registry.cc	29	AnchoredDialogRegistry::MakeInstanceForTesting	AnchoredDialogRegistry::make_instance_for_testing
 ui/base/interaction/anchored_dialog_registry.cc	29	AnchoredDialogRegistry::Register	AnchoredDialogRegistry::register
-ui/base/interaction/expect_call_in_scope.h	33	(file)	missing gtest macros around base::MockCallback; test macros are not ported
+ui/base/interaction/expect_call_in_scope.h	33	(file)	missing the header defines only gmock test macros (UNCALLED_MOCK_CALLBACK, EXPECT_CALL_IN_SCOPE, EXPECT_CALLS_IN_SCOPE_2 and _3) for C++ tests; no function and no type
 ui/base/prediction/empty_predictor.h	26	(file)	empty_predictor::EmptyPredictor
 ui/base/prediction/empty_predictor.cc	30	(file)	empty_predictor: the trait methods of EmptyPredictor
 ui/base/prediction/empty_predictor.cc	30	EmptyPredictor::EmptyPredictor	EmptyPredictor::new
@@ -161,5 +168,5 @@ ui/base/resource/scoped_startup_resource_bundle.h	16	(file)	scoped_startup_resou
 ui/base/resource/scoped_startup_resource_bundle.cc	29	(file)	scoped_startup_resource_bundle: the constructor and drop
 ui/base/resource/scoped_startup_resource_bundle.cc	29	ScopedStartupResourceBundle::ScopedStartupResourceBundle	ScopedStartupResourceBundle::new
 ui/base/resource/scoped_startup_resource_bundle.cc	29	ScopedStartupResourceBundle::~ScopedStartupResourceBundle	ScopedStartupResourceBundle::drop
-ui/base/wayland/wayland_input_types_impl.h	33	(file)	missing macro tables over the generated zcr text input protocol enums, which are not in the tree; not ported
-ui/base/wayland/wayland_input_types_impl.h	33	ConvertFromTextInputFlag	missing macro tables over the generated zcr text input protocol enums, which are not in the tree; not ported
+ui/base/wayland/wayland_input_types_impl.h	33	(file)	wayland_input_types_impl::TextInputFlags and ALL_TEXT_INPUT_FLAGS; MAP_TYPES and MAP_MODES are macro lists that no function of this header uses, and are not ported
+ui/base/wayland/wayland_input_types_impl.h	33	ConvertFromTextInputFlag	wayland_input_types_impl::convert_from_text_input_flag (over the trait ZcrExtendedTextInputFlags, which gives the generated protocol values)

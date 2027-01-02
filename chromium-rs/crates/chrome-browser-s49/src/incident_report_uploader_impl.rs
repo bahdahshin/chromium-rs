@@ -101,7 +101,7 @@ struct UploadState {
     base: IncidentReportUploader,
     /// The C++ `url_loader_`. The loader is alive from construction until
     /// `OnURLLoaderComplete` takes it.
-    url_loader: Option<SimpleURLLoader>,
+    url_loader: Option<Rc<SimpleURLLoader>>,
 }
 
 /// An uploader of incident reports. The upload can be cancelled by dropping the
@@ -158,6 +158,9 @@ pub fn upload_report(
 }
 
 impl IncidentReportUploaderImpl {
+    /// `kTestUrlFetcherId`: the id that tests give the URL fetcher.
+    pub const TEST_URL_FETCHER_ID: i32 = 47;
+
     /// The C++ private constructor, which starts the request.
     fn new(
         queue: &TaskQueue,
@@ -178,15 +181,18 @@ impl IncidentReportUploaderImpl {
         resource_request.method = b"POST".to_vec();
         resource_request.load_flags = LOAD_DISABLE_CACHE;
         resource_request.credentials_mode = CredentialsMode::kOmit;
-        let url_loader = SimpleURLLoader::create(
+        let url_loader = Rc::new(SimpleURLLoader::create(
             queue.clone(),
             resource_request,
             MutableNetworkTrafficAnnotationTag {
                 unique_id_hash_code: SAFE_BROWSING_INCIDENT_TRAFFIC_ANNOTATION.unique_id_hash_code
                     as u32,
             },
-        );
+        ));
         url_loader.attach_string_for_upload(post_data.to_vec(), Some(b"application/octet-stream"));
+        // The loader is stored before the download starts, as in the C++, so that a
+        // completion that runs at once finds it.
+        state.borrow_mut().url_loader = Some(Rc::clone(&url_loader));
 
         let weak: Weak<RefCell<UploadState>> = Rc::downgrade(&state);
         let factory: Rc<dyn URLLoaderFactory> = url_loader_factory;
@@ -200,10 +206,6 @@ impl IncidentReportUploaderImpl {
                 }
             }),
         );
-        // The completion is delivered on `queue`, so the loader is stored before
-        // `on_url_loader_complete` can take it.
-        state.borrow_mut().url_loader = Some(url_loader);
-
         histograms.record(REPORT_PAYLOAD_SIZE_HISTOGRAM, post_data.len() as i64);
 
         Self {
@@ -320,15 +322,71 @@ impl ResponseHeadersDeps for RawHeaderDeps {
 mod tests {
     use super::*;
     use chromium_base::time::TestClock;
-    use chromium_mojom::bindings::{PendingReceiver, PendingRemote};
+    use chromium_mojom::bindings::{
+        DataPipeConsumer, DataPipeProducer, PendingReceiver, PendingRemote,
+    };
+    use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeaders;
     use chromium_mojom::services::network::public::mojom::mutable_network_traffic_annotation_tag::MutableNetworkTrafficAnnotationTag as MojomTag;
     use chromium_mojom::services::network::public::mojom::url_loader::{
         URLLoader, URLLoaderClient,
     };
     use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory as MojomUrlLoaderFactory;
     use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+    use chromium_mojom::url::mojom::url::Url as MojomUrl;
     use google_apis_gaia_s1::google_api_keys::OAuth2Client;
     use services_network_s1::shared_url_loader_factory::PendingSharedURLLoaderFactory;
+    use services_network_s7::simple_url_loader::environment::SimpleUrlLoaderEnvironment;
+    use services_network_s7::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
+
+    /// A watcher that never reports a pipe as ready.
+    struct NoWatcher;
+
+    impl SimpleWatcher for NoWatcher {
+        fn arm_or_notify(&self) {}
+    }
+
+    struct NoWatchers;
+
+    impl SimpleWatcherFactory for NoWatchers {
+        fn watch_consumer(
+            &self,
+            _pipe: &DataPipeConsumer,
+            _on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            Box::new(NoWatcher)
+        }
+
+        fn watch_producer(
+            &self,
+            _pipe: &DataPipeProducer,
+            _on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            Box::new(NoWatcher)
+        }
+    }
+
+    /// The environment of the loaders in the tests. Each request is converted
+    /// to its mojom form, so that the factory is called as it is in Chrome.
+    struct TestEnvironment;
+
+    impl SimpleUrlLoaderEnvironment for TestEnvironment {
+        fn watcher_factory(&self) -> Rc<dyn SimpleWatcherFactory> {
+            Rc::new(NoWatchers)
+        }
+
+        fn to_mojom_url_request(&self, request: &ResourceRequest) -> Option<URLRequest> {
+            Some(URLRequest {
+                method: String::from_utf8(request.method.clone()).ok()?,
+                url: MojomUrl {
+                    url: String::from_utf8(request.url.spec().to_vec()).ok()?,
+                },
+                headers: HttpRequestHeaders::default(),
+                load_flags: request.load_flags,
+                credentials_mode: request.credentials_mode,
+                ..URLRequest::default()
+            })
+        }
+    }
 
     /// A factory that accepts requests and never answers them. The tests call the
     /// completion of the loader themselves.
@@ -431,6 +489,7 @@ mod tests {
 
     #[test]
     fn success() {
+        SimpleURLLoader::set_environment(Rc::new(TestEnvironment));
         let queue = TaskQueue::default();
         let clock = TestClock::default();
         let histograms = Histograms::default();

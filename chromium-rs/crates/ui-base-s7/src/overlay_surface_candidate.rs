@@ -139,7 +139,8 @@ impl OverlaySurfaceCandidate {
     /// `operator<`: the order of the candidates. The comparison takes the
     /// plane, the format, the display rectangle rounded to the nearest
     /// integers, the buffer size, the transform, the crop, the opacity and the
-    /// colour space in that order. The transform of a matrix counts as the
+    /// overlay type in that order. The colour space takes no part in the
+    /// order, as in the C++ comparison. The transform of a matrix counts as the
     /// invalid overlay transform. The clip rectangle, the handled flag, the
     /// pixmap and the matrix of the transform are not compared.
     pub fn is_less_than(&self, other: &Self) -> bool {
@@ -180,10 +181,6 @@ impl OverlaySurfaceCandidate {
             ),
             step(self.opacity < other.opacity, other.opacity < self.opacity),
             step(
-                self.color_space.less_than(&other.color_space),
-                other.color_space.less_than(&self.color_space),
-            ),
-            step(
                 (self.overlay_type as i32) < (other.overlay_type as i32),
                 (other.overlay_type as i32) < (self.overlay_type as i32),
             ),
@@ -216,6 +213,17 @@ mod tests {
         assert!(low.is_less_than(&high));
         assert!(!high.is_less_than(&low));
         assert!(!low.is_less_than(&low));
+    }
+
+    #[test]
+    fn the_colour_space_does_not_decide_the_order() {
+        let srgb = OverlaySurfaceCandidate::default();
+        let p3 = OverlaySurfaceCandidate {
+            color_space: ColorSpace::create_display_p3_d65(),
+            ..OverlaySurfaceCandidate::default()
+        };
+        assert!(!srgb.is_less_than(&p3));
+        assert!(!p3.is_less_than(&srgb));
     }
 
     #[test]

@@ -161,13 +161,14 @@ fn start_next_task_timer<W: VisibilitySource + WebContentsUserDataHost + 'static
     let delay = front.visible_delay;
     drop(guard);
 
-    // The callback holds weak references, as the timer is cancelled when the
-    // helper is destroyed.
+    // The callback holds weak references only. The queue owns the callback,
+    // so a strong reference to the queue here would be a cycle. The helper
+    // is cancelled when it is destroyed, so the callback must not keep it.
     let weak_state = Rc::downgrade(state);
     let weak_contents = web_contents.clone();
-    let run_queue = Rc::clone(queue);
+    let weak_queue = Rc::downgrade(queue);
     let id = queue.post_delayed(delay, move || {
-        run_task(&weak_state, &run_queue, &weak_contents);
+        run_task(&weak_state, &weak_queue, &weak_contents);
     });
     state.borrow_mut().timer = Some(id);
 }
@@ -175,7 +176,7 @@ fn start_next_task_timer<W: VisibilitySource + WebContentsUserDataHost + 'static
 /// `RunTask()`: runs the front task, which is now visible for long enough.
 fn run_task<W: VisibilitySource + WebContentsUserDataHost + 'static>(
     weak_state: &Weak<RefCell<State>>,
-    queue: &Rc<TaskQueue>,
+    weak_queue: &Weak<TaskQueue>,
     web_contents: &Weak<W>,
 ) {
     let Some(state) = weak_state.upgrade() else {
@@ -198,7 +199,10 @@ fn run_task<W: VisibilitySource + WebContentsUserDataHost + 'static>(
 
     let has_next = !state.borrow().task_queue.is_empty();
     if has_next {
-        start_next_task_timer(&state, queue, web_contents);
+        // The queue is running this callback, so it is alive.
+        if let Some(queue) = weak_queue.upgrade() {
+            start_next_task_timer(&state, &queue, web_contents);
+        }
     }
 
     (task.task)();

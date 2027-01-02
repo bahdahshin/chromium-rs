@@ -5,19 +5,31 @@
 //! `ui/gfx/geometry/mask_filter_info.h` and `.cc`: the rounded-corner bounds,
 //! the gradient mask and the clip ID that a layer's mask filter applies.
 //!
-//! `ApplyTransform` for a `Transform` is not ported, see the row in
-//! `PORTED.tsv`: it rounds the matrix and applies it to an `SkRRect`, and
-//! `third-party-api` has neither `SkRRect::transform` nor
-//! `SkMatrix::normalizePerspective`.
-//!
-//! The Skia validity check of `SkRRect` is a parameter of
-//! `apply_axis_transform`, for the same reason.
+//! The Skia calls of the `Transform` overload (`SkRRect::transform`,
+//! `SkMatrix::normalizePerspective` and `SkRRect::isValid`) are the
+//! [`SkRRectFunctions`] trait, because `third-party-api` does not have them.
+//! The `AxisTransform2d` overload takes the validity check as a parameter.
 
+use third_party_api::skia::{Matrix3x3, RRect as SkRRect};
 use ui_gfx_s2::geometry::RectF;
 use ui_gfx_s3::geometry::axis_transform2d::AxisTransform2d;
 use ui_gfx_s3::geometry::rounded_corners_f::RoundedCornersF;
 use ui_gfx_s4::geometry::rrect_f::RRectF;
+use ui_gfx_s4::geometry::skia_conversions::transform_to_flattened_sk_matrix;
+use ui_gfx_s4::geometry::transform::Transform;
 use ui_gfx_s8::linear_gradient::LinearGradient;
+
+/// The Skia functions that `MaskFilterInfo::apply_transform` calls.
+pub trait SkRRectFunctions {
+    /// `SkMatrix::normalizePerspective`, on a 3x3 matrix in place.
+    fn normalize_perspective(&self, matrix: &mut Matrix3x3);
+
+    /// `SkRRect::transform(matrix, &dst)`: `None` when it returns false.
+    fn transform(&self, matrix: &Matrix3x3, rrect: &SkRRect) -> Option<SkRRect>;
+
+    /// `SkRRect::isValid()`.
+    fn is_valid(&self, rrect: &SkRRect) -> bool;
+}
 
 /// `gfx::MaskFilterInfo`.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -106,6 +118,46 @@ impl MaskFilterInfo {
     /// `IsEmpty()`: true when there are no rounded corner bounds.
     pub fn is_empty(&self) -> bool {
         self.rounded_corner_bounds.is_empty()
+    }
+
+    /// `ApplyTransform(const Transform&)`. The 2D part of the matrix is rounded
+    /// after its perspective is normalized, and the rounded bounds become empty
+    /// when `sk` cannot transform them into a valid rounded rect.
+    pub fn apply_transform(&mut self, transform: &Transform, sk: &impl SkRRectFunctions) {
+        if self.rounded_corner_bounds.is_empty() {
+            return;
+        }
+        // `std::numeric_limits<float>::epsilon()`.
+        const EPSILON: f32 = f32::EPSILON;
+        let flattened = transform_to_flattened_sk_matrix(transform);
+        let mut matrix = Matrix3x3([
+            [flattened.rc(0, 0), flattened.rc(0, 1), flattened.rc(0, 2)],
+            [flattened.rc(1, 0), flattened.rc(1, 1), flattened.rc(1, 2)],
+            [flattened.rc(2, 0), flattened.rc(2, 1), flattened.rc(2, 2)],
+        ]);
+        sk.normalize_perspective(&mut matrix);
+        // kMScaleX, kMSkewX, kMSkewY and kMScaleY: values that are smaller than
+        // epsilon become zero.
+        for (row, col) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            if matrix.0[row][col].abs() < EPSILON {
+                matrix.0[row][col] = 0.0;
+            }
+        }
+
+        let transformed = sk
+            .transform(&matrix, &self.rounded_corner_bounds.to_sk_rrect())
+            .filter(|rect| sk.is_valid(rect));
+        let Some(new_rect) = transformed else {
+            self.rounded_corner_bounds = RRectF::default();
+            return;
+        };
+        self.rounded_corner_bounds = RRectF::from_sk_rrect(new_rect);
+
+        if let Some(gradient) = self.gradient_mask.as_mut() {
+            if !gradient.is_empty() {
+                gradient.apply_transform(transform);
+            }
+        }
     }
 
     /// `ApplyTransform(const AxisTransform2d&)`: scales and offsets the bounds.

@@ -44,10 +44,46 @@ pub fn get_localized_contents_height_for_font_list(
     height
 }
 
-/// `base::StringToInt`: the number at the start of the string, or zero. The
-/// C++ call leaves the output at zero when the text is not a number.
+/// `base::StringToInt(text, &count)` with `count` set to zero first. The C++
+/// result is ignored, so the value that the parser wrote is used even when the
+/// text is not a whole number. The parser skips leading ASCII whitespace, reads
+/// an optional sign, reads digits up to the first other character, and
+/// saturates at the limits of `int`.
 fn parse_count(text: &str) -> i32 {
-    text.trim().parse::<i32>().unwrap_or(0)
+    let bytes = text.as_bytes();
+    let mut index = 0;
+    while index < bytes.len() && is_ascii_whitespace(bytes[index]) {
+        index += 1;
+    }
+    let negative = bytes.get(index) == Some(&b'-');
+    if matches!(bytes.get(index), Some(&b'-') | Some(&b'+')) {
+        index += 1;
+    }
+    let mut value: i32 = 0;
+    for &byte in &bytes[index..] {
+        if !byte.is_ascii_digit() {
+            break;
+        }
+        let digit = i32::from(byte - b'0');
+        value = if negative {
+            value
+                .checked_mul(10)
+                .and_then(|scaled| scaled.checked_sub(digit))
+                .unwrap_or(i32::MIN)
+        } else {
+            value
+                .checked_mul(10)
+                .and_then(|scaled| scaled.checked_add(digit))
+                .unwrap_or(i32::MAX)
+        };
+    }
+    value
+}
+
+/// `IsAsciiWhitespace`: space, tab, newline, vertical tab, form feed and
+/// carriage return.
+fn is_ascii_whitespace(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r')
 }
 
 #[cfg(test)]
@@ -64,5 +100,28 @@ mod tests {
     fn a_string_that_is_not_a_number_counts_as_zero() {
         assert_eq!(parse_count("forty"), 0);
         assert_eq!(parse_count(""), 0);
+    }
+
+    #[test]
+    fn the_digits_before_other_text_are_used() {
+        assert_eq!(parse_count("12abc"), 12);
+        assert_eq!(parse_count("7 columns"), 7);
+    }
+
+    #[test]
+    fn a_sign_is_read_and_leading_whitespace_is_skipped() {
+        assert_eq!(parse_count("+7"), 7);
+        assert_eq!(parse_count("-3"), -3);
+        assert_eq!(parse_count("\t\r\n 5"), 5);
+        assert_eq!(parse_count("-"), 0);
+    }
+
+    #[test]
+    fn large_numbers_saturate_at_the_limits_of_int() {
+        assert_eq!(parse_count("2147483647"), i32::MAX);
+        assert_eq!(parse_count("2147483648"), i32::MAX);
+        assert_eq!(parse_count("99999999999999"), i32::MAX);
+        assert_eq!(parse_count("-2147483648"), i32::MIN);
+        assert_eq!(parse_count("-2147483649"), i32::MIN);
     }
 }

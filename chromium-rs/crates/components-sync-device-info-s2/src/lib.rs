@@ -10,9 +10,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the user event controller does
-//! not observe the sync service, and most of its files have not been compared
-//! with the C++.
+//! This crate has not been accepted, because the observer of the user event
+//! controller borrows the sync service again when the service notifies it,
+//! which fails while the service is already borrowed.
 //!
 //! ## C++ files covered
 //!
@@ -52,9 +52,11 @@
 //! ## Tests not ported
 //!
 //! - `components/ukm/singular_ukm_entry_unittest.cc`: the test
-//!   `MultithreadedInterface` is not ported. It needs the UKM recorder to be
-//!   reachable from another thread, and the recorder here is thread-local.
-//!   `InterfaceReceivesEntryFromBuilder` is ported.
+//!   `MultithreadedInterface` is not ported. The test records from another
+//!   thread, and `services-network-s8` keeps its UKM recorder thread-local, so
+//!   the recorder that the interface uses here is not the process-wide one of
+//!   the C++. The test can be ported once that crate keeps one recorder for the
+//!   whole process. `InterfaceReceivesEntryFromBuilder` is ported.
 //!
 //! The tests of the other ported files are all ported, including
 //! `device_name_util` (43 tests), `device_info_prefs` (4), `patch_impl` (6),
@@ -135,10 +137,11 @@
 //!   WebContents that the helper reads, and it has a blanket implementation for
 //!   every `WebContents`.
 //! - `user_event_data_type_controller`: the C++ subclass of `DataTypeController`
-//!   is a struct that holds one and dereferences to it. The observer of the
-//!   `SyncService` is registered by the embedder, which forwards
-//!   `OnStateChanged` to
-//!   [`user_event_data_type_controller::UserEventDataTypeController::on_state_changed`].
+//!   is a struct that holds one and dereferences to it. The constructor takes
+//!   the service as `Rc<RefCell<dyn SyncService>>`, so that the controller can
+//!   call `DataTypePreconditionChanged`, which takes `&mut self`. It registers
+//!   a small observer that holds a `Weak` reference to the controller, and the
+//!   destructor removes it. The constructor returns an `Rc`.
 
 pub mod begin_frame_tracker;
 pub mod device_count_metrics_provider;

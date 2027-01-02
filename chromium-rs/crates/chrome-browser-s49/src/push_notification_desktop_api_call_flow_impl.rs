@@ -11,10 +11,6 @@
 //! The loader of the flow is supplied by the caller as an
 //! [`OAuth2SimpleUrlLoaderFactory`]: the C++ constructor takes no arguments, and
 //! the network object is not part of this file.
-//!
-//! Difference: `ResultCallback` of `chrome_browser_s26` takes `&str`, so the response body
-//! is passed on only if it is valid UTF-8. A body that is not valid UTF-8 is reported as
-//! `ResponseMalformed`. The C++ passes the bytes of the serialized response on unchanged.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -178,9 +174,8 @@ impl OAuth2ApiCallDelegate for ApiCallDelegate {
 
     /// `ProcessApiCallSuccess()`.
     ///
-    /// The serialized response is passed to the result callback as `&str`. A body
-    /// that is not valid UTF-8 cannot be passed through that type, so it is
-    /// reported as a malformed response.
+    /// The bytes of the serialized response are passed to the result callback
+    /// unchanged.
     ///
     /// # Panics
     ///
@@ -195,15 +190,7 @@ impl OAuth2ApiCallDelegate for ApiCallDelegate {
         };
         let callback = self.state.borrow_mut().result_callback.take();
         let callback = callback.expect_check("result_callback_");
-        match std::str::from_utf8(&body) {
-            Ok(text) => callback(text),
-            Err(_) => {
-                let error = self.state.borrow_mut().error_callback.take();
-                if let Some(error) = error {
-                    error(PushNotificationApiCallFlowError::ResponseMalformed);
-                }
-            }
-        }
+        callback(&body);
     }
 
     /// `ProcessApiCallFailure()`.
@@ -617,7 +604,7 @@ mod tests {
         network: Rc<FakeNetwork>,
         flow: PushNotificationDesktopApiCallFlowImpl,
         /// `result_`: the response, if the result callback ran.
-        result: Rc<RefCell<Option<String>>>,
+        result: Rc<RefCell<Option<Vec<u8>>>>,
         /// `network_error_`: the error, if the error callback ran.
         network_error: Rc<RefCell<Option<PushNotificationApiCallFlowError>>>,
     }
@@ -641,9 +628,9 @@ mod tests {
         fn result_callback(&self) -> ResultCallback {
             let result = Rc::clone(&self.result);
             let network_error = Rc::clone(&self.network_error);
-            Box::new(move |text: &str| {
+            Box::new(move |bytes: &[u8]| {
                 assert!(result.borrow().is_none() && network_error.borrow().is_none());
-                *result.borrow_mut() = Some(text.to_owned());
+                *result.borrow_mut() = Some(bytes.to_vec());
             })
         }
 
@@ -770,7 +757,7 @@ mod tests {
         fixture.start_post_request();
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -782,7 +769,7 @@ mod tests {
         fixture.start_patch_request();
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -794,7 +781,7 @@ mod tests {
         fixture.start_get_request();
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -881,7 +868,7 @@ mod tests {
         fixture.start_post_request_with_serialized_request("");
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -894,7 +881,7 @@ mod tests {
         fixture.start_patch_request_with_serialized_request("");
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -906,7 +893,7 @@ mod tests {
         fixture.start_get_request_with_query_parameters(&Vec::new());
         fixture.complete_current_request(OK, Some((200, SERIALIZED_RESPONSE_PROTO)));
         assert_eq!(
-            Some(SERIALIZED_RESPONSE_PROTO.to_owned()),
+            Some(SERIALIZED_RESPONSE_PROTO.as_bytes().to_vec()),
             *fixture.result.borrow()
         );
         assert!(fixture.network_error.borrow().is_none());
@@ -918,7 +905,7 @@ mod tests {
         let mut fixture = Fixture::new();
         fixture.start_post_request();
         fixture.complete_current_request(OK, Some((200, "")));
-        assert_eq!(Some(String::new()), *fixture.result.borrow());
+        assert_eq!(Some(Vec::new()), *fixture.result.borrow());
         assert!(fixture.network_error.borrow().is_none());
     }
 
@@ -928,7 +915,7 @@ mod tests {
         let mut fixture = Fixture::new();
         fixture.start_patch_request();
         fixture.complete_current_request(OK, Some((200, "")));
-        assert_eq!(Some(String::new()), *fixture.result.borrow());
+        assert_eq!(Some(Vec::new()), *fixture.result.borrow());
         assert!(fixture.network_error.borrow().is_none());
     }
 
@@ -938,7 +925,22 @@ mod tests {
         let mut fixture = Fixture::new();
         fixture.start_get_request();
         fixture.complete_current_request(OK, Some((200, "")));
-        assert_eq!(Some(String::new()), *fixture.result.borrow());
+        assert_eq!(Some(Vec::new()), *fixture.result.borrow());
+        assert!(fixture.network_error.borrow().is_none());
+    }
+
+    /// The body of a response is passed on as it is, also if it is not UTF-8.
+    #[test]
+    fn response_body_that_is_not_utf8_is_passed_on() {
+        let mut fixture = Fixture::new();
+        fixture.start_post_request();
+        let loader = fixture.network.pending().remove(0);
+        *loader.head.borrow_mut() = Some(response_head(200));
+        let callback = loader.body_callback.borrow_mut().take();
+        if let Some(callback) = callback {
+            callback(Some(vec![0x08, 0xff, 0x00, 0xc3]));
+        }
+        assert_eq!(Some(vec![0x08, 0xff, 0x00, 0xc3]), *fixture.result.borrow());
         assert!(fixture.network_error.borrow().is_none());
     }
 }

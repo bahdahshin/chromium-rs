@@ -6,9 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the histogram values of the
-//! keyboard capabilities do not come from the C++, and many files have not
-//! been compared with it.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -35,6 +34,9 @@
 //! - `ash/rgb_keyboard/histogram_util.h` and `.cc`:
 //!   [`rgb_keyboard_histogram_util`].
 //! - `ash/quick_pair/pairing/pairer_broker.h`: [`pairer_broker`].
+//! - `skia/ext/google_logging.cc`: [`skia_google_logging`].
+//! - `skia/ext/opacity_filter_canvas.h` and `.cc`: [`opacity_filter_canvas`].
+//! - `skia/public/mojom/skcolorspace_mojom_traits.h`: [`skcolorspace_mojom_traits`].
 //! - `ash/quick_pair/repository/fast_pair/fast_pair_image_decoder.h` and `.cc`:
 //!   [`fast_pair_image_decoder`].
 //! - `ash/login/ui/management_disclosure_field_trial.h` and `.cc`:
@@ -45,21 +47,20 @@
 //!
 //! ## Not ported
 //!
-//! - `skia/ext/google_logging.cc`: the three functions are C varargs hooks for
-//!   Skia logging, which need a C shim that this crate does not have.
-//! - `skia/ext/opacity_filter_canvas.h` and `.cc`: the class derives from
-//!   `SkPaintFilterCanvas`, which is not in any crate.
-//! - `skia/public/mojom/skcolorspace_mojom_traits.h`: the `skia.mojom` DataView
-//!   types, `skcms` and `SkColorSpace` are not in `chromium-mojom` or any crate.
-//!
-//! The rows of these files in `PORTED.tsv` are marked `missing` with the reason.
+//! Nothing of the files above is left out. The Skia files
+//! `skia/ext/google_logging.cc`, `skia/ext/opacity_filter_canvas.h` and `.cc`,
+//! and `skia/public/mojom/skcolorspace_mojom_traits.h` are ported against
+//! traits, because Skia, `skcms` and the `skia.mojom` DataView types are not in
+//! the tree: [`skia_google_logging::LogSink`],
+//! [`opacity_filter_canvas::SkPaintFilterCanvas`] and the traits of
+//! [`skcolorspace_mojom_traits`]. Their tests use fakes. The C++ files have no
+//! unit test, except as noted below.
 //!
 //! ## Tests not ported
 //!
 //! No test file exists for `management_disclosure_field_trial` or for
 //! `rgb_keyboard/histogram_util`; the rgb tests are written in this crate.
-//! The tests of the skia files above are not ported, because their sources are
-//! not ported.
+//! The C++ file `skia/public/mojom/skcolorspace_mojom_traits.h` has no unit test.
 //!
 //! The tests of the other ported files are ported with the same inputs and
 //! expected values: all 9 `TEST_F` of `schedule_utils_unittest.cc`, the
@@ -103,8 +104,9 @@
 //!   field trial list as parameters, and does not call the C++
 //!   `FeatureList::IsEnabled()` that only activates the trial for reporting.
 //! - `rgb_keyboard_histogram_util` has its own enum `RgbKeyboardCapabilities`
-//!   with the five names of the C++ code. The numbers of the dbus constants are
-//!   not in the tree, so the histogram values are taken by name.
+//!   with the names of the C++ code, and no numbers. The integer value of
+//!   `rgbkbd::RgbKeyboardCapabilities` is not in the tree, so
+//!   `emit_rgb_keyboard_capability_type` takes it from the caller and records it.
 //! - `fast_pair_image_decoder` and `pairer_broker` are traits. Their callbacks
 //!   are boxed closures, and the observers are `Rc<dyn ...>`.
 
@@ -118,6 +120,7 @@ pub mod hid_battery_util;
 pub mod jitter_calculator;
 pub mod lobster_metrics_recorder;
 pub mod management_disclosure_field_trial;
+pub mod opacity_filter_canvas;
 pub mod pairer_broker;
 pub mod print_management_handler;
 pub mod quick_insert_emoji_history_model;
@@ -126,5 +129,7 @@ pub mod rgb_keyboard_histogram_util;
 pub mod scanner_disclaimer;
 pub mod schedule_utils;
 pub mod session_log_async_helper;
+pub mod skcolorspace_mojom_traits;
+pub mod skia_google_logging;
 #[cfg(test)]
 mod test_pref_store;

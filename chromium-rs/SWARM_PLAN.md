@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196. Stage 5 has begun, by decision: it takes code from all of Chromium and has 1,000 agents. [Its first batch](#stage-5-batch-1) counts 764 lines for each agent, or 326 with the agents of a run that was cut short, [its second](#stage-5-batch-2) 475, [its third](#stage-5-batch-3) 523, [its fourth](#stage-5-batch-4) 275, [its fifth](#stage-5-batch-5) 421, and [its sixth](#stage-5-batch-6) 212.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196. Stage 5 has begun, by decision: it takes code from all of Chromium and has 1,000 agents. [Its first batch](#stage-5-batch-1) counts 764 lines for each agent, or 326 with the agents of a run that was cut short, [its second](#stage-5-batch-2) 475, [its third](#stage-5-batch-3) 523, [its fourth](#stage-5-batch-4) 275, [its fifth](#stage-5-batch-5) 421, and [its sixth](#stage-5-batch-6) 212. After [a last round](#stage-5-last-round) the stage [is finished](#stage-5-result): about 9.0% of the codebase counts.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-5-batch-6) is in the section on batch 6 of stage 5.
+The [current state](#stage-5-result) is in the section on the result of stage 5.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1900,6 +1900,36 @@ Slices of earlier batches that are still not accepted:
 |---|---|
 | `components-password-manager-s17` | The password receiver service, the change password state and two smaller files and their tests have not been compared with the C++ |
 | `third-party-blink-s10` | The context menu traits and the service worker loader helpers are not ported, and one file has not been compared with the C++ |
+
+### Stage 5, last round
+
+The last 18 agents of the stage finished slices that [batch 6](#stage-5-batch-6) had left almost done. They worked on eight slices: four only needed a review, and four a repair first. **Five are accepted, with 8,158 lines that count.** That is 453 for each agent, at about 217,000 tokens.
+
+| Slice | Lines that count |
+|---|---:|
+| `ash-webui-s4` | 1,635 |
+| `chrome-browser-s49` | 1,727 |
+| `components-password-manager-s17` | 1,480 |
+| `ui-base-s7` | 1,596 |
+| `ui-gfx-s10` | 1,720 |
+
+Still not accepted:
+
+| Slice | Why |
+|---|---|
+| `components-sync-device-info-s2` | The observer of the user event controller borrows the sync service again when the service notifies it, which fails while the service is already borrowed |
+| `media-audio-s3` | The decrypting renderer cannot take a notification that arrives during one of its own calls, the alive checker cannot be notified from another thread, and its tests have been compared by name only |
+| `third-party-blink-s10` | The redirect information of the service worker loader helpers is not ported, and the tests of several files have not been compared with the C++ |
+
+How the results were checked:
+
+- **By script:** 42 numbers, the enums, the strings and the lists of tests, against the C++. No wrong value was found in the five slices.
+- **By hand, next to the C++:** the parser of `.url` files, the order of overlay candidates, the new message conversions of `ash-webui-s4` and `ui-gfx-s10`, and the canvas that applies an opacity. The canvas did not apply it to images. That is fixed, with a test.
+- `chrome-browser-s49` was rejected for one difference: a server response that is not valid UTF-8 was reported as malformed. That was fixed by hand after the review, in `chrome-browser-s26` too, with a test.
+
+### Stage 5, result
+
+**Stage 5 is finished: its 1,000 agents are used.** It brings 369,789 lines that count, or 370 for each agent. With them, about 1,049,000 lines count, which is **9.0%** of the codebase. The 10% target is 117,188 lines away. 28 crates are not accepted, and no C++ is replaced yet.
 
 ## 5. Rules for each slice
 

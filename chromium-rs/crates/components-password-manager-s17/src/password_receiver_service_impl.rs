@@ -464,9 +464,14 @@ impl PasswordReceiverServiceImpl {
                 weak_self: weak.clone(),
             })
         });
-        // `sync_bridge_` can be empty in tests.
+        // `sync_bridge_` can be empty in tests. The bridge gets a target that
+        // holds the service weakly: the service owns the bridge, so a strong
+        // reference from the bridge back to the service would be a cycle.
         if let Some(bridge) = sync_bridge {
-            let receiver: Rc<RefCell<dyn IncomingInvitationReceiver>> = service.clone();
+            let receiver: Rc<RefCell<dyn IncomingInvitationReceiver>> =
+                Rc::new(RefCell::new(ReceiverTarget {
+                    service: Rc::downgrade(&service),
+                }));
             bridge.borrow_mut().set_password_receiver_service(receiver);
         }
         service
@@ -653,6 +658,25 @@ impl ReceiverSyncObserver for PasswordReceiverServiceImpl {
 }
 
 impl KeyedService for PasswordReceiverServiceImpl {}
+
+/// The receiver that the sync bridge keeps. It holds the service weakly, as the
+/// C++ bridge holds a raw pointer to it, so that the bridge and the service do
+/// not own each other. It starts the invitations without a borrow of the
+/// service, see [`PasswordReceiverServiceImpl::receive_invitation`].
+struct ReceiverTarget {
+    service: Weak<RefCell<PasswordReceiverServiceImpl>>,
+}
+
+impl IncomingInvitationReceiver for ReceiverTarget {
+    fn process_incoming_sharing_invitation(
+        &mut self,
+        invitation: IncomingPasswordSharingInvitationSpecifics,
+    ) {
+        if let Some(service) = self.service.upgrade() {
+            PasswordReceiverServiceImpl::receive_invitation(&service, invitation);
+        }
+    }
+}
 
 impl IncomingInvitationReceiver for PasswordReceiverServiceImpl {
     fn process_incoming_sharing_invitation(

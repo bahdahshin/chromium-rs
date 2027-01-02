@@ -9,16 +9,25 @@
 //!
 //! - `ui/gfx/geometry/mojom/geometry_mojom_traits.h`: [`geometry_mojom_traits`].
 //! - `ui/gfx/geometry/insets_conversions.h` and `.cc`: [`insets_conversions`].
-//! - `ui/gfx/geometry/mask_filter_info.h` and `.cc`: [`mask_filter_info`], except
-//!   the `Transform` overload of `ApplyTransform`.
+//! - `ui/gfx/geometry/mask_filter_info.h` and `.cc`: [`mask_filter_info`].
 //! - `ui/gfx/mojom/mask_filter_info_mojom_traits.h` and `.cc`:
 //!   [`mask_filter_info_mojom_traits`].
 //! - `ui/gfx/mojom/hdr_static_metadata_mojom_traits.h` and `.cc`:
 //!   [`hdr_static_metadata_mojom_traits`].
 //! - `ui/gfx/mojom/hdr_metadata_mojom_traits.h` and `.cc`:
 //!   [`hdr_metadata_mojom_traits`].
-//! - `ui/gfx/mojom/display_color_spaces_mojom_traits.h` and `.cc`, in part:
+//! - `ui/gfx/mojom/display_color_spaces_mojom_traits.h` and `.cc`:
 //!   [`display_color_spaces_mojom_traits`].
+//! - `ui/gfx/mojom/swap_result_mojom_traits.h`: [`swap_result_mojom_traits`].
+//! - `ui/gfx/mojom/overlay_type_mojom_traits.h`: [`overlay_type_mojom_traits`].
+//! - `ui/gfx/mojom/overlay_priority_hint_mojom_traits.h`:
+//!   [`overlay_priority_hint_mojom_traits`].
+//! - `ui/gfx/mojom/delegated_ink_point_mojom_traits.h` and `.cc`:
+//!   [`delegated_ink_point_mojom_traits`].
+//! - `ui/display/mojom/display_mode_mojom_traits.h` and `.cc`:
+//!   [`display_mode_mojom_traits`].
+//! - `services/viz/public/cpp/compositing/returned_resource_mojom_traits.h`:
+//!   [`returned_resource_mojom_traits`].
 //! - `ui/gfx/decorated_text.h` and `.cc`: [`decorated_text`].
 //! - `ui/decoration/decoration_source.h` and `.cc`: [`decoration_source`].
 //! - `ui/color/dynamic_color/palette.h` and `.cc`: [`palette`]. The functions
@@ -49,32 +58,24 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two functions of the mask filter
-//! and several message conversions are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
-//! These C++ files have rows in `PORTED.tsv` marked `missing`, with the reason
-//! in the row: `ui/gfx/mojom/display_color_spaces_mojom_traits.h` and `.cc`
-//! (the `color_spaces` and `formats` getters and `Read`),
-//! `ui/display/mojom/display_mode_mojom_traits.h` and `.cc`,
-//! `ui/gfx/mojom/delegated_ink_point_mojom_traits.h` and `.cc`,
-//! `ui/gfx/mojom/overlay_priority_hint_mojom_traits.h`,
-//! `ui/gfx/mojom/overlay_type_mojom_traits.h`,
-//! `ui/gfx/mojom/swap_result_mojom_traits.h`, and
-//! `services/viz/public/cpp/compositing/returned_resource_mojom_traits.h`.
+//! No row of `PORTED.tsv` is `missing`. The one open point is in the
+//! [`display_color_spaces_mojom_traits`] module: its getters and `Read` are
+//! generic over [`display_color_spaces_mojom_traits::DisplayColorSpacesMembers`].
+//! `ui-gfx-s3` does not implement that trait for `DisplayColorSpaces` yet,
+//! because the color spaces and formats of that type are private and it has no
+//! accessor for them.
 //!
-//! The generated mojom enums and structs `OverlayPriorityHint`, `OverlayType`,
-//! `SwapResult`, `DelegatedInkPoint` and `DisplayMode` are defined in the
-//! `.mojom` files of the source tree, but `chromium-mojom` has no Rust type
-//! for them, so their traits cannot be written against it. `chromium-mojom`
-//! has `ContentColorUsage`, `HDRMetadata`, `AXTreeID` and `ReturnedResource`.
-//!
-//! `DisplayColorSpaces` in `ui-gfx-s3` keeps its color spaces and formats
-//! private and has no constructor, so the `color_spaces`, `formats` and `Read`
-//! traits wait for it. `ReturnedResource` needs the mojom read of
-//! `GpuFenceHandle`, which no crate has, and the `SharedImageExportResult` of
-//! `gpu-command-buffer-client-s1`, which has no public accessors or constructor.
+//! The generated mojom enums `SwapResult`, `OverlayType` and
+//! `OverlayPriorityHint`, and the generated mojom struct `DelegatedInkPoint` and
+//! `DisplayMode`, are not in `chromium-mojom`. Their traits are written against
+//! associated types or data view traits of this crate, and the generated types
+//! supply the values. `ReturnedResource` is in `chromium-mojom`, and its data
+//! view is the trait [`returned_resource_mojom_traits::ReturnedResourceDataView`].
 //!
 //! ## Tests not ported
 //!
@@ -85,13 +86,11 @@
 //! `tests` module of [`rect_based_targeting_utils`].
 //! `ui/accessibility/mojom/ax_tree_id_mojom_traits_unittest.cc` is ported in the
 //! `tests` module of [`ax_tree_id_mojom_traits`].
-//! `ui/gfx/geometry/mask_filter_info_unittest.cc` is not ported.
-//! `TEST(MaskFilterInfoTest, ApplyTransform)` checks the `Transform` overload of
-//! `ApplyTransform`, which is not ported, because the Skia functions it needs
-//! are not in `third-party-api`. `TEST(MaskFilterInfoTest, ApplyAxisTransform2d)`
-//! checks the `AxisTransform2d` overload, which is ported as
-//! [`mask_filter_info::MaskFilterInfo::apply_axis_transform`]; that test is not
-//! written yet, and it needs a fake of `SkRRect::isValid`.
+//! `ui/gfx/geometry/mask_filter_info_unittest.cc` is ported in
+//! `mask_filter_info_tests`, with the two tests `ApplyTransform` and
+//! `ApplyAxisTransform2d`. Their Skia calls are the fake `FakeSkia`, which is
+//! written from what is known of Skia's rules, since Skia's source is not in
+//! the tree. The expected values are the C++ ones.
 //!
 //! ## Differences from the C++
 //!
@@ -99,10 +98,13 @@
 //!   of the mojom struct are widened when read, and narrowed again by the
 //!   getters.
 //! - `MaskFilterInfo::apply_axis_transform` takes the Skia validity check of
-//!   `SkRRect::isValid` as a parameter, because Skia is not in the tree.
-//! - `overlay_strategy_to_mojom` and `overlay_strategy_from_mojom` return
-//!   `None` for `UnderlayCast`, which `components-viz-s4` has only behind the
-//!   `cast-overlay-strategy` feature.
+//!   `SkRRect::isValid` as a parameter. `MaskFilterInfo::apply_transform` takes
+//!   the Skia calls as the trait [`mask_filter_info::SkRRectFunctions`], because
+//!   Skia is not in the tree.
+//! - `overlay_strategy_to_mojom` and `overlay_strategy_from_mojom` convert
+//!   `UnderlayCast` only with this crate's `cast-overlay-strategy` feature,
+//!   which turns on the feature of `components-viz-s4`. Without it they give
+//!   `None` for `UnderlayCast`.
 //! - The Linux versions of the three `native_color_mixers` functions do
 //!   nothing, as in the C++.
 //! - `read_hdr_metadata` starts from empty metadata and sets each item the
@@ -116,7 +118,9 @@
 //! - `skia_span_util`: `SkPixmap` is given as its image info, row bytes and
 //!   pixel memory, since `third-party-api` has no pixmap type. `SkData` is a
 //!   trait, and `make_sk_data_from_span_without_copy` takes a shared buffer.
-//! - `image_png_rep::ImagePngRep::size` gives `(0, 0)` for no data.
+//! - `image_png_rep::size` panics for no data, as the C++ `CHECK` does.
+//!   `ImagePngRep::size` of `ui-gfx-s1` gives `(0, 0)` for no data, and is not
+//!   used for `Size()`.
 //! - `wm_drag_handler`: the drag operation, drag event source, cursor and
 //!   `OSExchangeData` types are associated types of [`wm_drag_handler::WmDragHandler`],
 //!   since their mojom types are not in `chromium-mojom`.
@@ -139,8 +143,10 @@ pub mod ax_tree_source;
 pub mod caption_style;
 pub mod decorated_text;
 pub mod decoration_source;
+pub mod delegated_ink_point_mojom_traits;
 pub mod display_color_spaces_mojom_traits;
 pub mod display_id;
+pub mod display_mode_mojom_traits;
 pub mod geometry_mojom_traits;
 #[cfg(test)]
 mod geometry_mojom_traits_tests;
@@ -152,12 +158,18 @@ pub mod image_png_rep;
 pub mod insets_conversions;
 pub mod mask_filter_info;
 pub mod mask_filter_info_mojom_traits;
+#[cfg(test)]
+mod mask_filter_info_tests;
 pub mod native_color_mixers;
+pub mod overlay_priority_hint_mojom_traits;
 pub mod overlay_strategy_mojom_traits;
+pub mod overlay_type_mojom_traits;
 pub mod palette;
 pub mod rect_based_targeting_utils;
 pub mod resource_id_mojom_traits;
+pub mod returned_resource_mojom_traits;
 pub mod skia_span_util;
+pub mod swap_result_mojom_traits;
 pub mod system_modal_extension;
 pub mod window_shape;
 pub mod wm_drag_handler;

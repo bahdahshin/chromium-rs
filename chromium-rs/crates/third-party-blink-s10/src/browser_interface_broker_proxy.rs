@@ -62,6 +62,65 @@ pub trait BrowserInterfaceBrokerProxy {
     ) -> bool;
 }
 
+/// A binder of one interface name, as `base::RepeatingCallback` is in the C++.
+type EmptyBinder = Rc<dyn Fn(ScopedMessagePipeHandle)>;
+
+/// `EmptyBrowserInterfaceBrokerProxy` of
+/// `third_party/blink/renderer/platform/mojo/browser_interface_broker_proxy_impl.cc`:
+/// a broker with no browser behind it. A request goes to the binder that a test
+/// set for its name, and any other request is dropped, which leaves its pipe
+/// closed.
+#[derive(Default)]
+pub struct EmptyBrowserInterfaceBrokerProxy {
+    binders: std::cell::RefCell<std::collections::HashMap<String, EmptyBinder>>,
+}
+
+impl BrowserInterfaceBrokerProxy for EmptyBrowserInterfaceBrokerProxy {
+    type Receiver = std::convert::Infallible;
+
+    /// `Reset` is only called on a real broker, so this never returns.
+    fn reset(&mut self, _task_runner: &TaskQueue) -> Self::Receiver {
+        unreachable!("Reset is never called on the empty broker")
+    }
+
+    fn get_interface(&self, receiver: GenericPendingReceiver) {
+        // The binder is cloned out first, so that no borrow is held while it runs.
+        let binder = self.binders.borrow().get(&receiver.name).cloned();
+        if let Some(binder) = binder {
+            binder(receiver.pipe);
+        }
+    }
+
+    fn set_binder_for_testing(&self, name: &str, binder: Option<EmptyBinder>) -> bool {
+        let mut binders = self.binders.borrow_mut();
+        match binder {
+            None => {
+                binders.remove(name);
+                true
+            }
+            Some(_) if binders.contains_key(name) => false,
+            Some(binder) => {
+                binders.insert(name.to_string(), binder);
+                true
+            }
+        }
+    }
+}
+
+thread_local! {
+    static EMPTY_BROKER: EmptyBrowserInterfaceBrokerProxy =
+        EmptyBrowserInterfaceBrokerProxy::default();
+}
+
+/// `GetEmptyBrowserInterfaceBroker()`: calls `f` with the empty broker. The C++
+/// keeps one broker for the process. This port keeps one per thread, because
+/// the binders are `Rc` values that cannot be shared between threads.
+pub fn with_empty_browser_interface_broker<R>(
+    f: impl FnOnce(&EmptyBrowserInterfaceBrokerProxy) -> R,
+) -> R {
+    EMPTY_BROKER.with(f)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -145,5 +204,23 @@ mod tests {
         assert!(!broker.set_binder_for_testing("blink.mojom.Foo", binder()));
         assert!(broker.set_binder_for_testing("blink.mojom.Foo", None));
         assert!(broker.set_binder_for_testing("blink.mojom.Foo", binder()));
+    }
+
+    #[test]
+    fn empty_broker_passes_a_request_only_to_its_test_binder() {
+        with_empty_browser_interface_broker(|broker| {
+            let seen = Rc::new(RefCell::new(Vec::new()));
+            let sink = Rc::clone(&seen);
+            let binder: Binder = Rc::new(move |pipe| {
+                sink.borrow_mut().push(pipe.is_valid());
+            });
+            assert!(broker.set_binder_for_testing("blink.mojom.Foo", Some(binder)));
+            broker.get_interface_by_name("blink.mojom.Foo", ScopedMessagePipeHandle::empty());
+            broker.get_interface_by_name("blink.mojom.Bar", ScopedMessagePipeHandle::empty());
+            assert_eq!(vec![false], *seen.borrow());
+            assert!(broker.set_binder_for_testing("blink.mojom.Foo", None));
+            broker.get_interface_by_name("blink.mojom.Foo", ScopedMessagePipeHandle::empty());
+            assert_eq!(vec![false], *seen.borrow());
+        });
     }
 }

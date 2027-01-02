@@ -90,11 +90,15 @@ impl AudioInputStreamDataInterceptor {
         self.callback = None;
     }
 
-    /// `Close`. Closes the stream. The stream is not used afterwards.
+    /// `Close`. Closes the stream, then releases the debug recorder and the
+    /// callback, as the C++ `delete this` does when it destroys the members.
+    /// The stream is not used afterwards.
     pub fn close(&mut self) {
         if let Some(mut stream) = self.stream.take() {
             stream.close();
         }
+        self.debug_recorder = None;
+        self.callback = None;
     }
 
     /// `GetMaxVolume`.

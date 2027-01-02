@@ -46,7 +46,7 @@ ash/scanner/scanner_disclaimer.cc	37	AckPrefForEntryPoint	ack_pref_for_entry_poi
 ash/scanner/scanner_disclaimer.cc	37	GetScannerDisclaimerType	get_scanner_disclaimer_type
 ash/scanner/scanner_disclaimer.cc	37	SetScannerDisclaimerAcked	set_scanner_disclaimer_acked
 ash/scanner/scanner_disclaimer.cc	37	SetAllScannerDisclaimersUnackedForTest	set_all_scanner_disclaimers_unacked_for_test
-ash/rgb_keyboard/histogram_util.h	31	(file)	constants for the histogram names, enums RgbKeyboardCapabilityType and RgbKeyboardBacklightChangeType; rgbkbd::RgbKeyboardCapabilities is the enum RgbKeyboardCapabilities
+ash/rgb_keyboard/histogram_util.h	31	(file)	constants for the histogram names, enums RgbKeyboardCapabilityType and RgbKeyboardBacklightChangeType; RgbKeyboardCapabilities has the names of rgbkbd::RgbKeyboardCapabilities without numbers; the integer value is taken from the caller by emit_rgb_keyboard_capability_type
 ash/rgb_keyboard/histogram_util.cc	31	(file)	the prefix constant and the functions below
 ash/rgb_keyboard/histogram_util.cc	31	GetCapabilityTypeStr	get_capability_type_str
 ash/rgb_keyboard/histogram_util.cc	31	EmitRgbKeyboardCapabilityType	emit_rgb_keyboard_capability_type
@@ -112,29 +112,29 @@ ash/quick_insert/search/quick_insert_search_debouncer.cc	15	(file)	no constants 
 ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::QuickInsertSearchDebouncer	new
 ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::RequestSearch	request_search
 ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::IsSearchPending	is_search_pending
-skia/ext/google_logging.cc	63	(file)	missing the three functions are C varargs hooks for Skia logging, which need a C shim that this crate does not have
-skia/ext/google_logging.cc	63	SkLog_FileLine	missing C varargs hook for Skia logging, which needs a C shim
-skia/ext/google_logging.cc	63	SkDebugf_FileLine	missing C varargs hook for Skia logging, which needs a C shim
-skia/ext/google_logging.cc	63	SkAbort_FileLine	missing C varargs hook for Skia abort, which needs a C shim
-skia/ext/opacity_filter_canvas.h	39	(file)	missing the Skia canvas base class SkPaintFilterCanvas is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	(file)	missing the canvas overrides need the SkPaintFilterCanvas base class, which is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::OpacityFilterCanvas	missing the constructor needs the SkPaintFilterCanvas base class, which is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onFilter	missing the filter needs the SkPaint type, which is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImage2	missing the Skia canvas base class SkPaintFilterCanvas is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImageRect2	missing the Skia canvas base class SkPaintFilterCanvas is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawEdgeAAImageSet2	missing the Skia canvas base class SkPaintFilterCanvas is not in any crate
-skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawPicture	missing the Skia canvas base class SkPaintFilterCanvas is not in any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	(file)	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::vals	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::Read	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::g	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::a	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::b	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::c	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::d	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::e	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::f	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::Read	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_linear	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_xyzd50	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
-skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::Read	missing the skia.mojom DataView types, skcms and SkColorSpace are not in chromium-mojom or any crate
+skia/ext/google_logging.cc	63	(file)	SkLogPriority, the LOGGING_* severities and the trait LogSink in skia_google_logging; the functions below
+skia/ext/google_logging.cc	63	SkLog_FileLine	sk_log_file_line
+skia/ext/google_logging.cc	63	SkDebugf_FileLine	sk_debugf_file_line
+skia/ext/google_logging.cc	63	SkAbort_FileLine	sk_abort_file_line
+skia/ext/opacity_filter_canvas.h	39	(file)	trait SkPaintFilterCanvas, SkPaint, SrcRectConstraint and the struct OpacityFilterCanvas
+skia/ext/opacity_filter_canvas.cc	56	(file)	SkPaint and the struct OpacityFilterCanvas; the functions below
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::OpacityFilterCanvas	OpacityFilterCanvas::new
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onFilter	OpacityFilterCanvas::on_filter
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImage2	OpacityFilterCanvas::on_draw_image2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImageRect2	OpacityFilterCanvas::on_draw_image_rect2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawEdgeAAImageSet2	OpacityFilterCanvas::on_draw_edge_aa_image_set2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawPicture	OpacityFilterCanvas::on_draw_picture
+skia/public/mojom/skcolorspace_mojom_traits.h	112	(file)	traits SkColorSpace, SkColorSpaceFactory and the three DataView traits; the structs SkcmsMatrix3x3 and SkcmsTransferFunction
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::vals	matrix3x3_vals
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::Read	matrix3x3_read
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::g	field g
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::a	field a
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::b	field b
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::c	field c
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::d	field d
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::e	field e
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::f	field f
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::Read	transfer_function_read
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_linear	color_space_to_linear
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_xyzd50	color_space_to_xyzd50
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::Read	color_space_read

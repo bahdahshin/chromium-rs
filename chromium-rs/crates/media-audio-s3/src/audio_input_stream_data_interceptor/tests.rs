@@ -294,6 +294,21 @@ fn close() {
 }
 
 #[test]
+fn close_releases_the_debug_recorder_and_the_callback() {
+    let factory = Factory::new();
+    let (mut interceptor, _calls) = interceptor(&factory);
+    let client: Rc<RefCell<dyn AudioInputCallback>> = Rc::new(RefCell::new(FakeClient {
+        calls: Rc::new(RefCell::new(ClientCalls::default())),
+    }));
+    interceptor.start(client);
+    assert_eq!(0, factory.drops.get());
+
+    // The C++ Close() deletes the object, and with it the recorder.
+    interceptor.close();
+    assert_eq!(1, factory.drops.get());
+}
+
+#[test]
 fn get_max_volume() {
     let factory = Factory::new();
     let (mut interceptor, calls) = interceptor(&factory);

@@ -127,7 +127,8 @@ fn create_and_get_by_id() {
         let by_id = GuestContentsHandle::from_id(id).expect("the handle is found by id");
         assert!(Rc::ptr_eq(&handle, &by_id));
 
-        // Test invalid ID
+        // Test invalid ID. The C++ test also looks up a null token, which
+        // `UnguessableToken` cannot hold: `deserialize(0, 0)` gives `None`.
         assert!(
             GuestContentsHandle::<FakeWebContents>::from_id(UnguessableToken::create(
                 &SystemRandom

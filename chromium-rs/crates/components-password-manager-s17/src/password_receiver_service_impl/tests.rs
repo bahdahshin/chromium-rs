@@ -45,8 +45,10 @@ use third_party_api::icu::Idna;
 use url_parse_s1::gurl;
 use url_s2::gurl::GURL;
 
+use components_password_manager_s15::incoming_password_sharing_invitation_sync_bridge::IncomingInvitationReceiver;
+
 use super::{
-    PasswordReceiverServiceImpl, ReceiverSyncObserver, ReceiverSyncService,
+    IncomingSyncBridge, PasswordReceiverServiceImpl, ReceiverSyncObserver, ReceiverSyncService,
     MAX_SHARED_CREDENTIALS_PER_INVITATION,
 };
 
@@ -1485,4 +1487,48 @@ fn should_accept_invitation_with_internationalized_origin() {
         ProcessIncomingPasswordSharingInvitationResult::InvitationAutoApproved,
         1,
     );
+}
+
+/// A sync bridge that keeps the receiver it is given, as the real bridge does.
+#[derive(Default)]
+struct KeepingBridge {
+    receiver: Option<Rc<RefCell<dyn IncomingInvitationReceiver>>>,
+}
+
+impl IncomingSyncBridge for KeepingBridge {
+    fn set_password_receiver_service(
+        &mut self,
+        service: Rc<RefCell<dyn IncomingInvitationReceiver>>,
+    ) {
+        self.receiver = Some(service);
+    }
+
+    fn controller_delegate(
+        &self,
+    ) -> Weak<
+        dyn components_sync_s2::model::data_type_controller_delegate::DataTypeControllerDelegate<
+            ActivationResponse = (),
+        >,
+    > {
+        unreachable!("the controller delegate is not asked for in this test")
+    }
+}
+
+/// The bridge of the service does not keep the service alive: the service owns
+/// the bridge, so the bridge must hold the receiver weakly.
+#[test]
+fn sync_bridge_does_not_keep_the_service_alive() {
+    let bridge = Rc::new(RefCell::new(KeepingBridge::default()));
+    let bridge_dyn: Rc<RefCell<dyn IncomingSyncBridge>> = bridge.clone();
+    let env = HandlerEnv {
+        idna: Rc::new(AsciiIdna),
+        suffixes: Rc::new(RuleList::new(&["com"], &[])),
+    };
+    let clock: Rc<dyn Clock> = Rc::new(TestClock::default());
+    let service = PasswordReceiverServiceImpl::new(Some(bridge_dyn), None, None, env, clock);
+    // The bridge still holds its receiver, which must not own the service.
+    assert!(bridge.borrow().receiver.is_some());
+    let weak = Rc::downgrade(&service);
+    drop(service);
+    assert!(weak.upgrade().is_none());
 }

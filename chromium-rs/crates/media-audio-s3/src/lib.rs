@@ -6,8 +6,10 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the decrypting renderer is not
-//! ported, and many files have not been compared with the C++.
+//! This crate has not been accepted, because the decrypting renderer cannot
+//! take a notification that arrives during one of its own calls, the alive
+//! checker cannot be notified from another thread, and its tests have been
+//! compared by name only.
 //!
 //! ## Ported
 //!
@@ -18,11 +20,15 @@
 //! - `cc/metrics/shared_metrics_buffer.h`: module `shared_metrics_buffer`.
 //! - `cc/mojom/browser_controls_state_mojom_traits.h`: module
 //!   `browser_controls_state_mojom_traits`.
+//! - `media/renderers/decrypting_renderer.h` and `.cc`: module
+//!   `decrypting_renderer`.
 //! - `media/audio/alive_checker.h` and `.cc`: module `alive_checker`.
 //! - `media/audio/audio_input_stream_data_interceptor.h` and `.cc`: module
 //!   `audio_input_stream_data_interceptor`.
 //! - `media/audio/reconfigurable_audio_bus_pool.h` and `.cc`: module
 //!   `reconfigurable_audio_bus_pool`.
+//! - `media/mojo/mojom/video_aspect_ratio_mojom_traits.h`: module
+//!   `video_aspect_ratio_mojom_traits`, against `VideoAspectRatioParts`.
 //! - `media/mojo/mojom/overlay_info_mojom_traits.h` and `.cc`: module
 //!   `overlay_info_mojom_traits`.
 //! - `media/mojo/mojom/video_color_space_mojom_traits.h`: module
@@ -34,15 +40,13 @@
 //!
 //! ## Not ported
 //!
-//! - `media/renderers/decrypting_renderer.h` and `.cc`. The Rust `Renderer`
-//!   trait takes a `MediaResource` with an associated `Stream` type, and
-//!   `DecryptingMediaResource` in `media-filters-s7` is a different struct
-//!   built on `SharedStreams` and `DecryptorSource`. It does not implement
-//!   `MediaResource`, so the renderer cannot hand it to the wrapped renderer.
-//! - `media/mojo/mojom/video_aspect_ratio_mojom_traits.h`: `VideoAspectRatio`
-//!   in `media-base-s3` has private fields, and no accessors or constructor
-//!   from its parts. The traits need them, and that crate is outside this
-//!   slice.
+//! - `media/mojo/mojom/video_aspect_ratio_mojom_traits.h`: the traits are
+//!   written against the trait `VideoAspectRatioParts`, in module
+//!   `video_aspect_ratio_mojom_traits`. `VideoAspectRatio` in `media-base-s3`
+//!   has private fields and no accessors or constructor from its parts, so it
+//!   does not implement the trait yet. Missing from `media-base-s3`: read
+//!   access to `VideoAspectRatio`'s kind and aspect ratio, and a constructor
+//!   from the parts.
 //!
 //! ## Tests not ported
 //!
@@ -61,6 +65,11 @@
 //!
 //! ## Differences from the C++
 //!
+//! - `DecryptingRenderer` is not a `Renderer` trait object. Its media
+//!   resource and CDM are shared `Rc`s, and its waiting callback is passed to
+//!   `initialize`. The differences are listed in the module documentation.
+//!   `DecryptingMediaResource` of `media-filters-s7` is reached through the
+//!   `DecryptingResourceFactory` trait.
 //! - `MipMapUtil` is a unit struct whose functions are associated functions.
 //! - `ScaleAxisToMipLevel` limits the shift to 31 bits when the mip level is
 //!   32 or more. The C++ `DCHECK_LT(mip_level, 32)` is a `debug_assert!`.
@@ -93,10 +102,12 @@ pub mod audio_input_stream_data_interceptor;
 pub mod browser_controls_state_mojom_traits;
 pub mod clear_for_opaque_raster;
 pub mod damage_data;
+pub mod decrypting_renderer;
 pub mod filter;
 pub mod mipmap_util;
 pub mod mojo_video_encoder_metrics_provider_service;
 pub mod overlay_info_mojom_traits;
 pub mod reconfigurable_audio_bus_pool;
 pub mod shared_metrics_buffer;
+pub mod video_aspect_ratio_mojom_traits;
 pub mod video_color_space_mojom_traits;

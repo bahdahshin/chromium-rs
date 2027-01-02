@@ -138,6 +138,10 @@ mod tests {
         );
         assert_eq!(
             TimeDelta::default(),
+            DeviceInfoUtil::calculate_pulse_delay(zero, zero + interval + small())
+        );
+        assert_eq!(
+            TimeDelta::default(),
             DeviceInfoUtil::calculate_pulse_delay(now(), now() + interval)
         );
     }

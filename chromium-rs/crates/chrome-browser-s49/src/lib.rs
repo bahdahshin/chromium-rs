@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because a server response that is not
-//! valid UTF-8 is reported as malformed by the push notification call, and the
-//! tests of two files have been compared by name only.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported in this crate
 //!
@@ -79,9 +78,6 @@
 //!   API key cache, histograms, task queue and clock are parameters.
 //!   `DownloadToStringOfUnboundedSizeUntilCrashAndDie` is the method
 //!   `download_to_string_of_unbounded_size` of `SimpleURLLoader`, which has no size limit.
-//! - `PushNotificationDesktopApiCallFlowImpl`: `ResultCallback` of `chrome_browser_s26`
-//!   takes `&str`. A response body that is not valid UTF-8 is reported as
-//!   `ResponseMalformed`, while the C++ passes the bytes on.
 //! - `SSLConfigOverlay::update` does nothing while no global config is known. The C++
 //!   passes a null config to the override callback.
 //! - `SSLConfigOverlay` test `disconnect_remote` asserts that the `RemoteSet` holds no

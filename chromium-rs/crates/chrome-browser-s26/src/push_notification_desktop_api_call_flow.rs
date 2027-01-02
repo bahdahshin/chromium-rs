@@ -52,8 +52,8 @@ impl fmt::Display for PushNotificationApiCallFlowError {
 }
 
 /// `PushNotificationDesktopApiCallFlow::ResultCallback`: receives the
-/// serialized response proto.
-pub type ResultCallback = Box<dyn FnOnce(&str)>;
+/// bytes of the serialized response proto.
+pub type ResultCallback = Box<dyn FnOnce(&[u8])>;
 
 /// `PushNotificationDesktopApiCallFlow::ErrorCallback`.
 pub type ErrorCallback = Box<dyn FnOnce(PushNotificationApiCallFlowError)>;

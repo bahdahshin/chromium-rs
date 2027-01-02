@@ -183,3 +183,15 @@ fn tasks_are_queued_in_dormant_state() {
 
     assert_eq!("12", *tasks_executed.borrow());
 }
+
+#[test]
+fn pending_timer_does_not_keep_the_queue_alive() {
+    let fixture = Fixture::new();
+    let helper = fixture.create_helper();
+    fixture.was_shown(&helper);
+    helper.post_task_after_visible_delay(|| {}, TimeDelta::from_secs(1));
+    let weak_queue = Rc::downgrade(&fixture.queue);
+    drop(helper);
+    drop(fixture);
+    assert!(weak_queue.upgrade().is_none());
+}

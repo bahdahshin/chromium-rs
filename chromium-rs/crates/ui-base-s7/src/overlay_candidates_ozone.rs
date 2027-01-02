@@ -20,8 +20,9 @@ pub trait OverlayCandidatesOzone {
     /// `CheckOverlaySupport(surfaces)`: gets the candidates that can go into a
     /// separate plane, and marks them with `overlay_handled`. The
     /// implementation must also snap `display_rect` of each such candidate to
-    /// integer coordinates when needed. The C++ method has no default body, so
-    /// every implementation must provide this one.
+    /// integer coordinates when needed. The C++ default is `NOTREACHED()`, so
+    /// there is no default body here: every implementation must provide this
+    /// method.
     fn check_overlay_support(&self, surfaces: &mut Vec<OverlaySurfaceCandidate>);
 
     /// `ObserveHardwareCapabilities(receive_callback)`: registers the callback

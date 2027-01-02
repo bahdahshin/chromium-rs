@@ -9,6 +9,10 @@ description = "Rust port of files from Chromium's ui/gfx"
 [lints]
 workspace = true
 
+[features]
+# BUILDFLAG(ENABLE_CAST_OVERLAY_STRATEGY), which is set only for Cast builds.
+cast-overlay-strategy = ["components-viz-s4/cast-overlay-strategy"]
+
 [dependencies]
 chromeos-components-s2 = { path = "../chromeos-components-s2" }
 chromium-base = { path = "../chromium-base" }
@@ -16,6 +20,7 @@ chromium-mojom = { path = "../chromium-mojom" }
 components-viz-s1 = { path = "../components-viz-s1" }
 components-viz-s2 = { path = "../components-viz-s2" }
 components-viz-s4 = { path = "../components-viz-s4" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
 dbus-s1 = { path = "../dbus-s1" }
 ui-accessibility-s1 = { path = "../ui-accessibility-s1" }
 ui-base-s1 = { path = "../ui-base-s1" }

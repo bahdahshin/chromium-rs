@@ -9,9 +9,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the password receiver service,
-//! the change password state and two smaller files and their tests have not
-//! been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -60,15 +59,19 @@
 //! - `components/password_manager/core/browser/well_known_change_password/well_known_change_password_state.{h,cc}`:
 //!   [`well_known_change_password_state`]. The loader and the timer are the
 //!   traits [`well_known_change_password_state::WellKnownUrlLoader`] and
-//!   [`well_known_change_password_state::OneShotTimer`]. The 12 of the 14 C++
-//!   parameterized tests that do not need `AffiliationServiceImpl` are in
-//!   `well_known_change_password_state/tests.rs`, each run for both delay
-//!   parameters, on a mock clock.
+//!   [`well_known_change_password_state::OneShotTimer`]. The 14 C++
+//!   parameterized tests are in `well_known_change_password_state/tests.rs`,
+//!   each run for both delay parameters, on a mock clock. Two of them use a
+//!   fake of `AffiliationService` in place of `AffiliationServiceImpl`, which is
+//!   in no slice: the fake gives the answer that the service gives for an empty
+//!   fetch, and the URL of a pattern match.
 //! - `components/password_manager/core/browser/sharing/password_receiver_service_impl.{h,cc}`:
 //!   [`password_receiver_service_impl`], with the interface
 //!   `PasswordReceiverService` from `password_receiver_service.h`. The functions
 //!   of the `.cc` file are ported, including the observer registration of
-//!   `OnSyncServiceInitialized` and `OnSyncShutdown`.
+//!   `OnSyncServiceInitialized` and `OnSyncShutdown`. The sync bridge gets a
+//!   target that holds the service weakly, so that the service, which owns the
+//!   bridge, and the bridge do not own each other.
 //! - `components/password_manager/core/browser/sharing/password_sender_service_impl.{h,cc}`:
 //!   [`password_sender_service_impl`], with the interface `PasswordSenderService`
 //!   of `components-password-manager-s4`. The bridge is the trait
@@ -116,12 +119,6 @@
 //!
 //! ## Tests not ported
 //!
-//! - `well_known_change_password_state_unittest.cc`: 12 of the 14 `TEST_P`
-//!   tests are ported. Two are not, because they use `AffiliationServiceImpl`
-//!   with `MockAffiliationFetcherFactory`, which is in no slice:
-//!   `PrefetchCallbackTriggersOnProcessingFinished` and
-//!   `FetchCallbackStoresPatternedChangePasswordUrlOverride`. The state calls
-//!   only the `AffiliationService` trait, which the other tests cover with a fake.
 //! - `password_receiver_service_impl_unittest.cc`: the 26 C++ tests are ported
 //!   in `password_receiver_service_impl/tests.rs`. The four
 //!   `ShouldRecordWhenSharedPasswordAlreadyExistsAsSharedFrom...` tests are one
