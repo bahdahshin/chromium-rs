@@ -1430,6 +1430,8 @@ fn should_ignore_invitation_exceeding_max_element_count() {
 fn destroyed_while_add_login_in_flight() {
     let mut fixture = Fixture::new();
     let histogram = HistogramCheck::new();
+    // Let the store settle before the invitation is processed, as the C++ test does.
+    fixture.run_until_idle();
 
     fixture.process(create_incoming_sharing_invitation());
     // The store's query reply records the histogram and queues the write.

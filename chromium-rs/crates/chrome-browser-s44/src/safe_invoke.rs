@@ -91,15 +91,31 @@ pub struct SafeConstChain<'a, T: ?Sized> {
     ptr: Option<&'a T>,
 }
 
-impl<T: ?Sized> SafeConstChain<'_, T> {
+impl<'a, T: ?Sized> SafeConstChain<'a, T> {
     /// `Then(fn, args...)` for a const method.
     pub fn then<R>(self, f: impl FnOnce(&T) -> R) -> Option<R> {
         self.ptr.map(f)
     }
 
+    /// `Then(fn, args...)` for a const method that returns a pointer or a
+    /// reference. The result is chained on. A null result is a null chain.
+    pub fn then_chain<U: ?Sized>(
+        self,
+        f: impl FnOnce(&'a T) -> Option<&'a U>,
+    ) -> SafeConstChain<'a, U> {
+        SafeConstChain {
+            ptr: self.ptr.and_then(f),
+        }
+    }
+
     /// `operator bool`.
     pub fn is_some(&self) -> bool {
         self.ptr.is_some()
+    }
+
+    /// `get()`: the raw pointer, or `None` for a null chain.
+    pub fn get(self) -> Option<&'a T> {
+        self.ptr
     }
 }
 
@@ -203,9 +219,21 @@ mod tests {
         code: i32,
     }
 
-    #[derive(Default)]
+    impl CustomStatusWithHasValue {
+        fn has_value(&self) -> bool {
+            self.code != 0
+        }
+    }
+
+    /// `BaseView`: `bool visible = true;`.
     struct BaseView {
         visible: bool,
+    }
+
+    impl Default for BaseView {
+        fn default() -> Self {
+            Self { visible: true }
+        }
     }
 
     impl BaseView {
@@ -383,6 +411,9 @@ mod tests {
         fn get_overloaded_addr(&mut self) -> &mut OverloadedAddressOf {
             &mut self.overloaded_addr
         }
+        fn get_const_leaf(&self) -> Option<&Leaf> {
+            Some(self.leaf.as_ref())
+        }
         fn get_branch_id(&self) -> i32 {
             self.branch_id
         }
@@ -492,6 +523,7 @@ mod tests {
     #[test]
     fn subclass_inheritance_dispatch() {
         let mut derived = DerivedView::default();
+        assert!(derived.is_visible());
         safe_invoke(Some(&mut derived)).then(|d| d.set_visible(false));
         assert!(!derived.base.visible);
         let vis = safe_invoke(Some(&mut derived)).then(|d| d.is_visible());
@@ -783,6 +815,23 @@ mod tests {
     }
 
     #[test]
+    fn const_root_chains_pointer_results() {
+        let branch = Branch::default();
+        let value = safe_invoke_const(Some(&branch))
+            .then_chain(|b| b.get_const_leaf())
+            .then(|l| l.get_value());
+        assert_eq!(value, Some(0));
+        let null_value = safe_invoke_const::<Branch>(None)
+            .then_chain(|b| b.get_const_leaf())
+            .then(|l| l.get_value());
+        assert_eq!(null_value, None);
+        let leaf = safe_invoke_const(Some(&branch))
+            .then_chain(|b| b.get_const_leaf())
+            .get();
+        assert!(leaf.is_some());
+    }
+
+    #[test]
     fn overload_member_function_arity() {
         let mut leaf = Leaf { value: 20 };
         let res0 = safe_invoke(Some(&mut leaf)).then(|l| l.process());
@@ -814,6 +863,10 @@ mod tests {
         let res =
             safe_invoke(Some(&mut branch)).then(|b| CustomStatusWithHasValue { code: b.branch_id });
         assert_eq!(res, Some(CustomStatusWithHasValue { code: 42 }));
+        assert_eq!(
+            res.as_ref().map(CustomStatusWithHasValue::has_value),
+            Some(true)
+        );
         let null_res =
             safe_invoke::<Branch>(None).then(|b| CustomStatusWithHasValue { code: b.branch_id });
         assert_eq!(null_res, None);
@@ -836,5 +889,7 @@ mod tests {
         safe_invoke(Some(&mut leaf)).then(|l| l.increment());
         let same = safe_invoke(Some(&mut leaf)).get().expect("not null");
         assert_eq!(same.value, 11);
+        let same_ptr: *const Leaf = same;
+        assert!(std::ptr::eq(same_ptr, &leaf));
     }
 }

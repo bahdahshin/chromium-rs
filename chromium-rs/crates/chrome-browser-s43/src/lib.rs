@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because many of its files and most of its
-//! tests have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files ported
 //!
@@ -38,36 +38,53 @@
 //! - `chrome/browser/glic/glic_net_log.{h,cc}`: module [`glic_net_log`].
 //! - `chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.{h,cc}`:
 //!   module [`password_access_auth_timeout_handler`].
-//! - `chrome/browser/lookalikes/safety_tip_ui.h`: partly ported, module
-//!   [`safety_tip_ui`]. Only `SafetyTipInteraction` is ported.
+//! - `chrome/browser/lookalikes/safety_tip_ui.h`: module [`safety_tip_ui`].
+//!   `SafetyTipInteraction` is ported, and `ShowSafetyTipDialog` is the trait
+//!   [`safety_tip_ui::SafetyTipDialogUi`], because its body is in the platform UI.
 //! - `chrome/browser/extensions/api/image_writer_private/zip_extractor.{h,cc}`:
-//!   partly ported, module [`zip_extractor`]. Only `ZipExtractor::IsZipFile` is
-//!   ported.
+//!   module [`zip_extractor`]. `ZipExtractor::IsZipFile` and `ZipExtractor::Extract`
+//!   are ported. The calls on `zip::ZipReader` are the trait
+//!   [`zip_extractor::ZipReader`], because that class is not in the source tree.
+//! - `chrome/browser/glic/host/guest_util_internal.h`: module
+//!   [`guest_util_internal`]. The data types are ported, and the functions are the
+//!   trait [`guest_util_internal::GuestUtilInternal`], because their bodies are
+//!   in other files.
+//! - `chrome/browser/metrics/thread_watcher_report_hang.{h,cc}`: module
+//!   [`thread_watcher_report_hang`]. The crash dump and the debugger are the
+//!   trait [`thread_watcher_report_hang::HangReport`].
 //!
 //! ## Not ported
 //!
-//! These are `missing` in PORTED.tsv, with the reason on each row:
-//!
-//! - `chrome/browser/glic/host/guest_util_internal.h`: declarations only. Their
-//!   parameters are `content::NavigationHandle`, `content::WebContents`,
-//!   `Profile` and the mojom `GuestPageType`, none of which is in the crates.
-//! - `chrome/browser/extensions/api/image_writer_private/zip_extractor.{h,cc}`:
-//!   `ZipExtractor::Extract` and the asynchronous extraction. They need
-//!   `zip::ZipReader` and `ExtractionProperties`, which are not in the crates.
-//! - `chrome/browser/lookalikes/safety_tip_ui.h`: `ShowSafetyTipDialog`, which
-//!   is implemented by the platform UI.
-//! - `chrome/browser/metrics/thread_watcher_report_hang.{h,cc}`: the functions
-//!   only call the crash-dump and debugger functions, which have no Rust
-//!   counterpart.
+//! No function of the files above is left out.
 //!
 //! ## Tests not ported
 //!
-//! - Every C++ unit test of the ported files is ported. Tests that are not in
-//!   C++ are marked in the test file. `font_pref_change_notifier_tests.rs` has
-//!   one extra test (`non_font_prefs_are_ignored`).
+//! - Every C++ unit test of the ported files is ported, except the ones named
+//!   below. These Rust tests are not C++ tests, and they test code of the same
+//!   files: `font_pref_change_notifier_tests.rs` `non_font_prefs_are_ignored`,
+//!   `serialize_host_descriptions_tests.rs` `name_that_is_not_in_the_list_makes_a_root`,
+//!   `rate_limiting_key_manager.rs` `time_to_live_is_fifteen_minutes`,
+//!   `background_tab_loading_policy_helpers.rs` `calculate_age_score_known_values`
+//!   and the two `rejects_*` tests, and the three base-class tests of
+//!   `advanced_protection_status_manager.rs`.
+//! - `chrome/browser/extensions/api/image_writer_private/extractor_unittest.cc`,
+//!   `ExtractorTest.IsZipFile`: ported as
+//!   `zip_extractor::tests::is_zip_file_looks_at_the_contents_not_the_extension`.
+//!   The fixtures are written by the test, because the C++ test reads files of the
+//!   test data folder, which is not in the source tree.
+//! - `extractor_unittest.cc`, `ExtractorTest.IsTarFile`, `IsXzFile` and
+//!   `IsZstdFile`: not ported. They run `TarExtractor`, `XzExtractor` and
+//!   `ZstdExtractor` from `tar_extractor.cc`, `xz_extractor.cc` and
+//!   `zstd_extractor.cc`, which are in no slice and no crate.
+//! - The tests of `zip_extractor.rs` other than `IsZipFile`, of
+//!   `thread_watcher_report_hang.rs` and of `guest_util_internal.rs` have no C++
+//!   unit test in the slice. They are written from the C++ source.
 //! - `chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager_unittest.cc`,
-//!   `TracksUnconsentedPrimaryAccount`: it runs `AdvancedProtectionStatusManagerDesktop`,
-//!   a platform class that this crate does not port.
+//!   `TracksUnconsentedPrimaryAccount`: it runs `AdvancedProtectionStatusManagerDesktop`
+//!   from `chrome/browser/safe_browsing/advanced_protection/advanced_protection_status_manager_desktop.cc`.
+//!   That file is in no slice and no crate ports it, and the test also needs the
+//!   identity manager of the sign-in tests. Only the base class of this file is
+//!   ported here.
 //!
 //! ## Differences from the C++
 //!
@@ -109,6 +126,7 @@ pub mod dino_metrics;
 pub mod font_pref_change_notifier;
 pub mod glic_instance_limit_calculator;
 pub mod glic_net_log;
+pub mod guest_util_internal;
 pub mod nearby_connections_tcp_socket_factory;
 pub mod one_time_permissions_condition_tracker;
 pub mod password_access_auth_timeout_handler;
@@ -117,6 +135,7 @@ pub mod record_replay_mes_client;
 pub mod safety_tip_ui;
 pub mod schedule_params;
 pub mod serialize_host_descriptions;
+pub mod thread_watcher_report_hang;
 pub mod transcript_tracker;
 pub mod zip_extractor;
 

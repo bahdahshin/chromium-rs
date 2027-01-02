@@ -17,6 +17,10 @@
 //!   notifier at shutdown.
 //! - The registrar list is a `chromium_base::observers::ObserverList`, which
 //!   skips the registrars that were removed while a notification was running.
+//! - On `on_service_destroyed` the notifier only clears its pointer to the
+//!   service. The C++ also removes its observer from the service that is being
+//!   destroyed. The Rust callback gets the service as `&dyn Any`, so it cannot
+//!   call the removal through the service type.
 
 use std::any::Any;
 use std::cell::RefCell;

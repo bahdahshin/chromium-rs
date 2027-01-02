@@ -14,13 +14,16 @@ pub struct AcceleratorContainer {
 }
 
 /// `blink::MenuItemInfo`: one item of a context menu.
+///
+/// The C++ strings are `std::u16string`, which can hold unpaired surrogates,
+/// so the text fields are UTF-16 code units, not `String`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MenuItemInfo {
-    pub label: String,
-    pub feature_name: String,
+    pub label: Vec<u16>,
+    pub feature_name: Vec<u16>,
     pub accelerator: Option<AcceleratorContainer>,
     pub is_experimental_feature: bool,
-    pub tool_tip: String,
+    pub tool_tip: Vec<u16>,
     pub type_: MenuItemType,
     pub action: u32,
     pub text_direction: TextDirection,
@@ -48,11 +51,11 @@ impl Default for MenuItemInfo {
     /// `MenuItemInfo() = default`, with the member initializers of the header.
     fn default() -> Self {
         Self {
-            label: String::new(),
-            feature_name: String::new(),
+            label: Vec::new(),
+            feature_name: Vec::new(),
             accelerator: None,
             is_experimental_feature: false,
-            tool_tip: String::new(),
+            tool_tip: Vec::new(),
             type_: MenuItemType::Option,
             action: 0,
             text_direction: TextDirection::UNKNOWN_DIRECTION,
@@ -79,6 +82,9 @@ mod tests {
         assert!(info.sub_menu_items.is_empty());
         assert!(!info.enabled);
         assert!(!info.checked);
+        assert!(info.label.is_empty());
+        assert!(info.feature_name.is_empty());
+        assert!(info.tool_tip.is_empty());
         assert_eq!(
             AcceleratorContainer {
                 key_code: 0,
@@ -86,5 +92,20 @@ mod tests {
             },
             AcceleratorContainer::default()
         );
+    }
+
+    #[test]
+    fn text_fields_keep_unpaired_surrogates() {
+        // std::u16string holds any code units: a lone high surrogate must
+        // survive unchanged, which a Rust String could not store.
+        let lone_high_surrogate: u16 = 0xD800;
+        let info = MenuItemInfo {
+            label: vec![u16::from(b'A'), lone_high_surrogate],
+            tool_tip: vec![lone_high_surrogate],
+            ..MenuItemInfo::default()
+        };
+        assert_eq!(vec![u16::from(b'A'), 0xD800], info.label);
+        assert_eq!(vec![0xD800], info.tool_tip);
+        assert!(info.feature_name.is_empty());
     }
 }

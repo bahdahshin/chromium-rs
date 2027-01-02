@@ -14,7 +14,7 @@ components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppC
 components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::ForEachApp	AppCapabilityAccessCache::for_each_app
 components/services/app_service/public/cpp/app_capability_access_cache.h	79	AppCapabilityAccessCache::ForOneApp	AppCapabilityAccessCache::for_one_app
 components/services/app_service/public/cpp/app_capability_access_cache.cc	102	(file)	module app_capability_access_cache
-components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::Observer::~Observer	builtin trait has no destructor work
+components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::Observer::~Observer	builtin trait; CHECK(!IsInObserverList()) not ported, see lib.rs
 components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::AppCapabilityAccessCache	AppCapabilityAccessCache::new
 components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::~AppCapabilityAccessCache	builtin Drop for AppCapabilityAccessCache
 components/services/app_service/public/cpp/app_capability_access_cache.cc	102	AppCapabilityAccessCache::AddObserver	AppCapabilityAccessCache::add_observer

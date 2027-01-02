@@ -9,7 +9,7 @@
 //! them from a server stream, and acknowledges each one. The three requests it
 //! starts (send, acknowledge and the receive stream) go through the trait
 //! [`FtlProtobufTransport`]. The C++ class holds a `ProtobufHttpClient`, which
-//! this port cannot start streams with yet (see the crate documentation).
+//! the caller supplies through [`FtlProtobufTransportFactory`].
 //!
 //! ## Differences from the C++
 //!
@@ -105,18 +105,18 @@ pub type DoneCallback = Box<dyn FnOnce(&HttpStatus)>;
 pub trait FtlProtobufTransport {
     /// Sends an `InboxSendRequest` and calls `on_done` with the status of the
     /// response.
-    fn send_message(&mut self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback);
+    fn send_message(&self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback);
 
     /// Sends a `BatchAckMessagesRequest` and calls `on_done` with the status
     /// of the response.
-    fn batch_ack_messages(&mut self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback);
+    fn batch_ack_messages(&self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback);
 
     /// Starts a `ReceiveMessagesRequest` stream. `on_channel_ready` runs when
     /// the stream starts, `on_incoming_msg` for each response, and
     /// `on_channel_closed` when the stream ends or fails. The returned request
     /// cancels the stream when it is dropped.
     fn open_receive_messages_stream(
-        &mut self,
+        &self,
         config: Box<ProtobufHttpRequestConfig>,
         on_channel_ready: Box<dyn FnOnce()>,
         on_incoming_msg: MessageReceivedCallback,
@@ -124,10 +124,33 @@ pub trait FtlProtobufTransport {
     ) -> Box<ScopedProtobufHttpRequest>;
 }
 
+/// Builds the transport of the client from a token getter and a URL loader
+/// factory. It stands for the C++ `ProtobufHttpClient` that the public
+/// constructor creates, with `FtlServicesContext::GetServerEndpoint()` as its
+/// endpoint. The caller supplies the implementation, since the types of the
+/// token getter and the URL loader factory are defined by other code.
+pub trait FtlProtobufTransportFactory {
+    /// The OAuth token getter, as `OAuthTokenGetter*` in C++.
+    type TokenGetter;
+    /// The URL loader factory, as `scoped_refptr<SharedURLLoaderFactory>` in C++.
+    type UrlLoaderFactory;
+
+    /// Creates the transport that sends the requests with the token from
+    /// `token_getter` and the loader from `url_loader_factory`.
+    fn create_transport(
+        &self,
+        token_getter: Self::TokenGetter,
+        url_loader_factory: Self::UrlLoaderFactory,
+    ) -> Box<dyn FtlProtobufTransport>;
+}
+
 /// The state of the client. The message channel's stream callbacks reach it
 /// through a `Weak` pointer.
 struct Inner {
-    transport: RefCell<Box<dyn FtlProtobufTransport>>,
+    /// The transport takes `&self`, so no borrow is held while a request
+    /// runs, and a callback that the transport runs may call back into the
+    /// client.
+    transport: Rc<dyn FtlProtobufTransport>,
     registration_manager: Rc<RefCell<dyn RegistrationManager>>,
     build_info: BuildInfo,
     message_channel: MessageChannel,
@@ -178,7 +201,7 @@ impl FtlMessagingClient {
                 task_queue.clone(),
             );
             Inner {
-                transport: RefCell::new(transport),
+                transport: Rc::from(transport),
                 registration_manager,
                 build_info,
                 message_channel,
@@ -187,6 +210,30 @@ impl FtlMessagingClient {
             }
         });
         Self { inner }
+    }
+
+    /// The C++ constructor `FtlMessagingClient(OAuthTokenGetter*,
+    /// SharedURLLoaderFactory, RegistrationManager*, SignalingTracker*)`. The
+    /// factory builds the transport from the token getter and the URL loader
+    /// factory. `build_info` and `task_queue` are the extra arguments of
+    /// [`FtlMessagingClient::new`].
+    pub fn from_token_getter<F: FtlProtobufTransportFactory>(
+        factory: &F,
+        token_getter: F::TokenGetter,
+        url_loader_factory: F::UrlLoaderFactory,
+        registration_manager: Rc<RefCell<dyn RegistrationManager>>,
+        signaling_tracker: Option<Rc<RefCell<dyn SignalingTracker>>>,
+        build_info: BuildInfo,
+        task_queue: TaskQueue,
+    ) -> Self {
+        let transport = factory.create_transport(token_getter, url_loader_factory);
+        Self::new(
+            transport,
+            registration_manager,
+            build_info,
+            signaling_tracker,
+            task_queue,
+        )
     }
 
     /// `RegisterMessageCallback`. Dropping the subscription unregisters the
@@ -255,10 +302,7 @@ impl FtlMessagingClient {
             Box::new(request),
             retry_policy,
         );
-        self.inner
-            .transport
-            .borrow_mut()
-            .send_message(config, on_done);
+        self.inner.transport.send_message(config, on_done);
     }
 
     /// `StartReceivingMessages`. `on_ready` runs when the stream starts, and
@@ -302,7 +346,7 @@ impl Inner {
             Box::new(request),
             None,
         );
-        self.transport.borrow_mut().open_receive_messages_stream(
+        self.transport.open_receive_messages_stream(
             config,
             on_channel_ready,
             on_incoming_msg,
@@ -320,9 +364,7 @@ impl Inner {
             Box::new(request),
             Some(get_simple_retry_policy()),
         );
-        self.transport
-            .borrow_mut()
-            .batch_ack_messages(config, on_done);
+        self.transport.batch_ack_messages(config, on_done);
     }
 
     /// `RunMessageCallbacks`.

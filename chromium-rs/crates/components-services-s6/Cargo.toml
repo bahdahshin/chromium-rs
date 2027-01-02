@@ -1,0 +1,51 @@
+[package]
+name = "components-services-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/services/app_service/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-browser-apis-s1 = { path = "../components-browser-apis-s1" }
+components-enterprise-s2 = { path = "../components-enterprise-s2" }
+components-enterprise-s4 = { path = "../components-enterprise-s4" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-omnibox-s1 = { path = "../components-omnibox-s1" }
+components-optimization-guide-s7 = { path = "../components-optimization-guide-s7" }
+components-optimization-guide-s8 = { path = "../components-optimization-guide-s8" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-services-s3 = { path = "../components-services-s3" }
+components-services-s5 = { path = "../components-services-s5" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-user-education-s1 = { path = "../components-user-education-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s9 = { path = "../content-public-s9" }
+crypto-s1 = { path = "../crypto-s1" }
+extensions-common-s1 = { path = "../extensions-common-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s8 = { path = "../services-network-s8" }
+third-party-blink-s10 = { path = "../third-party-blink-s10" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-4 = { path = "../url-4" }

@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+net/base/chunked_upload_data_stream.h	47	(file)	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	(file)	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::Writer::AppendData	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::Writer::Writer	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::ChunkedUploadDataStream	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::CreateWriter	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::AppendData	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::InitInternal	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::ReadInternal	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::ResetInternal	missing not ported yet
+net/base/chunked_upload_data_stream.cc	89	ChunkedUploadDataStream::ReadChunk	missing not ported yet
+net/base/host_mapping_rules.h	36	(file)	host_mapping_rules
+net/base/host_mapping_rules.cc	133	(file)	host_mapping_rules
+net/base/host_mapping_rules.cc	133	HostMappingRules::RewriteHost	HostMappingRules::rewrite_host
+net/base/host_mapping_rules.cc	133	HostMappingRules::RewriteSchemeHostPort	HostMappingRules::rewrite_scheme_host_port
+net/base/host_mapping_rules.cc	133	HostMappingRules::AddRuleFromString	HostMappingRules::add_rule_from_string
+net/base/host_mapping_rules.cc	133	HostMappingRules::SetRulesFromString	HostMappingRules::set_rules_from_string
+net/base/net_platform_api_util.h	12	(file)	net_platform_api_util
+net/base/net_platform_api_util.cc	18	(file)	net_platform_api_util
+net/base/net_platform_api_util.cc	18	CopyStringAndNulToSpan	copy_string_and_nul_to_span
+net/base/net_platform_api_util.cc	18	SpanMaybeWithNulToStringView	span_maybe_with_nul_to_str
+net/base/prioritized_dispatcher.h	59	(file)	prioritized_dispatcher
+net/base/prioritized_dispatcher.h	59	PrioritizedDispatcher::Job::Start	Job::start
+net/base/prioritized_dispatcher.h	59	PrioritizedDispatcher::num_running_jobs	PrioritizedDispatcher::num_running_jobs
+net/base/prioritized_dispatcher.h	59	PrioritizedDispatcher::num_queued_jobs	PrioritizedDispatcher::num_queued_jobs
+net/base/prioritized_dispatcher.h	59	PrioritizedDispatcher::num_priorities	PrioritizedDispatcher::num_priorities
+net/base/prioritized_dispatcher.h	59	PrioritizedDispatcher::expandability_for_testing	PrioritizedDispatcher::expandability_for_testing
+net/base/prioritized_dispatcher.cc	142	(file)	prioritized_dispatcher
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::Limits::Limits	Limits::new
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::PrioritizedDispatcher	PrioritizedDispatcher::new
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::Add	PrioritizedDispatcher::add
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::AddAtHead	PrioritizedDispatcher::add_at_head
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::Cancel	PrioritizedDispatcher::cancel
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::EvictOldestLowest	PrioritizedDispatcher::evict_oldest_lowest
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::ChangePriority	PrioritizedDispatcher::change_priority
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::OnJobFinished	PrioritizedDispatcher::on_job_finished
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::GetLimits	PrioritizedDispatcher::get_limits
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::SetLimits	PrioritizedDispatcher::set_limits
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::SetLimitsToZero	PrioritizedDispatcher::set_limits_to_zero
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::TryAcquireSlot	try_acquire_slot
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::MaybeDispatchJob	maybe_dispatch_job
+net/base/prioritized_dispatcher.cc	142	PrioritizedDispatcher::MaybeDispatchNextJob	PrioritizedDispatcher::maybe_dispatch_next_job
+net/base/scheduler/net_task_scheduler.h	60	(file)	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	(file)	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	CurrentNetworkThread::GetCurrentSequenceManagerImpl	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::MaybeCreate	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::CreateForTesting	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::CreateForNetTaskEnvironment	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::OriginalStateForTesting::OriginalStateForTesting	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::~NetTaskScheduler	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::NetTaskScheduler	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::OnTaskCompleted	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::SetUpNetTaskRunners	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::SetUpNetTaskRunnersForTesting	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::GetTaskRunner	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::GetDefaultTaskRunner	missing not ported yet
+net/base/scheduler/net_task_scheduler.cc	113	NetTaskScheduler::GetDefaultTaskQueue	missing not ported yet
+net/proxy_resolution/proxy_config_service_fixed.h	21	(file)	missing ProxyConfig and ProxyConfigWithAnnotation have no Clone in net-proxy-resolution-s1 so the value cannot be copied out
+net/proxy_resolution/proxy_config_service_fixed.h	21	ProxyConfigServiceFixed::AddObserver	missing part of the ProxyConfigService impl which needs GetLatestProxyConfig
+net/proxy_resolution/proxy_config_service_fixed.h	21	ProxyConfigServiceFixed::RemoveObserver	missing part of the ProxyConfigService impl which needs GetLatestProxyConfig
+net/proxy_resolution/proxy_config_service_fixed.cc	13	(file)	missing ProxyConfig and ProxyConfigWithAnnotation have no Clone in net-proxy-resolution-s1 so the value cannot be copied out
+net/proxy_resolution/proxy_config_service_fixed.cc	13	ProxyConfigServiceFixed::ProxyConfigServiceFixed	missing ProxyConfig and ProxyConfigWithAnnotation have no Clone in net-proxy-resolution-s1 so the value cannot be copied out
+net/proxy_resolution/proxy_config_service_fixed.cc	13	ProxyConfigServiceFixed::GetLatestProxyConfig	missing ProxyConfig and ProxyConfigWithAnnotation have no Clone in net-proxy-resolution-s1 so the value cannot be copied out
+net/cert/nss_profile_filter_chromeos.h	24	(file)	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	(file)	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	NSSProfileFilterChromeOS::NSSProfileFilterChromeOS	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	NSSProfileFilterChromeOS::operator=	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	NSSProfileFilterChromeOS::Init	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	NSSProfileFilterChromeOS::IsModuleAllowed	missing not ported yet
+net/cert/nss_profile_filter_chromeos.cc	82	NSSProfileFilterChromeOS::IsCertAllowed	missing not ported yet
+net/nqe/socket_watcher.h	61	(file)	socket_watcher
+net/nqe/socket_watcher.cc	80	(file)	socket_watcher
+net/nqe/socket_watcher.cc	80	CalculateIPHash	calculate_ip_hash
+net/nqe/socket_watcher.cc	80	SocketWatcher::SocketWatcher	SocketWatcher::new
+net/nqe/socket_watcher.cc	80	SocketWatcher::ShouldNotifyUpdatedRTT	SocketWatcher::should_notify_updated_rtt
+net/nqe/socket_watcher.cc	80	SocketWatcher::OnUpdatedRTTAvailable	SocketWatcher::on_updated_rtt_available
+net/nqe/socket_watcher.cc	80	SocketWatcher::OnConnectionChanged	SocketWatcher::on_connection_changed
+chrome/renderer/accessibility/phrase_segmentation/tokenizer.h	10	(file)	phrase_segmentation_tokenizer
+chrome/renderer/accessibility/phrase_segmentation/tokenizer.cc	28	(file)	phrase_segmentation_tokenizer
+chrome/renderer/accessibility/phrase_segmentation/tokenizer.cc	28	is_all_spaces	is_all_spaces
+chrome/renderer/accessibility/phrase_segmentation/tokenizer.cc	28	Tokenizer::Tokenize	Tokenizer::tokenize
+chrome/renderer/instant_restricted_id_cache.h	103	(file)	missing not ported yet
+chrome/renderer/instant_restricted_id_cache.h	103	InstantRestrictedIDCache::InstantRestrictedIDCache	missing not ported yet
+chrome/renderer/instant_restricted_id_cache.h	103	InstantRestrictedIDCache::AddItems	missing not ported yet
+chrome/renderer/instant_restricted_id_cache.h	103	InstantRestrictedIDCache::AddItemsWithRestrictedID	missing not ported yet
+chrome/renderer/instant_restricted_id_cache.h	103	InstantRestrictedIDCache::GetCurrentItems	missing not ported yet
+chrome/renderer/instant_restricted_id_cache.h	103	InstantRestrictedIDCache::GetItemWithRestrictedID	missing not ported yet
+chrome/renderer/media/flash_embed_rewrite.h	12	(file)	flash_embed_rewrite
+chrome/renderer/media/flash_embed_rewrite.cc	65	(file)	flash_embed_rewrite
+chrome/renderer/media/flash_embed_rewrite.cc	65	FlashEmbedRewrite::RewriteFlashEmbedURL	FlashEmbedRewrite::rewrite_flash_embed_url
+chrome/renderer/media/flash_embed_rewrite.cc	65	FlashEmbedRewrite::RewriteYouTubeFlashEmbedURL	FlashEmbedRewrite::rewrite_youtube_flash_embed_url
+chrome/renderer/media/flash_embed_rewrite.cc	65	FlashEmbedRewrite::RewriteDailymotionFlashEmbedURL	FlashEmbedRewrite::rewrite_dailymotion_flash_embed_url
+chrome/renderer/media/flash_embed_rewrite.cc	65	FlashEmbedRewrite::RewriteVimeoFlashEmbedURL	FlashEmbedRewrite::rewrite_vimeo_flash_embed_url
+chrome/common/extensions/api/notifications/notification_style.h	14	(file)	NotificationBitmapSizes
+chrome/common/extensions/api/notifications/notification_style.cc	20	(file)	notification_style
+chrome/common/extensions/api/notifications/notification_style.cc	20	GetNotificationBitmapSizes	get_notification_bitmap_sizes
+chrome/app/chrome_crash_user_streams.h	23	(file)	missing not ported yet
+chrome/app/chrome_crash_user_streams.cc	40	(file)	missing not ported yet
+chrome/app/chrome_crash_user_streams.cc	40	ChromeCrashUserStreams::ChromeCrashUserStreams	missing not ported yet
+chrome/app/chrome_crash_user_streams.cc	40	ChromeCrashUserStreams::~ChromeCrashUserStreams	missing not ported yet
+chrome/app/chrome_crash_user_streams.cc	40	ChromeCrashUserStreams::GetSharedMemoryRegions	missing not ported yet
+chrome/app/chrome_crash_user_streams.cc	40	ChromeCrashUserStreams::Write	missing not ported yet
+net/log/trace_net_log_observer.h	52	(file)	missing not ported yet
+net/log/trace_net_log_observer.h	52	TraceNetLogObserver::Options::Default	missing not ported yet
+net/log/trace_net_log_observer.cc	313	(file)	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TracedValue::TracedValue	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TracedValue::AppendAsTraceFormat	missing not ported yet
+net/log/trace_net_log_observer.cc	313	SourceTrack::SourceTrack	missing not ported yet
+net/log/trace_net_log_observer.cc	313	SourceTrack::Serialize	missing not ported yet
+net/log/trace_net_log_observer.cc	313	SourceTrack::Serialize	missing not ported yet
+net/log/trace_net_log_observer.cc	313	SourceTypeToStaticString	missing not ported yet
+net/log/trace_net_log_observer.cc	313	SetEndEventName	missing not ported yet
+net/log/trace_net_log_observer.cc	313	WriteChromeNetLogEvent	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::TraceNetLogObserver	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::~TraceNetLogObserver	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::MaybeSetUpAndGetRootTrack	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::OnAddEntry	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::AddEntry	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::AddEntryVerbose	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::WatchForTraceStart	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::StopWatchForTraceStart	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::OnStart	missing not ported yet
+net/log/trace_net_log_observer.cc	313	TraceNetLogObserver::OnStop	missing not ported yet

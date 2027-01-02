@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the Gaia capabilities fetcher and
-//! the TLS certificate downloader are not ported, and many files have not been
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files ported
 //!
@@ -42,23 +41,24 @@
 //!
 //! ## Not ported
 //!
-//! These C++ files are still open in this slice, and no Rust is written for them yet:
+//! These parts of the C++ files are not in this crate:
 //!
-//! - `components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.{h,cc}`:
-//!   the Gaia subclass needs the token service, the token request and the
-//!   network stack, which are still open in this slice. The Android fetcher is
-//!   not part of the Linux build.
-//! - `components/private_ai/tls_certificate_downloader.{h,cc}`.
-//! - `components/download/internal/background_service/download_driver.h`. Its
-//!   `RequestParams` struct is in no crate, and `DriverEntry`
-//!   (`driver_entry.h`) is only partly ported.
+//! - The Android part of `account_capabilities_fetcher_unittest.cc`
+//!   (`#if BUILDFLAG(IS_ANDROID)`). The Android fetcher is not part of this
+//!   slice, and the Linux build does not compile it.
+//! - The trace events and the `VLOG` messages of
+//!   `account_capabilities_fetcher_gaia`, and the log messages of
+//!   `tls_certificate_downloader`.
+//! - The sequence checks of `tls_certificate_downloader` and
+//!   `private_verification_tokens_fetcher`. The queue that is given to them
+//!   takes the place of the current sequence.
 //!
 //! ## Tests not ported
 //!
-//! - `components/signin/internal/identity_manager/account_capabilities_fetcher_unittest.cc`
-//!   (8 tests). They run the Gaia fetcher, which is not ported yet.
-//!   `components/private_ai/tls_certificate_downloader_unittest.cc`
-//!   (11 tests): their class is not ported yet.
+//! The 8 tests of `account_capabilities_fetcher_unittest.cc` for the Gaia
+//! fetcher are ported in `account_capabilities_fetcher_gaia`. The 11 tests of
+//! `components/private_ai/tls_certificate_downloader_unittest.cc` are ported in
+//! `tls_certificate_downloader_tests`.
 //!
 //! The base class of `account_capabilities_fetcher` has its own tests in its
 //! module: the accessors, `Start` and its single call, the order of the
@@ -102,15 +102,34 @@
 //!   [`download_interrupt_reason_values`] with their C++ names. The values
 //!   that the includers add, such as `DOWNLOAD_INTERRUPT_REASON_NONE`, are not
 //!   in this file.
+//! - `AccountCapabilitiesFetcherGaia` is a handle around shared state. The
+//!   generic `AccountCapabilitiesFetcher` cannot be reused, since the token and
+//!   the fetch complete later and must reach the state. Its callbacks take the
+//!   state out of the cell before they run, and the fetcher detects that it was
+//!   destroyed in a callback with a weak reference, where C++ uses a `WeakPtr`.
+//!   The C++ `DCHECK` on the token request pointer compares account IDs.
+//! - `TlsCertificateDownloader::new` takes an `Option<NetworkContextGetter>`,
+//!   since the getter is optional in the tests. Response bodies are `Vec<u8>`,
+//!   and the factory is a `RemoteUrlLoaderFactory` that forwards through the
+//!   mojo remote. The loader is `SimpleURLLoader` with the traffic annotation of
+//!   `private_ai_cert_fetch`.
+//! - `DownloadDriver::Client` is the trait `DownloadDriverClient`, and the
+//!   client pointer of `Initialize` is a `Weak` reference.
 
 pub mod account_capabilities_fetcher;
+pub mod account_capabilities_fetcher_gaia;
 pub mod client_set;
 pub mod debugging_client;
 pub mod default_pref_store;
+pub mod download_driver;
 pub mod download_interrupt_reason_values;
 pub mod google_rpc_code;
 pub mod model;
 pub mod navigation_monitor;
 pub mod oauth_multilogin_token_request;
 pub mod private_verification_tokens_fetcher;
+pub mod tls_certificate_downloader;
 pub mod wrap_with_prefix_pref_store;
+
+#[cfg(test)]
+mod tls_certificate_downloader_tests;

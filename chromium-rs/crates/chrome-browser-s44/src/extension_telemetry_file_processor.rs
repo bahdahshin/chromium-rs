@@ -81,12 +81,18 @@ struct PrioritizedFilePath {
     path: PathBuf,
 }
 
-/// `SortAndExtractPaths`: the higher priority first, then by path.
+/// `SortAndExtractPaths`: the higher priority first, then by path. The path
+/// is compared byte by byte, as the C++ `FilePath::operator<` compares the
+/// native string; `PathBuf` ordering compares components and would order
+/// `foo/bar.js` after `foo-bar.js`.
 fn sort_and_extract_paths(mut prioritized_files: Vec<PrioritizedFilePath>) -> Vec<PathBuf> {
     prioritized_files.sort_by(|a, b| {
-        b.priority
-            .cmp(&a.priority)
-            .then_with(|| a.path.cmp(&b.path))
+        b.priority.cmp(&a.priority).then_with(|| {
+            a.path
+                .as_os_str()
+                .as_encoded_bytes()
+                .cmp(b.path.as_os_str().as_encoded_bytes())
+        })
     });
     prioritized_files
         .into_iter()
@@ -133,7 +139,7 @@ fn read_file_to_bytes_with_max_size(path: &Path, max_size: usize) -> Option<Vec<
     let file = fs::File::open(path).ok()?;
     let mut contents = Vec::new();
     // One byte more than the limit shows that the file is too large.
-    file.take(max_size as u64 + 1)
+    file.take((max_size as u64).saturating_add(1))
         .read_to_end(&mut contents)
         .ok()?;
     (contents.len() <= max_size).then_some(contents)
@@ -327,7 +333,13 @@ impl ExtensionTelemetryFileProcessor {
     /// in the result. A file that cannot be hashed does not use a place.
     fn compute_hashes(&self, root_dir: &Path, file_paths: &[PathBuf]) -> Dict {
         let mut extension_data = Dict::new();
-        let max_file_size = usize::try_from(self.max_file_size).unwrap_or(0);
+        // `base::saturated_cast<size_t>`: a negative limit gives 0.
+        let max_file_size =
+            usize::try_from(self.max_file_size).unwrap_or(if self.max_file_size < 0 {
+                0
+            } else {
+                usize::MAX
+            });
         let mut num_files_over_limit: usize = 0;
 
         for (i, file_path) in file_paths.iter().enumerate() {
@@ -875,5 +887,25 @@ mod tests {
         ]);
         assert_eq!(fixture.process(), expected);
         fixture.expect_unique_sample(HISTOGRAM_OVER_PROCESSING_LIMIT, 0);
+    }
+
+    /// The paths of one priority are sorted byte by byte, as `FilePath`
+    /// compares them: `foo-bar.js` sorts before `foo/bar.js`, since `-` is
+    /// smaller than `/`. Comparing components would put `foo/bar.js` first.
+    #[test]
+    fn sorts_paths_by_bytes_not_by_components() {
+        let mut fixture = Fixture::new();
+        write_extension_file(&fixture.extension_root_dir, MANIFEST_FILE, MANIFEST_FILE);
+        let sub_dir = fixture.extension_root_dir.join("foo");
+        fs::create_dir_all(&sub_dir).expect("create the sub directory");
+        write_extension_file(&sub_dir, "bar.js", "bar.js");
+        write_extension_file(&fixture.extension_root_dir, "foo-bar.js", "foo-bar.js");
+        fixture.processor.set_max_files_to_process_for_test(1);
+        let expected = expected_dict(&[
+            (MANIFEST_FILE, Value::String(MANIFEST_FILE.to_string())),
+            ("foo-bar.js", hash_content("foo-bar.js")),
+        ]);
+        assert_eq!(fixture.process(), expected);
+        fixture.expect_unique_sample(HISTOGRAM_OVER_PROCESSING_LIMIT, 1);
     }
 }

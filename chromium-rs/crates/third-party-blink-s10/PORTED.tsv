@@ -1,9 +1,9 @@
 # C++ file	lines	function	in Rust
 third_party/blink/public/common/context_menu_data/menu_item_info.h	32	(file)	menu_item_info::MenuItemInfo, AcceleratorContainer and MenuItemType
-third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	(file)	missing needs the generated DataView readers of UntrustworthyContextMenuParams, not checked against chromium-mojom; not ported in this crate
-third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	StructTraits:: Read	missing needs the generated DataView readers of UntrustworthyContextMenuParams, not checked against chromium-mojom; not ported in this crate
-third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	(file)	missing already in third-party-blink-s6 (frame_visual_properties_mojom_traits.rs); a copy here would count twice
-third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	StructTraits:: Read	missing already in third-party-blink-s6 (frame_visual_properties_mojom_traits.rs); a copy here would count twice
+third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	(file)	missing UntrustworthyContextMenuParams is declared in context_menu.mojom but is not generated in chromium-mojom, and its Rust type is not written yet
+third_party/blink/common/context_menu_data/context_menu_mojom_traits.cc	53	StructTraits:: Read	missing UntrustworthyContextMenuParams is declared in context_menu.mojom but is not generated in chromium-mojom, and its Rust type is not written yet
+third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	(file)	frame_visual_properties_mojom_traits::FrameVisualPropertiesDataView (the reads and getters)
+third_party/blink/common/frame/frame_visual_properties_mojom_traits.cc	34	StructTraits:: Read	frame_visual_properties_mojom_traits::read
 third_party/blink/common/frame/user_activation_state.cc	93	(file)	missing already in third-party-blink-s3 (user_activation_state.rs); a copy here would count twice
 third_party/blink/common/frame/user_activation_state.cc	93	IsRestricted	missing already in third-party-blink-s3 (user_activation_state.rs); a copy here would count twice
 third_party/blink/common/frame/user_activation_state.cc	93	UserActivationState::UserActivationState	missing already in third-party-blink-s3 (user_activation_state.rs); a copy here would count twice
@@ -40,18 +40,26 @@ third_party/blink/common/messaging/cloneable_message.cc	47	CloneableMessage::Ens
 third_party/blink/common/messaging/cloneable_message_mojom_traits.cc	33	(file)	missing already in third-party-blink-s8 (cloneable_message_mojom_traits.rs); a copy here would count twice
 third_party/blink/common/messaging/cloneable_message_mojom_traits.cc	33	StructTraits::encoded_message	missing already in third-party-blink-s8 (cloneable_message_mojom_traits.rs); a copy here would count twice
 third_party/blink/common/messaging/cloneable_message_mojom_traits.cc	33	StructTraits:: Read	missing already in third-party-blink-s8 (cloneable_message_mojom_traits.rs); a copy here would count twice
-third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	(file)	missing needs the generated MessagePortDescriptorDataView accessors, not checked here; not ported in this crate
-third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits:: Read	missing needs the generated MessagePortDescriptorDataView accessors, not checked here; not ported in this crate
-third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits::pipe_handle	missing needs the generated MessagePortDescriptorDataView accessors, not checked here; not ported in this crate
-third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits::id	missing needs the generated MessagePortDescriptorDataView accessors, not checked here; not ported in this crate
-third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits:: sequence_number	missing needs the generated MessagePortDescriptorDataView accessors, not checked here; not ported in this crate
+third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	(file)	message_port_descriptor_mojom_traits (module)
+third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits:: Read	message_port_descriptor_mojom_traits::read
+third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits::pipe_handle	message_port_descriptor_mojom_traits::pipe_handle
+third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits::id	message_port_descriptor_mojom_traits::id
+third_party/blink/common/messaging/message_port_descriptor_mojom_traits.cc	33	StructTraits:: sequence_number	message_port_descriptor_mojom_traits::sequence_number
 third_party/blink/common/service_worker/service_worker_router_rule.cc	53	(file)	missing already in third-party-blink-s1 (service_worker_router_rule.rs, PartialEq impls); a copy here would count twice
 third_party/blink/common/service_worker/service_worker_router_rule.cc	53	ServiceWorkerRouterNotCondition::ServiceWorkerRouterNotCondition	missing already in third-party-blink-s1 (service_worker_router_rule.rs, PartialEq impls); a copy here would count twice
 third_party/blink/common/service_worker/service_worker_router_rule.cc	53	ServiceWorkerRouterNotCondition::operator=	missing already in third-party-blink-s1 (service_worker_router_rule.rs, PartialEq impls); a copy here would count twice
 third_party/blink/common/service_worker/service_worker_router_rule.cc	53	ServiceWorkerRouterNotCondition::operator==	missing already in third-party-blink-s1 (service_worker_router_rule.rs, PartialEq impls); a copy here would count twice
 third_party/blink/common/service_worker/service_worker_router_rule.cc	53	ServiceWorkerRouterSource::operator==	missing already in third-party-blink-s1 (service_worker_router_rule.rs, PartialEq impls); a copy here would count twice
-third_party/blink/public/common/manifest/manifest_icon_selector.h	42	(file)	missing the two result and parameter structs are plain data not ported here; the selector functions are in manifest_icon_selector.cc, which is not in this slice
-third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	(file)	missing the class has only static functions, and their bodies need FetchAPIResponse and URLResponseHead wrappers that are not ported here
+third_party/blink/public/common/manifest/manifest_icon_selector.h	42	(file)	manifest_icon_selector::ManifestIconSelectorResult, ManifestIconSelectorParams and AnySizeSvgHandling
+third_party/blink/public/common/manifest/manifest_icon_selector.h	42	ManifestIconSelector::FindBestMatchingIcon	manifest_icon_selector::find_best_matching_icon (defined in manifest_icon_selector.cc, which is not in this slice; ported here)
+third_party/blink/public/common/manifest/manifest_icon_selector.h	42	ManifestIconSelector::IsIconSvg	manifest_icon_selector::is_icon_svg (defined in manifest_icon_selector.cc, which is not in this slice; ported here)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	(file)	missing the functions are in third_party/blink/common/service_worker/service_worker_loader_helpers.cc (291 lines), not ported in this round: it needs the fields of FetchAPIResponse and URLResponseHead, net HttpResponseHeaders::Builder, net RedirectInfo, and a trait for the blob reader and its data pipe
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::SaveResponseInfo	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::GetHttpResponseHeaders	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ComputeRedirectInfo	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::ReadBlobResponseBody	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::IsMainRequestDestination	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
+third_party/blink/public/common/service_worker/service_worker_loader_helpers.h	35	ServiceWorkerLoaderHelpers::FetchResponseSourceToSuffix	missing defined in service_worker_loader_helpers.cc, not ported in this round (see the (file) row)
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	(file)	storage_key_mojom_traits::origin, top_level_site, nonce, ancestor_chain_bit and the two _if_third_party_enabled readers
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::origin	origin
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::top_level_site	top_level_site
@@ -59,11 +67,13 @@ third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	Struct
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::ancestor_chain_bit	ancestor_chain_bit
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::top_level_site_if_third_party_enabled	top_level_site_if_third_party_enabled
 third_party/blink/public/common/storage_key/storage_key_mojom_traits.h	52	StructTraits<blink::mojom::StorageKeyDataView, blink::StorageKey>::ancestor_chain_bit_if_third_party_enabled	ancestor_chain_bit_if_third_party_enabled
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	(file)	missing needs the generated BrowserInterfaceBroker receiver and GenericPendingReceiver types and a task runner trait, not ported here
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::Reset	missing needs the generated BrowserInterfaceBroker receiver and GenericPendingReceiver types and a task runner trait, not ported here
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	missing needs the generated BrowserInterfaceBroker receiver and GenericPendingReceiver types and a task runner trait, not ported here
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	missing needs the generated BrowserInterfaceBroker receiver and GenericPendingReceiver types and a task runner trait, not ported here
-third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::SetBinderForTesting	missing needs the generated BrowserInterfaceBroker receiver and GenericPendingReceiver types and a task runner trait, not ported here
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	(file)	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy (trait) and GenericPendingReceiver
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	GetEmptyBrowserInterfaceBroker	missing defined in browser_interface_broker_proxy.cc, which is not in the source tree and in no crate
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::BrowserInterfaceBrokerProxy	missing defined in browser_interface_broker_proxy.cc, which is not in the source tree and in no crate
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::Reset	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::reset
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::get_interface
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::GetInterface	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::get_interface_by_name
+third_party/blink/public/platform/browser_interface_broker_proxy.h	34	BrowserInterfaceBrokerProxy::SetBinderForTesting	browser_interface_broker_proxy::BrowserInterfaceBrokerProxy::set_binder_for_testing
 third_party/blink/public/platform/media/video_capture.h	45	(file)	video_capture::VideoCaptureState, VideoCaptureCallbacks and the callback aliases
 third_party/blink/renderer/core/core_export.h	34	(file)	builtin export macros; Rust items are public by default, with no Rust counterpart
 third_party/blink/renderer/extensions/webview/extensions_webview_export.h	34	(file)	builtin export macros; Rust items are public by default, with no Rust counterpart
@@ -71,14 +81,16 @@ third_party/blink/renderer/modules/modules_export.h	34	(file)	builtin export mac
 third_party/blink/renderer/modules/notifications/notification_metrics.h	21	(file)	notification_metrics::PersistentNotificationDisplayResult
 third_party/blink/renderer/modules/notifications/notification_metrics.cc	9	(file)	notification_metrics::record_persistent_notification_display_result is the only function
 third_party/blink/renderer/modules/notifications/notification_metrics.cc	9	RecordPersistentNotificationDisplayResult	record_persistent_notification_display_result
-third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.h	13	(file)	missing needs the blink mojom TrustTokenParams and SecurityOrigin types, not ported here
-third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.cc	28	(file)	missing needs the blink mojom TrustTokenParams and SecurityOrigin types, not ported here
-third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.cc	28	ConvertTrustTokenParams	missing needs the blink mojom TrustTokenParams and SecurityOrigin types, not ported here
-third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.h	16	(file)	missing needs network::ContentDecodingInterceptor and the throttle delegate, not ported here
-third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	(file)	missing needs network::ContentDecodingInterceptor and the throttle delegate, not ported here
-third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::DetachFromCurrentSequence	missing needs network::ContentDecodingInterceptor and the throttle delegate, not ported here
-third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::WillProcessResponse	missing needs network::ContentDecodingInterceptor and the throttle delegate, not ported here
-third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::NameForLoggingWillProcessResponse	missing needs network::ContentDecodingInterceptor and the throttle delegate, not ported here
+third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.h	13	(file)	trust_token_params_conversion (module, with the trait BlinkTrustTokenParams)
+third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.cc	28	(file)	trust_token_params_conversion (module, with the trait BlinkTrustTokenParams)
+third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.cc	28	ConvertTrustTokenParams	trust_token_params_conversion::convert_trust_token_params
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.h	16	(file)	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	(file)	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::ContentDecodingURLLoaderThrottle	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle::new
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::~ContentDecodingURLLoaderThrottle	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle::drop
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::DetachFromCurrentSequence	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle::detach_from_current_sequence
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::WillProcessResponse	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle::will_process_response
+third_party/blink/renderer/platform/loader/fetch/url_loader/content_decoding_url_loader_throttle.cc	53	ContentDecodingURLLoaderThrottle::NameForLoggingWillProcessResponse	content_decoding_url_loader_throttle::ContentDecodingURLLoaderThrottle::name_for_logging_will_process_response
 third_party/blink/renderer/platform/video_capture/video_capturer_source.h	38	(file)	video_capturer_source::VideoCapturerSource trait and VideoCaptureRunState
 third_party/blink/renderer/platform/video_capture/video_capturer_source.h	38	VideoCapturerSource::GetPreferredFormats	get_preferred_formats
 third_party/blink/renderer/platform/video_capture/video_capturer_source.h	38	VideoCapturerSource::StartCapture	start_capture

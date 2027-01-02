@@ -15,11 +15,10 @@
 //!
 //! ## Differences from the C++
 //!
-//! - The frame interfaces are passed as `&dyn FrameInterfaceFactory`, so the
-//!   `CHECK` on a null pointer is not needed.
+//! - The frame interfaces are passed as `&dyn FrameInterfaceFactory`, which
+//!   cannot be null.
 //! - `MediaCdmStorage::open` is called with a callback. A success status
-//!   without a file is reported as a failure. The C++ binds a null remote and
-//!   then calls it.
+//!   without a file is reported as a failure.
 //! - A callback that is dropped before it runs (because the adapter is gone,
 //!   or the browser drops it) runs with the failure values, as
 //!   `mojo::WrapCallbackWithDefaultInvokeIfNotRun` does.

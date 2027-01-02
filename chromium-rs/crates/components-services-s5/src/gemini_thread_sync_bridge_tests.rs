@@ -13,10 +13,11 @@
 //! The SHA-1 of `ClientTagHash::FromUnhashed` is the reference digest of
 //! `crypto_s1`, as the tests of the sync model use it.
 
-use std::cell::RefCell;
+use std::cell::{RefCell, RefMut};
 use std::collections::BTreeMap;
 use std::rc::{Rc, Weak};
 
+use chromium_base::task::TaskQueue;
 use chromium_base::time::Time;
 use chromium_base::value::List;
 use chromium_proto::components::sync::protocol::entity_specifics::{
@@ -401,6 +402,27 @@ fn deferred_store_factory(records: Records, pending: PendingAnswers) -> GeminiTh
     )
 }
 
+/// Shares `bridge`, and posts its store results to `queue` as tasks that run
+/// [`GeminiThreadSyncBridge::process_store_results`]. A C++ callback is posted
+/// to the sequence in the same way.
+fn share_with_queue(
+    bridge: GeminiThreadSyncBridge<FakeProcessor>,
+    queue: &TaskQueue,
+) -> Rc<RefCell<GeminiThreadSyncBridge<FakeProcessor>>> {
+    let bridge = Rc::new(RefCell::new(bridge));
+    let weak = Rc::downgrade(&bridge);
+    let queue = queue.clone();
+    bridge.borrow_mut().set_store_results_poster(move || {
+        let weak = weak.clone();
+        queue.post(move || {
+            if let Some(bridge) = weak.upgrade() {
+                bridge.borrow_mut().process_store_results();
+            }
+        });
+    });
+    bridge
+}
+
 /// `MockObserver`: records the calls. The C++ tests match them with
 /// `SpecificsMatcher` and `UuidMatcher`, which the tests check by hand.
 #[derive(Default)]
@@ -532,7 +554,7 @@ fn new_bridge() -> GeminiThreadSyncBridge<FakeProcessor> {
 
 /// `GeminiThreadSyncBridgeWithInitSpecificsTest`.
 struct WithInitSpecifics {
-    bridge: GeminiThreadSyncBridge<FakeProcessor>,
+    bridge: Rc<RefCell<GeminiThreadSyncBridge<FakeProcessor>>>,
     observer: Rc<RefCell<RecordingObserver>>,
     observer_dyn: Rc<RefCell<dyn Observer>>,
 }
@@ -560,20 +582,26 @@ impl WithInitSpecifics {
             );
         }
         let pending: PendingAnswers = Rc::default();
-        let mut bridge = GeminiThreadSyncBridge::new(
+        let bridge = GeminiThreadSyncBridge::new(
             FakeProcessor::new(true),
             deferred_store_factory(Rc::clone(&records), Rc::clone(&pending)),
         );
+        let queue = TaskQueue::default();
+        let bridge = share_with_queue(bridge, &queue);
         let observer: Rc<RefCell<RecordingObserver>> = Rc::default();
         let observer_dyn: Rc<RefCell<dyn Observer>> = observer.clone();
-        bridge.add_observer(Rc::downgrade(&observer_dyn));
+        bridge
+            .borrow_mut()
+            .add_observer(Rc::downgrade(&observer_dyn));
 
-        // The C++ SetUp runs the loop until OnGeminiThreadDataStoreLoaded.
+        // The store answers after SetUp has added the observer. No bridge
+        // method is called after this: the posted task processes the answer.
         let answers = std::mem::take(&mut *pending.borrow_mut());
         for answer in answers {
             answer();
         }
-        bridge.process_store_results();
+        assert_eq!(observer.borrow().loaded, 0);
+        queue.run_until_idle();
         assert_eq!(observer.borrow().loaded, 1);
 
         Self {
@@ -581,6 +609,11 @@ impl WithInitSpecifics {
             observer,
             observer_dyn,
         }
+    }
+
+    /// The bridge of the fixture.
+    fn bridge(&self) -> RefMut<'_, GeminiThreadSyncBridge<FakeProcessor>> {
+        self.bridge.borrow_mut()
     }
 
     /// `CreateEntityData`.
@@ -591,7 +624,7 @@ impl WithInitSpecifics {
         last_turn_time: i64,
     ) -> EntityData {
         let mut data = entity_data_with(gemini_specifics(conversation_id, title, last_turn_time));
-        let client_tag = self.bridge.get_client_tag(&data);
+        let client_tag = self.bridge().get_client_tag(&data);
         data.client_tag_hash = ClientTagHash::from_unhashed(
             &ReferencePrimitives,
             DataType::GeminiThread,
@@ -602,7 +635,7 @@ impl WithInitSpecifics {
 
     /// `ThreadExists`.
     fn thread_exists(&self, server_id: &str) -> bool {
-        self.bridge
+        self.bridge()
             .get_threads()
             .iter()
             .any(|thread| server_id == thread.server_id)
@@ -612,7 +645,7 @@ impl WithInitSpecifics {
 impl Drop for WithInitSpecifics {
     /// `TearDown`: removes the observer.
     fn drop(&mut self) {
-        self.bridge
+        self.bridge()
             .remove_observer(&Rc::downgrade(&self.observer_dyn));
     }
 }
@@ -662,9 +695,9 @@ fn trim_all_supported_fields_from_remote_specifics() {
 
 #[test]
 fn test_read_all_data() {
-    let mut fixture = WithInitSpecifics::new();
+    let fixture = WithInitSpecifics::new();
     let specifics = fixture
-        .bridge
+        .bridge()
         .gemini_thread_specifics_for_testing()
         .get(INIT_CONVERSATION_ID)
         .cloned();
@@ -680,15 +713,15 @@ fn test_read_all_data() {
 
 #[test]
 fn test_add_observer() {
-    let mut fixture = WithInitSpecifics::new();
+    let fixture = WithInitSpecifics::new();
     let data = fixture.create_entity_data("add_conversation_id", "add_title", 1);
-    let storage_key = fixture.bridge.get_storage_key(&data);
+    let storage_key = fixture.bridge().get_storage_key(&data);
     let entity_change_list = vec![EntityChange::create_add(&storage_key, data)];
 
-    fixture.bridge.apply_incremental_sync_changes(
-        fixture.bridge.create_metadata_change_list(),
-        entity_change_list,
-    );
+    let changes = fixture.bridge().create_metadata_change_list();
+    fixture
+        .bridge()
+        .apply_incremental_sync_changes(changes, entity_change_list);
 
     // EXPECT_CALL(OnGeminiThreadAddedOrUpdatedRemotely(SpecificsMatcher(...))).Times(1).
     let observer = fixture.observer.borrow();
@@ -703,15 +736,15 @@ fn test_add_observer() {
 
 #[test]
 fn test_update_observer() {
-    let mut fixture = WithInitSpecifics::new();
+    let fixture = WithInitSpecifics::new();
     let data = fixture.create_entity_data("update_conversation_id", "update_title", 1);
-    let storage_key = fixture.bridge.get_storage_key(&data);
+    let storage_key = fixture.bridge().get_storage_key(&data);
     let entity_change_list = vec![EntityChange::create_update(&storage_key, data)];
 
-    fixture.bridge.apply_incremental_sync_changes(
-        fixture.bridge.create_metadata_change_list(),
-        entity_change_list,
-    );
+    let changes = fixture.bridge().create_metadata_change_list();
+    fixture
+        .bridge()
+        .apply_incremental_sync_changes(changes, entity_change_list);
 
     // EXPECT_CALL(OnGeminiThreadAddedOrUpdatedRemotely(SpecificsMatcher(...))).Times(1).
     let observer = fixture.observer.borrow();
@@ -726,16 +759,16 @@ fn test_update_observer() {
 
 #[test]
 fn test_remove_observer() {
-    let mut fixture = WithInitSpecifics::new();
+    let fixture = WithInitSpecifics::new();
     let delete_changes = vec![EntityChange::create_delete(
         INIT_CONVERSATION_ID,
         EntityData::default(),
     )];
 
-    fixture.bridge.apply_incremental_sync_changes(
-        fixture.bridge.create_metadata_change_list(),
-        delete_changes,
-    );
+    let changes = fixture.bridge().create_metadata_change_list();
+    fixture
+        .bridge()
+        .apply_incremental_sync_changes(changes, delete_changes);
 
     // EXPECT_CALL(OnGeminiThreadRemovedRemotely(UuidMatcher(kInitConversationId))).Times(1).
     let observer = fixture.observer.borrow();
@@ -746,7 +779,7 @@ fn test_remove_observer() {
 #[test]
 fn get_threads() {
     let fixture = WithInitSpecifics::new();
-    let threads = fixture.bridge.get_threads();
+    let threads = fixture.bridge().get_threads();
     assert_eq!(1, threads.len());
     assert_eq!(INIT_CONVERSATION_ID, threads[0].server_id);
     assert_eq!(INIT_TITLE, threads[0].title);
@@ -758,28 +791,81 @@ fn get_threads() {
 
 #[test]
 fn remove_thread() {
-    let mut fixture = WithInitSpecifics::new();
+    let fixture = WithInitSpecifics::new();
     const NEW_ID: &str = "00000000-0000-0000-0000-000000000003";
     assert!(!fixture.thread_exists(NEW_ID));
     let data = fixture.create_entity_data(NEW_ID, "new_title", 52);
-    let storage_key = fixture.bridge.get_storage_key(&data);
+    let storage_key = fixture.bridge().get_storage_key(&data);
     let entity_change_list = vec![EntityChange::create_add(&storage_key, data)];
-    fixture.bridge.apply_incremental_sync_changes(
-        fixture.bridge.create_metadata_change_list(),
-        entity_change_list,
-    );
+    let changes = fixture.bridge().create_metadata_change_list();
+    fixture
+        .bridge()
+        .apply_incremental_sync_changes(changes, entity_change_list);
     assert!(fixture.thread_exists(NEW_ID));
-    let new_idx = if fixture.bridge.get_threads()[0].server_id == NEW_ID {
+    let new_idx = if fixture.bridge().get_threads()[0].server_id == NEW_ID {
         0
     } else {
         1
     };
     assert_eq!(
         52,
-        millis_since_unix_epoch(fixture.bridge.get_threads()[new_idx].last_turn_time)
+        millis_since_unix_epoch(fixture.bridge().get_threads()[new_idx].last_turn_time)
     );
-    assert_eq!("new_title", fixture.bridge.get_threads()[new_idx].title);
-    let thread = fixture.bridge.get_threads()[new_idx].clone();
-    fixture.bridge.delete_thread(&thread);
+    assert_eq!("new_title", fixture.bridge().get_threads()[new_idx].title);
+    let thread = fixture.bridge().get_threads()[new_idx].clone();
+    fixture.bridge().delete_thread(&thread);
     assert!(!fixture.thread_exists(NEW_ID));
+}
+
+/// A store answer that comes after the bridge has returned from its calls
+/// reaches the observer without another call of the bridge.
+#[test]
+fn late_store_answer_is_processed_by_the_posted_task() {
+    let records: Records = Rc::default();
+    let pending: PendingAnswers = Rc::default();
+    let bridge = GeminiThreadSyncBridge::new(
+        FakeProcessor::new(true),
+        deferred_store_factory(records, Rc::clone(&pending)),
+    );
+    let queue = TaskQueue::default();
+    let bridge = share_with_queue(bridge, &queue);
+    let observer: Rc<RefCell<RecordingObserver>> = Rc::default();
+    let observer_dyn: Rc<RefCell<dyn Observer>> = observer.clone();
+    bridge
+        .borrow_mut()
+        .add_observer(Rc::downgrade(&observer_dyn));
+
+    let answers = std::mem::take(&mut *pending.borrow_mut());
+    assert_eq!(answers.len(), 1);
+    for answer in answers {
+        answer();
+    }
+    assert_eq!(observer.borrow().loaded, 0);
+    queue.run_until_idle();
+    assert_eq!(observer.borrow().loaded, 1);
+}
+
+/// A result that is queued before the poster is set is posted when the poster
+/// is set.
+#[test]
+fn store_answer_given_before_the_poster_is_set_is_posted_at_once() {
+    let records: Records = Rc::default();
+    let pending: PendingAnswers = Rc::default();
+    let mut bridge = GeminiThreadSyncBridge::new(
+        FakeProcessor::new(true),
+        deferred_store_factory(records, Rc::clone(&pending)),
+    );
+    for answer in std::mem::take(&mut *pending.borrow_mut()) {
+        answer();
+    }
+    let observer: Rc<RefCell<RecordingObserver>> = Rc::default();
+    let observer_dyn: Rc<RefCell<dyn Observer>> = observer.clone();
+    bridge.add_observer(Rc::downgrade(&observer_dyn));
+
+    let queue = TaskQueue::default();
+    let bridge = share_with_queue(bridge, &queue);
+    assert_eq!(observer.borrow().loaded, 0);
+    queue.run_until_idle();
+    assert_eq!(observer.borrow().loaded, 1);
+    assert_eq!(bridge.borrow_mut().get_threads().len(), 0);
 }

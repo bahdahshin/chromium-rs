@@ -112,6 +112,11 @@ impl FakeStorage {
 
 impl MediaCdmStorage for FakeStorage {
     fn open(&self, file_name: &str, callback: MediaCdmOpenCallback) {
+        // The C++ mock expects `Open(kFakeFilename, _)` in every test.
+        assert_eq!(
+            file_name, FAKE_FILENAME,
+            "Open was called with another file"
+        );
         let mut state = self.state.borrow_mut();
         state.opened.push(file_name.to_string());
         if let Some(held) = state.deferred_opens.as_mut() {

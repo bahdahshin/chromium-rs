@@ -211,12 +211,11 @@ impl OncParsedCertificates {
         for onc_certificate in onc_certificates {
             let parsed_ok = match onc_certificate.as_dict() {
                 Some(dict) => parsed.parse_certificate(dict, env),
-                // The C++ dereferences the value as a dictionary, which fails
-                // for any other type.
+                // A list entry that is not a dictionary is a parse error.
                 None => false,
             };
             if !parsed_ok {
-                // The C++ logs the index of the certificate that failed.
+                // The list is marked as failed, and the other entries are still parsed.
                 parsed.has_error = true;
             }
         }
@@ -244,8 +243,7 @@ impl OncParsedCertificates {
     }
 
     fn parse_certificate(&mut self, onc_certificate: &Dict, env: &ParseEnvironment<'_>) -> bool {
-        // The C++ DCHECKs both keys and then dereferences them, so a
-        // certificate without either one is a parse error here.
+        // A certificate without a GUID or without a Type is a parse error.
         let Some(guid) = onc_certificate
             .get(onc_certificate::GUID)
             .and_then(Value::as_str)

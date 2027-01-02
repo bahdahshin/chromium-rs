@@ -1100,6 +1100,25 @@ mod tests {
         }
     }
 
+    /// `MockSmartCardContextFactory` is a `StrictMock`: a call that the test
+    /// did not expect fails it. Here a call that is still waiting for its
+    /// answer at the end of a test is such a call.
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            if std::thread::panicking() {
+                return;
+            }
+            let script = self.script.borrow();
+            assert!(script.create_context.is_empty(), "unanswered CreateContext");
+            assert!(script.list_readers.is_empty(), "unanswered ListReaders");
+            assert!(
+                script.get_status_change.is_empty(),
+                "unanswered GetStatusChange"
+            );
+            assert!(script.cancel.is_empty(), "unanswered Cancel");
+        }
+    }
+
     fn info_list(results: &StartResults, index: usize) -> Option<Vec<ReaderInfo>> {
         results.borrow()[index].clone()
     }

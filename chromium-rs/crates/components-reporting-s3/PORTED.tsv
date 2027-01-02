@@ -1,0 +1,160 @@
+# C++ file	lines	function	in Rust
+components/reporting/compression/compression_module.h	40	(file)	CompressionModule
+components/reporting/compression/compression_module.cc	80	(file)	CompressionModule
+components/reporting/compression/compression_module.cc	80	CompressionModule::Create	CompressionModule::create
+components/reporting/compression/compression_module.cc	80	CompressionModule::CompressRecord	CompressionModule::compress_record
+components/reporting/compression/compression_module.cc	80	CompressionModule::CompressionModule	builtin struct literal in create
+components/reporting/compression/compression_module.cc	80	CompressionModule::CompressRecordSnappy	CompressionModule::compress_record_snappy
+components/reporting/compression/decompression.h	23	(file)	Decompression SnappyUncompress
+components/reporting/compression/decompression.cc	36	(file)	decompress_record_snappy
+components/reporting/compression/decompression.cc	36	DecompressRecordSnappy	decompress_record_snappy
+components/reporting/compression/decompression.cc	36	Decompression::Create	Decompression::create
+components/reporting/compression/decompression.cc	36	Decompression::DecompressRecord	Decompression::decompress_record
+components/reporting/encryption/encryption.h	53	(file)	Encryptor
+components/reporting/encryption/encryption.cc	148	(file)	Encryptor
+components/reporting/encryption/encryption.cc	148	Encryptor::Handle::Handle	builtin struct literal in open_record
+components/reporting/encryption/encryption.cc	148	Encryptor::Handle::AddToRecord	Handle::add_to_record
+components/reporting/encryption/encryption.cc	148	Encryptor::Handle::CloseRecord	Handle::close_record
+components/reporting/encryption/encryption.cc	148	Encryptor::Handle::ProduceEncryptedRecord	produce_encrypted_record
+components/reporting/encryption/encryption.cc	148	Encryptor::Encryptor	builtin struct literal in create
+components/reporting/encryption/encryption.cc	148	Encryptor::UpdateAsymmetricKey	Encryptor::update_asymmetric_key
+components/reporting/encryption/encryption.cc	148	Encryptor::OpenRecord	Encryptor::open_record
+components/reporting/encryption/encryption.cc	148	Encryptor::RetrieveAsymmetricKey	Encryptor::retrieve_asymmetric_key
+components/reporting/encryption/encryption.cc	148	Encryptor::Create	Encryptor::create
+components/reporting/encryption/verification.h	17	(file)	SignatureVerifier
+components/reporting/encryption/verification.cc	41	(file)	SignatureVerifier
+components/reporting/encryption/verification.cc	41	SignatureVerifier::VerificationKey	verification_key
+components/reporting/encryption/verification.cc	41	SignatureVerifier::VerificationKeyDev	verification_key_dev
+components/reporting/encryption/verification.cc	41	SignatureVerifier::SignatureVerifier	builtin struct literal in new
+components/reporting/encryption/verification.cc	41	SignatureVerifier::Verify	SignatureVerifier::verify
+components/reporting/health/health_module.h	45	(file)	HealthModule
+components/reporting/health/health_module.cc	61	(file)	HealthModule
+components/reporting/health/health_module.cc	61	HealthModule::Recorder::Recorder	builtin Recorder::new
+components/reporting/health/health_module.cc	61	HealthModule::Recorder::~Recorder	builtin Drop::drop
+components/reporting/health/health_module.cc	61	HealthModule::Recorder::operator*	builtin Recorder::history_mut
+components/reporting/health/health_module.cc	61	HealthModule::Recorder::operator->	builtin Recorder::history
+components/reporting/health/health_module.cc	61	HealthModule::Create	HealthModule::create
+components/reporting/health/health_module.cc	61	HealthModule::HealthModule	builtin struct literal in create
+components/reporting/health/health_module.cc	61	HealthModule::~HealthModule	builtin Drop::drop
+components/reporting/health/health_module.cc	61	HealthModule::PostHealthRecord	HealthModule::post_health_record
+components/reporting/health/health_module.cc	61	HealthModule::GetHealthData	HealthModule::get_health_data
+components/reporting/health/health_module_delegate_impl.h	40	(file)	HealthModuleDelegateImpl
+components/reporting/health/health_module_delegate_impl.cc	64	(file)	HealthModuleDelegateImpl
+components/reporting/health/health_module_delegate_impl.cc	64	HealthModuleDelegateImpl::HealthModuleDelegateImpl	builtin HealthModuleDelegateImpl::new
+components/reporting/health/health_module_delegate_impl.cc	64	HealthModuleDelegateImpl::~HealthModuleDelegateImpl	builtin Drop::drop
+components/reporting/health/health_module_delegate_impl.cc	64	HealthModuleDelegateImpl::DoInit	HealthModuleDelegateImpl::do_init
+components/reporting/health/health_module_delegate_impl.cc	64	HealthModuleDelegateImpl::DoGetERPHealthData	HealthModuleDelegateImpl::do_get_erp_health_data
+components/reporting/health/health_module_delegate_impl.cc	64	HealthModuleDelegateImpl::DoPostHealthRecord	HealthModuleDelegateImpl::do_post_health_record
+components/reporting/resources/resource_managed_buffer.h	30	(file)	ResourceManagedBuffer
+components/reporting/resources/resource_managed_buffer.h	30	ResourceManagedBuffer::empty	ResourceManagedBuffer::empty
+components/reporting/resources/resource_managed_buffer.h	30	ResourceManagedBuffer::span	ResourceManagedBuffer::span
+components/reporting/resources/resource_managed_buffer.h	30	ResourceManagedBuffer::subspan	ResourceManagedBuffer::subspan
+components/reporting/resources/resource_managed_buffer.h	30	ResourceManagedBuffer::subspan	ResourceManagedBuffer::subspan_with_size
+components/reporting/resources/resource_managed_buffer.h	30	ResourceManagedBuffer::size	ResourceManagedBuffer::size
+components/reporting/resources/resource_managed_buffer.cc	28	(file)	ResourceManagedBuffer
+components/reporting/resources/resource_managed_buffer.cc	28	ResourceManagedBuffer::ResourceManagedBuffer	ResourceManagedBuffer::new
+components/reporting/resources/resource_managed_buffer.cc	28	ResourceManagedBuffer::~ResourceManagedBuffer	builtin Drop::drop
+components/reporting/resources/resource_managed_buffer.cc	28	ResourceManagedBuffer::Allocate	ResourceManagedBuffer::allocate
+components/reporting/resources/resource_managed_buffer.cc	28	ResourceManagedBuffer::Clear	ResourceManagedBuffer::clear
+components/reporting/util/task_runner_context.h	75	(file)	TaskRunnerContextImpl
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::Schedule	TaskRunnerContextImpl::schedule
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::ScheduleAfter	TaskRunnerContextImpl::schedule_after
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::Response	TaskRunnerContextImpl::response
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::CheckOnValidSequence	missing sequence checks are not ported: the tasks run on the thread of their sequence
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::TaskRunnerContext	builtin struct literal in start
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::~TaskRunnerContext	builtin Drop::drop
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::OnStart	TaskRunnerContextImpl::on_start
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::OnCompletion	TaskRunnerContextImpl::on_completion
+components/reporting/util/task_runner_context.h	75	TaskRunnerContext::OnStartWrap	start
+components/reporting/util/task_runner_context.h	75	Start	start
+components/ntp_tiles/enterprise/enterprise_shortcut.h	22	(file)	EnterpriseShortcut
+components/ntp_tiles/enterprise/enterprise_shortcut.cc	8	(file)	EnterpriseShortcut
+components/push_notification/push_notification_client_id.h	13	(file)	ClientId
+components/push_notification/push_notification_client_id.cc	17	(file)	ClientId
+components/push_notification/push_notification_client_id.cc	17	GetClientIdStr	get_client_id_str
+components/push_notification/push_notification_client_id.cc	17	GetClientIdFromStr	get_client_id_from_str
+components/webdata/common/web_data_service_consumer.h	23	(file)	missing not ported yet: needs the web data service types
+components/webdata/common/web_data_service_consumer.h	23	WebDataServiceConsumer::OnWebDataServiceRequestDone	missing not ported yet: needs the web data service types
+components/webdata/common/web_data_service_consumer.cc	7	(file)	missing not ported yet: needs the web data service types
+components/webdata/common/web_data_service_consumer.cc	7	WebDataServiceConsumer::GetWebDataServiceConsumerWeakPtr	missing not ported yet: needs the web data service types
+components/user_manager/user_manager_policy_util.h	10	(file)	device_local_account_type_to_user_type
+components/user_manager/user_manager_policy_util.cc	21	(file)	device_local_account_type_to_user_type
+components/user_manager/user_manager_policy_util.cc	21	DeviceLocalAccountTypeToUserType	device_local_account_type_to_user_type
+components/contextual_search/consent_kit/consent_kit_result_parser.h	9	(file)	missing the identity_consent PrivacyFlowResult proto is not generated in chromium-proto
+components/contextual_search/consent_kit/consent_kit_result_parser.cc	23	(file)	missing the identity_consent PrivacyFlowResult proto is not generated in chromium-proto
+components/contextual_search/consent_kit/consent_kit_result_parser.cc	23	IsExpectedConsentFlow	missing the identity_consent PrivacyFlowResult proto is not generated in chromium-proto
+components/contextual_search/consent_kit/consent_kit_result_parser.cc	23	HasGrantedDriveConsent	missing the identity_consent PrivacyFlowResult proto is not generated in chromium-proto
+components/live_caption/views/format_constants.h	34	(file)	missing only the non-ChromeOS constants are ported: the ChromeOS block depends on BUILDFLAG(IS_CHROMEOS)
+components/search_provider_logos/fixed_logo_api.h	14	(file)	fixed_logo_api
+components/search_provider_logos/fixed_logo_api.cc	22	(file)	fixed_logo_api
+components/search_provider_logos/fixed_logo_api.cc	22	ParseFixedLogoResponse	parse_fixed_logo_response
+components/search_provider_logos/fixed_logo_api.cc	22	UseFixedLogoUrl	use_fixed_logo_url
+components/profile_metrics/profile_counts_timer.h	18	(file)	missing needs a timer and the profile prefs, which this crate does not port
+components/profile_metrics/profile_counts_timer.cc	20	(file)	missing needs a timer and the profile prefs, which this crate does not port
+components/profile_metrics/profile_counts_timer.cc	20	RegisterProfileCountsTimerPrefs	missing needs a timer and the profile prefs, which this crate does not port
+components/profile_metrics/profile_counts_timer.cc	20	CreateProfileCountsTimer	missing needs a timer and the profile prefs, which this crate does not port
+components/account_id/account_id_literal.h	39	(file)	AccountIdLiteral
+components/account_id/account_id_literal.h	39	AccountIdLiteral::FromUserEmail	AccountIdLiteral::from_user_email
+components/account_id/account_id_literal.h	39	AccountIdLiteral::FromUserEmailGaiaId	AccountIdLiteral::from_user_email_gaia_id
+components/account_id/account_id_literal.h	39	AccountIdLiteral::GetUserEmail	AccountIdLiteral::user_email
+components/account_id/account_id_literal.h	39	AccountIdLiteral::GetGaiaId	AccountIdLiteral::gaia_id
+components/account_id/account_id_literal.h	39	AccountIdLiteral::AccountIdLiteral	builtin AccountIdLiteral::new
+components/privacy_sandbox/privacy_sandbox_prefs.h	19	(file)	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/privacy_sandbox/privacy_sandbox_prefs.cc	22	(file)	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/privacy_sandbox/privacy_sandbox_prefs.cc	22	RegisterProfilePrefs	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/privacy_sandbox/privacy_sandbox_prefs.cc	22	MaybeClearAdPrivacyPrefs	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/offline_items_collection/core/utilities/file_existence_checker.h	44	(file)	missing the task runner based file checks are not ported
+components/offline_items_collection/core/utilities/file_existence_checker.h	44	FileExistenceChecker::CheckForMissingFiles	missing the task runner based file checks are not ported
+components/offline_items_collection/core/utilities/file_existence_checker.h	44	FileExistenceChecker::CheckForMissingFilesBlocking	missing the task runner based file checks are not ported
+components/blocked_content/url_list_manager.h	26	(file)	UrlListManagerObserver
+components/blocked_content/url_list_manager.h	26	UrlListManager::Observer::BlockedUrlAdded	UrlListManagerObserver::blocked_url_added
+components/blocked_content/url_list_manager.h	26	UrlListManager::Observer::OnUrlListManagerDestroying	UrlListManagerObserver::on_url_list_manager_destroying
+components/blocked_content/url_list_manager.cc	21	(file)	UrlListManager
+components/blocked_content/url_list_manager.cc	21	UrlListManager::~UrlListManager	builtin Drop::drop
+components/blocked_content/url_list_manager.cc	21	UrlListManager::AddObserver	UrlListManager::add_observer
+components/blocked_content/url_list_manager.cc	21	UrlListManager::RemoveObserver	UrlListManager::remove_observer
+components/blocked_content/url_list_manager.cc	21	UrlListManager::NotifyObservers	UrlListManager::notify_observers
+components/contextual_cueing/ucb_scorer.h	20	(file)	TargetStats UCBHyperparameters
+components/contextual_cueing/ucb_scorer.cc	28	(file)	cpp_max cpp_min
+components/contextual_cueing/ucb_scorer.cc	28	CalculateUCBScore	calculate_ucb_score
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.h	23	(file)	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	(file)	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	ResumeBodyConnectionDelegate::ResumeBodyConnectionDelegate	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	ResumeBodyConnectionDelegate::PrepareRequest	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	ResumeBodyConnectionDelegate::GetConnectionRequestBody	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	ResumeBodyConnectionDelegate::OnConnectionEstablished	missing needs the stream transport connection types, which this crate does not port
+components/stream_transport/internal/proto_stream/resume_body_connection_delegate.cc	32	ResumeBodyConnectionDelegate::ShouldRetryOnHttpFailure	missing needs the stream transport connection types, which this crate does not port
+components/paint_preview/browser/hit_tester.h	27	(file)	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/paint_preview/browser/hit_tester.cc	29	(file)	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/paint_preview/browser/hit_tester.cc	29	HitTester::Build	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/paint_preview/browser/hit_tester.cc	29	HitTester::Build	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/paint_preview/browser/hit_tester.cc	29	HitTester::IsValid	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/paint_preview/browser/hit_tester.cc	29	HitTester::HitTest	missing needs the paint preview protos and the cc rtree, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.h	34	(file)	missing needs the generated mojom traits, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.h	34	StructTraits<persistent_cache::mojom::PendingReadOnlyBackendDataView, persistent_cache::PendingBackend>::pending_file_set	missing needs the generated mojom traits, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.h	34	StructTraits<persistent_cache::mojom::PendingReadWriteBackendDataView, persistent_cache::PendingBackend>::pending_file_set	missing needs the generated mojom traits, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.cc	22	(file)	missing needs the generated mojom traits, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.cc	22	StructTraits:: Read	missing needs the generated mojom traits, which this crate does not port
+components/persistent_cache/mojom/persistent_cache_mojom_traits.cc	22	StructTraits:: Read	missing needs the generated mojom traits, which this crate does not port
+components/certificate_model/x509_certificate_constants.h	61	(file)	x509_certificate_constants
+components/translate/content/browser/content_record_page_language.h	13	(file)	missing needs the navigation types of content-public, which this crate does not port
+components/translate/content/browser/content_record_page_language.cc	21	(file)	missing needs the navigation types of content-public, which this crate does not port
+components/translate/content/browser/content_record_page_language.cc	21	GetPageLanguageFromNavigation	missing needs the navigation types of content-public, which this crate does not port
+components/translate/content/browser/content_record_page_language.cc	21	SetPageLanguageInNavigation	missing needs the navigation types of content-public, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	(file)	missing needs the translate ranker model, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	TranslateRanker::GetModelVersion	missing needs the translate ranker model, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	TranslateRanker::ShouldOfferTranslation	missing needs the translate ranker model, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	TranslateRanker::FlushTranslateEvents	missing needs the translate ranker model, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	TranslateRanker::RecordTranslateEvent	missing needs the translate ranker model, which this crate does not port
+components/translate/core/browser/translate_ranker.h	30	TranslateRanker::EnableLogging	missing needs the translate ranker model, which this crate does not port
+components/certificate_matching/auto_select_certificates.h	22	(file)	SelectCertificatesResult
+components/certificate_matching/auto_select_certificates.cc	45	(file)	auto_select_certificates
+components/certificate_matching/auto_select_certificates.cc	45	CertMatchesSelectionFilters	cert_matches_selection_filters
+components/certificate_matching/auto_select_certificates.cc	45	AutoSelectCertificates	auto_select_certificates
+components/login_detection/login_detection_prefs.h	17	(file)	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	(file)	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	RegisterProfilePrefs	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	RemoveLoginDetectionData	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	SaveSiteToOAuthSignedInList	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	IsSiteInOAuthSignedInList	missing needs the components-prefs PrefRegistry, which this crate does not port
+components/login_detection/login_detection_prefs.cc	52	GetOAuthSignedInSites	missing needs the components-prefs PrefRegistry, which this crate does not port

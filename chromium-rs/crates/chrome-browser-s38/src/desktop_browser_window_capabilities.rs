@@ -6,16 +6,25 @@
 //! and of `IsDocumentPictureInPicture` from
 //! `chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc`.
 //!
-//! The header declares the class. Its other methods are defined in a `.cc` that
-//! is not in this slice, so the methods are a trait here, which the
-//! implementation provides. The constructor and the `From` functions depend on
-//! the browser window and its user data, which are not ported, so they have no
-//! port here.
+//! The header declares the class, and its methods are the trait
+//! `DesktopBrowserWindowCapabilities`. The class itself is
+//! `DesktopBrowserWindowCapabilitiesImpl`, which the `.cc` defines. Its
+//! dependencies are small traits that the caller supplies: `BrowserWindow`,
+//! `UnloadController`, `BrowserWindowModalDialogDelegate`, `WebUiBrowserWindow`
+//! and `TabInterface`. The object is shared through `Rc`, because it is
+//! registered as user data in the host of its window.
+
+use std::marker::PhantomData;
+use std::rc::Rc;
 
 use chrome_browser_s8::ui::browser_window::public::browser_window_interface::{
     BrowserWindowInterface, BrowserWindowType,
 };
 use content_public_s3::web_contents::WebContents;
+use ui_base_s3::scoped_unowned_user_data::{ScopedUnownedUserData, UserData};
+use ui_base_s3::typed_identifier::TypedIdentifier;
+use ui_base_s3::unique_identifier::UniqueIdentifierProvider;
+use ui_base_s3::unowned_user_data_host::{Key, UnownedUserDataHost, UntypedKey};
 use ui_gfx_s1::geometry::Size;
 
 /// `DesktopBrowserWindowCapabilities`: a collection of capabilities related to
@@ -89,6 +98,390 @@ where
     window
         .browser_init_state()
         .is_some_and(|init_state| init_state.is_pip())
+}
+
+/// `BrowserWindow`: the desktop browser window that the capabilities look at.
+pub trait BrowserWindow {
+    /// `gfx::NativeWindow`.
+    type NativeWindow: ?Sized;
+
+    /// `BrowserWindow::IsVisibleOnScreen()`.
+    fn is_visible_on_screen(&self) -> bool;
+
+    /// `BrowserWindow::GetContentsSize()`.
+    fn get_contents_size(&self) -> Size;
+
+    /// `BrowserWindow::GetNativeWindow()`.
+    fn get_native_window(&self) -> &Self::NativeWindow;
+}
+
+/// `UnloadController`: tells whether the browser is being closed.
+pub trait UnloadController {
+    /// `UnloadController::is_attempting_to_close_browser()`.
+    fn is_attempting_to_close_browser(&self) -> bool;
+}
+
+/// `BrowserWindowModalDialogDelegate`.
+///
+/// `set_web_contents_blocked` takes `&self`, because the capabilities share the
+/// delegate. The contents are any `?Sized` value here, so that the delegate can
+/// be called without a `WebContents` implementation.
+pub trait BrowserWindowModalDialogDelegate {
+    /// `SetWebContentsBlocked(web_contents, blocked)`.
+    fn set_web_contents_blocked<C: ?Sized>(&self, web_contents: &C, blocked: bool);
+}
+
+/// `WebUIBrowserWindow`: only the lookup of a window from its native window.
+pub trait WebUiBrowserWindow {
+    /// `gfx::NativeWindow` of the window.
+    type NativeWindow: ?Sized;
+
+    /// True if `WebUIBrowserWindow::FromNativeWindow(native_window)` is not null.
+    fn from_native_window(native_window: &Self::NativeWindow) -> bool;
+}
+
+/// `tabs::TabInterface`: only the lookup of a tab from its contents.
+pub trait TabInterface {
+    /// True if `TabInterface::MaybeGetFromContents(web_contents)` is not null.
+    fn maybe_get_from_contents<C: ?Sized>(web_contents: &C) -> bool;
+}
+
+/// `DesktopBrowserWindowCapabilities`: the object that the `.cc` defines.
+///
+/// The type parameters are the dependencies that the constructor takes. The
+/// `ScopedUnownedUserData` is the first field, so that the registration is
+/// removed before the dependencies are released.
+pub struct DesktopBrowserWindowCapabilitiesImpl<
+    Window: 'static,
+    Dialog: 'static,
+    Unload: 'static,
+    WebUi: 'static,
+    Tabs: 'static,
+> {
+    _scoped_data_holder: ScopedUnownedUserData<Self>,
+    modal_dialog_delegate: Rc<Dialog>,
+    unload_controller: Rc<Unload>,
+    browser_window: Rc<Window>,
+    _platform: PhantomData<fn() -> (WebUi, Tabs)>,
+}
+
+impl<Window, Dialog, Unload, WebUi, Tabs> UserData
+    for DesktopBrowserWindowCapabilitiesImpl<Window, Dialog, Unload, WebUi, Tabs>
+where
+    Window: 'static,
+    Dialog: 'static,
+    Unload: 'static,
+    WebUi: 'static,
+    Tabs: 'static,
+{
+    /// `DEFINE_USER_DATA(DesktopBrowserWindowCapabilities)`.
+    const DATA_KEY: Key<Self> = {
+        static PROVIDER: UniqueIdentifierProvider = UniqueIdentifierProvider {
+            name: "DesktopBrowserWindowCapabilities::kDataKeyImpl",
+        };
+        TypedIdentifier::new(UntypedKey::new(&PROVIDER))
+    };
+}
+
+impl<Window, Dialog, Unload, WebUi, Tabs>
+    DesktopBrowserWindowCapabilitiesImpl<Window, Dialog, Unload, WebUi, Tabs>
+where
+    Window: BrowserWindow + 'static,
+    Dialog: BrowserWindowModalDialogDelegate + 'static,
+    Unload: UnloadController + 'static,
+    WebUi: WebUiBrowserWindow<NativeWindow = Window::NativeWindow> + 'static,
+    Tabs: TabInterface + 'static,
+{
+    /// `DesktopBrowserWindowCapabilities(modal_dialog_delegate, unload_controller,
+    /// browser_window, host)`: registers the object in `host`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if another `DesktopBrowserWindowCapabilities` is already registered
+    /// in `host`.
+    pub fn new(
+        modal_dialog_delegate: Rc<Dialog>,
+        unload_controller: Rc<Unload>,
+        browser_window: Rc<Window>,
+        host: Rc<UnownedUserDataHost>,
+    ) -> Rc<Self> {
+        Rc::new_cyclic(|weak| Self {
+            _scoped_data_holder: ScopedUnownedUserData::new(host, weak.clone()),
+            modal_dialog_delegate,
+            unload_controller,
+            browser_window,
+            _platform: PhantomData,
+        })
+    }
+
+    /// `DesktopBrowserWindowCapabilities::From(browser_window_interface)`: the
+    /// object registered in `host`, or `None`. The C++ has a `const` overload
+    /// too, which is this function, since the object is shared.
+    pub fn from_host(host: &UnownedUserDataHost) -> Option<Rc<Self>> {
+        ScopedUnownedUserData::<Self>::get(host)
+    }
+
+    /// `SetWebContentsBlocked(web_contents, blocked)` for callers that hold the
+    /// shared object. The trait method does the same.
+    pub fn block_web_contents<C: ?Sized>(&self, web_contents: &C, blocked: bool) {
+        self.modal_dialog_delegate
+            .set_web_contents_blocked(web_contents, blocked);
+    }
+
+    /// The body of `AllowKeyboardLockForInnerContents`. `has_tab` gives
+    /// `TabInterface::MaybeGetFromContents(web_contents) != nullptr`. It is
+    /// called only for a WebUI window, as in the C++.
+    pub fn allow_keyboard_lock_with(&self, has_tab: impl FnOnce() -> bool) -> bool {
+        if WebUi::from_native_window(self.browser_window.get_native_window()) {
+            has_tab()
+        } else {
+            false
+        }
+    }
+}
+
+impl<Window, Dialog, Unload, WebUi, Tabs> DesktopBrowserWindowCapabilities
+    for DesktopBrowserWindowCapabilitiesImpl<Window, Dialog, Unload, WebUi, Tabs>
+where
+    Window: BrowserWindow + 'static,
+    Dialog: BrowserWindowModalDialogDelegate + 'static,
+    Unload: UnloadController + 'static,
+    WebUi: WebUiBrowserWindow<NativeWindow = Window::NativeWindow> + 'static,
+    Tabs: TabInterface + 'static,
+{
+    fn is_visible_on_screen(&self) -> bool {
+        self.browser_window.is_visible_on_screen()
+    }
+
+    fn is_attempting_to_close_browser(&self) -> bool {
+        self.unload_controller.is_attempting_to_close_browser()
+    }
+
+    fn get_contents_size(&self) -> Size {
+        self.browser_window.get_contents_size()
+    }
+
+    fn set_web_contents_blocked<W: WebContents + ?Sized>(
+        &mut self,
+        web_contents: &W,
+        blocked: bool,
+    ) {
+        self.block_web_contents(web_contents, blocked);
+    }
+
+    fn allow_keyboard_lock_for_inner_contents<W: WebContents + ?Sized>(
+        &self,
+        web_contents: &W,
+    ) -> bool {
+        self.allow_keyboard_lock_with(|| Tabs::maybe_get_from_contents(web_contents))
+    }
+}
+
+#[cfg(test)]
+mod capabilities_impl_tests {
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
+
+    use ui_base_s3::unowned_user_data_host::UnownedUserDataHost;
+    use ui_gfx_s1::geometry::Size;
+
+    use super::{
+        BrowserWindow, BrowserWindowModalDialogDelegate, DesktopBrowserWindowCapabilities,
+        DesktopBrowserWindowCapabilitiesImpl, TabInterface, UnloadController, WebUiBrowserWindow,
+    };
+
+    /// The native window of the fake browser window. It says whether it hosts
+    /// a WebUI browser window.
+    struct FakeNative {
+        is_webui: bool,
+    }
+
+    struct FakeWindow {
+        visible: bool,
+        width: i32,
+        height: i32,
+        native: FakeNative,
+    }
+
+    impl BrowserWindow for FakeWindow {
+        type NativeWindow = FakeNative;
+
+        fn is_visible_on_screen(&self) -> bool {
+            self.visible
+        }
+
+        fn get_contents_size(&self) -> Size {
+            Size::new(self.width, self.height)
+        }
+
+        fn get_native_window(&self) -> &FakeNative {
+            &self.native
+        }
+    }
+
+    struct FakeUnload {
+        attempting: bool,
+    }
+
+    impl UnloadController for FakeUnload {
+        fn is_attempting_to_close_browser(&self) -> bool {
+            self.attempting
+        }
+    }
+
+    /// Records the address of the contents and the blocked flag of each call.
+    #[derive(Default)]
+    struct FakeDialog {
+        calls: RefCell<Vec<(usize, bool)>>,
+    }
+
+    impl BrowserWindowModalDialogDelegate for FakeDialog {
+        fn set_web_contents_blocked<C: ?Sized>(&self, web_contents: &C, blocked: bool) {
+            let address = web_contents as *const C as *const () as usize;
+            self.calls.borrow_mut().push((address, blocked));
+        }
+    }
+
+    struct FakeWebUi;
+
+    impl WebUiBrowserWindow for FakeWebUi {
+        type NativeWindow = FakeNative;
+
+        fn from_native_window(native_window: &FakeNative) -> bool {
+            native_window.is_webui
+        }
+    }
+
+    /// The tab lookup has no contents to look at, so it reports no tab. The
+    /// tests of the keyboard lock give the answer to `allow_keyboard_lock_with`.
+    struct FakeTabs;
+
+    impl TabInterface for FakeTabs {
+        fn maybe_get_from_contents<C: ?Sized>(_web_contents: &C) -> bool {
+            false
+        }
+    }
+
+    type Caps = DesktopBrowserWindowCapabilitiesImpl<
+        FakeWindow,
+        FakeDialog,
+        FakeUnload,
+        FakeWebUi,
+        FakeTabs,
+    >;
+
+    fn new_caps(
+        native: FakeNative,
+        visible: bool,
+        attempting: bool,
+        host: &Rc<UnownedUserDataHost>,
+    ) -> (Rc<Caps>, Rc<FakeDialog>) {
+        let dialog = Rc::new(FakeDialog::default());
+        let window = FakeWindow {
+            visible,
+            width: 800,
+            height: 600,
+            native,
+        };
+        let caps = Caps::new(
+            Rc::clone(&dialog),
+            Rc::new(FakeUnload { attempting }),
+            Rc::new(window),
+            Rc::clone(host),
+        );
+        (caps, dialog)
+    }
+
+    #[test]
+    fn is_visible_on_screen_is_the_window_visibility() {
+        let visible_host = Rc::new(UnownedUserDataHost::new());
+        let (visible, _) = new_caps(FakeNative { is_webui: false }, true, false, &visible_host);
+        assert!(visible.is_visible_on_screen());
+        let hidden_host = Rc::new(UnownedUserDataHost::new());
+        let (hidden, _) = new_caps(FakeNative { is_webui: false }, false, false, &hidden_host);
+        assert!(!hidden.is_visible_on_screen());
+    }
+
+    #[test]
+    fn is_attempting_to_close_browser_is_the_unload_controller_flag() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, true, &host);
+        assert!(caps.is_attempting_to_close_browser());
+    }
+
+    #[test]
+    fn is_not_attempting_to_close_browser_when_unload_controller_is_idle() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        assert!(!caps.is_attempting_to_close_browser());
+    }
+
+    #[test]
+    fn get_contents_size_is_the_window_contents_size() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        assert_eq!(caps.get_contents_size(), Size::new(800, 600));
+    }
+
+    #[test]
+    fn block_web_contents_passes_the_contents_and_flag_to_the_dialog() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, dialog) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        let contents = 7_u64;
+        let address = &contents as *const u64 as usize;
+        caps.block_web_contents(&contents, true);
+        caps.block_web_contents(&contents, false);
+        assert_eq!(
+            *dialog.calls.borrow(),
+            vec![(address, true), (address, false)]
+        );
+    }
+
+    #[test]
+    fn allow_keyboard_lock_is_false_and_skips_the_tab_lookup_outside_webui() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        let looked_up = Cell::new(false);
+        let allowed = caps.allow_keyboard_lock_with(|| {
+            looked_up.set(true);
+            true
+        });
+        assert!(!allowed);
+        assert!(!looked_up.get());
+    }
+
+    #[test]
+    fn allow_keyboard_lock_follows_the_tab_lookup_in_a_webui_window() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: true }, true, false, &host);
+        assert!(caps.allow_keyboard_lock_with(|| true));
+        assert!(!caps.allow_keyboard_lock_with(|| false));
+    }
+
+    #[test]
+    fn from_host_returns_the_registered_object() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        assert!(Caps::from_host(&host).is_none());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        let found = Caps::from_host(&host).expect("the object is registered");
+        assert!(Rc::ptr_eq(&caps, &found));
+    }
+
+    #[test]
+    fn dropping_the_object_removes_its_registration() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (caps, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        drop(caps);
+        assert!(Caps::from_host(&host).is_none());
+    }
+
+    #[test]
+    #[should_panic]
+    fn a_second_object_in_the_same_host_panics() {
+        let host = Rc::new(UnownedUserDataHost::new());
+        let (_first, _) = new_caps(FakeNative { is_webui: false }, true, false, &host);
+        let _second = new_caps(FakeNative { is_webui: false }, true, false, &host);
+    }
 }
 
 #[cfg(test)]

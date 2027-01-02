@@ -319,7 +319,7 @@ fn create_text_mojom_from_server_response_test() {
     );
     assert_eq!(
         mojo_paragraph.writing_direction,
-        Some(mojom::WritingDirection::DefaultWritingDirectionLeftToRight)
+        Some(mojom::WritingDirection::LeftToRight)
     );
     verify_geometries_are_equal(
         server_paragraph.geometry.as_ref().expect("geometry"),
@@ -360,7 +360,7 @@ fn create_text_mojom_from_server_response_test() {
     );
     assert_eq!(
         mojo_word.writing_direction,
-        Some(mojom::WritingDirection::DefaultWritingDirectionLeftToRight)
+        Some(mojom::WritingDirection::LeftToRight)
     );
     assert_eq!(
         mojo_word.formula_metadata.as_ref().expect("metadata").latex,
@@ -438,7 +438,7 @@ fn create_text_mojom_from_interaction_response_test() {
     );
     assert_eq!(
         mojo_paragraph.writing_direction,
-        Some(mojom::WritingDirection::DefaultWritingDirectionLeftToRight)
+        Some(mojom::WritingDirection::LeftToRight)
     );
     verify_geometries_are_equal(
         server_paragraph.geometry.as_ref().expect("geometry"),
@@ -479,10 +479,19 @@ fn create_text_mojom_from_interaction_response_test() {
     );
     assert_eq!(
         mojo_word.writing_direction,
-        Some(mojom::WritingDirection::DefaultWritingDirectionLeftToRight)
+        Some(mojom::WritingDirection::LeftToRight)
     );
     assert_eq!(
         mojo_word.formula_metadata.as_ref().expect("metadata").latex,
         test_word_struct.formula_metadata_latex
     );
+}
+
+/// The numbers of `lens::mojom::WritingDirection` in `text.mojom`: the C++ casts
+/// the proto value to this enum, so the values must match.
+#[test]
+fn mojom_writing_direction_has_the_numbers_of_the_mojom_file() {
+    assert_eq!(mojom::WritingDirection::LeftToRight as i32, 0);
+    assert_eq!(mojom::WritingDirection::RightToLeft as i32, 1);
+    assert_eq!(mojom::WritingDirection::TopToBottom as i32, 2);
 }

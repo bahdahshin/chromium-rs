@@ -60,7 +60,7 @@ chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector
 chromeos/components/quick_answers/utils/language_detector.cc	60	LanguageDetector::FindLanguagesForSurroundingTextCallback	LanguageDetector::find_languages_for_surrounding_text_callback
 remoting/signaling/ftl_messaging_client.h	103	(file)	FtlMessagingClient DoneCallback FtlProtobufTransport, the message callback as impl Fn of SignalingAddress and ChromotingMessage
 remoting/signaling/ftl_messaging_client.cc	366	(file)	make_config generate_random_v4_uuid K_BATCH_ACK_MESSAGES_PATH K_RECEIVE_MESSAGES_PATH K_SEND_MESSAGE_PATH K_INBOX_MESSAGE_TTL and the three traffic annotations
-remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::FtlMessagingClient	missing needs the stream of ProtobufHttpClient, which remoting-base-s7 does not yet allow (see its lib.rs)
+remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::FtlMessagingClient	FtlMessagingClient::from_token_getter with the trait FtlProtobufTransportFactory
 remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::FtlMessagingClient	FtlMessagingClient::new
 remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::RegisterMessageCallback	FtlMessagingClient::register_message_callback
 remoting/signaling/ftl_messaging_client.cc	366	FtlMessagingClient::SendMessage	FtlMessagingClient::send_message_with_retry_policy

@@ -1,0 +1,71 @@
+[package]
+name = "components-stream-transport-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/stream_transport/internal/proto_stream"
+
+[lints]
+workspace = true
+
+[dependencies]
+third-party-api = { path = "../third-party-api" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+chromeos-ash-s23 = { path = "../chromeos-ash-s23" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-browser-apis-s1 = { path = "../components-browser-apis-s1" }
+components-critical-actions-s1 = { path = "../components-critical-actions-s1" }
+components-enterprise-s3 = { path = "../components-enterprise-s3" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-page-content-annotations-s1 = { path = "../components-page-content-annotations-s1" }
+components-payments-s1 = { path = "../components-payments-s1" }
+components-payments-s2 = { path = "../components-payments-s2" }
+components-payments-s3 = { path = "../components-payments-s3" }
+components-performance-manager-s1 = { path = "../components-performance-manager-s1" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-services-s5 = { path = "../components-services-s5" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s13 = { path = "../components-signin-s13" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-stream-transport-s1 = { path = "../components-stream-transport-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-sync-s9 = { path = "../components-sync-s9" }
+components-user-education-s3 = { path = "../components-user-education-s3" }
+components-variations-s1 = { path = "../components-variations-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s9 = { path = "../content-public-s9" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+google-apis-gaia-s2 = { path = "../google-apis-gaia-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s6 = { path = "../net-base-s6" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s5 = { path = "../services-network-s5" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+services-network-s8 = { path = "../services-network-s8" }
+services-on-device-model-s4 = { path = "../services-on-device-model-s4" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+ui-base-s3 = { path = "../ui-base-s3" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+components-device-event-log-s1 = { path = "../components-device-event-log-s1" }
+components-url-formatter-s1 = { path = "../components-url-formatter-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+services-tracing-s4 = { path = "../services-tracing-s4" }

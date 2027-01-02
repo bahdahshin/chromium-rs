@@ -9,9 +9,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the two data type controllers of
-//! password sharing are not fully ported, and 26 tests have not been compared
-//! with the C++.
+//! This crate has not been accepted, because the password receiver service,
+//! the change password state and two smaller files and their tests have not
+//! been compared with the C++.
 //!
 //! ## Ported
 //!
@@ -68,8 +68,7 @@
 //!   [`password_receiver_service_impl`], with the interface
 //!   `PasswordReceiverService` from `password_receiver_service.h`. The functions
 //!   of the `.cc` file are ported, including the observer registration of
-//!   `OnSyncServiceInitialized` and `OnSyncShutdown`. The `.cc` file has not been
-//!   compared line by line in the review of this slice.
+//!   `OnSyncServiceInitialized` and `OnSyncShutdown`.
 //! - `components/password_manager/core/browser/sharing/password_sender_service_impl.{h,cc}`:
 //!   [`password_sender_service_impl`], with the interface `PasswordSenderService`
 //!   of `components-password-manager-s4`. The bridge is the trait
@@ -89,19 +88,21 @@
 //! them. Their parts are open work for this slice:
 //!
 //! - `components/password_manager/core/browser/sharing/incoming_password_sharing_invitation_data_type_controller.{h,cc}`:
-//!   the controller's own logic is in
-//!   [`incoming_password_sharing_invitation_data_type_controller`]. The sync
-//!   calls are the trait `ControllerSyncService`, which every `SyncService` has,
-//!   and the policy is the trait `PasswordSharingEnabledPolicy`. The base class
-//!   `syncer::DataTypeController` and its two delegates are not wired here. The
-//!   delegates of the receiver have the activation response `()`, while the base
-//!   of `components-sync-s9` needs `DataTypeActivationResponse<P>`, so the
-//!   embedder must adapt them. The constructor is therefore missing in
-//!   PORTED.tsv.
+//!   the controller is [`incoming_password_sharing_invitation_data_type_controller`],
+//!   with the base class `DataTypeController` of `components-sync-s9`. Its two
+//!   delegates are `ForwardingDelegate`s to the delegate that the constructor
+//!   takes. The receiver's own controller delegate has the activation response
+//!   `()`, while the base class needs `DataTypeActivationResponse<P>`, so the
+//!   embedder must supply a delegate with the real response. The trait
+//!   `PasswordReceiverService::get_controller_delegate` still returns the `()`
+//!   one, so the receiver cannot be wired through it yet.
 //! - `components/password_manager/core/browser/sharing/outgoing_password_sharing_invitation_data_type_controller.{h,cc}`:
-//!   the controller's own logic is in
-//!   [`outgoing_password_sharing_invitation_data_type_controller`]. The delegate
-//!   wiring is the same open part as for the incoming controller.
+//!   the controller is [`outgoing_password_sharing_invitation_data_type_controller`],
+//!   with the base class `DataTypeController` and the same forwarding delegates
+//!   as the incoming controller. The constructor takes the sender's delegate with
+//!   the real activation response. The sender's `get_controller_delegate` returns
+//!   the marker type of `components-password-manager-s4`, so the embedder must
+//!   supply that delegate too.
 //! - `components/password_manager/core/browser/sharing/password_sender_service_impl.{h,cc}`
 //!   needs one accessor that is not public yet: `OutgoingPasswordSharingInvitationSyncBridge`
 //!   of `components-password-manager-s10` keeps its change processor private.

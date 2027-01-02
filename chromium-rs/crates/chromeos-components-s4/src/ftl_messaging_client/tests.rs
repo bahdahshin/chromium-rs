@@ -88,20 +88,16 @@ impl FakeTransport {
 }
 
 impl FtlProtobufTransport for FakeTransport {
-    fn send_message(&mut self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback) {
+    fn send_message(&self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback) {
         self.push_unary(&config, on_done);
     }
 
-    fn batch_ack_messages(
-        &mut self,
-        config: Box<ProtobufHttpRequestConfig>,
-        on_done: DoneCallback,
-    ) {
+    fn batch_ack_messages(&self, config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback) {
         self.push_unary(&config, on_done);
     }
 
     fn open_receive_messages_stream(
-        &mut self,
+        &self,
         config: Box<ProtobufHttpRequestConfig>,
         on_channel_ready: Box<dyn FnOnce()>,
         on_incoming_msg: MessageReceivedCallback,
@@ -560,4 +556,59 @@ fn test_reject_dtd_message() {
     fixture.client.inner.run_message_callbacks(&inbox_message);
 
     assert!(!called.get());
+}
+
+/// A transport that completes each send from inside the call that starts it.
+/// The client must not hold a borrow of the transport across that call, so a
+/// reply may send again.
+struct SyncSendTransport {
+    sends: Rc<Cell<u32>>,
+}
+
+impl FtlProtobufTransport for SyncSendTransport {
+    fn send_message(&self, _config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback) {
+        self.sends.set(self.sends.get() + 1);
+        on_done(HttpStatus::ok_instance());
+    }
+
+    fn batch_ack_messages(&self, _config: Box<ProtobufHttpRequestConfig>, on_done: DoneCallback) {
+        on_done(HttpStatus::ok_instance());
+    }
+
+    fn open_receive_messages_stream(
+        &self,
+        _config: Box<ProtobufHttpRequestConfig>,
+        _on_channel_ready: Box<dyn FnOnce()>,
+        _on_incoming_msg: MessageReceivedCallback,
+        _on_channel_closed: ChannelClosedCallback,
+    ) -> Box<ScopedProtobufHttpRequest> {
+        Box::new(ScopedProtobufHttpRequest::new(Box::new(|| {})))
+    }
+}
+
+#[test]
+fn test_done_callback_may_send_again_from_inside_the_send_call() {
+    let sends = Rc::new(Cell::new(0));
+    let client = Rc::new(FtlMessagingClient::new(
+        Box::new(SyncSendTransport {
+            sends: sends.clone(),
+        }),
+        Rc::new(RefCell::new(FakeRegistrationManager)),
+        build_info(),
+        None,
+        TaskQueue::default(),
+    ));
+    let inner_client = Rc::clone(&client);
+    client.send_message(
+        &SignalingAddress::create_ftl_signaling_address(FAKE_RECEIVER_ID, ""),
+        create_xmpp_message(MESSAGE_1_TEXT),
+        Box::new(move |_: &HttpStatus| {
+            inner_client.send_message(
+                &SignalingAddress::create_ftl_signaling_address(FAKE_RECEIVER_ID, ""),
+                create_xmpp_message(MESSAGE_2_TEXT),
+                Box::new(|_: &HttpStatus| {}),
+            );
+        }),
+    );
+    assert_eq!(sends.get(), 2);
 }

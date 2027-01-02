@@ -276,11 +276,13 @@ impl ClientTarget {
         })
     }
 
-    /// Delivers `message`, or holds it while the receiver is paused.
+    /// Delivers `message`, or holds it while the receiver is paused. A message
+    /// also waits behind the held ones after a resume, until they are delivered,
+    /// so that the order of the messages is kept.
     fn deliver(&self, message: ClientMessage) {
         {
             let mut state = self.state.borrow_mut();
-            if state.paused {
+            if state.paused || !state.held.is_empty() {
                 state.held.push_back(message);
                 return;
             }
@@ -307,9 +309,30 @@ impl ClientTarget {
         self.state.borrow_mut().paused = true;
     }
 
-    /// `mojo::Receiver::Resume()`: delivers the held messages in order, and
-    /// stops again if one of them pauses the receiver.
-    fn resume(&self) {
+    /// `mojo::Receiver::Resume()`. The held messages are dispatched later, in a
+    /// task of the loader's queue, as mojo does. The caller has finished its
+    /// own work by then, so a held `OnComplete()` comes after a response that
+    /// the caller forwards.
+    fn resume(this: &Rc<Self>) {
+        let held = {
+            let mut state = this.state.borrow_mut();
+            state.paused = false;
+            !state.held.is_empty()
+        };
+        if !held {
+            return;
+        }
+        let Some(loader) = this.loader.upgrade() else {
+            this.drain();
+            return;
+        };
+        let target = Rc::clone(this);
+        Inner::queue(&loader).post(move || target.drain());
+    }
+
+    /// Dispatches the held messages in order, and stops if one of them pauses
+    /// the receiver.
+    fn drain(&self) {
         loop {
             let message = {
                 let mut state = self.state.borrow_mut();
@@ -400,10 +423,13 @@ impl ForwardingThrottleDelegate {
         drop(loader);
     }
 
-    /// The loader, if it still exists and its handle is alive.
-    fn live_loader(&self) -> Option<Rc<Inner>> {
+    /// The loader, if it still exists and its handle is alive, for one
+    /// delegate call.
+    fn live_loader(&self) -> Option<DelegateCall> {
         let weak = self.loader.borrow().clone()?;
-        weak.upgrade().filter(|loader| loader.handle_alive.get())
+        weak.upgrade()
+            .filter(|loader| loader.handle_alive.get())
+            .map(DelegateCall::new)
     }
 }
 
@@ -418,9 +444,9 @@ impl UrlLoaderThrottleDelegate for ForwardingThrottleDelegate {
         extended_reason_code: i32,
         custom_reason: &str,
     ) {
-        if let Some(loader) = self.live_loader() {
+        if let Some(call) = self.live_loader() {
             Inner::cancel_with_extended_error(
-                &loader,
+                call.loader(),
                 error_code,
                 extended_reason_code,
                 custom_reason,
@@ -429,8 +455,8 @@ impl UrlLoaderThrottleDelegate for ForwardingThrottleDelegate {
     }
 
     fn resume(&self) {
-        if let Some(loader) = self.live_loader() {
-            Inner::stop_deferring_for_throttle(&loader, self.throttle_index);
+        if let Some(call) = self.live_loader() {
+            Inner::stop_deferring_for_throttle(call.loader(), self.throttle_index);
         }
     }
 
@@ -439,8 +465,8 @@ impl UrlLoaderThrottleDelegate for ForwardingThrottleDelegate {
         new_response_head: Box<URLResponseHead>,
         body: DataPipeConsumer,
     ) {
-        if let Some(loader) = self.live_loader() {
-            Inner::update_deferred_response_head(&loader, new_response_head, body);
+        if let Some(call) = self.live_loader() {
+            Inner::update_deferred_response_head(call.loader(), new_response_head, body);
         }
     }
 
@@ -452,9 +478,9 @@ impl UrlLoaderThrottleDelegate for ForwardingThrottleDelegate {
         original_client_receiver: &mut Option<PendingReceiver<dyn URLLoaderClient>>,
         body: &mut Option<DataPipeConsumer>,
     ) {
-        if let Some(loader) = self.live_loader() {
+        if let Some(call) = self.live_loader() {
             Inner::intercept_response(
-                &loader,
+                call.loader(),
                 new_loader,
                 new_client_receiver,
                 original_loader,
@@ -465,9 +491,9 @@ impl UrlLoaderThrottleDelegate for ForwardingThrottleDelegate {
     }
 
     fn did_restart_for_critical_client_hint(&self) {
-        if let Some(loader) = self.live_loader() {
-            let ticks = loader.env.now_ticks();
-            loader.st().critical_ch_restart_time = ticks;
+        if let Some(call) = self.live_loader() {
+            let ticks = call.loader().env.now_ticks();
+            call.loader().st().critical_ch_restart_time = ticks;
         }
     }
 }
@@ -531,6 +557,9 @@ struct Inner {
     env: Rc<dyn ThrottlingUrlLoaderEnv>,
     /// Set to false when the handle is dropped.
     handle_alive: Cell<bool>,
+    /// How many delegate calls of the throttles are running, as the C++
+    /// `inside_delegate_calls_`.
+    delegate_calls: Cell<u32>,
     /// The throttles. The list does not change after the loader is created.
     throttles: Vec<ThrottleEntry>,
     /// The client that the loader forwards to. The caller keeps it alive.
@@ -1466,7 +1495,7 @@ impl Inner {
                 // throttle.
                 let target = this.st().client_target.clone();
                 if let Some(target) = target {
-                    target.resume();
+                    ClientTarget::resume(&target);
                 }
                 let redirect = this.st().redirect_info.take();
                 let Some(redirect) = redirect else {
@@ -1492,7 +1521,7 @@ impl Inner {
             DeferredStage::Response => {
                 let target = this.st().client_target.clone();
                 if let Some(target) = target {
-                    target.resume();
+                    ClientTarget::resume(&target);
                 }
                 let (response_info, body, cached_metadata) = {
                     let mut st = this.st();
@@ -1713,6 +1742,7 @@ impl ThrottlingURLLoader {
             Inner {
                 env,
                 handle_alive: Cell::new(true),
+                delegate_calls: Cell::new(0),
                 throttles: entries,
                 forwarding_client: client,
                 client_receiver_delegate,
@@ -1983,15 +2013,48 @@ impl ThrottlingURLLoader {
 impl Drop for ThrottlingURLLoader {
     fn drop(&mut self) {
         // The C++ destructor. The URL loader and the client receiver close now.
-        // The throttles are released with the loader state, after any call that
-        // is still running has returned.
         self.inner.handle_alive.set(false);
         for entry in &self.inner.throttles {
             entry.delegate.detach();
+        }
+        if self.inner.delegate_calls.get() > 0 {
+            // A throttle is calling into this object. The throttles are kept
+            // alive until the task queue runs the posted release, as the C++
+            // `DeleteSoon()` does, so that a throttle need not expect its
+            // delegate to destroy it synchronously.
+            let throttles: Vec<_> = self
+                .inner
+                .throttles
+                .iter()
+                .map(|entry| Rc::clone(&entry.throttle))
+                .collect();
+            Inner::queue(&self.inner).post(move || drop(throttles));
         }
         let released = Inner::take_endpoints(&self.inner);
         drop(released.url_loader);
         drop(released.client_receiver);
         drop(released.client_target);
+    }
+}
+
+/// Counts one running delegate call of the loader, as the C++
+/// `ScopedDelegateCall`.
+struct DelegateCall(Rc<Inner>);
+
+impl DelegateCall {
+    fn new(loader: Rc<Inner>) -> Self {
+        loader.delegate_calls.set(loader.delegate_calls.get() + 1);
+        DelegateCall(loader)
+    }
+
+    /// The loader that the call runs in.
+    fn loader(&self) -> &Rc<Inner> {
+        &self.0
+    }
+}
+
+impl Drop for DelegateCall {
+    fn drop(&mut self) {
+        self.0.delegate_calls.set(self.0.delegate_calls.get() - 1);
     }
 }

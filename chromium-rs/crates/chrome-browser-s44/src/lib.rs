@@ -10,8 +10,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of its files and its tests
-//! have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -54,12 +54,19 @@
 //! - [`page_context::PageContext`] copies with `Clone`, which is the copy
 //!   constructor and the copy assignment of the C++.
 //! - [`safe_invoke`]: the C++ overloads that take a member function pointer
-//!   become closures, and the optional and null pointers become `Option`. The
+//!   become closures, and the optional and null pointers become `Option`. A
+//!   value result that has a `has_value()` method is still wrapped once in
+//!   `Option`, so the caller flattens a result that is itself an `Option`. The
 //!   method that takes a closure is named `then`, the one that takes a
 //!   reference or pointer result is `then_chain`, and the weak and reference
 //!   counted chains are `then_weak` and `then_rc`. The C++ `static_assert`s
 //!   that a chain cannot be copied or moved hold by the Rust type: the chains
-//!   have no `Clone` and are consumed by value.
+//!   have no `Clone` and are consumed by value. A chain on a const or mutable
+//!   root continues with `then_chain`. A chain on a `WeakPtr` or a
+//!   `scoped_refptr` root only has `then`: its object is held in a `RefCell` or
+//!   an `Rc`, so a reference into it cannot outlive the borrow. A call on such
+//!   an object gets `&mut` only through the `RefCell`, and a `scoped_refptr`
+//!   object gets `&` only.
 //! - [`safety_hub_service`]: the background work runs on a `std::thread`
 //!   (not a thread pool), and its reply comes back through a
 //!   `RemotePoster`. The results are not `Send`, so the reply finds the

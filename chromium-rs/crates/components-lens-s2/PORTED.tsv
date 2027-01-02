@@ -1,0 +1,93 @@
+# C++ file	lines	function	in Rust
+components/lens/lens_identity_delegation_helper.h	93	(file)	LensIdentityDelegationFetchStatus, LensIdentityDelegationAccountErrorReason, GenerateSapisidHashCallback
+components/lens/lens_identity_delegation_helper.h	93	FetchIdentityDelegationHeaders	fetch_identity_delegation_headers
+components/lens/lens_identity_delegation_helper.cc	313	(file)	lens_identity_delegation_helper
+components/lens/lens_identity_delegation_helper.cc	313	RecordFetchHeadersMetrics	record_fetch_headers_metrics
+components/lens/lens_identity_delegation_helper.cc	313	RecordAccountErrorReason	record_account_error_reason
+components/lens/lens_identity_delegation_helper.cc	313	GetCookieJarAccountErrorReason	get_cookie_jar_account_error_reason
+components/lens/lens_identity_delegation_helper.cc	313	GetCookie	get_cookie
+components/lens/lens_identity_delegation_helper.cc	313	OnCookiesFetched	on_cookies_fetched
+components/lens/lens_identity_delegation_helper.cc	313	FetchIdentityDelegationHeaders	fetch_identity_delegation_headers
+components/lens/lens_request_construction.h	66	(file)	LensIdentityDelegationRetryRequestType
+components/lens/lens_request_construction.cc	88	(file)	lens_request_construction
+components/lens/lens_request_construction.cc	88	CreateOAuthHeader	create_oauth_header
+components/lens/lens_request_construction.cc	88	CreateVariationsHeaders	create_variations_headers
+components/lens/lens_request_construction.cc	88	StripAuthorizationHeader	strip_authorization_header
+components/lens/lens_request_construction.cc	88	ShouldRetryRequestWithoutAuthOn401	should_retry_request_without_auth_on_401
+components/dbus/utils/export_method.h	93	(file)	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/export_method.h	93	OnExportedMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/export_method.h	93	ExportMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/bind_weak_ptr_for_export_method.h	37	(file)	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/bind_weak_ptr_for_export_method.h	37	BindWeakPtrForExportMethodImpl	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/bind_weak_ptr_for_export_method.h	37	BindWeakPtrForExportMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/bind_weak_ptr_for_export_method.h	37	BindWeakPtrForExportMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.h	115	(file)	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.h	115	CallMethodImpl	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.h	115	CallMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.h	115	CallMethod	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.cc	21	(file)	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.cc	21	GetErrorMessage	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/dbus/utils/call_method.cc	21	CallMethodError::CallMethodError	missing needs the typed D-Bus message model of dbus-s1 over LibDbus; its fake is private to components-dbus-s2
+components/private_ai/attestation/oak_ct_verifier.h	42	(file)	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/attestation/oak_ct_verifier.cc	122	(file)	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/attestation/oak_ct_verifier.cc	122	OnVerifyCertResult	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/attestation/oak_ct_verifier.cc	122	OakCtVerifier::ComputeContentId	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/attestation/oak_ct_verifier.cc	122	OakCtVerifier::BuildOakCtHostname	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/attestation/oak_ct_verifier.cc	122	OakCtVerifier::Verify	missing needs the X.509 certificate parser and the PEM certificate list of net, which no crate takes as a trait yet
+components/private_ai/proto_utils/attestation_evidence_utils.h	12	(file)	missing the Oak protos AttestResponse and SessionBindingPublicKeyEndorsement are not in the source tree, so their field numbers cannot be checked
+components/private_ai/proto_utils/attestation_evidence_utils.cc	39	(file)	missing the Oak protos AttestResponse and SessionBindingPublicKeyEndorsement are not in the source tree, so their field numbers cannot be checked
+components/private_ai/proto_utils/attestation_evidence_utils.cc	39	ConvertToAttestationEvidence	missing the Oak protos AttestResponse and SessionBindingPublicKeyEndorsement are not in the source tree, so their field numbers cannot be checked
+components/private_ai/proto_utils/client_metadata_utils.h	11	(file)	convert_channel_to_proto
+components/private_ai/proto_utils/client_metadata_utils.cc	51	(file)	BuildPlatform
+components/private_ai/proto_utils/client_metadata_utils.cc	51	ConvertChannelToProto	convert_channel_to_proto
+components/private_ai/proto_utils/client_metadata_utils.cc	51	GetPlatformForProto	get_platform_for_proto
+components/private_ai/proto_utils/client_metadata_utils.cc	51	CreateClientMetadata	create_client_metadata
+components/gcm_driver/crypto/encryption_header_parsers.h	50	(file)	EncryptionHeaderIterator
+components/gcm_driver/crypto/encryption_header_parsers.h	50	EncryptionHeaderIterator::keyid	EncryptionHeaderIterator::keyid
+components/gcm_driver/crypto/encryption_header_parsers.h	50	EncryptionHeaderIterator::salt	EncryptionHeaderIterator::salt
+components/gcm_driver/crypto/encryption_header_parsers.h	50	EncryptionHeaderIterator::rs	EncryptionHeaderIterator::rs
+components/gcm_driver/crypto/encryption_header_parsers.h	50	CryptoKeyHeaderIterator::keyid	CryptoKeyHeaderIterator::keyid
+components/gcm_driver/crypto/encryption_header_parsers.h	50	CryptoKeyHeaderIterator::aesgcm128	CryptoKeyHeaderIterator::aesgcm128
+components/gcm_driver/crypto/encryption_header_parsers.h	50	CryptoKeyHeaderIterator::dh	CryptoKeyHeaderIterator::dh
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	(file)	DEFAULT_RECORD_SIZE_BYTES
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	ValueToDecodedString	value_to_decoded_string
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	RecordSizeToInt	record_size_to_int
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	EncryptionHeaderIterator::EncryptionHeaderIterator	EncryptionHeaderIterator::new
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	EncryptionHeaderIterator::GetNext	EncryptionHeaderIterator::get_next
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	CryptoKeyHeaderIterator::CryptoKeyHeaderIterator	CryptoKeyHeaderIterator::new
+components/gcm_driver/crypto/encryption_header_parsers.cc	109	CryptoKeyHeaderIterator::GetNext	CryptoKeyHeaderIterator::get_next
+components/gcm_driver/crypto/p256_key_util.h	11	(file)	missing P-256 key agreement is not in crypto-s1, and the tests compare real keys
+components/gcm_driver/crypto/p256_key_util.cc	28	(file)	missing P-256 key agreement is not in crypto-s1, and the tests compare real keys
+components/gcm_driver/crypto/p256_key_util.cc	28	ComputeSharedP256Secret	missing P-256 key agreement is not in crypto-s1, and the tests compare real keys
+components/gcm_driver/crypto/rfc8291_util.h	22	(file)	missing RFC 8291 needs AES-128-GCM and P-256 key agreement, neither in crypto-s1, and the tests compare real ciphertexts
+components/gcm_driver/crypto/rfc8291_util.cc	63	(file)	missing RFC 8291 needs AES-128-GCM and P-256 key agreement, neither in crypto-s1, and the tests compare real ciphertexts
+components/gcm_driver/crypto/rfc8291_util.cc	63	EncryptPayloadWithRfc8291	missing RFC 8291 needs AES-128-GCM and P-256 key agreement, neither in crypto-s1, and the tests compare real ciphertexts
+components/wallet/core/browser/network/get_unmasked_pass_request.h	23	(file)	GetUnmaskedPassRequest
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	(file)	get_unmasked_pass_request
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::GetUnmaskedPassRequest	GetUnmaskedPassRequest::new
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::~GetUnmaskedPassRequest	builtin Drop
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::GetRequestUrlPath	GetUnmaskedPassRequest::get_request_url_path
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::GetRequestContent	GetUnmaskedPassRequest::get_request_content
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::GetRequestType	GetUnmaskedPassRequest::get_request_type
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::GetTimeout	GetUnmaskedPassRequest::get_timeout
+components/wallet/core/browser/network/get_unmasked_pass_request.cc	59	GetUnmaskedPassRequest::OnResponse	GetUnmaskedPassRequest::on_response
+components/wallet/core/browser/network/upsert_private_pass_request.h	29	(file)	UpsertPrivatePassRequest
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	(file)	upsert_private_pass_request
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	BuildEESTokenizationForPass	build_ees_tokenization_for_pass
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::UpsertPrivatePassRequest	UpsertPrivatePassRequest::new
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::~UpsertPrivatePassRequest	builtin Drop
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::GetRequestUrlPath	UpsertPrivatePassRequest::get_request_url_path
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::GetRequestContent	UpsertPrivatePassRequest::get_request_content
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::GetRequestHeaders	UpsertPrivatePassRequest::get_request_headers
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::GetRequestType	UpsertPrivatePassRequest::get_request_type
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::GetTimeout	UpsertPrivatePassRequest::get_timeout
+components/wallet/core/browser/network/upsert_private_pass_request.cc	110	UpsertPrivatePassRequest::OnResponse	UpsertPrivatePassRequest::on_response
+components/wallet/core/browser/network/upsert_public_pass_request.h	36	(file)	UpsertPublicPassRequest
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	(file)	upsert_public_pass_request
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::UpsertPublicPassRequest	UpsertPublicPassRequest::new
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::~UpsertPublicPassRequest	builtin Drop
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::GetRequestUrlPath	UpsertPublicPassRequest::get_request_url_path
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::GetRequestContent	UpsertPublicPassRequest::get_request_content
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::GetRequestType	UpsertPublicPassRequest::get_request_type
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::GetTimeout	UpsertPublicPassRequest::get_timeout
+components/wallet/core/browser/network/upsert_public_pass_request.cc	64	UpsertPublicPassRequest::OnResponse	UpsertPublicPassRequest::on_response

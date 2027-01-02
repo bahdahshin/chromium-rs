@@ -5,8 +5,9 @@
 //! Tests of `message_encrypter`, with a test-only key library.
 //!
 //! The library is not BoringSSL. X25519 is a test-only scalar multiplication on
-//! Curve25519 (checked against the RFC 7748 vectors), and AES-128-CTR-HMAC-
-//! SHA256 is built from the reference AES-CTR and HMAC of `crypto_s1`.
+//! Curve25519, checked by one public key computed with an outside library.
+//! AES-128-CTR-HMAC-SHA256 is built from the reference AES-CTR and HMAC of
+//! `crypto_s1`.
 //!
 //! The MAC layout of the test AEAD is not BoringSSL's: BoringSSL's layout is not
 //! in the tree, and the tag of the C++ known-gold message did not verify with
@@ -737,4 +738,16 @@ fn encrypted_message_can_be_decrypted() {
         &mut decrypted_message,
     ));
     assert_eq!(decrypted_message, test_message);
+}
+
+/// The test X25519 gives the public key of the all-ones private key. The expected
+/// value was computed with an X25519 library outside the source tree.
+#[test]
+fn test_x25519_public_key_of_all_ones() {
+    let expected: [u8; 32] = [
+        0xa4, 0xe0, 0x92, 0x92, 0xb6, 0x51, 0xc2, 0x78, 0xb9, 0x77, 0x2c, 0x56, 0x9f, 0x5f, 0xa9,
+        0xbb, 0x13, 0xd9, 0x06, 0xb4, 0x6a, 0xb6, 0x8c, 0x9d, 0xf9, 0xdc, 0x2b, 0x44, 0x09, 0xf8,
+        0xa2, 0x09,
+    ];
+    assert_eq!(scalarmult(&[1u8; 32], &BASE_POINT), expected);
 }

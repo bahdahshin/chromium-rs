@@ -23,6 +23,14 @@
 //!   of their keys. The C++ `unordered_map` has no order.
 //! - The `DCHECK(IsMainThread())` checks are not made, since the port has no
 //!   thread identity.
+//! - `UpdateThisAndAllClones` clones the factories of the partial bundle for each
+//!   tracked bundle and once more for the host. The C++ moves them into the host
+//!   with `PassInterface()`. `URLLoaderFactoryBundle` of `third-party-blink-s3`
+//!   has no pass-through, so each factory of the host gets one extra `Clone`
+//!   call, and the partial's own pipes are dropped.
+//! - The partial bundle is a base `URLLoaderFactoryBundle` on the queue of the
+//!   host. The C++ partial is a default-constructed `ChildURLLoaderFactoryBundle`
+//!   with no task runner.
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;

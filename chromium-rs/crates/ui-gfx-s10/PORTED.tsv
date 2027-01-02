@@ -1,0 +1,259 @@
+# C++ file	lines	function	in Rust
+ui/gfx/decorated_text.h	23	(file)	module decorated_text
+ui/gfx/decorated_text.cc	8	(file)	module decorated_text
+ui/gfx/decorated_text.cc	8	DecoratedText::RangedAttribute::RangedAttribute	builtin constructor, RangedAttribute::new
+ui/gfx/geometry/insets_conversions.h	11	(file)	module insets_conversions
+ui/gfx/geometry/insets_conversions.cc	21	(file)	module insets_conversions
+ui/gfx/geometry/insets_conversions.cc	21	ToFlooredInsets	to_floored_insets
+ui/gfx/geometry/insets_conversions.cc	21	ToCeiledInsets	to_ceiled_insets
+ui/gfx/geometry/insets_conversions.cc	21	ToRoundedInsets	to_rounded_insets
+ui/gfx/geometry/mask_filter_info.h	52	(file)	module mask_filter_info
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::MaskFilterInfo	MaskFilterInfo::new
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::MaskFilterInfo	MaskFilterInfo::with_gradient
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::MaskFilterInfo	MaskFilterInfo::from_bounds_and_radii
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::bounds	MaskFilterInfo::bounds
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::rounded_corner_bounds	MaskFilterInfo::rounded_corner_bounds
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::HasRoundedCorners	MaskFilterInfo::has_rounded_corners
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::gradient_mask	MaskFilterInfo::gradient_mask
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::HasGradientMask	MaskFilterInfo::has_gradient_mask
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::set_clip_id	MaskFilterInfo::set_clip_id
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::clip_id	MaskFilterInfo::clip_id
+ui/gfx/geometry/mask_filter_info.h	52	MaskFilterInfo::IsEmpty	MaskFilterInfo::is_empty
+ui/gfx/geometry/mask_filter_info.cc	58	(file)	missing not all functions of this file are ported, see the rows below
+ui/gfx/geometry/mask_filter_info.cc	58	MaskFilterInfo::ApplyTransform	missing the Transform overload needs SkRRect::transform and SkMatrix::normalizePerspective, which third-party-api does not have; its two tests check Skia's output, so a fake could not check them
+ui/gfx/geometry/mask_filter_info.cc	58	MaskFilterInfo::ApplyTransform	MaskFilterInfo::apply_axis_transform
+ui/gfx/geometry/mask_filter_info.cc	58	MaskFilterInfo::ToString	MaskFilterInfo::to_string_cc
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	(file)	module geometry_mojom_traits
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsDataView, gfx::Insets>::top	insets_top
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsDataView, gfx::Insets>::left	insets_left
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsDataView, gfx::Insets>::bottom	insets_bottom
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsDataView, gfx::Insets>::right	insets_right
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsDataView, gfx::Insets>::Read	read_insets
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsFDataView, gfx::InsetsF>::top	insets_f_top
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsFDataView, gfx::InsetsF>::left	insets_f_left
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsFDataView, gfx::InsetsF>::bottom	insets_f_bottom
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsFDataView, gfx::InsetsF>::right	insets_f_right
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::InsetsFDataView, gfx::InsetsF>::Read	read_insets_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointDataView, gfx::Point>::x	point_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointDataView, gfx::Point>::y	point_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointDataView, gfx::Point>::Read	read_point
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointFDataView, gfx::PointF>::x	point_f_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointFDataView, gfx::PointF>::y	point_f_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::PointFDataView, gfx::PointF>::Read	read_point_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Point3FDataView, gfx::Point3F>::x	point3_f_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Point3FDataView, gfx::Point3F>::y	point3_f_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Point3FDataView, gfx::Point3F>::z	point3_f_z
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Point3FDataView, gfx::Point3F>::Read	read_point3_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectDataView, gfx::Rect>::x	rect_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectDataView, gfx::Rect>::y	rect_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectDataView, gfx::Rect>::width	rect_width
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectDataView, gfx::Rect>::height	rect_height
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectDataView, gfx::Rect>::Read	read_rect
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectFDataView, gfx::RectF>::x	rect_f_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectFDataView, gfx::RectF>::y	rect_f_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectFDataView, gfx::RectF>::width	rect_f_width
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectFDataView, gfx::RectF>::height	rect_f_height
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::RectFDataView, gfx::RectF>::Read	read_rect_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeDataView, gfx::Size>::width	size_width
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeDataView, gfx::Size>::height	size_height
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeDataView, gfx::Size>::Read	read_size
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeFDataView, gfx::SizeF>::width	size_f_width
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeFDataView, gfx::SizeF>::height	size_f_height
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::SizeFDataView, gfx::SizeF>::Read	read_size_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dDataView, gfx::Vector2d>::x	vector2d_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dDataView, gfx::Vector2d>::y	vector2d_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dDataView, gfx::Vector2d>::Read	read_vector2d
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dFDataView, gfx::Vector2dF>::x	vector2d_f_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dFDataView, gfx::Vector2dF>::y	vector2d_f_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector2dFDataView, gfx::Vector2dF>::Read	read_vector2d_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector3dFDataView, gfx::Vector3dF>::x	vector3d_f_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector3dFDataView, gfx::Vector3dF>::y	vector3d_f_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector3dFDataView, gfx::Vector3dF>::z	vector3d_f_z
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::Vector3dFDataView, gfx::Vector3dF>::Read	read_vector3d_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuaternionDataView, gfx::Quaternion>::x	quaternion_x
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuaternionDataView, gfx::Quaternion>::y	quaternion_y
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuaternionDataView, gfx::Quaternion>::z	quaternion_z
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuaternionDataView, gfx::Quaternion>::w	quaternion_w
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuaternionDataView, gfx::Quaternion>::Read	read_quaternion
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuadFDataView, gfx::QuadF>::p1	quad_f_p1
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuadFDataView, gfx::QuadF>::p2	quad_f_p2
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuadFDataView, gfx::QuadF>::p3	quad_f_p3
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuadFDataView, gfx::QuadF>::p4	quad_f_p4
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::QuadFDataView, gfx::QuadF>::Read	read_quad_f
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::AxisTransform2dDataView, gfx::AxisTransform2d>::scale	axis_transform2d_scale
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::AxisTransform2dDataView, gfx::AxisTransform2d>::translation	axis_transform2d_translation
+ui/gfx/geometry/mojom/geometry_mojom_traits.h	245	StructTraits<gfx::mojom::AxisTransform2dDataView, gfx::AxisTransform2d>::Read	read_axis_transform2d
+ui/gfx/image/image_png_rep.h	19	(file)	module image_png_rep, a re-export of ui-gfx-s1 ImagePngRep
+ui/gfx/image/image_png_rep.cc	25	(file)	module image_png_rep
+ui/gfx/image/image_png_rep.cc	25	ImagePNGRep::ImagePNGRep	builtin ImagePngRep::default and ImagePngRep::new
+ui/gfx/image/image_png_rep.cc	25	ImagePNGRep::~ImagePNGRep	builtin Drop
+ui/gfx/image/image_png_rep.cc	25	ImagePNGRep::Size	ImagePngRep::size
+ui/gfx/mojom/delegated_ink_point_mojom_traits.h	24	(file)	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/delegated_ink_point_mojom_traits.h	24	StructTraits<gfx::mojom::DelegatedInkPointDataView, gfx::DelegatedInkPoint>::point	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/delegated_ink_point_mojom_traits.h	24	StructTraits<gfx::mojom::DelegatedInkPointDataView, gfx::DelegatedInkPoint>::timestamp	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/delegated_ink_point_mojom_traits.h	24	StructTraits<gfx::mojom::DelegatedInkPointDataView, gfx::DelegatedInkPoint>::pointer_id	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/delegated_ink_point_mojom_traits.cc	10	(file)	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/delegated_ink_point_mojom_traits.cc	10	StructTraits::Read	missing the generated mojom struct DelegatedInkPoint is not in chromium-mojom (only DelegatedInkMetadata is); its .mojom is in the tree
+ui/gfx/mojom/display_color_spaces_mojom_traits.h	44	(file)	missing file not fully ported: color_spaces, formats and Read are missing, see the rows below
+ui/gfx/mojom/display_color_spaces_mojom_traits.h	44	StructTraits<gfx::mojom::DisplayColorSpacesDataView, gfx::DisplayColorSpaces>::primaries	display_color_spaces_primaries
+ui/gfx/mojom/display_color_spaces_mojom_traits.h	44	StructTraits<gfx::mojom::DisplayColorSpacesDataView, gfx::DisplayColorSpaces>::sdr_max_luminance_nits	display_color_spaces_sdr_max_luminance_nits
+ui/gfx/mojom/display_color_spaces_mojom_traits.h	44	StructTraits<gfx::mojom::DisplayColorSpacesDataView, gfx::DisplayColorSpaces>::hdr_max_luminance_relative	display_color_spaces_hdr_max_luminance_relative
+ui/gfx/mojom/display_color_spaces_mojom_traits.h	44	StructTraits<gfx::mojom::DisplayColorSpacesDataView, gfx::DisplayColorSpaces>::srgb_is_gamma22	display_color_spaces_srgb_is_gamma22
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	(file)	missing file not fully ported, see the rows below
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	EnumTraits::ToMojom	content_color_usage_to_mojom
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	EnumTraits::FromMojom	content_color_usage_from_mojom
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	StructTraits:: color_spaces	missing ui-gfx-s3 DisplayColorSpaces keeps color_spaces_ private and has no accessor for it, and no constructor
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	StructTraits::formats	missing ui-gfx-s3 DisplayColorSpaces keeps formats_ private and has no accessor for it, and no constructor
+ui/gfx/mojom/display_color_spaces_mojom_traits.cc	62	StructTraits::Read	missing ui-gfx-s3 DisplayColorSpaces has no constructor, and its color_spaces_ and formats_ are private
+ui/gfx/mojom/hdr_metadata_mojom_traits.h	29	(file)	module hdr_metadata_mojom_traits
+ui/gfx/mojom/hdr_metadata_mojom_traits.h	29	StructTraits<gfx::mojom::HDRMetadataDataView, gfx::HDRMetadata>::clli	hdr_metadata_clli
+ui/gfx/mojom/hdr_metadata_mojom_traits.h	29	StructTraits<gfx::mojom::HDRMetadataDataView, gfx::HDRMetadata>::mdcv	hdr_metadata_mdcv
+ui/gfx/mojom/hdr_metadata_mojom_traits.h	29	StructTraits<gfx::mojom::HDRMetadataDataView, gfx::HDRMetadata>::agtm	hdr_metadata_agtm
+ui/gfx/mojom/hdr_metadata_mojom_traits.cc	30	(file)	module hdr_metadata_mojom_traits
+ui/gfx/mojom/hdr_metadata_mojom_traits.cc	30	StructTraits::Read	read_hdr_metadata
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.h	23	(file)	module hdr_static_metadata_mojom_traits
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.h	23	StructTraits<gfx::mojom::HDRStaticMetadataDataView, gfx::HDRStaticMetadata>::max	hdr_static_metadata_max
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.h	23	StructTraits<gfx::mojom::HDRStaticMetadataDataView, gfx::HDRStaticMetadata>::max_avg	hdr_static_metadata_max_avg
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.h	23	StructTraits<gfx::mojom::HDRStaticMetadataDataView, gfx::HDRStaticMetadata>::min	hdr_static_metadata_min
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.h	23	StructTraits<gfx::mojom::HDRStaticMetadataDataView, gfx::HDRStaticMetadata>::supported_eotf_mask	hdr_static_metadata_supported_eotf_mask
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.cc	13	(file)	module hdr_static_metadata_mojom_traits
+ui/gfx/mojom/hdr_static_metadata_mojom_traits.cc	13	StructTraits::Read	read_hdr_static_metadata
+ui/gfx/mojom/mask_filter_info_mojom_traits.h	26	(file)	module mask_filter_info_mojom_traits
+ui/gfx/mojom/mask_filter_info_mojom_traits.h	26	StructTraits<gfx::mojom::MaskFilterInfoDataView, gfx::MaskFilterInfo>::rounded_corner_bounds	mask_filter_info_rounded_corner_bounds
+ui/gfx/mojom/mask_filter_info_mojom_traits.h	26	StructTraits<gfx::mojom::MaskFilterInfoDataView, gfx::MaskFilterInfo>::gradient_mask	mask_filter_info_gradient_mask
+ui/gfx/mojom/mask_filter_info_mojom_traits.h	26	StructTraits<gfx::mojom::MaskFilterInfoDataView, gfx::MaskFilterInfo>::clip_id	mask_filter_info_clip_id
+ui/gfx/mojom/mask_filter_info_mojom_traits.cc	21	(file)	module mask_filter_info_mojom_traits
+ui/gfx/mojom/mask_filter_info_mojom_traits.cc	21	StructTraits:: Read	read_mask_filter_info
+ui/gfx/mojom/overlay_priority_hint_mojom_traits.h	43	(file)	missing the generated mojom enum OverlayPriorityHint is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/overlay_priority_hint_mojom_traits.h	43	EnumTraits<gfx::mojom::OverlayPriorityHint, gfx::OverlayPriorityHint>::ToMojom	missing the generated mojom enum OverlayPriorityHint is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/overlay_priority_hint_mojom_traits.h	43	EnumTraits<gfx::mojom::OverlayPriorityHint, gfx::OverlayPriorityHint>::FromMojom	missing the generated mojom enum OverlayPriorityHint is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/overlay_type_mojom_traits.h	38	(file)	missing the generated mojom enum OverlayType is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/overlay_type_mojom_traits.h	38	EnumTraits<gfx::mojom::OverlayType, gfx::OverlayType>::ToMojom	missing the generated mojom enum OverlayType is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/overlay_type_mojom_traits.h	38	EnumTraits<gfx::mojom::OverlayType, gfx::OverlayType>::FromMojom	missing the generated mojom enum OverlayType is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/swap_result_mojom_traits.h	38	(file)	missing the generated mojom enum SwapResult is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/swap_result_mojom_traits.h	38	EnumTraits<gfx::mojom::SwapResult, gfx::SwapResult>::ToMojom	missing the generated mojom enum SwapResult is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/mojom/swap_result_mojom_traits.h	38	EnumTraits<gfx::mojom::SwapResult, gfx::SwapResult>::FromMojom	missing the generated mojom enum SwapResult is not in chromium-mojom; its .mojom is in the tree
+ui/gfx/skia_span_util.h	22	(file)	module skia_span_util
+ui/gfx/skia_span_util.cc	37	(file)	module skia_span_util
+ui/gfx/skia_span_util.cc	37	SkPixmapToSpan	sk_pixmap_to_span
+ui/gfx/skia_span_util.cc	37	SkPixmapToWritableSpan	sk_pixmap_to_writable_span
+ui/gfx/skia_span_util.cc	37	SkDataToSpan	sk_data_to_span
+ui/gfx/skia_span_util.cc	37	SkDataToSpan	sk_data_to_span
+ui/gfx/skia_span_util.cc	37	MakeSkDataFromSpanWithCopy	make_sk_data_from_span_with_copy
+ui/gfx/skia_span_util.cc	37	MakeSkDataFromSpanWithoutCopy	make_sk_data_from_span_without_copy
+ui/native_theme/caption_style.h	25	(file)	module caption_style
+ui/native_theme/caption_style.cc	37	(file)	module caption_style
+ui/native_theme/caption_style.cc	37	CaptionStyle::FromSpec	CaptionStyle::from_spec
+ui/native_theme/caption_style.cc	37	CaptionStyle::FromSystemSettings	CaptionStyle::from_system_settings
+ui/decoration/decoration_source.h	52	(file)	module decoration_source
+ui/decoration/decoration_source.h	52	DecorationSource::Appearance::operator==	Appearance::eq
+ui/decoration/decoration_source.h	52	DecorationSource::GetDetails	DecorationSource::get_details
+ui/decoration/decoration_source.h	52	DecorationSource::set_details_changed_callback	DecorationSource::set_details_changed_callback
+ui/decoration/decoration_source.cc	11	(file)	module decoration_source
+ui/decoration/decoration_source.cc	11	DecorationSource::NotifyDecorationChanged	DecorationSource::notify_decoration_changed
+ui/views/rect_based_targeting_utils.h	15	(file)	module rect_based_targeting_utils
+ui/views/rect_based_targeting_utils.cc	24	(file)	module rect_based_targeting_utils
+ui/views/rect_based_targeting_utils.cc	24	UsePointBasedTargeting	use_point_based_targeting
+ui/views/rect_based_targeting_utils.cc	24	PercentCoveredBy	percent_covered_by
+ui/views/rect_based_targeting_utils.cc	24	DistanceSquaredFromCenterToPoint	distance_squared_from_center_to_point
+ui/views/window/window_shape.h	12	(file)	module window_shape
+ui/views/window/window_shape.cc	33	(file)	module window_shape
+ui/views/window/window_shape.cc	33	GetDefaultWindowMask	get_default_window_mask
+ui/color/dynamic_color/palette.h	29	(file)	module palette
+ui/color/dynamic_color/palette.h	29	Palette::primary	Palette::primary
+ui/color/dynamic_color/palette.h	29	Palette::secondary	Palette::secondary
+ui/color/dynamic_color/palette.h	29	Palette::tertiary	Palette::tertiary
+ui/color/dynamic_color/palette.h	29	Palette::neutral	Palette::neutral
+ui/color/dynamic_color/palette.h	29	Palette::neutral_variant	Palette::neutral_variant
+ui/color/dynamic_color/palette.h	29	Palette::error	Palette::error
+ui/color/dynamic_color/palette.cc	26	(file)	module palette
+ui/color/dynamic_color/palette.cc	26	TonalPalette::TonalPalette	TonalPalette::from_seed_color
+ui/color/dynamic_color/palette.cc	26	TonalPalette::TonalPalette	TonalPalette::new
+ui/color/dynamic_color/palette.cc	26	TonalPalette::get	TonalPalette::get
+ui/color/native_color_mixers.h	13	(file)	module native_color_mixers
+ui/color/native_color_mixers.cc	17	(file)	module native_color_mixers
+ui/color/native_color_mixers.cc	17	AddNativeCoreColorMixer	add_native_core_color_mixer
+ui/color/native_color_mixers.cc	17	AddNativeUiColorMixer	add_native_ui_color_mixer
+ui/color/native_color_mixers.cc	17	AddNativePostprocessingMixer	add_native_postprocessing_mixer
+ui/accessibility/ax_tree_source.h	45	(file)	module ax_tree_source
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetTreeData	get_tree_data
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetRoot	get_root
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetFromId	get_from_id
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::EnsureGetFromId	ensure_get_from_id
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetId	get_id
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::CacheChildrenIfNeeded	cache_children_if_needed
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetChildCount	get_child_count
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::ChildAt	child_at
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::ClearChildCache	clear_child_cache
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetParent	get_parent
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::IsIgnored	is_ignored
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::IsEqual	is_equal
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetNull	get_null
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::SerializeNode	serialize_node
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::GetDebugString	get_debug_string
+ui/accessibility/ax_tree_source.h	45	AXTreeSource::AXTreeSource	builtin trait has no constructor
+ui/accessibility/mojom/ax_tree_id_mojom_traits.h	27	(file)	module ax_tree_id_mojom_traits
+ui/accessibility/mojom/ax_tree_id_mojom_traits.h	27	UnionTraits<ax::mojom::AXTreeIDDataView, ui::AXTreeID>::GetTag	ax_tree_id_to_mojom
+ui/accessibility/mojom/ax_tree_id_mojom_traits.h	27	UnionTraits<ax::mojom::AXTreeIDDataView, ui::AXTreeID>::unknown	ax_tree_id_unknown_member
+ui/accessibility/mojom/ax_tree_id_mojom_traits.h	27	UnionTraits<ax::mojom::AXTreeIDDataView, ui::AXTreeID>::token	ax_tree_id_token_member
+ui/accessibility/mojom/ax_tree_id_mojom_traits.cc	19	(file)	module ax_tree_id_mojom_traits
+ui/accessibility/mojom/ax_tree_id_mojom_traits.cc	19	UnionTraits::Read	read_ax_tree_id
+ui/display/manager/display_id.h	30	(file)	module display_id
+ui/display/manager/display_id.h	30	DisplayId::has_edid_display_id	DisplayId::has_edid_display_id
+ui/display/manager/display_id.h	30	DisplayId::runtime_id	DisplayId::runtime_id
+ui/display/manager/display_id.h	30	DisplayId::other_id	DisplayId::other_id
+ui/display/manager/display_id.cc	10	(file)	module display_id
+ui/display/manager/display_id.cc	10	operator<<	builtin Display impl of DisplayId
+ui/display/mojom/display_mode_mojom_traits.h	39	(file)	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::size	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::is_interlaced	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::refresh_rate	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::vsync_rate_min	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::IsNull	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.h	39	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>::SetToNull	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.cc	15	(file)	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/display/mojom/display_mode_mojom_traits.cc	15	StructTraits<display::mojom::DisplayModeDataView, std::unique_ptr<display::DisplayMode>>:: Read	missing the generated mojom struct DisplayMode is not in chromium-mojom; its .mojom is in the tree
+ui/gl/gl_display_egl_util.h	25	(file)	module gl_display_egl_util
+ui/gl/gl_display_egl_util.h	25	GLDisplayEglUtil::GetPlatformExtraDisplayAttribs	GLDisplayEglUtil::get_platform_extra_display_attribs
+ui/gl/gl_display_egl_util.h	25	GLDisplayEglUtil::ChoosePlatformCustomAlphaAndBufferSize	GLDisplayEglUtil::choose_platform_custom_alpha_and_buffer_size
+ui/gl/gl_display_egl_util.h	25	GLDisplayEglUtil::MaybeGetScopedDisplayUnsetForVulkan	GLDisplayEglUtil::maybe_get_scoped_display_unset_for_vulkan
+ui/gl/gl_display_egl_util.cc	39	(file)	module gl_display_egl_util
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtilStub::GetInstance	get_instance
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtilStub::GetPlatformExtraDisplayAttribs	GLDisplayEglUtilStub::get_platform_extra_display_attribs
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtilStub::ChoosePlatformCustomAlphaAndBufferSize	GLDisplayEglUtilStub::choose_platform_custom_alpha_and_buffer_size
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtilStub::MaybeGetScopedDisplayUnsetForVulkan	GLDisplayEglUtilStub::maybe_get_scoped_display_unset_for_vulkan
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtil::GetInstance	get_instance
+ui/gl/gl_display_egl_util.cc	39	GLDisplayEglUtil::SetInstance	set_instance
+ui/gl/mojom/gpu_preference_mojom_traits.h	37	(file)	module gpu_preference_mojom_traits
+ui/gl/mojom/gpu_preference_mojom_traits.h	37	EnumTraits<gl::mojom::GpuPreference, gl::GpuPreference>::ToMojom	gpu_preference_to_mojom
+ui/gl/mojom/gpu_preference_mojom_traits.h	37	EnumTraits<gl::mojom::GpuPreference, gl::GpuPreference>::FromMojom	gpu_preference_from_mojom
+ui/platform_window/extensions/system_modal_extension.h	17	(file)	module system_modal_extension
+ui/platform_window/extensions/system_modal_extension.h	17	SystemModalExtension::SetSystemModal	SystemModalExtension::set_system_modal
+ui/platform_window/extensions/system_modal_extension.cc	18	(file)	module system_modal_extension
+ui/platform_window/extensions/system_modal_extension.cc	18	SystemModalExtension::SetSystemModalExtension	set_system_modal_extension
+ui/platform_window/extensions/system_modal_extension.cc	18	GetSystemModalExtension	get_system_modal_extension
+ui/platform_window/wm/wm_drag_handler.h	49	(file)	module wm_drag_handler
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::LocationDelegate::OnDragLocationChanged	LocationDelegate::on_drag_location_changed
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::LocationDelegate::OnDragOperationChanged	LocationDelegate::on_drag_operation_changed
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::LocationDelegate::GetDragWidget	LocationDelegate::get_drag_widget
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::StartDrag	WmDragHandler::start_drag
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::CancelDrag	WmDragHandler::cancel_drag
+ui/platform_window/wm/wm_drag_handler.h	49	WmDragHandler::UpdateDragImage	WmDragHandler::update_drag_image
+ui/platform_window/wm/wm_drag_handler.cc	19	(file)	module wm_drag_handler
+ui/platform_window/wm/wm_drag_handler.cc	19	WmDragHandler::ShouldReleaseCaptureForDrag	WmDragHandler::should_release_capture_for_drag
+ui/platform_window/wm/wm_drag_handler.cc	19	SetWmDragHandler	set_wm_drag_handler
+ui/platform_window/wm/wm_drag_handler.cc	19	GetWmDragHandler	get_wm_drag_handler
+services/viz/privileged/cpp/overlay_strategy_mojom_traits.h	44	(file)	module overlay_strategy_mojom_traits
+services/viz/privileged/cpp/overlay_strategy_mojom_traits.h	44	EnumTraits<viz::mojom::OverlayStrategy, viz::OverlayStrategy>::ToMojom	overlay_strategy_to_mojom (UnderlayCast missing: behind the cast-overlay-strategy feature of components-viz-s4)
+services/viz/privileged/cpp/overlay_strategy_mojom_traits.h	44	EnumTraits<viz::mojom::OverlayStrategy, viz::OverlayStrategy>::FromMojom	overlay_strategy_from_mojom (UnderlayCast missing: behind the cast-overlay-strategy feature of components-viz-s4)
+services/viz/public/cpp/compositing/resource_id_mojom_traits.h	12	(file)	module resource_id_mojom_traits
+services/viz/public/cpp/compositing/resource_id_mojom_traits.cc	18	(file)	module resource_id_mojom_traits
+services/viz/public/cpp/compositing/resource_id_mojom_traits.cc	18	StructTraits::value	resource_id_value
+services/viz/public/cpp/compositing/resource_id_mojom_traits.cc	18	StructTraits::Read	read_resource_id
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	(file)	missing file not ported: the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::id	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::shared_image_export_result	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::release_fence	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::count	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::lost	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor
+services/viz/public/cpp/compositing/returned_resource_mojom_traits.h	41	StructTraits<viz::mojom::ReturnedResourceDataView, viz::ReturnedResource>::Read	missing ReturnedResource is not written yet; the gfx GpuFenceHandle mojom read is in no crate, and gpu-command-buffer-client-s1 SharedImageExportResult has no public accessors and no public constructor

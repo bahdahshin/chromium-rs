@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.h	101	(file)	oauth_stream_connection_delegate.rs (struct)
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	(file)	oauth_stream_connection_delegate.rs
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::OAuthStreamConnectionDelegate	oauth_stream_connection_delegate.rs::OAuthStreamConnectionDelegate::new
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::OnMessageDispatched	oauth_stream_connection_delegate.rs::on_message_dispatched
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::OnConnectionEstablished	oauth_stream_connection_delegate.rs::on_connection_established
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::GetConnectionRequestBody	oauth_stream_connection_delegate.rs::get_connection_request_body
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::PrepareRequest	oauth_stream_connection_delegate.rs::prepare_request
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::ShouldRetryOnHttpFailure	oauth_stream_connection_delegate.rs::should_retry_on_http_failure
+components/stream_transport/internal/proto_stream/oauth_stream_connection_delegate.cc	135	OAuthStreamConnectionDelegate::OnTokenFetched	oauth_stream_connection_delegate.rs::on_token_fetched
+components/stream_transport/internal/upstream_message_client/upstream_message_client.h	124	(file)	upstream_message_client.rs (declarations)
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	(file)	upstream_message_client.rs
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	ToProtoPayloadType	upstream_message_client.rs::to_proto_payload_type
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::PendingRequest::PendingRequest	upstream_message_client.rs::PendingRequest
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::UpstreamMessageClient	upstream_message_client.rs::UpstreamMessageClient::new
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::~UpstreamMessageClient	missing no destructor in Rust; in-flight requests are cancelled when the last Rc to the client state is dropped (destruction_cancels_in_flight_request)
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::CancelPendingRequests	upstream_message_client.rs::cancel_pending_requests
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::GetPendingRequestsCountForTesting	upstream_message_client.rs::pending_requests_count_for_testing
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::SendUpstreamMessage	upstream_message_client.rs::send_upstream_message
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::ResendUpstreamMessage	upstream_message_client.rs::resend_upstream_message
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::EnqueueRequest	upstream_message_client.rs::enqueue_request
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::StartAccessTokenFetch	upstream_message_client.rs::start_access_token_fetch
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::OnAccessTokenFetched	upstream_message_client.rs::on_access_token_fetched
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::OnSimpleLoaderComplete	upstream_message_client.rs::on_simple_loader_complete
+components/stream_transport/internal/upstream_message_client/upstream_message_client.cc	328	UpstreamMessageClient::CompleteRequest	upstream_message_client.rs::complete_request
+components/stream_transport/public/proto_stream/oauth_stream_connection_delegate.h	43	(file)	public_proto_stream_oauth_stream_connection_delegate.rs (declaration)
+components/stream_transport/public/proto_stream/oauth_stream_connection_delegate.cc	28	(file)	public_proto_stream_oauth_stream_connection_delegate.rs
+components/stream_transport/public/proto_stream/oauth_stream_connection_delegate.cc	28	CreateOAuthStreamConnectionDelegate	public_proto_stream_oauth_stream_connection_delegate.rs::create_oauth_stream_connection_delegate
+components/enterprise/client_certificates/core/ssl_client_cert_identity_wrapper.h	30	(file)	missing net_url_request_s3 SSLPrivateKey is not Send+Sync, so it cannot back a ClientCertIdentity without editing that crate
+components/enterprise/client_certificates/core/ssl_client_cert_identity_wrapper.cc	25	(file)	missing net_url_request_s3 SSLPrivateKey is not Send+Sync, so it cannot back a ClientCertIdentity without editing that crate
+components/enterprise/client_certificates/core/ssl_client_cert_identity_wrapper.cc	25	SSLClientCertIdentityWrapper::SSLClientCertIdentityWrapper	missing net_url_request_s3 SSLPrivateKey is not Send+Sync, so it cannot back a ClientCertIdentity without editing that crate
+components/enterprise/client_certificates/core/ssl_client_cert_identity_wrapper.cc	25	SSLClientCertIdentityWrapper::AcquirePrivateKey	missing net_url_request_s3 SSLPrivateKey is not Send+Sync, so it cannot back a ClientCertIdentity without editing that crate
+components/private_insights/fcp_files.h	29	(file)	missing federated compute Files trait has no crate in this workspace
+components/private_insights/fcp_files.cc	25	(file)	missing federated compute Files trait has no crate in this workspace
+components/private_insights/fcp_files.cc	25	FcpFiles::CreateTempFile	missing federated compute Files trait has no crate in this workspace
+components/user_education/common/feature_promo/impl/scoped_typed_data.h	49	(file)	missing Chromium Mojo typed-data helper has no crate
+components/user_education/common/feature_promo/impl/scoped_typed_data.h	49	ScopedTypedData::ScopedTypedData	missing Chromium Mojo typed-data helper has no crate
+components/user_education/common/feature_promo/impl/scoped_typed_data.h	49	ScopedTypedData::~ScopedTypedData	missing Chromium Mojo typed-data helper has no crate
+components/ukm/iwa_source_url_recorder.h	29	(file)	missing needs UkmRecorder and DelegatingUkmRecorder, not ported
+components/ukm/iwa_source_url_recorder.cc	35	(file)	missing needs UkmRecorder and DelegatingUkmRecorder, not ported
+components/ukm/iwa_source_url_recorder.cc	35	IwaSourceUrlRecorder::GetSourceIdForIwaUrl	missing needs UkmRecorder and DelegatingUkmRecorder, not ported
+components/ukm/iwa_source_url_recorder.cc	35	IwaSourceUrlRecorder::MarkSourceForDeletion	missing needs UkmRecorder and DelegatingUkmRecorder, not ported
+components/webauthn/core/browser/passkey_data_type_controller.h	38	(file)	missing needs the sync DataTypeController base class, not ported
+components/webauthn/core/browser/passkey_data_type_controller.cc	25	(file)	missing needs the sync DataTypeController base class, not ported
+components/webauthn/core/browser/passkey_data_type_controller.cc	25	PasskeyDataTypeController::PasskeyDataTypeController	missing needs the sync DataTypeController base class, not ported
+components/contextual_search/drive_file_sanitizer.h	25	(file)	drive_file_sanitizer.rs
+components/contextual_search/drive_file_sanitizer.cc	72	(file)	drive_file_sanitizer.rs
+components/contextual_search/drive_file_sanitizer.cc	72	IsValidDriveId	is_valid_drive_id
+components/contextual_search/drive_file_sanitizer.cc	72	IsInvisibleCodePoint	is_invisible_code_point
+components/contextual_search/drive_file_sanitizer.cc	72	SanitizeDriveFileName	sanitize_drive_file_name
+components/remote_cocoa/common/file_path_with_access_grant_mojom_traits.h	40	(file)	file_path_with_access_grant_mojom_traits.rs
+components/remote_cocoa/common/file_path_with_access_grant_mojom_traits.h	40	StructTraits<remote_cocoa::mojom::FilePathWithAccessGrantDataView, remote_cocoa::FilePathWithAccessGrant>::path	path_to_mojom
+components/remote_cocoa/common/file_path_with_access_grant_mojom_traits.h	40	StructTraits<remote_cocoa::mojom::FilePathWithAccessGrantDataView, remote_cocoa::FilePathWithAccessGrant>::access_grant	access_grant_to_mojom
+components/remote_cocoa/common/file_path_with_access_grant_mojom_traits.cc	47	(file)	file_path_with_access_grant_mojom_traits.rs
+components/remote_cocoa/common/file_path_with_access_grant_mojom_traits.cc	47	StructTraits:: Read	read
+components/omnibox/browser/omnibox_icon_source.h	55	(file)	omnibox_icon_source.rs
+components/omnibox/browser/omnibox_icon_source.h	55	OmniboxIconSource::Observer::OnIconsChanged	OmniboxIconSourceObserver::on_icons_changed
+components/omnibox/browser/omnibox_icon_source.h	55	OmniboxIconSource::RenderBitmap	OmniboxIconSource::render_bitmap
+components/omnibox/browser/omnibox_icon_source.h	55	OmniboxIconSource::IsMultiColor	OmniboxIconSource::is_multi_color
+components/omnibox/browser/omnibox_icon_source.h	55	OmniboxIconSource::AddObserver	OmniboxIconSource::add_observer
+components/omnibox/browser/omnibox_icon_source.h	55	OmniboxIconSource::RemoveObserver	OmniboxIconSource::remove_observer
+components/omnibox/browser/omnibox_icon_source.cc	53	(file)	omnibox_icon_source.rs
+components/omnibox/browser/omnibox_icon_source.cc	53	OmniboxIconSourceImpl::RenderBitmap	OmniboxIconSourceImpl::render_bitmap
+components/omnibox/browser/omnibox_icon_source.cc	53	OmniboxIconSourceImpl::IsMultiColor	OmniboxIconSourceImpl::is_multi_color
+components/omnibox/browser/omnibox_icon_source.cc	53	OmniboxIconSourceImpl::AddObserver	OmniboxIconSourceImpl::add_observer
+components/omnibox/browser/omnibox_icon_source.cc	53	OmniboxIconSourceImpl::RemoveObserver	OmniboxIconSourceImpl::remove_observer
+components/omnibox/browser/omnibox_icon_source.cc	53	GetOmniboxIconSource	get_omnibox_icon_source
+components/omnibox/browser/omnibox_icon_source.cc	53	SetOmniboxIconSourceForTesting	set_omnibox_icon_source_for_testing
+components/multistep_filter/core/verification/filter_application_verifier.h	46	(file)	filter_application_verifier.rs
+components/multistep_filter/core/verification/filter_application_verifier.h	46	FilterApplicationVerifier::Result::is_success	VerifyResult::is_success
+components/multistep_filter/core/verification/filter_application_verifier.cc	53	(file)	filter_application_verifier.rs
+components/multistep_filter/core/verification/filter_application_verifier.cc	53	FilterApplicationVerifier::Verify	FilterApplicationVerifier::verify
+components/history/content/browser/history_context_helper.h	22	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/history_context_helper.cc	35	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/history_context_helper.cc	35	WebContentsContext::WebContentsContext	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/history_context_helper.cc	35	ContextIDForWebContents	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/web_contents_top_sites_observer.h	39	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/web_contents_top_sites_observer.cc	35	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/web_contents_top_sites_observer.cc	35	WebContentsTopSitesObserver::WebContentsTopSitesObserver	missing not ported in this pass; its Chromium dependencies have no crate here
+components/history/content/browser/web_contents_top_sites_observer.cc	35	WebContentsTopSitesObserver::NavigationEntryCommitted	missing not ported in this pass; its Chromium dependencies have no crate here
+components/download/content/public/download_navigation_observer.h	55	(file)	missing missing the WebContentsObserver base class is not ported; the observer is driven by the caller instead
+components/download/content/public/download_navigation_observer.cc	64	(file)	missing missing the WebContentsObserver base class is not ported; the observer is driven by the caller instead
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::DownloadNavigationObserver	DownloadNavigationObserver::new
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::~DownloadNavigationObserver	builtin Drop
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::DidStartLoading	DownloadNavigationObserver::did_start_loading
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::DidStopLoading	DownloadNavigationObserver::did_stop_loading
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::OnVisibilityChanged	DownloadNavigationObserver::on_visibility_changed
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::UpdateReportedLoading	DownloadNavigationObserver::update_reported_loading
+components/download/content/public/download_navigation_observer.cc	64	DownloadNavigationObserver::NotifyNavigationEvent	DownloadNavigationObserver::notify_navigation_event
+components/page_content_annotations/core/page_content_annotations_metrics.h	28	(file)	page_content_annotations_metrics.rs
+components/page_content_annotations/core/page_content_annotations_metrics.cc	76	(file)	page_content_annotations_metrics.rs
+components/page_content_annotations/core/page_content_annotations_metrics.cc	76	RecordCategoryClassifierMetrics	record_category_classifier_metrics
+components/supervised_user/core/browser/api_access_token_fetcher.h	65	(file)	api_access_token_fetcher.rs
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	(file)	api_access_token_fetcher.rs
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	ToSingleReturnValue	to_single_return_value
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	ApiAccessTokenFetcher::ApiAccessTokenFetcher	ApiAccessTokenFetcher::new
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	ApiAccessTokenFetcher::GetToken	ApiAccessTokenFetcher::get_token
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	ApiAccessTokenFetcher::InvalidateToken	ApiAccessTokenFetcher::invalidate_token
+components/supervised_user/core/browser/api_access_token_fetcher.cc	71	ApiAccessTokenFetcher::OnAccessTokenFetchComplete	on_access_token_fetch_complete
+components/variations/net/variations_url_loader_throttle.h	79	(file)	variations_url_loader_throttle.rs
+components/variations/net/variations_url_loader_throttle.cc	88	(file)	variations_url_loader_throttle.rs
+components/variations/net/variations_url_loader_throttle.cc	88	GetOwner	get_owner
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::VariationsURLLoaderThrottle	VariationsUrlLoaderThrottle::new
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::VariationsURLLoaderThrottle	VariationsUrlLoaderThrottle::new_with_top_frame_origin
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::AppendThrottleIfNeeded	append_throttle_if_needed
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::DetachFromCurrentSequence	URLLoaderThrottle::detach_from_current_sequence
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::WillStartRequest	URLLoaderThrottle::will_start_request
+components/variations/net/variations_url_loader_throttle.cc	88	VariationsURLLoaderThrottle::WillRedirectRequest	URLLoaderThrottle::will_redirect_request
+components/payments/core/has_enrolled_instrument_query.h	72	(file)	has_enrolled_instrument_query.rs
+components/payments/core/has_enrolled_instrument_query.cc	54	(file)	has_enrolled_instrument_query.rs
+components/payments/core/has_enrolled_instrument_query.cc	54	HasEnrolledInstrumentQuery::CanQuery	HasEnrolledInstrumentQuery::can_query
+components/payments/core/has_enrolled_instrument_query.cc	54	HasEnrolledInstrumentQuery::Shutdown	HasEnrolledInstrumentQuery::shutdown
+components/payments/core/has_enrolled_instrument_query.cc	54	HasEnrolledInstrumentQuery::ExpireQuotaForFrameOrigin	expire_quota_for_frame_origin
+components/payments/core/payment_response.h	67	(file)	payment_response.rs
+components/payments/core/payment_response.cc	23	(file)	payment_response.rs
+components/payments/core/payment_response.cc	23	PaymentResponse::operator==	builtin derived PartialEq over the same fields
+components/openscreen_platform/logging.cc	62	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/logging.cc	62	MapLogLevel	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/logging.cc	62	IsLoggingOn	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/logging.cc	62	LogWithLevel	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/logging.cc	62	Break	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.h	41	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.h	41	TaskRunner::task_runner	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	ExecuteTask	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	TaskRunner::TaskRunner	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	TaskRunner::PostPackagedTask	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	TaskRunner::PostPackagedTaskWithDelay	missing not ported in this pass; its Chromium dependencies have no crate here
+components/openscreen_platform/task_runner.cc	49	TaskRunner::IsRunningOnTaskRunner	missing not ported in this pass; its Chromium dependencies have no crate here
+components/webapps/browser/banners/native_app_banner_data.h	38	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/webapps/browser/banners/native_app_banner_data.cc	26	(file)	missing not ported in this pass; its Chromium dependencies have no crate here
+components/webapps/browser/banners/native_app_banner_data.cc	26	NativeAppBannerData::NativeAppBannerData	missing not ported in this pass; its Chromium dependencies have no crate here
+components/webapps/browser/image_visual_diff.h	28	(file)	image_visual_diff.rs
+components/webapps/browser/image_visual_diff.cc	91	(file)	image_visual_diff.rs
+components/webapps/browser/image_visual_diff.cc	91	ColorPercentDiff	color_percent_diff
+components/webapps/browser/image_visual_diff.cc	91	HasMoreThanTenPercentImageDiffSync	has_more_than_ten_percent_image_diff_sync
+components/webapps/browser/image_visual_diff.cc	91	CheckImageDiffMoreThanTenPercent	check_image_diff_more_than_ten_percent

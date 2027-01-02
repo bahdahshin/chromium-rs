@@ -27,7 +27,7 @@ chrome/browser/smart_card/smart_card_reader_tracker_impl.h	56	(file)	SmartCardRe
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	(file)	SmartCardReaderTrackerImpl, State, ReaderStateFlags, ReaderStateIn, ReaderStateOut, ListReadersResult, StatusChangeResult, ContextResult, CreateContextResult, SmartCardContext, SmartCardContextFactory
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	CopyIfChanged	copy_if_changed
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	ToUnorderedSet	Core::remove_absent_readers_from_tracker
-chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	GetReadersFromResult	ListReadersResult
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	GetReadersFromResult	WaitReadersList::on_list_readers_done
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::State	builtin the states hold a Weak<Core>
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::ToString	State::name_for_test
 chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::Enter	State::enter
@@ -131,7 +131,7 @@ chrome/browser/ui/startup/focus/selector.cc	46	Selector::ToString	Display::fmt
 chrome/browser/ui/startup/focus/selector.cc	46	ParseSelectors	parse_selectors
 chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	(file)	SafeChain, SafeConstChain, SafeWeakChain, SafeRcChain, SafeWeak, safe_invoke, safe_invoke_const, safe_invoke_weak, safe_invoke_rc
 chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	InvokeCallable	SafeChain::then
-chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	ToRawPointer	safe_invoke
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	ToRawPointer	safe_invoke_weak
 chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::SafeChain	safe_invoke
 chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::Then	SafeChain::then
 chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::Then	SafeChain::then_chain

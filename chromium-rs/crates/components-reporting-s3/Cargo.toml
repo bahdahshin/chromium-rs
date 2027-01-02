@@ -1,0 +1,50 @@
+[package]
+name = "components-reporting-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/reporting/compression"
+
+[lints]
+workspace = true
+
+[dependencies]
+cc-base-s2 = { path = "../cc-base-s2" }
+chromeos-ash-s27 = { path = "../chromeos-ash-s27" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-browser-apis-s1 = { path = "../components-browser-apis-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-gcm-driver-s1 = { path = "../components-gcm-driver-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-reporting-s2 = { path = "../components-reporting-s2" }
+components-search-provider-logos-s1 = { path = "../components-search-provider-logos-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-services-s3 = { path = "../components-services-s3" }
+components-services-s5 = { path = "../components-services-s5" }
+components-skills-s1 = { path = "../components-skills-s1" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-stream-transport-s1 = { path = "../components-stream-transport-s1" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+media-capabilities-s1 = { path = "../media-capabilities-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,62 @@
+[package]
+name = "components-webauthn-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/webauthn/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-browser-apis-s1 = { path = "../components-browser-apis-s1" }
+components-discardable-memory-s1 = { path = "../components-discardable-memory-s1" }
+components-domain-reliability-s2 = { path = "../components-domain-reliability-s2" }
+components-enterprise-s1 = { path = "../components-enterprise-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-sync-s7 = { path = "../components-sync-s7" }
+components-sync-s9 = { path = "../components-sync-s9" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+components-url-pattern-index-s1 = { path = "../components-url-pattern-index-s1" }
+components-viz-s3 = { path = "../components-viz-s3" }
+components-web-distiller-s1 = { path = "../components-web-distiller-s1" }
+components-webapps-s1 = { path = "../components-webapps-s1" }
+components-webauthn-s1 = { path = "../components-webauthn-s1" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s4 = { path = "../net-cert-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

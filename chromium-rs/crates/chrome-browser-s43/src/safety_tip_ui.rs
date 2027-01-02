@@ -4,10 +4,12 @@
 
 //! Port of the data of `chrome/browser/lookalikes/safety_tip_ui.h`.
 //!
-//! Only [`SafetyTipInteraction`] is ported. The values are persisted to logs,
-//! so they must not be renumbered or reused. `ShowSafetyTipDialog` is not
-//! ported: it takes a `WebContents`, the safety tip status and a close
-//! callback, and is implemented by the platform UI, which is not in the crates.
+//! [`SafetyTipInteraction`] is ported with its values. They are persisted to
+//! logs, so they must not be renumbered or reused. `ShowSafetyTipDialog` is the
+//! trait [`SafetyTipDialogUi`], because its body is in the platform UI.
+
+use components_download_s2::security_state::SafetyTipStatus;
+use url_s2::gurl::GURL;
 
 /// `SafetyTipInteraction`: the user interactions with a Safety Tip dialog.
 ///
@@ -44,4 +46,23 @@ impl SafetyTipInteraction {
     pub fn value(self) -> i32 {
         self as i32
     }
+}
+
+/// `ShowSafetyTipDialog`: shows the Safety Tip UI for `web_contents`, unless it
+/// is already showing. The dialog is implemented by the platform UI, which the
+/// caller supplies.
+pub trait SafetyTipDialogUi {
+    /// `content::WebContents`.
+    type WebContents: ?Sized;
+
+    /// `ShowSafetyTipDialog`. `suggested_url` is the URL that the browser thinks
+    /// the user may have wanted to navigate to, if any. `close_callback` runs
+    /// when the dialog closes, with the interaction that closed it.
+    fn show_safety_tip_dialog(
+        &self,
+        web_contents: &Self::WebContents,
+        status: SafetyTipStatus,
+        suggested_url: &GURL,
+        close_callback: Box<dyn FnOnce(SafetyTipInteraction)>,
+    );
 }

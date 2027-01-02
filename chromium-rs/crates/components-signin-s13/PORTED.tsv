@@ -10,19 +10,6 @@ components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	A
 components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::UpdateAndCompleteFetchAndMaybeDestroySelf	AccountCapabilitiesFetcherBase::update_and_complete_fetch_and_maybe_destroy_self
 components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::UpdateFetchedCapabilities	AccountCapabilitiesFetcherBase::update_fetched_capabilities
 components/signin/internal/identity_manager/account_capabilities_fetcher.cc	44	AccountCapabilitiesFetcher::CompleteFetchAndMaybeDestroySelf	AccountCapabilitiesFetcherBase::complete_fetch_and_maybe_destroy_self
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.h	64	(file)	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	(file)	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	ToUmaToken	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	ToUmaToken	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::AccountCapabilitiesFetcherGaia	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::~AccountCapabilitiesFetcherGaia	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::StartImpl	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenSuccess	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenFailure	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetAccountCapabilitiesResponse	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnOAuthError	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnNetworkError	missing not ported yet: this file is still open in this slice
-components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::RecordFetchResultAndDuration	missing not ported yet: this file is still open in this slice
 components/signin/internal/identity_manager/oauth_multilogin_token_request.h	39	(file)	OAuthMultiloginTokenRequest
 components/signin/internal/identity_manager/oauth_multilogin_token_request.h	39	OAuthMultiloginTokenRequest::account_id	OAuthMultiloginTokenRequest::account_id
 components/signin/internal/identity_manager/oauth_multilogin_token_request.cc	38	(file)	OAuthMultiloginTokenRequest
@@ -74,17 +61,6 @@ components/prefs/wrap_with_prefix_pref_store.cc	130	WrapWithPrefixPrefStore::Has
 components/private_ai/proto_utils/google_rpc_code.h	8	(file)	GoogleRpcCode
 components/private_ai/proto_utils/google_rpc_code.cc	27	(file)	GENERIC_ERROR_PREFIX
 components/private_ai/proto_utils/google_rpc_code.cc	27	ParseGoogleRpcCode	parse_google_rpc_code
-components/private_ai/tls_certificate_downloader.h	56	(file)	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	(file)	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	CreateLoader	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::TlsCertificateDownloader	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::SetURLLoaderFactoryForTesting	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Download	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::GetURLLoaderFactory	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnTcaDownloaded	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnOakCtDownloaded	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnDownloadsComplete	missing not ported yet: this file is still open in this slice
-components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Finish	missing not ported yet: this file is still open in this slice
 components/download/internal/background_service/debugging_client.h	34	(file)	DebuggingClient
 components/download/internal/background_service/debugging_client.cc	35	(file)	DebuggingClient
 components/download/internal/background_service/debugging_client.cc	35	DebuggingClient::OnServiceInitialized	DebuggingClient::on_service_initialized
@@ -100,26 +76,6 @@ components/download/internal/background_service/client_set.cc	23	(file)	ClientSe
 components/download/internal/background_service/client_set.cc	23	ClientSet::ClientSet	ClientSet::new
 components/download/internal/background_service/client_set.cc	23	ClientSet::GetRegisteredClients	ClientSet::get_registered_clients
 components/download/internal/background_service/client_set.cc	23	ClientSet::GetClient	ClientSet::get_client
-components/download/internal/background_service/download_driver.h	66	(file)	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverReady	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverHardRecoverComplete	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadCreated	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadFailed	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadSucceeded	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadUpdated	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::IsTrackingDownload	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnUploadProgress	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Initialize	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::HardRecover	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::IsReady	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Start	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Remove	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Pause	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Resume	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::ResumeWithFactory	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::Find	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::GetActiveDownloads	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
-components/download/internal/background_service/download_driver.h	66	DownloadDriver::EstimateMemoryUsage	missing missing RequestParams (request_params.h) is in no crate, and DriverEntry (driver_entry.h) is only partly ported
 components/download/internal/background_service/model.h	40	(file)	ModelClient
 components/download/internal/background_service/model.h	40	Model::Client::OnModelReady	ModelClient::on_model_ready
 components/download/internal/background_service/model.h	40	Model::Client::OnModelHardRecoverComplete	ModelClient::on_model_hard_recover_complete
@@ -159,3 +115,46 @@ components/private_verification_tokens/common/private_verification_tokens_fetche
 components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::~PrivateVerificationTokensFetcher	builtin Drop
 components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::TryGetTokens	PrivateVerificationTokensFetcher::try_get_tokens
 components/private_verification_tokens/common/private_verification_tokens_fetcher.cc	238	PrivateVerificationTokensFetcher::OnGetTokensCompleted	on_get_tokens_completed
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.h	64	(file)	AccountCapabilitiesFetcherGaia, ProfileOAuth2TokenServiceForGaia and FetchResult
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	(file)	account_capabilities_fetcher_gaia
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	ToUmaToken	priority_uma_token (FetchPriority) and FetchResult::uma_token
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::AccountCapabilitiesFetcherGaia	AccountCapabilitiesFetcherGaia::new
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::~AccountCapabilitiesFetcherGaia	builtin Drop: records Cancelled, then drops the token request, client and delegate
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::StartImpl	AccountCapabilitiesFetcherGaia::start
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenSuccess	on_get_token_success (free function) and TokenConsumer
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetTokenFailure	on_get_token_failure (free function) and TokenConsumer
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnGetAccountCapabilitiesResponse	ResponseDelegate::on_get_account_capabilities_response
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnOAuthError	ResponseDelegate::on_oauth_error
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::OnNetworkError	ResponseDelegate::on_network_error
+components/signin/internal/identity_manager/account_capabilities_fetcher_gaia.cc	162	AccountCapabilitiesFetcherGaia::RecordFetchResultAndDuration	State::record_fetch_result_and_duration
+components/private_ai/tls_certificate_downloader.h	56	(file)	TlsCertificateDownloader, PemBundle, DownloadCallback
+components/private_ai/tls_certificate_downloader.cc	179	(file)	tls_certificate_downloader
+components/private_ai/tls_certificate_downloader.cc	179	CreateLoader	create_loader (free function)
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::TlsCertificateDownloader	TlsCertificateDownloader::new
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::SetURLLoaderFactoryForTesting	TlsCertificateDownloader::set_url_loader_factory_for_testing
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Download	TlsCertificateDownloader::download
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::GetURLLoaderFactory	get_url_loader_factory (free function)
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnTcaDownloaded	on_tca_downloaded (free function)
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnOakCtDownloaded	on_oakct_downloaded (free function)
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::OnDownloadsComplete	on_downloads_complete (free function)
+components/private_ai/tls_certificate_downloader.cc	179	TlsCertificateDownloader::Finish	finish (free function)
+components/download/internal/background_service/download_driver.h	66	(file)	download_driver: DownloadDriver, DownloadDriverClient, FailureType
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverReady	DownloadDriverClient::on_driver_ready
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDriverHardRecoverComplete	DownloadDriverClient::on_driver_hard_recover_complete
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadCreated	DownloadDriverClient::on_download_created
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadFailed	DownloadDriverClient::on_download_failed
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadSucceeded	DownloadDriverClient::on_download_succeeded
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnDownloadUpdated	DownloadDriverClient::on_download_updated
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::IsTrackingDownload	DownloadDriverClient::is_tracking_download
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Client::OnUploadProgress	DownloadDriverClient::on_upload_progress
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Initialize	DownloadDriver::initialize
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::HardRecover	DownloadDriver::hard_recover
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::IsReady	DownloadDriver::is_ready
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Start	DownloadDriver::start
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Remove	DownloadDriver::remove
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Pause	DownloadDriver::pause
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Resume	DownloadDriver::resume
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::ResumeWithFactory	DownloadDriver::resume_with_factory
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::Find	DownloadDriver::find
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::GetActiveDownloads	DownloadDriver::get_active_downloads
+components/download/internal/background_service/download_driver.h	66	DownloadDriver::EstimateMemoryUsage	DownloadDriver::estimate_memory_usage

@@ -7,7 +7,9 @@
 //!
 //! The C++ `DCHECK`s are `debug_assert!`s, and the checks that are only built
 //! with `DCHECK_IS_ON()` (the serialization state) are kept in the same way.
-//! The instrumentation delegate is a thread-local, as the C++ global is.
+//! The C++ instrumentation delegate is one global per process. Here it is a
+//! thread-local, because the delegate is an `Rc`, which is not `Send`: a
+//! delegate that is set on one thread is not seen on another.
 
 use std::any::Any;
 use std::cell::RefCell;

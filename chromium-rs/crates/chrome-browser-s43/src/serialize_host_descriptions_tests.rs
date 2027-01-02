@@ -101,10 +101,12 @@ fn forest() {
         .find(|v| label_of(v) == Some(5))
         .expect("root 5");
 
-    assert_eq!(
-        vec![1, 3, 6],
-        sorted_labels(children_of(node0).expect("children of 0"))
-    );
+    let children0 = children_of(node0).expect("children of 0");
+    assert_eq!(vec![1, 3, 6], sorted_labels(children0));
+    // `EmptyNode(1)`, `EmptyNode(3)` and `EmptyNode(6)`: no children of their own.
+    for child in children0 {
+        assert!(children_of(child).is_none());
+    }
     let children5 = children_of(node5).expect("children of 5");
     assert_eq!(vec![2], sorted_labels(children5));
     let children2 = children_of(&children5[0]).expect("children of 2");

@@ -32,6 +32,9 @@
 //! - `third_party/blink/public/platform/tracked_child_url_loader_factory_bundle.h` and
 //!   `third_party/blink/renderer/platform/loader/tracked_child_url_loader_factory_bundle.cc`
 //!   (module `tracked_child_url_loader_factory_bundle`)
+//! - The two `.cc` files above are not in the slice file, so PORTED.tsv has no
+//!   rows for their functions. Their functions are ported in the two modules,
+//!   as the module documentation describes.
 //! - `third_party/blink/public/platform/web_content_settings_client.h`
 //! - `third_party/blink/public/platform/web_text_input_type.h`
 //! - `third_party/blink/renderer/bindings/core/v8/serialization/serialization_tag.h`
@@ -41,8 +44,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because some of its files and tests have
-//! not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Mojo encodings in this crate
 //!
@@ -178,6 +181,10 @@
 //!   C++ `SequencedTaskRunner` posts are posts to that queue. The details are in
 //!   the module documentation of `child_url_loader_factory_bundle` and
 //!   `tracked_child_url_loader_factory_bundle`.
+//! - `PassInterface()` and `UpdateThisAndAllClones` clone the factories where the
+//!   C++ moves them, because the base bundle of `third-party-blink-s3` has no
+//!   pass-through. Each factory of the host gets one extra `Clone` call. See the
+//!   module documentation of `tracked_child_url_loader_factory_bundle`.
 //! - Where the C++ code uses a CHECK on its input, the crate returns `None`
 //!   (`encode_page_state` on a null referenced file).
 

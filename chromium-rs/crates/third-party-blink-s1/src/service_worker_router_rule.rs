@@ -90,13 +90,38 @@ impl<P: PartialEq> PartialEq for ServiceWorkerRouterNotCondition<P> {
 
 /// `ServiceWorkerRouterCondition`: a router condition, with at most one of its
 /// members set in a valid condition.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug, PartialEq)]
 pub struct ServiceWorkerRouterCondition<P> {
     url_pattern: Option<SafeUrlPattern<P>>,
     request: Option<ServiceWorkerRouterRequestCondition>,
     running_status: Option<ServiceWorkerRouterRunningStatusCondition>,
     or_condition: Option<ServiceWorkerRouterOrCondition<P>>,
     not_condition: Option<ServiceWorkerRouterNotCondition<P>>,
+}
+
+impl<P: Clone> Clone for ServiceWorkerRouterCondition<P> {
+    /// The C++ copy constructor, which copies each member.
+    fn clone(&self) -> Self {
+        Self {
+            url_pattern: self.url_pattern.clone(),
+            request: self.request.clone(),
+            running_status: self.running_status,
+            or_condition: self.or_condition.clone(),
+            not_condition: self.not_condition.clone(),
+        }
+    }
+
+    /// The C++ copy assignment, which is member-wise. Each `std::optional` is
+    /// assigned as in C++: when both sides have a value, the value is assigned
+    /// with its own `operator=`, which keeps the target's not condition when the
+    /// source has none.
+    fn clone_from(&mut self, other: &Self) {
+        self.url_pattern.clone_from(&other.url_pattern);
+        self.request.clone_from(&other.request);
+        self.running_status.clone_from(&other.running_status);
+        self.or_condition.clone_from(&other.or_condition);
+        self.not_condition.clone_from(&other.not_condition);
+    }
 }
 
 /// `ServiceWorkerRouterCondition::MemberRef`: a mutable reference to each member.
@@ -377,6 +402,31 @@ mod tests {
         // The copy constructor of the C++ class: copying an empty value gives
         // an empty value.
         assert!(empty.clone().condition.is_none());
+    }
+
+    #[test]
+    fn condition_assignment_is_member_wise_like_the_cpp_copy_assignment() {
+        // `ServiceWorkerRouterCondition` has the default copy assignment, which
+        // assigns each `std::optional` member. The not condition of the target
+        // is kept when the source has an empty not condition inside.
+        let filled = ServiceWorkerRouterNotCondition {
+            condition: Some(Box::new(Condition::with_request(request("GET")))),
+        };
+        let empty: ServiceWorkerRouterNotCondition<u8> = ServiceWorkerRouterNotCondition::default();
+        let mut target = Condition::with_not_condition(filled.clone());
+        let source = Condition::with_not_condition(empty);
+        target.clone_from(&source);
+        assert_eq!(target, Condition::with_not_condition(filled.clone()));
+
+        // A source without a value for a member resets that member.
+        let mut target = Condition::with_not_condition(filled);
+        target.clone_from(&Condition::with_request(request("PUT")));
+        assert!(target.get().3.is_none());
+        assert!(target.get().4.is_none());
+        assert_eq!(
+            target.get().1.as_ref().and_then(|r| r.method.clone()),
+            Some("PUT".to_string())
+        );
     }
 
     #[test]

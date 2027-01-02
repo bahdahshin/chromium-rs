@@ -198,11 +198,14 @@ pub mod mojom {
         Image,
     }
 
-    /// `lens::mojom::WritingDirection`. Only the value that the tests use is given.
+    /// `lens::mojom::WritingDirection` (`text.mojom`). The discriminants are the
+    /// numbers of the mojom file.
     #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
     pub enum WritingDirection {
         #[default]
-        DefaultWritingDirectionLeftToRight,
+        LeftToRight = 0,
+        RightToLeft = 1,
+        TopToBottom = 2,
     }
 
     /// `lens::mojom::Vertex`.
@@ -342,9 +345,9 @@ pub(crate) fn proto_to_mojo_box_coordinate_type(
 /// The mojom writing direction of a proto writing direction.
 fn proto_to_mojo_writing_direction(direction: WritingDirection) -> MojomWritingDirection {
     match direction {
-        WritingDirection::DefaultWritingDirectionLeftToRight => {
-            MojomWritingDirection::DefaultWritingDirectionLeftToRight
-        }
+        // The C++ casts the proto value to the mojom enum, and the only proto
+        // value here is the first one, which is 0 and is `kLeftToRight`.
+        WritingDirection::DefaultWritingDirectionLeftToRight => MojomWritingDirection::LeftToRight,
     }
 }
 

@@ -1,0 +1,42 @@
+[package]
+name = "components-sync-device-info-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync_device_info"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-language-detection-s1 = { path = "../components-language-detection-s1" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-sync-s9 = { path = "../components-sync-s9" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-viz-s2 = { path = "../components-viz-s2" }
+components-viz-s3 = { path = "../components-viz-s3" }
+components-viz-s4 = { path = "../components-viz-s4" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+content-browser-s11 = { path = "../content-browser-s11" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

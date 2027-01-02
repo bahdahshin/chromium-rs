@@ -202,8 +202,10 @@ fn build_url_with_dark_mode() {
     assert_eq!(query_value(&url, "color_scheme").as_deref(), Some("dark"));
 
     let ppc_list = parsed_ppc(&url);
+    assert_eq!(ppc_list.len(), 5);
     // Field 3: PresentationParams [locale, color_theme]
     let presentation_params = list_at(&ppc_list, 3);
+    assert_eq!(presentation_params.len(), 2);
     assert_eq!(int_at(presentation_params, 1), 2); // 2 is dark
 }
 

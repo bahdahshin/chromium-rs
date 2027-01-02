@@ -15,11 +15,13 @@
 //!   has no methods in `components-sync-s5`, so the store of the sync model
 //!   cannot be used here. The factory is [`GeminiThreadStoreFactory`].
 //! - The store calls back through a queue. A callback that the store runs
-//!   stores its result, and the bridge processes the queue when its method
-//!   returns, or when the owner calls `process_store_results`. So the bridge
-//!   never runs inside a store call, and the change processor and the
-//!   observers are only called from the bridge. In C++ the callbacks are
-//!   posted to the same sequence.
+//!   stores its result and calls the poster set by
+//!   `set_store_results_poster`. The owner posts a task that runs
+//!   `process_store_results` on the bridge, so a late answer is processed
+//!   without another call. The bridge also processes the queue when one of its
+//!   methods that call the store returns. So the bridge never runs inside a store call, and the
+//!   change processor and the observers are only called from the bridge. In
+//!   C++ the callbacks are posted to the same sequence.
 //! - `InvalidateWeakPtrs()` of `ApplyDisableSyncChanges` is the replacement of
 //!   the queue: the queue is replaced, and the callbacks that are still pending
 //!   write to the old queue, which is not processed any more.
@@ -129,7 +131,31 @@ enum StoreEvent {
     Committed(Option<ModelError>),
 }
 
-type EventQueue = Rc<RefCell<VecDeque<StoreEvent>>>;
+/// The results that the store gives, and how the owner learns of them.
+#[derive(Default)]
+struct StoreEvents {
+    queue: RefCell<VecDeque<StoreEvent>>,
+    // Set by the owner through `set_store_results_poster`. Called after each
+    // result is queued, and must arrange for `process_store_results` to run.
+    wake: RefCell<Option<Rc<dyn Fn()>>>,
+}
+
+impl StoreEvents {
+    /// Queues `event`, then calls the poster. No borrow is held during the call.
+    fn push(&self, event: StoreEvent) {
+        self.queue.borrow_mut().push_back(event);
+        self.wake();
+    }
+
+    fn wake(&self) {
+        let wake = self.wake.borrow().clone();
+        if let Some(wake) = wake {
+            wake();
+        }
+    }
+}
+
+type EventQueue = Rc<StoreEvents>;
 
 /// `GeminiThreadSyncBridge`. `P` is the change processor.
 pub struct GeminiThreadSyncBridge<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> {
@@ -151,19 +177,29 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
             data_type_store: None,
             gemini_thread_specifics: HashMap::new(),
             observers: Vec::new(),
-            events: Rc::new(RefCell::new(VecDeque::new())),
+            events: Rc::new(StoreEvents::default()),
         };
         let queue = Rc::clone(&bridge.events);
         store_factory(
             DataType::GeminiThread,
             Box::new(move |error, store| {
-                queue
-                    .borrow_mut()
-                    .push_back(StoreEvent::StoreCreated(error, store));
+                queue.push(StoreEvent::StoreCreated(error, store));
             }),
         );
         bridge.process_store_results();
         bridge
+    }
+
+    /// Sets how the owner learns that the store has answered. `post` is called
+    /// after each result is queued, with no borrow of the bridge held. It must
+    /// arrange for [`Self::process_store_results`] to run on the bridge later,
+    /// for example in a task of a `TaskQueue` that holds the bridge weakly. A
+    /// result that is already queued is posted at once.
+    pub fn set_store_results_poster(&mut self, post: impl Fn() + 'static) {
+        *self.events.wake.borrow_mut() = Some(Rc::new(post));
+        if !self.events.queue.borrow().is_empty() {
+            self.events.wake();
+        }
     }
 
     /// `GetThreads`: all threads, in no particular order.
@@ -206,7 +242,7 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
         store.commit_write_batch(
             batch,
             Box::new(move |error| {
-                queue.borrow_mut().push_back(StoreEvent::Committed(error));
+                queue.push(StoreEvent::Committed(error));
             }),
         );
         self.process_store_results();
@@ -232,13 +268,13 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
     /// Processes the results that the store has given, until there are none
     /// left. The results may start more store calls, which are processed too.
     ///
-    /// The bridge processes the results when one of its methods returns. A
-    /// store that answers later, after the method has returned, needs its
-    /// owner to call this method when the store has answered. Otherwise the
+    /// A store that answers after a bridge method has returned is processed
+    /// when the owner runs this method, which the poster set with
+    /// [`Self::set_store_results_poster`] arranges. Until a poster is set, the
     /// results wait for the next call of a bridge method.
     pub fn process_store_results(&mut self) {
         loop {
-            let event = self.events.borrow_mut().pop_front();
+            let event = self.events.queue.borrow_mut().pop_front();
             let Some(event) = event else {
                 break;
             };
@@ -272,9 +308,7 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
             return;
         };
         store.read_all_data(Box::new(move |error, entries| {
-            queue
-                .borrow_mut()
-                .push_back(StoreEvent::ReadAllData(error, entries));
+            queue.push(StoreEvent::ReadAllData(error, entries));
         }));
     }
 
@@ -306,9 +340,7 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
         let queue = Rc::clone(&self.events);
         if let Some(store) = self.data_type_store.as_mut() {
             store.read_all_metadata(Box::new(move |error, batch| {
-                queue
-                    .borrow_mut()
-                    .push_back(StoreEvent::ReadAllMetadata(error, batch));
+                queue.push(StoreEvent::ReadAllMetadata(error, batch));
             }));
         }
     }
@@ -478,8 +510,11 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> DataTypeSyncBridg
             store.delete_all_data_and_metadata(delete_metadata_change_list, Box::new(|_| {}));
         }
         // InvalidateWeakPtrs(): the callbacks that are still pending write to
-        // the old queue, which is not processed any more.
-        self.events = Rc::new(RefCell::new(VecDeque::new()));
+        // the old queue, which is not processed any more. The old queue loses
+        // its poster, so they do not post either. The owner's poster stays.
+        let poster = self.events.wake.borrow_mut().take();
+        self.events = Rc::new(StoreEvents::default());
+        *self.events.wake.borrow_mut() = poster;
         self.process_store_results();
     }
 
@@ -565,7 +600,7 @@ impl<P: DataTypeLocalChangeProcessor<EntityData = EntityData>> GeminiThreadSyncB
         store.commit_write_batch(
             batch,
             Box::new(move |error| {
-                queue.borrow_mut().push_back(StoreEvent::Committed(error));
+                queue.push(StoreEvent::Committed(error));
             }),
         );
 

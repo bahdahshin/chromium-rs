@@ -1,0 +1,119 @@
+# C++ file	lines	function	in Rust
+chrome/browser/dino/dino_prefs.h	19	(file)	ported in src/dino_prefs.rs (DINO_BOOKMARK_PROMPT_MAX_TIMES_SHOWN, prefs)
+chrome/browser/dino/dino_prefs.cc	14	(file)	ported in src/dino_prefs.rs
+chrome/browser/dino/dino_prefs.cc	14	RegisterProfilePrefs	register_profile_prefs
+chrome/browser/extensions/api/declarative_content/content_condition.h	30	(file)	ported in src/content_condition.rs (ContentCondition)
+chrome/browser/extensions/api/declarative_content/content_condition.cc	63	(file)	ported in src/content_condition.rs
+chrome/browser/extensions/api/declarative_content/content_condition.cc	63	ContentCondition::ContentCondition	ContentCondition::new
+chrome/browser/extensions/api/declarative_content/content_condition.cc	63	CreateContentCondition	create_content_condition
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.h	35	(file)	ported in src/geic_url_allowlist.rs
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	(file)	ported in src/geic_url_allowlist.rs
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	MatchesHostPattern	matches_host_pattern
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	GetPairedWorkforceAuthDomain	get_paired_workforce_auth_domain
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	GetPairedPreProductionWorkforceAuthDomain	get_paired_pre_production_workforce_auth_domain
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	ParseWorkforceAuthPortalUrlInternal	parse_workforce_auth_portal_url_internal
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	MatchesPathPrefixOrSegment	matches_path_prefix_or_segment
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	IsAllowedGeminiEnterpriseHost	is_allowed_gemini_enterprise_host
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	IsAllowedGeminiEnterprisePreProductionHost	is_allowed_gemini_enterprise_pre_production_host
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	ParseWorkforceAuthPortalUrl	parse_workforce_auth_portal_url
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	ParsePreProductionWorkforceAuthPortalUrl	parse_pre_production_workforce_auth_portal_url
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	IsPairedWorkforceAuthPortalOrigin	is_paired_workforce_auth_portal_origin
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	IsWorkforceAuthPortalHost	is_workforce_auth_portal_host
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	IsWorkforceAuthPortalInteractiveSignInPath	is_workforce_auth_portal_interactive_sign_in_path
+chrome/browser/glic/gemini_enterprise/geic_url_allowlist.cc	253	BuildWorkforceSignInTabUrl	build_workforce_sign_in_tab_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.h	55	(file)	ported in src/geic_guest_url.rs
+chrome/browser/glic/gemini_enterprise/geic_guest_url.h	55	GeicGuestUrl::url	GeicGuestUrl::url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.h	55	GeicGuestUrl::source	GeicGuestUrl::source
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	(file)	ported in src/geic_guest_url.rs
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsPreProductionEnterpriseGoogleComHost	is_pre_production_enterprise_google_com_host
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GetBareSidePanelClientType	get_bare_side_panel_client_type
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GetGeminiAgentCidPathPattern	matches_gemini_agent_cid_path
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	StripSingleTrailingSlash	strip_single_trailing_slash
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsGeminiAgentSidePanelPrefix	is_gemini_agent_side_panel_prefix
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	ClassifyGuestClientUrl	classify_guest_client_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsSecureGuestUrl	is_secure_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsValidPolicyGuestUrl	is_valid_policy_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsValidFinchGuestUrl	is_valid_finch_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	ToUnwrappedGuestUrl	to_unwrapped_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	UnwrapPolicyGuestUrl	unwrap_policy_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	UnwrapFinchGuestUrl	unwrap_finch_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	FinalizeGuestUrl	finalize_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GetDefaultEnterpriseMount	get_default_enterprise_mount
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GetGeicSkillsPath	get_geic_skills_path
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	RemoveIgnoredGuestUrlKeyQueryParams	remove_ignored_guest_url_key_query_params
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	IsSidePanelPath	is_side_panel_path
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	CanonicalizeGuestUrl	canonicalize_guest_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::FromSwitch	GeicGuestUrl::from_switch
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::FromPolicy	GeicGuestUrl::from_policy
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::FromFinch	GeicGuestUrl::from_finch
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::GeicGuestUrl	GeicGuestUrl::new
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::GetGuestUrlKey	GeicGuestUrl::get_guest_url_key
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::SkillsUrl	GeicGuestUrl::skills_url
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::GetClientType	GeicGuestUrl::get_client_type
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::IsBareRoot	GeicGuestUrl::is_bare_root
+chrome/browser/glic/gemini_enterprise/geic_guest_url.cc	389	GeicGuestUrl::GetClientTypeForNavigation	GeicGuestUrl::get_client_type_for_navigation
+chrome/browser/glic/glic_settings_util.h	17	(file)	ported in src/glic_settings_util.rs: the Open* functions, which take a GlicSettingsBrowser instead of a Profile
+chrome/browser/glic/glic_settings_util.cc	22	(file)	ported in src/glic_settings_util.rs
+chrome/browser/glic/glic_settings_util.cc	22	GetHelpCenterUrl	get_help_center_url
+chrome/browser/glic/host/glic_drive_picker_account_util.h	56	(file)	ported in src/glic_drive_picker_account_util.rs
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	(file)	ported in src/glic_drive_picker_account_util.rs
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	CheckCookieJar	check_cookie_jar
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	CheckDrivePickerPrimaryAccount	check_drive_picker_primary_account
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	CheckDrivePickerAccount	check_drive_picker_account
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::DrivePickerAccountWatcher	DrivePickerAccountWatcher::new
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnPrimaryAccountChanged	DrivePickerAccountWatcher::on_primary_account_changed
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnRefreshTokenRemovedForAccount	DrivePickerAccountWatcher::on_refresh_token_removed_for_account
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnErrorStateOfRefreshTokenUpdatedForAccount	DrivePickerAccountWatcher::on_error_state_of_refresh_token_updated_for_account
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnAccountsInCookieUpdated	DrivePickerAccountWatcher::on_accounts_in_cookie_updated
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnAccountsCookieDeletedByUserAction	DrivePickerAccountWatcher::on_accounts_cookie_deleted_by_user_action
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::OnIdentityManagerShutdown	DrivePickerAccountWatcher::on_identity_manager_shutdown
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::EvaluatePrimaryAccountAndToken	WatcherState::evaluate_primary_account_and_token
+chrome/browser/glic/host/glic_drive_picker_account_util.cc	121	DrivePickerAccountWatcher::Report	WatcherState::report
+chrome/browser/glic/public/glic_conversation_util.h	13	(file)	ported in src/glic_conversation_util.rs
+chrome/browser/glic/public/glic_conversation_util.cc	18	(file)	ported in src/glic_conversation_util.rs
+chrome/browser/glic/public/glic_conversation_util.cc	18	GetGeminiConversationId	get_gemini_conversation_id
+chrome/browser/launchpad/tasks_store.h	35	(file)	ported in src/tasks_store.rs (TasksStore)
+chrome/browser/launchpad/tasks_store.cc	50	(file)	ported in src/tasks_store.rs
+chrome/browser/launchpad/tasks_store.cc	50	TasksStore::TasksStore	TasksStore::new
+chrome/browser/launchpad/tasks_store.cc	50	TasksStore::AddAllTasks	TasksStore::add_all_tasks
+chrome/browser/launchpad/tasks_store.cc	50	TasksStore::UpdateTaskStatus	TasksStore::update_task_status
+chrome/browser/launchpad/tasks_store.cc	50	TasksStore::Clear	TasksStore::clear
+chrome/browser/launchpad/tasks_store.cc	50	TasksStore::GetAllTasks	TasksStore::get_all_tasks
+chrome/browser/lookalikes/lookalike_url_tab_storage.h	36	(file)	ported in src/lookalike_url_tab_storage.rs (LookalikeUrlTabStorage, InterstitialParams)
+chrome/browser/lookalikes/lookalike_url_tab_storage.cc	38	(file)	ported in src/lookalike_url_tab_storage.rs
+chrome/browser/lookalikes/lookalike_url_tab_storage.cc	38	LookalikeUrlTabStorage::GetOrCreate	LookalikeUrlTabStorage::get_or_create
+chrome/browser/lookalikes/lookalike_url_tab_storage.cc	38	LookalikeUrlTabStorage::OnLookalikeInterstitialShown	LookalikeUrlTabStorage::on_lookalike_interstitial_shown
+chrome/browser/lookalikes/lookalike_url_tab_storage.cc	38	LookalikeUrlTabStorage::ClearInterstitialParams	LookalikeUrlTabStorage::clear_interstitial_params
+chrome/browser/lookalikes/lookalike_url_tab_storage.cc	38	LookalikeUrlTabStorage::GetInterstitialParams	LookalikeUrlTabStorage::get_interstitial_params
+chrome/browser/media/router/discovery/discovery_network_info.h	18	(file)	ported in src/discovery_network_info.rs
+chrome/browser/media/router/discovery/discovery_network_info.cc	12	(file)	ported in src/discovery_network_info.rs
+chrome/browser/media/router/discovery/discovery_network_info.cc	12	DiscoveryNetworkInfo::DiscoveryNetworkInfo	DiscoveryNetworkInfo::new
+chrome/browser/context_hub/project_resume/project_card_sanitizer.h	12	(file)	ported in src/project_card_sanitizer.rs
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	(file)	ported in src/project_card_sanitizer.rs
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	IsOpenableUrl	is_openable_url
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	TrimmedCopy	trimmed_copy
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	SanitizeReference	sanitize_reference
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	SanitizeReferences	sanitize_references
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	SanitizeTextItems	sanitize_text_items
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	IsValidDate	is_valid_date
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	SanitizeCard	sanitize_card
+chrome/browser/context_hub/project_resume/project_card_sanitizer.cc	161	SanitizeProjectCards	sanitize_project_cards
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.h	47	(file)	ported in src/cache_encryption_provider_impl.rs
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	(file)	ported in src/cache_encryption_provider_impl.rs
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	CacheEncryptionProviderImpl::CacheEncryptionProviderImpl	CacheEncryptionProviderImpl::new
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	CacheEncryptionProviderImpl::GetEncryptedCacheEncryptionKey	CacheEncryptionProviderImpl::get_encrypted_cache_encryption_key
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	CacheEncryptionProviderImpl::OnEncryptorReadyForKey	on_encryptor_ready_for_key
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	CacheEncryptionProviderImpl::BindNewRemote	CacheEncryptionProviderImpl::bind_new_remote
+chrome/browser/enterprise/encryption/cache_encryption_provider_impl.cc	105	CacheEncryptionProviderImpl::~CacheEncryptionProviderImpl	builtin Drop (the state is freed with the object)
+chrome/browser/extensions/service_worker_startup_deferral.h	39	(file)	ported in src/service_worker_startup_deferral.rs
+chrome/browser/extensions/service_worker_startup_deferral.h	39	ServiceWorkerStartupDeferral::is_deferring	ServiceWorkerStartupDeferral::is_deferring
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	(file)	ported in src/service_worker_startup_deferral.rs
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::ServiceWorkerStartupDeferral	ServiceWorkerStartupDeferral::new
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::RegisterCallback	ServiceWorkerStartupDeferral::register_callback
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::MonitorWebContents	ServiceWorkerStartupDeferral::monitor_web_contents
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::StartTimer	start_timer
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::Complete	complete
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::NotifyCallbacks	notify_callbacks
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::DidFirstVisuallyNonEmptyPaint	ObserverTarget::did_first_visually_non_empty_paint
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::WebContentsDestroyed	ObserverTarget::web_contents_destroyed
+chrome/browser/extensions/service_worker_startup_deferral.cc	74	ServiceWorkerStartupDeferral::~ServiceWorkerStartupDeferral	ServiceWorkerStartupDeferral::drop

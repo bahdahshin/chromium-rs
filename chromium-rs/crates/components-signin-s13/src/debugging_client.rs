@@ -56,10 +56,7 @@ impl Client for DebuggingClient {
     ) {
     }
 
-    fn on_download_succeeded(&mut self, _guid: &str, _completion_info: &CompletionInfo) {
-        // The downloaded file is removed after the timeout window in the
-        // service, and not by this client.
-    }
+    fn on_download_succeeded(&mut self, _guid: &str, _completion_info: &CompletionInfo) {}
 
     fn can_service_remove_downloaded_file(&mut self, _guid: &str, _force_delete: bool) -> bool {
         true

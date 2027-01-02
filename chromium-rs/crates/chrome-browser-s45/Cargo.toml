@@ -1,0 +1,60 @@
+[package]
+name = "chrome-browser-s45"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ash/app_list/search/essential_search"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+ash-constants-s2 = { path = "../ash-constants-s2" }
+chrome-browser-s1 = { path = "../chrome-browser-s1" }
+chrome-browser-s22 = { path = "../chrome-browser-s22" }
+chrome-browser-s3 = { path = "../chrome-browser-s3" }
+chrome-browser-s31 = { path = "../chrome-browser-s31" }
+components-services-s2 = { path = "../components-services-s2" }
+chrome-browser-s8 = { path = "../chrome-browser-s8" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s15 = { path = "../chromeos-ash-s15" }
+chromeos-ash-s22 = { path = "../chromeos-ash-s22" }
+chromeos-ash-s30 = { path = "../chromeos-ash-s30" }
+chromeos-ash-s35 = { path = "../chromeos-ash-s35" }
+chromeos-ash-s38 = { path = "../chromeos-ash-s38" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-viz-s3 = { path = "../components-viz-s3" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s6 = { path = "../content-public-s6" }
+dbus-s1 = { path = "../dbus-s1" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+ui-base-s4 = { path = "../ui-base-s4" }
+ui-display-s1 = { path = "../ui-display-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+components-autofill-s13 = { path = "../components-autofill-s13" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

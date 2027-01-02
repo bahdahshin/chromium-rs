@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 34 tests of the throttling URL
-//! loader are not ported, and the manifest and some other files have not been
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -69,8 +68,9 @@
 //!   to a `Remote` after unbind. The reset reason of
 //!   `ResetWithReason` is not sent, since pipes carry no reason. The
 //!   `DCHECK_IS_ON()` check `CheckThrottleWillNotCauseCorsPreflight` and the
-//!   `TRACE_EVENT` calls are not ported. The `DeleteSoon` of throttles is
-//!   replaced by `Rc` lifetimes. The body that is absent is replaced by a closed
+//!   `TRACE_EVENT` calls are not ported. The throttles are released with the
+//!   loader state, and a handle dropped inside a delegate call posts their
+//!   release to the task queue, as `DeleteSoon()` does. The body that is absent is replaced by a closed
 //!   data pipe. A header name that is not UTF-8 closes the URL loader pipe. The
 //!   factory, the redirect computation and the header conversion are supplied
 //!   through the traits `ThrottlingUrlLoaderEnv` and `ThrottlingUrlLoaderFactory`.
@@ -95,15 +95,13 @@
 //!
 //! ## Tests not ported
 //!
-//! - `third_party/blink/common/loader/throttling_url_loader_unittest.cc`, 34
-//!   tests, is not ported yet. The class they drive is ported, see above. The
-//!   fixture needs a fake `ThrottlingUrlLoaderEnv` with the redirect
-//!   computation, and a fake `ThrottlingUrlLoaderFactory` that binds the
-//!   pending receiver and remote of the mojom pipes.
-//! - `third_party/blink/common/manifest/manifest_unittest.cc`: all 19 tests
-//!   are ported in `manifest_unittest.rs`, see above. The assertions are not
-//!   yet compared one by one: the C++ file has 154 `EXPECT_` and `ASSERT_`
-//!   lines, and `manifest_unittest.rs` has 78 lines with an assert.
+//! - `third_party/blink/common/loader/throttling_url_loader_unittest.cc`: all 34
+//!   tests are ported in `throttling_url_loader_tests`, see the module
+//!   documentation there for the differences of its fixture.
+//! - `third_party/blink/common/manifest/manifest_unittest.cc`: the 19 tests are
+//!   ported, see above. The 154 `EXPECT_` and `ASSERT_` lines of the C++ file
+//!   are not yet compared one by one with the 78 assertions of
+//!   `manifest_unittest.rs`.
 //! - `base/i18n/language_tag_unittest.cc`, `language_tag_matcher_unittest.cc` and
 //!   `language_tag_list_helper_unittest.cc`: 106 tests, left out. Each one runs a
 //!   class of `base/i18n` whose implementation file is in no slice and in no crate
@@ -221,10 +219,7 @@
 //!   The file `base/i18n/language_tag_perftest.cc` holds two performance tests,
 //!   `LanguageTagPerfTest.SmallTag` and `LanguageTagPerfTest.LargeTag`. They are
 //!   benchmarks, not unit tests, and time the same class, so they are left out too.
-//! - `third_party/blink/common/messaging/message_port_descriptor_unittest.cc` is
-//!   ported in `message_port_descriptor.rs`. Its three death tests are compiled
-//!   in debug builds only, since the C++ `DCHECK`s they check are `debug_assert!`s.
-//!
+
 //! ## Differences from the C++
 //!
 //! - `CloneableMessage::encoded_message` is an owned `Vec<u8>`, not a view.
@@ -255,6 +250,10 @@
 //! - `Manifest` equality does not compare the cached origin, as the C++
 //!   `operator==` does. The derived `PartialEq` of `ManifestData` is not
 //!   provided, since it would compare the origin.
+//! - `ThrottlingURLLoader`'s client receiver clears its pause in `Resume()`, as the
+//!   C++ `client_receiver_.Resume()` (`throttling_url_loader.cc`, lines 887 and 899)
+//!   does. The messages that were held while it was paused are dispatched in a
+//!   task of the loader's queue, after the caller has forwarded the response.
 //!
 pub mod cloneable_message;
 pub mod indexeddb_key;
@@ -269,4 +268,6 @@ pub mod permission_utils;
 pub mod safe_url_pattern;
 pub mod service_worker_router_rule;
 pub mod throttling_url_loader;
+#[cfg(test)]
+mod throttling_url_loader_tests;
 pub mod url_loader_throttle;

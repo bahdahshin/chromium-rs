@@ -31,14 +31,14 @@ chrome/browser/dino/dino_metrics.cc	54	RecordDinoVisitIphState	record_dino_visit
 chrome/browser/dino/dino_metrics.cc	54	RecordDinoSaverDaysSinceSave	record_dino_saver_days_since_save
 chrome/browser/dino/dino_metrics.cc	54	RecordDinoSaverBookmarkRetained28d	record_dino_saver_bookmark_retained_28d
 chrome/browser/dino/dino_metrics.cc	54	GetDinoImpressionSourceFromTransition	get_dino_impression_source_from_transition
-chrome/browser/extensions/api/image_writer_private/zip_extractor.h	29	(file)	missing ExtractionProperties (image_writer_utils.h) and zip::ZipReader are not in the crates, so only is_zip_file is ported
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	(file)	zip_extractor: is_zip_file, EXPECTED_MAGIC
+chrome/browser/extensions/api/image_writer_private/zip_extractor.h	29	(file)	zip_extractor: ZipExtractor, ZipReader, ZipEntry
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	(file)	zip_extractor: is_zip_file, extract, EXPECTED_MAGIC (as EXPECTED_MAGIC), base_name
 chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::IsZipFile	is_zip_file
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::Extract	missing needs ExtractionProperties and zip::ZipReader, which are not in the crates
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ZipExtractor	missing the object exists only for the asynchronous extraction, which needs zip::ZipReader
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ExtractImpl	missing needs zip::ZipReader and its asynchronous extraction to a file
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnError	missing it runs the failure callback of ExtractionProperties, which is not in the crates
-chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnComplete	missing it runs the complete callback of ExtractionProperties, which is not in the crates
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::Extract	extract
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ZipExtractor	ZipExtractor::new
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::ExtractImpl	ZipExtractor::extract_impl
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnError	ZipExtractor::on_error
+chrome/browser/extensions/api/image_writer_private/zip_extractor.cc	74	ZipExtractor::OnComplete	ZipExtractor::on_complete
 chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.h	34	(file)	PasswordAccessAuthTimeoutHandler, TimeoutCallback (the timer is RetainingOneShotTimer, a private type)
 chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.h	34	PasswordAccessAuthTimeoutHandler::start_auth_timer	PasswordAccessAuthTimeoutHandler::start_auth_timer
 chrome/browser/extensions/api/passwords_private/password_access_auth_timeout_handler.cc	26	(file)	password_access_auth_timeout_handler (RetainingOneShotTimer, private)
@@ -60,16 +60,16 @@ chrome/browser/font_pref_change_notifier.cc	57	FontPrefChangeNotifier::OnPrefere
 chrome/browser/glic/glic_net_log.h	7	(file)	glic_net_log: log_dummy_network_request_for_traffic_annotation
 chrome/browser/glic/glic_net_log.cc	69	(file)	glic_net_log: GLIC_WEB_UI_ANNOTATION_PROTO, GLIC_WEB_UI_TRAFFIC_ANNOTATION
 chrome/browser/glic/glic_net_log.cc	69	LogDummyNetworkRequestForTrafficAnnotation	log_dummy_network_request_for_traffic_annotation
-chrome/browser/glic/host/guest_util_internal.h	34	(file)	missing declarations only: BlockedGuestNavigation, GetLastWorkforceAuthPortalUrl, ClassifyBlockedGuestNavigation, GetGuestOriginBlockedReason, ClassifyBlockedGoogleDomain, RegisterGlicSignInCompletedCallback, StartGlicSignIn. Their parameters are content::NavigationHandle, content::WebContents, content::BrowserContext, Profile and the mojom GuestPageType, none of which is in the crates, and there is no .cc in scope
+chrome/browser/glic/host/guest_util_internal.h	34	(file)	guest_util_internal: GuestUtilInternal, BlockedGuestNavigation, GuestPageType
 chrome/browser/glic/service/glic_instance_limit_calculator.h	17	(file)	glic_instance_limit_calculator: calculate_awake_instances_limit
 chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	(file)	glic_instance_limit_calculator: GLIC_MAX_AWAKE_INSTANCES, GLIC_MAX_AWAKE_INSTANCES_LIMIT, GLIC_MAX_AWAKE_INSTANCES_MODERATE_PRESSURE_LIMIT, GLIC_MAX_AWAKE_INSTANCES_CRITICAL_PRESSURE_LIMIT
 chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	LerpBetweenThresholds	lerp_between_thresholds
 chrome/browser/glic/service/glic_instance_limit_calculator.cc	53	CalculateAwakeInstancesLimit	calculate_awake_instances_limit
-chrome/browser/lookalikes/safety_tip_ui.h	30	(file)	SafetyTipInteraction (ShowSafetyTipDialog missing: it takes content::WebContents, security_state::SafetyTipStatus and a close callback, and is implemented by platform UI that is not in the crates)
-chrome/browser/metrics/thread_watcher_report_hang.h	10	(file)	missing ShutdownHang is declared only for non-Android builds, and it only calls the crash-dump and debugger functions, which have no Rust counterpart
-chrome/browser/metrics/thread_watcher_report_hang.cc	24	(file)	missing the file only holds the hang reporter, which calls the crash-dump and debugger functions
-chrome/browser/metrics/thread_watcher_report_hang.cc	24	ReportThreadHang	missing it only calls base::debug::DumpWithoutCrashing or BreakDebugger, which have no Rust counterpart
-chrome/browser/metrics/thread_watcher_report_hang.cc	24	ShutdownHang	missing it only calls ReportThreadHang, which is missing
+chrome/browser/lookalikes/safety_tip_ui.h	30	(file)	SafetyTipInteraction, SafetyTipDialogUi
+chrome/browser/metrics/thread_watcher_report_hang.h	10	(file)	thread_watcher_report_hang: HangReport, shutdown_hang
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	(file)	thread_watcher_report_hang: report_thread_hang, report_thread_hang_with, shutdown_hang
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	ReportThreadHang	report_thread_hang
+chrome/browser/metrics/thread_watcher_report_hang.cc	24	ShutdownHang	shutdown_hang
 chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.h	102	(file)	nearby_connections_tcp_socket_factory: NearbyConnectionsTcpSocketFactory, ConnectTask, TcpSocketNetworkContext, TIME_TO_CONNECT_HISTOGRAM
 chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	(file)	nearby_connections_tcp_socket_factory (anonymous namespace has no constants)
 chrome/browser/nearby_sharing/tcp_socket/nearby_connections_tcp_socket_factory.cc	137	NearbyConnectionsTcpSocketFactory::ConnectTask::ConnectTask	ConnectTask::new

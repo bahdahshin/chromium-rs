@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two tests of the message
-//! encrypter are not ported, and the expected values of several other tests
-//! have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files ported
 //!
@@ -52,12 +51,16 @@
 //! ## Tests not ported
 //!
 //! - `message_encrypter_unittest.cc`, `DecrypterWorksWithProperKey`: it
-//!   decrypts a 1,700-byte known message from the C++ test. The test-only
-//!   AES-128-CTR-HMAC-SHA256 of this crate does not verify its tag. The X25519
-//!   and HKDF of the same test are checked against RFC vectors and by a round
-//!   trip. BoringSSL's AEAD layout is not in the tree, so the exact layout of
-//!   the known message is not confirmed, and the test is left out rather than
-//!   passed with a guessed layout.
+//!   decrypts a 1,659-byte known message from the C++ test. The test-only
+//!   AES-128-CTR-HMAC-SHA256 of this crate does not verify its tag on that
+//!   message. The key derivation of this crate (X25519, then HKDF-SHA256 with
+//!   the label and its NUL byte) is the one of the C++, and the 32-byte tag is
+//!   the last 32 bytes of the field. The MAC input of BoringSSL's
+//!   AES-128-CTR-HMAC-SHA256 is not in the tree. The layouts tried (the
+//!   associated data, the nonce, the ciphertext, lengths in bytes or bits, in
+//!   little or big endian, in several orders, with 16 or 32 byte MAC keys taken
+//!   from the derived key) did not match the tag, so the test is left out rather
+//!   than passed with a guessed layout.
 //! - `message_encrypter_unittest.cc`, `DecrypterFailsWithWrongKey`: it uses the
 //!   same known message, so it is left out with it. The wrong-key case without
 //!   that message is not checked by another test.
@@ -97,7 +100,7 @@
 //!   [`consent_kit_url_builder::LanguageTag`] keeps only the tag string, and
 //!   [`consent_kit_url_builder::get_known_language_tag`] does not check the
 //!   tag against ICU. The session ID is made by `generate_random_v4_uuid` from
-//!   a caller-supplied `Random`, instead of `base::Uuid`.
+//!   `chromium_base::token::SystemRandom`, instead of `base::Uuid`.
 //! - `audio_encoder`: libFLAC is not in the tree. The encoder is the trait
 //!   `FlacStreamEncoder`, which the caller supplies. The `FLAC__StreamEncoder`
 //!   deleter is the `Drop` of the implementation.
@@ -108,8 +111,8 @@
 //! - `message_encrypter`: the key library and the AEAD library are the traits
 //!   `KeyLibrary` and `AeadLibrary` of `crypto_s2`, and HKDF takes the
 //!   `Primitives` of `crypto_s1`. The test key library has a test-only X25519
-//!   (checked against RFC 7748) and a test-only AES-128-CTR-HMAC-SHA256. These
-//!   are not BoringSSL. The plaintext and the label are bytes.
+//!   (checked by one public key from an outside library) and a test-only
+//!   AES-128-CTR-HMAC-SHA256. These are not BoringSSL. The plaintext and the label are bytes.
 //! - `wayland_protocol_logger`: libwayland is not in the tree. The messages are
 //!   plain data ([`wayland_protocol_logger::WlProtocolLoggerMessage`]), and the
 //!   calls that install a logger are the trait

@@ -11,7 +11,7 @@
 
 use components_download_s1::clients::DownloadClient;
 use components_download_s1::entry::Entry;
-use std::rc::Rc;
+use std::rc::Weak;
 
 /// `Model::Client`: receives the results of the asynchronous calls of a
 /// [`Model`].
@@ -45,8 +45,10 @@ pub type EntryList = Vec<Entry>;
 /// to a store.
 pub trait Model {
     /// Initializes the model. [`ModelClient::on_model_ready`] is called in
-    /// response, asynchronously. The model can be used after that call.
-    fn initialize(&self, client: Rc<dyn ModelClient>);
+    /// response, asynchronously. The model can be used after that call. The
+    /// model does not own the client, as the C++ `Client*` is not owned: the
+    /// client is kept as a weak reference.
+    fn initialize(&self, client: Weak<dyn ModelClient>);
 
     /// Deletes and re-initializes the store.
     /// [`ModelClient::on_model_hard_recover_complete`] is called in response.

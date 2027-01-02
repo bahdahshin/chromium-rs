@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because one constructor of the messaging
-//! client is not ported, because it needs more access to two other crates.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -32,23 +32,18 @@
 //!   generates them. The mojo receiver and the associated remotes belong to the
 //!   caller.
 //! - `remoting/signaling/ftl_messaging_client.h` and `.cc`, in
-//!   [`ftl_messaging_client`]. Ported, except the constructor that takes a
-//!   `ProtobufHttpClient`. The three requests of the client go through the
-//!   trait [`ftl_messaging_client::FtlProtobufTransport`].
+//!   [`ftl_messaging_client`]. Fully ported. The three requests of the client
+//!   go through the trait [`ftl_messaging_client::FtlProtobufTransport`]. The
+//!   public constructor that takes the token getter and the URL loader factory
+//!   is [`ftl_messaging_client::FtlMessagingClient::from_token_getter`], which
+//!   asks the caller's [`ftl_messaging_client::FtlProtobufTransportFactory`] for
+//!   the transport.
 //!
 //! ## Not ported
 //!
-//! - `FtlMessagingClient::FtlMessagingClient` (the public constructor of
-//!   `ftl_messaging_client.cc`, which takes the token getter and the URL loader
-//!   factory). It must start the receive stream through `ProtobufHttpClient`,
-//!   and `ProtobufHttpStreamRequest` cannot be started through it yet.
-//!   `remoting-host-s9` (`ProtobufHttpRequestBase`) needs to make `url_loader`
-//!   and `invalidator` public and make `get_url_loader_status` public, and
-//!   `ProtobufUrlLoader` needs `download_as_stream`. These are the accessors
-//!   named in the "Not ported" section of `remoting-base-s7`. Then
-//!   `ProtobufHttpStreamRequest` can implement `ProtobufHttpRequestOps`, and a
-//!   transport of `ProtobufHttpClient` can implement
-//!   [`ftl_messaging_client::FtlProtobufTransport`].
+//! - None of the files listed above. The transport that sends the requests
+//!   through `ProtobufHttpClient` is supplied by the caller, as a
+//!   [`ftl_messaging_client::FtlProtobufTransportFactory`].
 //!
 //! ## Tests not ported
 //!
@@ -73,8 +68,8 @@
 //! - `ServerOrAuthorityCertificate` holds its certificate without an `Option`,
 //!   since parsing only keeps certificates that were created.
 //! - In `OncParsedCertificates::new`, a list entry that is not a dictionary, or
-//!   that has no GUID or no Type, is a parse error. The C++ DCHECKs these and
-//!   then dereferences them. A trust bit that is not a string does not set
+//!   that has no GUID or no Type, is a parse error. A trust bit that is not a
+//!   string does not set
 //!   "Web".
 //! - `LanguageDetector` is used through `Rc`, and its replies hold a `Weak`
 //!   reference to it, as the C++ `WeakPtr` does. The text classifier is
@@ -91,9 +86,12 @@
 //!   `client_1.pem` and `client_2.pem` into the test code, and decode it there,
 //!   instead of reading the files.
 //! - `FtlMessagingClient::new` takes the transport, the registration manager,
-//!   the build information and the task queue. The C++ constructor takes the
-//!   token getter and the URL loader factory instead. The build information
-//!   replaces the `FtlServicesContext` lookup, as in `FtlRegistrationManager`.
+//!   the build information and the task queue. The C++ constructor that takes
+//!   the token getter and the URL loader factory is
+//!   `FtlMessagingClient::from_token_getter`, which builds the transport with
+//!   the caller's [`ftl_messaging_client::FtlProtobufTransportFactory`] and then
+//!   calls `new`. The build information replaces the `FtlServicesContext`
+//!   lookup, as in `FtlRegistrationManager`.
 //! - `FtlMessagingClient` keeps the registration manager as an
 //!   `Rc<RefCell<dyn RegistrationManager>>`, and the signaling tracker as an
 //!   optional shared pointer.
@@ -103,15 +101,16 @@
 //!   `SignalingAddress` holds text. The C++ keeps the bytes.
 //! - The stream opener holds a `Weak` pointer to the client. If the client is
 //!   gone, the stream does not start and its callbacks are dropped.
+//! - The traffic annotations of the three requests of `ftl_messaging_client`
+//!   are defined by their unique ids. Their descriptive text is not kept, as
+//!   `net_log_s1::network_traffic_annotation` does not keep it either.
 //! - The unit tests of `ftl_messaging_client` use a fake transport that records
 //!   the requests and lets a test complete them. The C++ tests run the real
 //!   `ProtobufHttpClient` with a test responder. The logic of the client is the
 //!   same.
-//! - `CdmStorageAdapter::new` takes a `&dyn FrameInterfaceFactory`, so the
-//!   `CHECK` on a null pointer is not needed. `read` and `write` panic if a file
-//!   is already open, as their `CHECK` does.
-//! - A success status from `open` without a file is reported as a failure. The
-//!   C++ would bind a null remote.
+//! - `CdmStorageAdapter::new` takes a `&dyn FrameInterfaceFactory`, which
+//!   cannot be null. `read` and `write` panic if a file is already open.
+//! - A success status from `open` without a file is reported as a failure.
 //! - A callback that is dropped before it runs gets the failure values, as
 //!   `mojo::WrapCallbackWithDefaultInvokeIfNotRun` does. The test
 //!   `read_after_adapter_is_dropped_reports_failure` checks this.

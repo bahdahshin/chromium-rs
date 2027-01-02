@@ -37,8 +37,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the browser window capabilities
-//! are not fully ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -50,16 +50,11 @@
 //!   `BrowserInitState` is in no crate, so it is the trait `BrowserInitState`
 //!   with `is_pip()`, and the trait `HasBrowserInitState` gives the init state
 //!   of a window.
-//! - `DesktopBrowserWindowCapabilities` constructor, destructor and the two
-//!   `From` functions, from `internal/desktop_browser_window_capabilities.cc`.
-//!   They need the user data host of the window, which the window trait hands
-//!   out only by reference (`ScopedUnownedUserData` needs an `Rc`).
-//! - The five methods of `DesktopBrowserWindowCapabilities` that the trait
-//!   `DesktopBrowserWindowCapabilities` declares (`is_visible_on_screen`,
-//!   `is_attempting_to_close_browser`, `get_contents_size`,
-//!   `set_web_contents_blocked` and `allow_keyboard_lock_for_inner_contents`)
-//!   have no implementation in this crate. No concrete class implements the
-//!   trait yet.
+//! - The `WebContents` of the trait methods `set_web_contents_blocked` and
+//!   `allow_keyboard_lock_for_inner_contents` has no implementation in the tree,
+//!   so no unit test calls these two trait methods directly. Their bodies call
+//!   `block_web_contents` and `allow_keyboard_lock_with`, which the tests call
+//!   with fake contents and fake tab lookups.
 //! - The Android branch of `CreditCardScannerView`. The Linux side is ported:
 //!   `can_show()` is false and `create()` returns `None`.
 //! - The `CHECK(!IsInObserverList())` of `DownloadBubbleInfoChangeObserver`.
@@ -95,6 +90,16 @@
 //!   macros are `browser_animation_group_in_class!`, `browser_animation_motion_in_class!`
 //!   and `browser_animation_sequence_in_class!`: each declares and defines one
 //!   associated constant, inside an `impl` block of the class.
+//! - `DesktopBrowserWindowCapabilities` is `DesktopBrowserWindowCapabilitiesImpl`
+//!   in `desktop_browser_window_capabilities`. Its dependencies are the traits
+//!   `BrowserWindow`, `UnloadController`, `BrowserWindowModalDialogDelegate`,
+//!   `WebUiBrowserWindow` and `TabInterface`, with the type parameters of the
+//!   struct. It is shared through `Rc`, since it is registered in the user data
+//!   host of the window: `new` takes the host as `Rc<UnownedUserDataHost>`, and
+//!   `from_host` gives `Option<Rc<Self>>`. The C++ `const` and non-const `From`
+//!   overloads are that one function. Because the object is shared, the trait
+//!   method `set_web_contents_blocked` (declared with `&mut self`) calls the
+//!   method `block_web_contents`, which takes `&self`.
 //! - `BrowserActiveStateManager` borrows its window, takes the clock and the
 //!   histograms in its constructor, and records user actions through the
 //!   `UserActionRecorder` trait.
@@ -119,11 +124,13 @@
 //!   removed with `ui_gfx_s9::text_utils::remove_accelerator`.
 //! - The lens converter keeps the C++ mapping from proto to mojom enums by name.
 //!   The box coordinate type has its own mapping, `proto_to_mojo_box_coordinate_type`,
-//!   where the C++ converts the integer value. The stand-in `WritingDirection` of
-//!   the proto and of the mojom has only the left-to-right value that the tests
-//!   use, so other directions cannot be represented. Its `NOTREACHED()` defaults are not
-//!   needed, since a Rust `match` on the enums is exhaustive. The word type of the
-//!   lens text is not copied, as the C++ converter does not copy it.
+//!   where the C++ converts the integer value. The mojom `WritingDirection` of
+//!   `text.mojom` has its three values, with the numbers of that file. The proto
+//!   enum is a stand-in: its `.proto` file is not in the source tree, so it has only
+//!   the first value (0), which maps to `LeftToRight`. Other proto directions
+//!   cannot be represented. Its `NOTREACHED()` defaults are not needed, since a
+//!   Rust `match` on the enums is exhaustive. The word type of the lens text is
+//!   not copied, as the C++ converter does not copy it.
 
 pub mod actions_util;
 pub mod browser_active_state_manager;

@@ -27,7 +27,7 @@ use url_s3::origin::Origin;
 
 /// `Manifest::ImageResource`. Equality is the manual `PartialEq` of
 /// `manifest_builder`, which leaves out the purpose.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct ImageResource {
     pub src: GURL,
     /// The MIME type, as `std::u16string`.
@@ -182,16 +182,17 @@ impl<P> DisplayOverride<P> {
     }
 }
 
-/// `Manifest::Screenshot`.
-#[derive(Clone, Debug, PartialEq)]
+/// `Manifest::Screenshot`. The default form factor is `kUnknown`, as in C++.
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Screenshot {
     pub image: ImageResource,
     pub form_factor: ScreenshotFormFactor,
     pub label: Option<String16>,
 }
 
-/// `Manifest::FileHandler`.
-#[derive(Clone, Debug, PartialEq)]
+/// `Manifest::FileHandler`. The default launch type is `kSingleClient`, as in
+/// C++.
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct FileHandler {
     pub action: GURL,
     pub name: String16,
@@ -225,8 +226,8 @@ pub struct NoteTaking {
     pub new_note_url: GURL,
 }
 
-/// `Manifest::MigrateFrom`.
-#[derive(Clone, Debug, PartialEq)]
+/// `Manifest::MigrateFrom`. The default behavior is `kSuggest`, as in C++.
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct MigrateFrom {
     pub id: GURL,
     pub install_url: Option<GURL>,
@@ -294,7 +295,10 @@ pub struct Manifest<P> {
 }
 
 impl<P> Manifest<P> {
-    /// Makes a manifest from its shared data. The C++ constructor is private.
+    /// Makes a manifest from its shared data. The C++ constructor is private,
+    /// and it also sets the origin from the start URL. This one does not: the
+    /// origin is kept as it is in the data. `ManifestBuilder::build` sets it
+    /// before it calls this function.
     pub fn from_data(data: Rc<ManifestData<P>>) -> Self {
         Self { data }
     }

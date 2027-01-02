@@ -1,0 +1,41 @@
+[package]
+name = "media-base-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-crash-s1 = { path = "../components-crash-s1" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s12 = { path = "../media-base-s12" }
+media-base-s14 = { path = "../media-base-s14" }
+media-base-s2 = { path = "../media-base-s2" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s5 = { path = "../media-base-s5" }
+media-base-s6 = { path = "../media-base-s6" }
+media-base-s7 = { path = "../media-base-s7" }
+media-base-s8 = { path = "../media-base-s8" }
+media-base-s9 = { path = "../media-base-s9" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+third-party-blink-s10 = { path = "../third-party-blink-s10" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+
+[dev-dependencies]
+media-capabilities-s2 = { path = "../media-capabilities-s2" }

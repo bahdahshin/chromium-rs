@@ -1,0 +1,28 @@
+[package]
+name = "remoting-host-s21"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+crypto-s2 = { path = "../crypto-s2" }
+chromium-proto = { path = "../chromium-proto" }
+net-log-s1 = { path = "../net-log-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-base-s6 = { path = "../remoting-base-s6" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-host-s20 = { path = "../remoting-host-s20" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+remoting-signaling-s2 = { path = "../remoting-signaling-s2" }
+sandbox-linux-s1 = { path = "../sandbox-linux-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+ui-webui-s1 = { path = "../ui-webui-s1" }

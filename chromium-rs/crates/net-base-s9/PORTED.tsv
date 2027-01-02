@@ -1,0 +1,131 @@
+# C++ file	lines	function	in Rust
+net/base/elements_upload_data_stream.h	46	(file)	items ElementsUploadDataStream, SharedBuffer
+net/base/elements_upload_data_stream.cc	123	(file)	items none
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::ElementsUploadDataStream	ElementsUploadDataStream::new
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::CreateWithReader	ElementsUploadDataStream::create_with_reader
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::InitInternal	ElementsUploadDataStream::init
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::ReadInternal	Core::read_internal
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::IsInMemory	ElementsUploadDataStream::is_in_memory
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::GetElementReaders	ElementsUploadDataStream::with_element_readers
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::ResetInternal	Core::reset
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::InitElements	Core::init_elements
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::OnInitElementCompleted	on_init_element_completed
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::ReadElements	Core::read_elements
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::OnReadElementCompleted	on_read_element_completed
+net/base/elements_upload_data_stream.cc	123	ElementsUploadDataStream::ProcessReadResult	Core::process_read_result
+net/base/net_string_util_icu.cc	49	(file)	items IcuConversions, IcuNetStringUtil
+net/base/net_string_util_icu.cc	49	ConvertToUtf8	IcuNetStringUtil::convert_to_utf8
+net/base/net_string_util_icu.cc	49	ConvertToUtf8AndNormalize	IcuNetStringUtil::convert_to_utf8_and_normalize
+net/base/net_string_util_icu.cc	49	ConvertToUTF16	IcuNetStringUtil::convert_to_utf16
+net/base/net_string_util_icu.cc	49	ConvertToUTF16WithSubstitutions	IcuNetStringUtil::convert_to_utf16_with_substitutions
+net/base/net_string_util_icu.cc	49	ToUpperUsingLocale	IcuNetStringUtil::to_upper_using_locale
+net/base/pickle_url_types.h	43	(file)	items serialize_origin, deserialize_origin, origin_pickle_size
+net/base/pickle_url_types.h	43	PickleTraits<url::Origin>::Serialize	serialize_origin
+net/base/pickle_url_types.h	43	PickleTraits<url::Origin>::Deserialize	deserialize_origin
+net/base/pickle_url_types.h	43	PickleTraits<url::Origin>::PickleSize	origin_pickle_size
+net/base/url_search_params.h	25	(file)	items UrlSearchParams
+net/base/url_search_params.cc	39	(file)	items none
+net/base/url_search_params.cc	39	UrlSearchParams::UrlSearchParams	UrlSearchParams::new
+net/base/url_search_params.cc	39	UrlSearchParams::Sort	UrlSearchParams::sort
+net/base/url_search_params.cc	39	UrlSearchParams::DeleteAllWithNames	UrlSearchParams::delete_all_with_names
+net/base/url_search_params.cc	39	UrlSearchParams::DeleteAllExceptWithNames	UrlSearchParams::delete_all_except_with_names
+net/base/url_search_params.cc	39	UrlSearchParams::params	UrlSearchParams::params
+net/ssl/client_cert_store_empty.h	19	(file)	items ClientCertStoreEmpty
+net/ssl/client_cert_store_empty.cc	13	(file)	items none
+net/ssl/client_cert_store_empty.cc	13	ClientCertStoreEmpty::GetClientCerts	ClientCertStoreEmpty::get_client_certs
+net/device_bound_sessions/host_patterns.h	10	(file)	items is_valid_host_pattern, matches_host_pattern
+net/device_bound_sessions/host_patterns.cc	24	(file)	items none
+net/device_bound_sessions/host_patterns.cc	24	IsValidHostPattern	is_valid_host_pattern
+net/device_bound_sessions/host_patterns.cc	24	MatchesHostPattern	matches_host_pattern
+net/url_request/url_request_netlog_params.h	35	(file)	items none
+net/url_request/url_request_netlog_params.cc	57	(file)	items none
+net/url_request/url_request_netlog_params.cc	57	NetLogURLRequestConstructorParams	net_log_url_request_constructor_params
+net/url_request/url_request_netlog_params.cc	57	NetLogURLRequestStartParams	net_log_url_request_start_params
+pdf/ui/document_properties.h	13	(file)	items PdfPropertiesString, DocumentPropertiesServices
+pdf/ui/document_properties.cc	93	(file)	items none
+pdf/ui/document_properties.cc	93	ConvertPointsToInches	convert_points_to_inches
+pdf/ui/document_properties.cc	93	ConvertPointsToMillimeters	convert_points_to_millimeters
+pdf/ui/document_properties.cc	93	FormatLengthInInches	format_length_in_inches
+pdf/ui/document_properties.cc	93	FormatLengthInMillimeters	format_length_in_millimeters
+pdf/ui/document_properties.cc	93	GetOrientation	get_orientation
+pdf/ui/document_properties.cc	93	ShowInches	show_inches
+pdf/ui/document_properties.cc	93	FormatPageSize	format_page_size
+pdf/ui/document_properties.cc	93	FormatPdfVersion	format_pdf_version
+pdf/pdfium/pdfium_ink_transform.h	16	(file)	items FsMatrix
+pdf/pdfium/pdfium_ink_transform.cc	54	(file)	items none
+pdf/pdfium/pdfium_ink_transform.cc	54	CalculateTextBoxTransform	calculate_text_box_transform
+pdf/draw_utils/page_boundary_intersect.h	13	(file)	items calculate_page_boundary_intersect_point
+pdf/draw_utils/page_boundary_intersect.cc	61	(file)	items BOUNDARY_EPSILON
+pdf/draw_utils/page_boundary_intersect.cc	61	CalculatePageBoundaryIntersectPoint	calculate_page_boundary_intersect_point
+pdf/pdf_ink_dict_conversions.h	17	(file)	items none
+pdf/pdf_ink_dict_conversions.cc	58	(file)	items none
+pdf/pdf_ink_dict_conversions.cc	58	CheckColorIsWithinRange	check_color_is_within_range
+pdf/pdf_ink_dict_conversions.cc	58	GetColorFromDict	get_color_from_dict
+pdf/pdf_ink_dict_conversions.cc	58	SkColorToDict	sk_color_to_dict
+pdf/pdf_ink_dict_conversions.cc	58	GetRectFromDict	get_rect_from_dict
+pdf/pdf_ink_dict_conversions.cc	58	RectToDict	rect_to_dict
+pdf/pdf_ink_dict_conversions.cc	58	GetStylesFromDict	get_styles_from_dict
+pdf/pdf_ink_dict_conversions.cc	58	StylesToDict	styles_to_dict
+components/password_manager/core/browser/ui/post_save_compromised_helper.h	53	(file)	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.h	53	PostSaveCompromisedHelper::bubble_type	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.h	53	PostSaveCompromisedHelper::compromised_count	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.cc	94	(file)	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.cc	94	PostSaveCompromisedHelper::PostSaveCompromisedHelper	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.cc	94	PostSaveCompromisedHelper::AnalyzeLeakedCredentials	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.cc	94	PostSaveCompromisedHelper::OnGetPasswordStoreResultsOrErrorFrom	missing not ported yet: this crate is only partly written
+components/password_manager/core/browser/ui/post_save_compromised_helper.cc	94	PostSaveCompromisedHelper::AnalyzeLeakedCredentialsInternal	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.h	43	(file)	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	(file)	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	GetAuthData	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::EncryptedReportingJobConfiguration	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::~EncryptedReportingJobConfiguration	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::UpdatePayloadBeforeGetInternal	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::UpdateContext	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::ShouldRetry	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::OnURLLoadComplete	missing not ported yet: this crate is only partly written
+components/policy/core/common/cloud/encrypted_reporting_job_configuration.cc	93	EncryptedReportingJobConfiguration::GetUmaString	missing not ported yet: this crate is only partly written
+third_party/blink/common/page/content_to_visible_time_request.cc	58	(file)	missing implemented in third-party-blink-s4, not in this crate
+third_party/blink/common/page/content_to_visible_time_request.cc	58	RecordContentToVisibleTimeRequest::ExtractAllTabSwitchEvents	missing implemented in third-party-blink-s4, not in this crate
+third_party/blink/common/page/content_to_visible_time_request.cc	58	RecordContentToVisibleTimeRequest::ExtractTabSwitchEventsWithSavedFrame	missing implemented in third-party-blink-s4, not in this crate
+third_party/blink/common/page/content_to_visible_time_request.cc	58	RecordContentToVisibleTimeRequest::AllEventsAreTabSwitches	missing implemented in third-party-blink-s4, not in this crate
+third_party/blink/common/page/content_to_visible_time_request.cc	58	RecordContentToVisibleTimeRequest::AllEventsAreTabSwitchesWithSavedFrame	missing implemented in third-party-blink-s4, not in this crate
+third_party/blink/common/storage_key/storage_key_mojom_traits.cc	44	(file)	missing not ported yet: this crate is only partly written
+third_party/blink/common/storage_key/storage_key_mojom_traits.cc	44	StructTraits::Read	missing not ported yet: this crate is only partly written
+third_party/blink/renderer/platform/graphics/color_space_gamut.h	17	(file)	items ColorSpaceGamut, ColorSpaceGamutServices
+third_party/blink/renderer/platform/graphics/color_space_gamut.cc	31	(file)	items none
+third_party/blink/renderer/platform/graphics/color_space_gamut.cc	31	GetColorSpaceGamut	get_color_space_gamut
+ash/dbus/liveness_service_provider.h	30	(file)	missing not ported yet: this crate is only partly written
+ash/dbus/liveness_service_provider.cc	32	(file)	missing not ported yet: this crate is only partly written
+ash/dbus/liveness_service_provider.cc	32	LivenessServiceProvider::LivenessServiceProvider	missing not ported yet: this crate is only partly written
+ash/dbus/liveness_service_provider.cc	32	LivenessServiceProvider::Start	missing not ported yet: this crate is only partly written
+ash/dbus/liveness_service_provider.cc	32	LivenessServiceProvider::OnExported	missing not ported yet: this crate is only partly written
+ash/dbus/liveness_service_provider.cc	32	LivenessServiceProvider::CheckLiveness	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.h	34	(file)	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	(file)	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	OnExported	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	UrlHandlerServiceProvider::UrlHandlerServiceProvider	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	UrlHandlerServiceProvider::Start	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	UrlHandlerServiceProvider::UrlAllowed	missing not ported yet: this crate is only partly written
+ash/dbus/url_handler_service_provider.cc	67	UrlHandlerServiceProvider::OpenUrl	missing not ported yet: this crate is only partly written
+ash/quick_insert/views/quick_insert_positioning.h	18	(file)	items QuickInsertPositionType, get_quick_insert_anchor_bounds
+ash/quick_insert/views/quick_insert_positioning.cc	21	(file)	items PADDING_AROUND_CARET
+ash/quick_insert/views/quick_insert_positioning.cc	21	GetQuickInsertAnchorBounds	get_quick_insert_anchor_bounds
+ash/lobster/lobster_candidate_store.h	20	(file)	missing not ported yet: this crate is only partly written
+ash/lobster/lobster_candidate_store.cc	23	(file)	missing not ported yet: this crate is only partly written
+ash/lobster/lobster_candidate_store.cc	23	LobsterCandidateStore::Cache	missing not ported yet: this crate is only partly written
+ash/lobster/lobster_candidate_store.cc	23	LobsterCandidateStore::FindCandidateById	missing not ported yet: this crate is only partly written
+ash/lobster/lobster_candidate_store.cc	23	LobsterCandidateStore::Clear	missing not ported yet: this crate is only partly written
+ash/utility/cropping_util.h	12	(file)	missing not ported yet: this crate is only partly written
+ash/utility/cropping_util.cc	43	(file)	missing not ported yet: this crate is only partly written
+ash/utility/cropping_util.cc	43	CenterCropImage	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.h	51	(file)	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	(file)	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::EcheFeatureStatusProvider	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::~EcheFeatureStatusProvider	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::GetStatus	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::OnFeatureStatusChanged	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::OnConnectionStatusChanged	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::OnHostStatusChanged	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::OnFeatureStatesChanged	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::UpdateStatus	missing not ported yet: this crate is only partly written
+ash/webui/eche_app_ui/eche_feature_status_provider.cc	111	EcheFeatureStatusProvider::ComputeStatus	missing not ported yet: this crate is only partly written

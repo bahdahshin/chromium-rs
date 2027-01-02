@@ -30,8 +30,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the Gemini thread bridge handles
-//! the results of its store only at its next call.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -55,8 +55,8 @@
 //!   closures, `Rc`, and `Weak`. Tasks run on the runners that the caller
 //!   gives, through the `TaskRunner` or `SequencedTaskRunner` traits. Nothing
 //!   checks the sequence, as `SequenceChecker` is not ported.
-//! - `RefCountedClosureList` holds its callbacks in an `Rc`, and runs them when
-//!   the last `Rc` is dropped, in the order they were registered. C++ posts
+//! - `RefCountedClosureList::new` returns an `Rc`. Its callbacks run when the
+//!   last `Rc` is dropped, in the order they were registered. C++ posts
 //!   the deletion to a sequence, which is not done here.
 //! - `AppCapabilityAccessCache` keeps its observers as `Weak` references, in
 //!   `ObserverList`. The `CHECK(!IsInObserverList())` of the observer's
@@ -80,16 +80,22 @@
 //! - `image_sanitizer` takes the decoder as `Client::decode_image`, the PNG
 //!   encoder as a closure, and the current runner as a parameter. See the
 //!   module documentation.
-//! - Paths are raw bytes, as `base::FilePath` is.
-//! - `gemini_thread_sync_bridge`: the store calls back through a queue that
-//!   the bridge processes when its method returns, or when its owner calls
-//!   `process_store_results` after a store has answered later. So no callback
-//!   runs inside a store call. Results that wait for the next bridge call are
-//!   not processed before it. `ApplyDisableSyncChanges` replaces the queue, in
-//!   place of `InvalidateWeakPtrs`. Its observers are `Weak` references to
-//!   `RefCell`s. The fixture with the init specifics runs the store's answer
-//!   after the observer is added, as the C++ `SetUp` does, and checks that the
-//!   observer sees `OnGeminiThreadDataStoreLoaded`.
+//! - Paths are raw bytes, as `base::FilePath` is. The exception is the path of
+//!   `strict_relative_path_mojom_traits`: its generated mojom type keeps the
+//!   path as text, so a path that is not UTF-8 cannot reach `read`.
+//! - `gemini_thread_sync_bridge`: the store calls back through a queue. Each
+//!   result that the store gives is queued, and then the poster that the owner
+//!   set with `set_store_results_poster` is called. The owner's poster posts a
+//!   task to its `TaskQueue`, and the task runs `process_store_results` on the
+//!   bridge, so a late answer reaches the observers without another call. The
+//!   bridge also processes the queue when one of its methods that call the store returns. So no
+//!   callback runs inside a store call. Without a poster, a late answer waits
+//!   for the next bridge call. `ApplyDisableSyncChanges` replaces the queue, in
+//!   place of `InvalidateWeakPtrs`, and keeps the poster. Its observers are
+//!   `Weak` references to `RefCell`s. The fixture with the init specifics runs
+//!   the store's answer after the observer is added, as the C++ `SetUp` does,
+//!   and checks that the observer sees `OnGeminiThreadDataStoreLoaded` after
+//!   the posted task has run, without any other call.
 //! - `app_capability_access_cache` copies the (state, delta) pairs before it
 //!   notifies the observers, so no `RefCell` borrow is held while an observer
 //!   runs. The observers run in the same order.

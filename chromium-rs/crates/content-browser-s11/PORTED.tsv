@@ -1,0 +1,112 @@
+# C++ file	lines	function	in Rust
+content/browser/sandboxed_opaque_origin_creator.h	29	(file)	builtin module: only static functions and deleted constructors
+content/browser/sandboxed_opaque_origin_creator.cc	20	(file)	builtin module
+content/browser/sandboxed_opaque_origin_creator.cc	20	SandboxedOpaqueOriginCreator::CreateOriginForSandboxedFrame	create_origin_for_sandboxed_frame
+content/browser/sandboxed_opaque_origin_creator.cc	20	SandboxedOpaqueOriginCreator::CreateOriginForSandboxedFrameForTesting	create_origin_for_sandboxed_frame_for_testing
+content/browser/sms/sms_parser.h	41	(file)	SmsParsingStatus, SmsParserResult, SmsParser (types in sms_parser.rs)
+content/browser/sms/sms_parser.h	41	SmsParser::Result::IsValid	SmsParserResult::is_valid
+content/browser/sms/sms_parser.cc	81	(file)	builtin module: the RE2 pattern is the matcher find_otp_format in sms_parser.rs
+content/browser/sms/sms_parser.cc	81	ParseDomain	parse_domain
+content/browser/sms/sms_parser.cc	81	SmsParser::Result::Result	builtin struct literal of SmsParserResult
+content/browser/sms/sms_parser.cc	81	SmsParser::Result::Result	builtin struct literal of SmsParserResult
+content/browser/sms/sms_parser.cc	81	SmsParser::Result::TakeOriginList	SmsParserResult::take_origin_list
+content/browser/sms/sms_parser.cc	81	SmsParser::Parse	SmsParser::parse
+content/browser/webid/delegation/evt_verifier.h	52	(file)	EvtVerifierResult, EvtVerifierDeps, EvtExpectations, EvtVerifier and the trait EvtLibrary (in evt_verifier.rs)
+content/browser/webid/delegation/evt_verifier.cc	191	(file)	builtin module: the helpers are in evt_verifier.rs
+content/browser/webid/delegation/evt_verifier.cc	191	VerifyEVT	verify_evt
+content/browser/webid/delegation/evt_verifier.cc	191	VerifyKB	verify_kb
+content/browser/webid/delegation/evt_verifier.cc	191	EvtVerifier::Verify	EvtVerifier::verify
+content/browser/xr/metrics/session_tracker.h	49	(file)	SessionTracker<T> struct with the trait UkmEntry and the marker trait UkmRecorder
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::SessionTracker	SessionTracker::new
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::~SessionTracker	builtin Drop
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::ukm_entry	SessionTracker::ukm_entry
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::SetSessionEnd	SessionTracker::set_session_end
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::GetRoundedDurationInSeconds	SessionTracker::get_rounded_duration_in_seconds
+content/browser/xr/metrics/session_tracker.h	49	SessionTracker::RecordEntry	SessionTracker::record_entry
+content/app/locale_posix.h	6	(file)	LocaleCategory and the trait CLibraryLocale (in locale_posix.rs)
+content/app/locale_posix.cc	51	(file)	builtin module: the fallback category table is FALLBACK_CATEGORIES in locale_posix.rs
+content/app/locale_posix.cc	51	IsCtypeAsciiLocale	is_ctype_ascii_locale
+content/app/locale_posix.cc	51	InitializeCLibraryLocale	initialize_c_library_locale
+content/public/browser/unowned_inner_web_contents_client.h	19	(file)	PassKey struct, and the UnownedInnerWebContentsClient struct with only associated functions
+content/public/browser/unowned_inner_web_contents_client.cc	11	(file)	builtin module
+content/public/browser/unowned_inner_web_contents_client.cc	11	UnownedInnerWebContentsClient::GetPassKeyForTesting	UnownedInnerWebContentsClient::get_pass_key_for_testing
+content/public/browser/unowned_inner_web_contents_client.cc	11	UnownedInnerWebContentsClient::GetPassKey	UnownedInnerWebContentsClient::get_pass_key
+content/public/browser/direct_sockets_delegate.h	33	(file)	ProtocolType and RequestDetails (structs and enums), and the trait DirectSocketsDelegate with associated types BrowserContext and RenderFrameHost
+content/public/browser/direct_sockets_delegate.h	33	DirectSocketsDelegate::AreDirectSocketsAllowed	DirectSocketsDelegate::are_direct_sockets_allowed
+content/public/browser/direct_sockets_delegate.h	33	DirectSocketsDelegate::ValidateRequest	DirectSocketsDelegate::validate_request
+content/public/browser/direct_sockets_delegate.h	33	DirectSocketsDelegate::ValidateRequestForSharedWorker	DirectSocketsDelegate::validate_request_for_shared_worker
+content/public/browser/direct_sockets_delegate.h	33	DirectSocketsDelegate::ValidateRequestForServiceWorker	DirectSocketsDelegate::validate_request_for_service_worker
+content/public/browser/picture_in_picture_window_controller.h	32	(file)	the trait PictureInPictureWindowController with associated type WebContents; the two static GetOrCreate functions are the trait PictureInPictureControllerFactory
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetOrCreateVideoPictureInPictureController	PictureInPictureControllerFactory::get_or_create_video_picture_in_picture_controller
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetOrCreateDocumentPictureInPictureController	PictureInPictureControllerFactory::get_or_create_document_picture_in_picture_controller
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::Show	PictureInPictureWindowController::show
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::FocusInitiator	PictureInPictureWindowController::focus_initiator
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::Close	PictureInPictureWindowController::close
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::CloseAndFocusInitiator	PictureInPictureWindowController::close_and_focus_initiator
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::OnWindowDestroyed	PictureInPictureWindowController::on_window_destroyed
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetWebContents	PictureInPictureWindowController::get_web_contents
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetWindowBoundsInScreen	PictureInPictureWindowController::get_window_bounds_in_screen
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetChildWebContents	PictureInPictureWindowController::get_child_web_contents
+content/public/browser/picture_in_picture_window_controller.h	32	PictureInPictureWindowController::GetOrigin	PictureInPictureWindowController::get_origin
+content/public/browser/presentation_request.h	25	(file)	PresentationRequest
+content/public/browser/presentation_request.cc	15	(file)	builtin Clone, PartialEq and assignment
+content/public/browser/presentation_request.cc	15	PresentationRequest::PresentationRequest	PresentationRequest::new
+content/common/input/synthetic_smooth_drag_gesture_params.h	22	(file)	SyntheticSmoothDragGestureParams
+content/common/input/synthetic_smooth_drag_gesture_params.cc	17	(file)	builtin
+content/common/input/synthetic_smooth_drag_gesture_params.cc	17	SyntheticSmoothDragGestureParams::SyntheticSmoothDragGestureParams	SyntheticSmoothDragGestureParams::new
+content/common/input/synthetic_smooth_drag_gesture_params.cc	17	SyntheticSmoothDragGestureParams::GetGestureType	SyntheticSmoothDragGestureParams::gesture_type
+content/common/input/synthetic_tap_gesture_params.h	18	(file)	SyntheticTapGestureParams
+content/common/input/synthetic_tap_gesture_params.cc	15	(file)	builtin
+content/common/input/synthetic_tap_gesture_params.cc	15	SyntheticTapGestureParams::SyntheticTapGestureParams	SyntheticTapGestureParams::new
+content/common/input/synthetic_tap_gesture_params.cc	15	SyntheticTapGestureParams::SyntheticTapGestureParams	builtin Clone
+content/common/input/synthetic_tap_gesture_params.cc	15	SyntheticTapGestureParams::~SyntheticTapGestureParams	builtin
+content/common/input/synthetic_tap_gesture_params.cc	15	SyntheticTapGestureParams::GetGestureType	SyntheticTapGestureParams::gesture_type
+content/common/memory_coordinator/forwarding_memory_consumer_registry.h	38	(file)	traits MainMemoryConsumerRegistry, MainThreadConsumer and ForwardedConsumer, CheckUnregister, ConsumerRegistration (in forwarding_memory_consumer_registry.rs)
+content/common/memory_coordinator/forwarding_memory_consumer_registry.h	38	ForwardingMemoryConsumerRegistry::size_for_testing	ForwardingMemoryConsumerRegistry::size_for_testing
+content/common/memory_coordinator/forwarding_memory_consumer_registry.cc	35	(file)	builtin module: the thread-local table is in forwarding_memory_consumer_registry.rs
+content/common/memory_coordinator/forwarding_memory_consumer_registry.cc	35	ForwardingMemoryConsumerRegistry::ForwardingMemoryConsumerRegistry	ForwardingMemoryConsumerRegistry::new
+content/common/memory_coordinator/forwarding_memory_consumer_registry.cc	35	ForwardingMemoryConsumerRegistry::~ForwardingMemoryConsumerRegistry	builtin Drop
+content/common/memory_coordinator/forwarding_memory_consumer_registry.cc	35	ForwardingMemoryConsumerRegistry::OnMemoryConsumerAdded	Inner::on_memory_consumer_added
+content/common/memory_coordinator/forwarding_memory_consumer_registry.cc	35	ForwardingMemoryConsumerRegistry::OnMemoryConsumerRemoved	Inner::on_memory_consumer_removed
+content/services/resource_broker/eligibility_evaluator.h	21	(file)	EligibilityFailureReason (associated constants), MIN_ELIGIBLE_BODY_SIZE, and the EligibilityDeps trait for Now()
+content/services/resource_broker/eligibility_evaluator.cc	82	(file)	builtin module: ALLOWED_VARY_FIELDS table
+content/services/resource_broker/eligibility_evaluator.cc	82	HasDisallowedVary	has_disallowed_vary
+content/services/resource_broker/eligibility_evaluator.cc	82	IsCacheableStable	is_cacheable_stable
+content/services/resource_broker/eligibility_evaluator.cc	82	EvaluateHeadEligibility	evaluate_head_eligibility
+content/services/resource_broker/eligibility_evaluator.cc	82	EvaluateBodyEligibility	evaluate_body_eligibility
+content/services/resource_broker/eligibility_evaluator.cc	82	EvaluateEligibility	evaluate_eligibility
+content/services/resource_broker/observation_record.h	38	(file)	ObservationRecord, ResponseSource, MimeFamily
+content/services/resource_broker/observation_table.h	26	(file)	ObservationTable
+content/services/resource_broker/observation_table.h	26	ObservationTable::size	ObservationTable::size
+content/services/resource_broker/observation_table.h	26	ObservationTable::eviction_count	ObservationTable::eviction_count
+content/services/resource_broker/observation_table.h	26	ObservationTable::records	ObservationTable::records
+content/services/resource_broker/observation_table.cc	17	(file)	builtin
+content/services/resource_broker/observation_table.cc	17	ObservationTable::ObservationTable	ObservationTable::new
+content/services/resource_broker/observation_table.cc	17	ObservationTable::AddRecord	ObservationTable::add_record
+content/services/resource_broker/resource_broker_service_impl.h	23	(file)	BrokerConfig struct, the trait ResourceBrokerService, ReceiverTarget and ResourceBrokerServiceImpl struct
+content/services/resource_broker/resource_broker_service_impl.h	23	ResourceBrokerServiceImpl::config_for_testing	ResourceBrokerServiceImpl::config_for_testing
+content/services/resource_broker/resource_broker_service_impl.cc	16	(file)	builtin module: the bindings are in resource_broker_service_impl.rs
+content/services/resource_broker/resource_broker_service_impl.cc	16	ResourceBrokerServiceImpl::ResourceBrokerServiceImpl	ResourceBrokerServiceImpl::with_receiver
+content/services/resource_broker/resource_broker_service_impl.cc	16	ResourceBrokerServiceImpl::Initialize	ResourceBrokerServiceImpl::initialize
+google_apis/gaia/register_bound_session_payload.h	73	(file)	builtin module: types in register_bound_session_payload.rs (ParserError, ScopeType, Scope, SessionScope, Credential, RegisterBoundSessionPayload), Default and derives
+google_apis/gaia/register_bound_session_payload.cc	196	(file)	builtin module: the defaulted special members are Default and Clone
+google_apis/gaia/register_bound_session_payload.cc	196	ParseScopeType	parse_scope_type
+google_apis/gaia/register_bound_session_payload.cc	196	ParseSessionScopeSpecification	parse_session_scope_specification
+google_apis/gaia/register_bound_session_payload.cc	196	ParseCredentialScope	parse_credential_scope
+google_apis/gaia/register_bound_session_payload.cc	196	ParseCredentials	parse_credentials
+google_apis/gaia/register_bound_session_payload.cc	196	ParseAllowedRefreshInitiators	parse_allowed_refresh_initiators
+google_apis/gaia/register_bound_session_payload.cc	196	ParseSessionScope	parse_session_scope
+google_apis/gaia/register_bound_session_payload.cc	196	RegisterBoundSessionPayload::ParseFromJson	RegisterBoundSessionPayload::parse_from_json
+google_apis/drive/request_util.h	14	(file)	IF_MATCH_ALL_HEADER, CONTENT_TYPE_APPLICATION_JSON
+google_apis/drive/request_util.cc	22	(file)	IF_MATCH_HEADER_PREFIX, PARENT_LINK_KIND
+google_apis/drive/request_util.cc	22	GenerateIfMatchHeader	generate_if_match_header
+google_apis/drive/request_util.cc	22	CreateParentValue	create_parent_value
+google_apis/tasks/tasks_api_request_types.h	13	(file)	builtin module: TaskRequestPayload, with Default for the status Unknown
+google_apis/tasks/tasks_api_request_types.cc	24	(file)	builtin module: the two JSON key constants
+google_apis/tasks/tasks_api_request_types.cc	24	TaskRequestPayload::ToJson	TaskRequestPayload::to_json
+google_apis/people/people_api_request_types.h	51	(file)	builtin module: the structs, with their constants as associated constants of EmailAddress and PhoneNumber
+google_apis/people/people_api_request_types.cc	64	(file)	builtin module
+google_apis/people/people_api_request_types.cc	64	EmailAddress::ToDict	EmailAddress::to_dict
+google_apis/people/people_api_request_types.cc	64	Name::ToDict	Name::to_dict
+google_apis/people/people_api_request_types.cc	64	PhoneNumber::ToDict	PhoneNumber::to_dict
+google_apis/people/people_api_request_types.cc	64	Contact::ToDict	Contact::to_dict

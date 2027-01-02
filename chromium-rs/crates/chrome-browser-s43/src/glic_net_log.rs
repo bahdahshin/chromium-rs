@@ -25,7 +25,6 @@ use url_s2::gurl::GURL;
 /// The `proto` text of the annotation. It is the text of the C++ annotation,
 /// kept for review, and the tag only uses its unique id.
 const GLIC_WEB_UI_ANNOTATION_PROTO: &str = r#"
-
     semantics {
       sender: "Gemini in Chrome"
       description:

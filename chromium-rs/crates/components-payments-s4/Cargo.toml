@@ -1,0 +1,48 @@
+[package]
+name = "components-payments-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/payments/content/utility"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-device-event-log-s1 = { path = "../components-device-event-log-s1" }
+components-enterprise-s3 = { path = "../components-enterprise-s3" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-download-s1 = { path = "../components-download-s1" }
+components-download-s2 = { path = "../components-download-s2" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-payments-s2 = { path = "../components-payments-s2" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s13 = { path = "../components-signin-s13" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s5 = { path = "../content-public-s5" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+http-util = { path = "../http-util" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

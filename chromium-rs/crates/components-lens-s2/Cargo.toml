@@ -1,0 +1,28 @@
+[package]
+name = "components-lens-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/lens"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+http-util = { path = "../http-util" }
+chromium-proto = { path = "../chromium-proto" }
+components-variations-s2 = { path = "../components-variations-s2" }
+components-endpoint-fetcher-s1 = { path = "../components-endpoint-fetcher-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-variations-s1 = { path = "../components-variations-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-offline-pages-s2 = { path = "../components-offline-pages-s2" }
+components-web-distiller-s1 = { path = "../components-web-distiller-s1" }
