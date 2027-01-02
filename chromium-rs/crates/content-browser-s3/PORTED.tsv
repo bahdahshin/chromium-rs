@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+content/browser/download/save_types.h	52	(file)	(file) SaveFileCreateInfo, SaveFileSource, SavePackageId, SaveItemId, FinalNamesMap, and the tags SavePackage and SaveItem
+content/browser/download/save_types.cc	46	(file)	(file) the constructors of SaveFileCreateInfo, see their rows
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	SaveFileCreateInfo::new
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	SaveFileCreateInfo::new_from_net
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	builtin Clone
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::~SaveFileCreateInfo	builtin Drop
+content/browser/embedder_isolation_info.h	49	(file)	(file) EmbedderIsolationInfo and its Mode
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::mode	EmbedderIsolationInfo::mode
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_none	EmbedderIsolationInfo::is_none
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_pdf	EmbedderIsolationInfo::is_pdf
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_unique_instance	EmbedderIsolationInfo::is_unique_instance
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_privileged	EmbedderIsolationInfo::is_privileged
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::instance_id	EmbedderIsolationInfo::instance_id
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::privileged_feature_id	EmbedderIsolationInfo::privileged_feature_id
+content/browser/embedder_isolation_info.cc	44	(file)	(file) the factory functions of EmbedderIsolationInfo, see their rows
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateNone	EmbedderIsolationInfo::create_none
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForPdf	EmbedderIsolationInfo::create_for_pdf
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForUniqueInstance	EmbedderIsolationInfo::create_for_unique_instance
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForPrivileged	EmbedderIsolationInfo::create_for_privileged
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::EmbedderIsolationInfo	EmbedderIsolationInfo::from_parts
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::ToDebugString	EmbedderIsolationInfo::to_debug_string
+content/browser/handwriting/handwriting_recognizer_impl_cros.h	40	(file)	(file) CrOSHandwritingRecognizerImpl and handwriting_mojom (the Blink types)
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	(file)	(file) the free functions and the impl, see their rows
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CreateEnglishModelDescriptor	create_english_model_descriptor
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CreateGestureModelDescriptor	create_gesture_model_descriptor
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	LanguageTagsAreMatching	language_tags_are_matching
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	GetModelIdentifier	get_model_identifier
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	OnModelBinding	on_model_binding
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	OnRecognitionResult	on_recognition_result
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::Create	CrOSHandwritingRecognizerImpl::create
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::SupportsLanguageTag	CrOSHandwritingRecognizerImpl::supports_language_tag
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::CrOSHandwritingRecognizerImpl	CrOSHandwritingRecognizerImpl::new
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::GetPrediction	CrOSHandwritingRecognizerImpl::get_prediction
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::GetModelDescriptor	CrOSHandwritingRecognizerImpl::get_model_descriptor
+content/browser/indexed_db/file_path_util.h	41	(file)	(file) the constants and the functions of the header, see their rows
+content/browser/indexed_db/file_path_util.cc	134	(file)	(file) the functions, see their rows
+content/browser/indexed_db/file_path_util.cc	134	IsDatabaseFile	is_database_file
+content/browser/indexed_db/file_path_util.cc	134	ShouldUseLegacyFilePath	should_use_legacy_file_path
+content/browser/indexed_db/file_path_util.cc	134	GetBlobStoreFileName	get_blob_store_file_name
+content/browser/indexed_db/file_path_util.cc	134	GetLevelDBFileName	get_level_db_file_name
+content/browser/indexed_db/file_path_util.cc	134	GetBlobDirectoryName	get_blob_directory_name
+content/browser/indexed_db/file_path_util.cc	134	GetBlobDirectoryNameForKey	get_blob_directory_name_for_key
+content/browser/indexed_db/file_path_util.cc	134	GetBlobFileNameForKey	get_blob_file_name_for_key
+content/browser/indexed_db/file_path_util.cc	134	IsPathTooLong	is_path_too_long
+content/browser/indexed_db/file_path_util.cc	134	GetSqliteDbDirectory	get_sqlite_db_directory
+content/browser/indexed_db/file_path_util.cc	134	DatabaseNameToFileName	database_name_to_file_name
+content/browser/indexed_db/file_path_util.cc	134	DoesAnyDatabaseExistInDirectory	does_any_database_exist_in_directory
+content/browser/indexed_db/file_path_util.cc	134	EnumerateDatabasesInDirectory	enumerate_databases_in_directory
+content/browser/indexed_db/instance/record.h	52	(file)	(file) the trait Record
+content/browser/indexed_db/instance/record.h	52	Record::key	Record::key
+content/browser/indexed_db/instance/record.h	52	Record::primary_key	Record::primary_key
+content/browser/indexed_db/instance/record.h	52	Record::value	Record::value
+content/browser/indexed_db/instance/record.cc	47	(file)	(file) the four record classes, see their rows
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::ObjectStoreRecord	ObjectStoreRecord::new
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::key	ObjectStoreRecord::key
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::primary_key	ObjectStoreRecord::primary_key
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::value	ObjectStoreRecord::value
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreKeyOnlyRecord::ObjectStoreKeyOnlyRecord	ObjectStoreKeyOnlyRecord::new
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreKeyOnlyRecord::value	ObjectStoreKeyOnlyRecord::value
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::IndexRecord	IndexRecord::new
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::key	IndexRecord::key
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::primary_key	IndexRecord::primary_key
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::value	IndexRecord::value
+content/browser/indexed_db/instance/record.cc	47	IndexKeyOnlyRecord::IndexKeyOnlyRecord	IndexKeyOnlyRecord::new
+content/browser/indexed_db/instance/record.cc	47	IndexKeyOnlyRecord::value	IndexKeyOnlyRecord::value
+content/browser/isolated_origin_util.h	55	(file)	(file) IsolatedOriginPattern and IsolatedOriginUtil
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::operator==	builtin PartialEq (the pattern text is not compared)
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::origin	IsolatedOriginPattern::origin
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::isolate_all_subdomains	IsolatedOriginPattern::isolate_all_subdomains
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::pattern	IsolatedOriginPattern::pattern
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::is_valid	IsolatedOriginPattern::is_valid
+content/browser/isolated_origin_util.cc	134	(file)	(file) the functions, see their rows
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::IsolatedOriginPattern	IsolatedOriginPattern::new
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::IsolatedOriginPattern	IsolatedOriginPattern::from_origin
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::Parse	IsolatedOriginPattern::parse
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::DoesOriginMatchIsolatedOrigin	IsolatedOriginUtil::does_origin_match_isolated_origin
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidIsolatedOrigin	IsolatedOriginUtil::is_valid_isolated_origin
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidOriginForOriginAgentClusterOptIn	IsolatedOriginUtil::is_valid_origin_for_origin_agent_cluster_opt_in
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidOriginForOriginAgentClusterOptOut	IsolatedOriginUtil::is_valid_origin_for_origin_agent_cluster_opt_out
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidIsolatedOriginImpl	IsolatedOriginUtil::is_valid_isolated_origin_impl
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::RemoveTrailingDotFromUrlIfNecessary	IsolatedOriginUtil::remove_trailing_dot_from_url_if_necessary
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::CreateOriginWithDefaultPortIfNecessary	IsolatedOriginUtil::create_origin_with_default_port_if_necessary
+content/browser/network/http_cache_backend_file_operations_factory.h	19	(file)	(file) HttpCacheBackendFileOperationsFactory
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	(file)	(file) the classes and functions, see their rows
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	FileEnumerator::FileEnumerator	FileEnumeratorImpl::new
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	FileEnumerator::GetNext	FileEnumeratorImpl::get_next
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::HttpCacheBackendFileOperations	HttpCacheBackendFileOperationsImpl::new
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::CreateDirectory	HttpCacheBackendFileOperationsImpl::create_directory
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::PathExists	HttpCacheBackendFileOperationsImpl::path_exists
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::DirectoryExists	HttpCacheBackendFileOperationsImpl::directory_exists
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::OpenFile	HttpCacheBackendFileOperationsImpl::open_file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::DeleteFile	HttpCacheBackendFileOperationsImpl::delete_file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::RenameFile	HttpCacheBackendFileOperationsImpl::rename_file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::GetFileInfo	HttpCacheBackendFileOperationsImpl::get_file_info
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::EnumerateFiles	HttpCacheBackendFileOperationsImpl::enumerate_files
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::CleanupDirectory	HttpCacheBackendFileOperationsImpl::cleanup_directory
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::IsValid	HttpCacheBackendFileOperationsImpl::is_valid
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperationsFactory::HttpCacheBackendFileOperationsFactory	HttpCacheBackendFileOperationsFactory::new
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperationsFactory::Create	HttpCacheBackendFileOperationsFactory::create
+content/browser/preloading/prefetch/prefetch_status.h	57	(file)	(file) PrefetchStatus and PREFETCH_STATUS_MAX_VALUE
+content/browser/preloading/prefetch/prefetch_status.h	57	ToPreloadingFailureReason	to_preloading_failure_reason
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.h	69	(file)	(file) the enums, the callback aliases and PrefetchServiceWorkerState
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.cc	14	(file)	(file) operator<<, see its row
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.cc	14	operator<<	builtin Display
+content/browser/renderer_host/media/media_stream_track_metrics_host.h	32	(file)	(file) MediaStreamTrackMetricsHost, TrackInfo and blink_mojom
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	(file)	(file) the functions, see their rows
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::MediaStreamTrackMetricsHost	MediaStreamTrackMetricsHost::new
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::~MediaStreamTrackMetricsHost	builtin Drop
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::BindReceiver	MediaStreamTrackMetricsHost::bind_receiver
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::AddTrack	Inner::add_track
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::RemoveTrack	Inner::remove_track
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::ReportDuration	Inner::report_duration
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	(file)	(file) VideoCaptureControllerEventHandler and ReadyBuffer
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnCaptureConfigurationChanged	VideoCaptureControllerEventHandler::on_capture_configuration_changed
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnError	VideoCaptureControllerEventHandler::on_error
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnNewBuffer	VideoCaptureControllerEventHandler::on_new_buffer
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnBufferDestroyed	VideoCaptureControllerEventHandler::on_buffer_destroyed
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnBufferReady	VideoCaptureControllerEventHandler::on_buffer_ready
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnFrameDropped	VideoCaptureControllerEventHandler::on_frame_dropped
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnNewCaptureVersion	VideoCaptureControllerEventHandler::on_new_capture_version
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnFrameWithEmptyRegionCapture	VideoCaptureControllerEventHandler::on_frame_with_empty_region_capture
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnEnded	VideoCaptureControllerEventHandler::on_ended
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnStarted	VideoCaptureControllerEventHandler::on_started
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnStartedUsingGpuDecode	VideoCaptureControllerEventHandler::on_started_using_gpu_decode
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::~VideoCaptureControllerEventHandler	builtin trait has no destructor; implementations have Drop
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	(file)	(file) ReadyBuffer, see its rows
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::ReadyBuffer	ReadyBuffer::new
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::ReadyBuffer	builtin move constructor (Rust moves)
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::operator=	builtin move assignment (Rust moves)
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.h	21	(file)	(file) RenderFrameHostLifecycleStateImpl, the enum
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	(file)	(file) the names of the enum, see their rows
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	RenderFrameHostLifecycleStateImplToString	RenderFrameHostLifecycleStateImpl::as_str
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	operator<<	RenderFrameHostLifecycleStateImpl::fmt
+content/browser/scheduler/browser_task_priority.h	21	(file)	(file) BrowserTaskPriority, ProtoPriority, ThreadType, PrioritySettings, PRIORITY_COUNT
+content/browser/scheduler/browser_task_priority.cc	68	(file)	(file) the functions, see their rows
+content/browser/scheduler/browser_task_priority.cc	68	ToProtoPriority	to_proto_priority
+content/browser/scheduler/browser_task_priority.cc	68	TaskPriorityToProto	task_priority_to_proto
+content/browser/scheduler/browser_task_priority.cc	68	ToThreadType	to_thread_type
+content/browser/scheduler/browser_task_priority.cc	68	TaskPriorityToThreadType	task_priority_to_thread_type
+content/browser/scheduler/browser_task_priority.cc	68	CreateBrowserTaskPrioritySettings	create_browser_task_priority_settings
+content/browser/service_worker/url_loader_client_checker.h	49	(file)	(file) URLLoaderClientCheckedRemote and its Proxy
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnReceiveResponse	Proxy::on_receive_response
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnReceiveRedirect	Proxy::on_receive_redirect
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnUploadProgress	Proxy::on_upload_progress
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::operator->	URLLoaderClientCheckedRemote::proxy
+content/browser/service_worker/url_loader_client_checker.cc	33	(file)	(file) the functions, see their rows
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::URLLoaderClientCheckedRemote	URLLoaderClientCheckedRemote::new
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::Proxy	Proxy::new
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnReceiveEarlyHints	Proxy::on_receive_early_hints
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnTransferSizeUpdated	Proxy::on_transfer_size_updated
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnComplete	Proxy::on_complete
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	(file)	(file) SmartCardEmulationManager and device_mojom (the smart card types)
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnCreateContext	SmartCardEmulationManager::on_create_context
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnListReaders	SmartCardEmulationManager::on_list_readers
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnGetStatusChange	SmartCardEmulationManager::on_get_status_change
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnCancel	SmartCardEmulationManager::on_cancel
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnConnect	SmartCardEmulationManager::on_connect
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnDisconnect	SmartCardEmulationManager::on_disconnect
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnControl	SmartCardEmulationManager::on_control
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnGetAttrib	SmartCardEmulationManager::on_get_attrib
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnTransmit	SmartCardEmulationManager::on_transmit
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnStatus	SmartCardEmulationManager::on_status
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnSetAttrib	SmartCardEmulationManager::on_set_attrib
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnBeginTransaction	SmartCardEmulationManager::on_begin_transaction
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnEndTransaction	SmartCardEmulationManager::on_end_transaction
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnReleaseContext	SmartCardEmulationManager::on_release_context

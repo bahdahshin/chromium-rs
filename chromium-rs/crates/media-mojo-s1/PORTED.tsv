@@ -1,0 +1,70 @@
+# C++ file	lines	function	in Rust
+media/mojo/common/media_type_converters.h	60	(file)	MojomTypeTraits
+media/mojo/common/media_type_converters.cc	267	(file)	SAMPLE_FORMATS sample_format_from_i32 channel layout tables
+media/mojo/common/media_type_converters.cc	267	TypeConverter::Convert	decrypt_config_to_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter<std::unique_ptr<media::DecryptConfig>, media::mojom::DecryptConfigPtr>:: Convert	decrypt_config_from_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter::Convert	side_data_to_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter<std::unique_ptr<media::DecoderBufferSideData>, media::mojom::DecoderBufferSideDataPtr>:: Convert	side_data_from_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter::Convert	decoder_buffer_to_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter<scoped_refptr<media::DecoderBuffer>, media::mojom::DecoderBufferPtr>:: Convert	decoder_buffer_from_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter::Convert	audio_buffer_to_mojom
+media/mojo/common/media_type_converters.cc	267	TypeConverter<scoped_refptr<media::AudioBuffer>, media::mojom::AudioBufferPtr>:: Convert	audio_buffer_from_mojom
+media/mojo/common/validation_utils.h	13	(file)	builtin no constants or types outside functions
+media/mojo/common/validation_utils.cc	93	(file)	builtin no constants or types outside functions
+media/mojo/common/validation_utils.cc	93	ValidateAndConvertMojoDecryptConfig	validate_and_convert_mojo_decrypt_config
+media/mojo/common/validation_utils.cc	93	ValidateAndConvertMojoDecoderBufferSideData	validate_and_convert_mojo_decoder_buffer_side_data
+media/mojo/common/validation_utils.cc	93	ValidateAndConvertMojoDecoderBuffer	validate_and_convert_mojo_decoder_buffer
+media/mojo/mojom/speech_recognition_result.h	55	(file)	HypothesisParts, MediaTimestampRange, TimingInformation, SpeechRecognitionResult
+media/mojo/mojom/speech_recognition_result.cc	47	(file)	builtin no constants or types outside functions
+media/mojo/mojom/speech_recognition_result.cc	47	HypothesisParts::HypothesisParts	HypothesisParts::new
+media/mojo/mojom/speech_recognition_result.cc	47	TimingInformation::operator==	TimingInformation::eq
+media/mojo/mojom/speech_recognition_result.cc	47	SpeechRecognitionResult::SpeechRecognitionResult	SpeechRecognitionResult::new
+media/mojo/mojom/speech_recognition_result.cc	47	SpeechRecognitionResult::SpeechRecognitionResult	SpeechRecognitionResult::with_timing
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	(file)	ResolutionRateLimit VideoEncoderInfo
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::frame_size	field frame_size
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::min_start_bitrate_bps	field min_start_bitrate_bps
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::min_bitrate_bps	field min_bitrate_bps
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::max_bitrate_bps	field max_bitrate_bps
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::max_framerate_numerator	field max_framerate_numerator
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::ResolutionRateLimitDataView, media::ResolutionRateLimit>::max_framerate_denominator	field max_framerate_denominator
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::implementation_name	field implementation_name
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::frame_delay	field frame_delay
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::input_capacity	field input_capacity
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::supports_native_handle	field supports_native_handle
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::has_trusted_rate_controller	field has_trusted_rate_controller
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::is_hardware_accelerated	field is_hardware_accelerated
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::supports_simulcast	field supports_simulcast
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::reports_average_qp	field reports_average_qp
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::apply_alignment_to_all_simulcast_layers	field apply_alignment_to_all_simulcast_layers
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::requested_resolution_alignment	field requested_resolution_alignment
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::supports_frame_size_change	field supports_frame_size_change
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::number_of_manual_reference_buffers	field number_of_manual_reference_buffers
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::fps_allocation	field fps_allocation
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::resolution_rate_limits	field resolution_rate_limits
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::gpu_supported_pixel_formats	field gpu_supported_pixel_formats
+media/mojo/mojom/video_encoder_info_mojom_traits.h	114	StructTraits<media::mojom::VideoEncoderInfoDataView, media::VideoEncoderInfo>::supports_gpu_shared_images	field supports_gpu_shared_images
+media/mojo/mojom/video_encoder_info_mojom_traits.cc	52	(file)	builtin no constants or types outside functions
+media/mojo/mojom/video_encoder_info_mojom_traits.cc	52	StructTraits:: Read	resolution_rate_limit_from_mojom
+media/mojo/mojom/video_encoder_info_mojom_traits.cc	52	StructTraits::Read	video_encoder_info_from_mojom
+media/mojo/services/mojo_media_log.h	27	(file)	MojoMediaLog
+media/mojo/services/mojo_media_log.cc	29	(file)	builtin no constants or types outside functions
+media/mojo/services/mojo_media_log.cc	29	MojoMediaLog::MojoMediaLog	MojoMediaLog::new
+media/mojo/services/mojo_media_log.cc	29	MojoMediaLog::~MojoMediaLog	builtin Drop
+media/mojo/services/mojo_media_log.cc	29	MojoMediaLog::AddLogRecordLocked	MojoMediaLog::add_log_record_locked
+media/cast/openscreen/remoting_proto_enum_utils.h	44	(file)	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	(file)	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaAudioCodec	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoAudioDecoderConfigCodec	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaSampleFormat	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoAudioDecoderConfigSampleFormat	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaChannelLayout	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoAudioDecoderConfigChannelLayout	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaVideoCodec	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoVideoDecoderConfigCodec	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaVideoCodecProfile	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoVideoDecoderConfigProfile	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaVideoPixelFormat	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToMediaBufferingState	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoMediaBufferingState	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToDemuxerStreamStatus	missing openscreen remoting.pb proto types are not in any crate
+media/cast/openscreen/remoting_proto_enum_utils.cc	419	ToProtoDemuxerStreamStatus	missing openscreen remoting.pb proto types are not in any crate

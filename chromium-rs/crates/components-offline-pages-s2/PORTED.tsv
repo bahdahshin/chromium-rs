@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+components/offline_pages/core/archive_validator.h	33	(file)	struct ArchiveValidator
+components/offline_pages/core/archive_validator.cc	59	(file)	no constants outside the tests, the functions are ArchiveValidator methods
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::Update	ArchiveValidator::update
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::Update	ArchiveValidator::update
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::Finish	ArchiveValidator::finish
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::ComputeDigest	ArchiveValidator::compute_digest
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::GetSizeAndComputeDigest	ArchiveValidator::get_size_and_compute_digest
+components/offline_pages/core/archive_validator.cc	59	ArchiveValidator::ValidateFile	ArchiveValidator::validate_file
+components/offline_pages/core/background/connection_notifier.h	20	(file)	type ConnectedCallback, struct ConnectionNotifier
+components/offline_pages/core/background/connection_notifier.cc	16	(file)	private struct Observer, which forwards to the callback slot
+components/offline_pages/core/background/connection_notifier.cc	16	ConnectionNotifier::ConnectionNotifier	ConnectionNotifier::new
+components/offline_pages/core/background/connection_notifier.cc	16	ConnectionNotifier::~ConnectionNotifier	builtin Drop
+components/offline_pages/core/background/connection_notifier.cc	16	ConnectionNotifier::OnNetworkChanged	ConnectionNotifier::on_network_changed
+components/offline_pages/core/background_snapshot_controller.h	51	(file)	enums State and PageQuality, trait Client, struct BackgroundSnapshotController
+components/offline_pages/core/background_snapshot_controller.h	51	BackgroundSnapshotController::Client::StartSnapshot	Client::start_snapshot
+components/offline_pages/core/background_snapshot_controller.cc	65	(file)	delay constants, used by BackgroundSnapshotController::new
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::BackgroundSnapshotController	BackgroundSnapshotController::new
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::Reset	BackgroundSnapshotController::reset
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::Stop	BackgroundSnapshotController::stop
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::RenovationsCompleted	BackgroundSnapshotController::renovations_completed
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::DocumentOnLoadCompletedInPrimaryMainFrame	BackgroundSnapshotController::document_on_load_completed_in_primary_main_frame
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::MaybeStartSnapshot	BackgroundSnapshotController::maybe_start_snapshot
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::MaybeStartSnapshotThenStop	BackgroundSnapshotController::maybe_start_snapshot_then_stop
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::GetDelayAfterDocumentOnLoadCompletedForTest	BackgroundSnapshotController::get_delay_after_document_on_load_completed_for_test
+components/offline_pages/core/background_snapshot_controller.cc	65	BackgroundSnapshotController::GetDelayAfterRenovationsCompletedForTest	BackgroundSnapshotController::get_delay_after_renovations_completed_for_test
+components/offline_pages/core/model/offline_page_upgrade_types.h	39	(file)	enums StartUpgradeStatus and CompleteUpgradeStatus, struct StartUpgradeResult, callback aliases
+components/offline_pages/core/model/offline_page_upgrade_types.cc	11	(file)	the constructors are the StartUpgradeResult rows
+components/offline_pages/core/model/offline_page_upgrade_types.cc	11	StartUpgradeResult::StartUpgradeResult	builtin Default
+components/offline_pages/core/model/offline_page_upgrade_types.cc	11	StartUpgradeResult::StartUpgradeResult	StartUpgradeResult::from_status
+components/offline_pages/core/model/offline_page_upgrade_types.cc	11	StartUpgradeResult::StartUpgradeResult	StartUpgradeResult::new
+components/offline_pages/core/offline_event_logger.h	30	(file)	constant kMaxLogCount as MAX_LOG_COUNT, trait Client, struct OfflineEventLogger
+components/offline_pages/core/offline_event_logger.h	30	OfflineEventLogger::Client::CustomLog	Client::custom_log
+components/offline_pages/core/offline_event_logger.cc	47	(file)	struct Exploded, utc_explode for the date of each record
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::OfflineEventLogger	OfflineEventLogger::new
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::Clear	OfflineEventLogger::clear
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::SetIsLogging	OfflineEventLogger::set_is_logging
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::GetIsLogging	OfflineEventLogger::get_is_logging
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::GetLogs	OfflineEventLogger::get_logs
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::RecordActivity	OfflineEventLogger::record_activity
+components/offline_pages/core/offline_event_logger.cc	47	OfflineEventLogger::SetClient	OfflineEventLogger::set_client
+components/offline_pages/core/offline_page_archive_publisher.h	41	(file)	constants ARCHIVE_NOT_PUBLISHED and ARCHIVE_PUBLISHED_WITHOUT_DOWNLOAD_ID, structs PublishedArchiveId and PublishArchiveResult, trait OfflinePageArchivePublisher; PublishArchiveResult::Failure is a row of the .cc file of the Android publisher
+chrome/browser/offline_pages/android/offline_page_archive_publisher_impl.cc	99	(file)	other-system Android
+chrome/browser/offline_pages/android/offline_page_archive_publisher_impl.cc	99	PublishArchiveResult::Failure	PublishArchiveResult::failure
+components/offline_pages/core/offline_page_archive_publisher.h	41	PublishedArchiveId::PublishedArchiveId	PublishedArchiveId::new
+components/offline_pages/core/offline_page_archive_publisher.h	41	OfflinePageArchivePublisher::PublishArchive	OfflinePageArchivePublisher::publish_archive
+components/offline_pages/core/offline_page_archive_publisher.h	41	OfflinePageArchivePublisher::UnpublishArchives	OfflinePageArchivePublisher::unpublish_archives
+components/offline_pages/core/offline_page_archive_publisher.h	41	OfflinePageArchivePublisher::GetWeakPtr	OfflinePageArchivePublisher::get_weak_ptr
+components/offline_pages/core/snapshot_controller.h	52	(file)	enums State and PageQuality, trait Client, struct SnapshotController
+components/offline_pages/core/snapshot_controller.h	52	SnapshotController::Client::StartSnapshot	Client::start_snapshot
+components/offline_pages/core/snapshot_controller.h	52	SnapshotController::current_page_quality	SnapshotController::current_page_quality
+components/offline_pages/core/snapshot_controller.cc	82	(file)	delay constants, used by SnapshotController::new
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::SnapshotController	SnapshotController::new
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::Reset	SnapshotController::reset
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::Stop	SnapshotController::stop
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::PendingSnapshotCompleted	SnapshotController::pending_snapshot_completed
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::PrimaryMainDocumentElementAvailable	SnapshotController::primary_main_document_element_available
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::DocumentOnLoadCompletedInPrimaryMainFrame	SnapshotController::document_on_load_completed_in_primary_main_frame
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::MaybeStartSnapshot	SnapshotController::maybe_start_snapshot
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::MaybeStartSnapshotThenStop	SnapshotController::maybe_start_snapshot_then_stop
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::GetDelayAfterDocumentAvailableForTest	SnapshotController::get_delay_after_document_available_for_test
+components/offline_pages/core/snapshot_controller.cc	82	SnapshotController::GetDelayAfterDocumentOnLoadCompletedForTest	SnapshotController::get_delay_after_document_on_load_completed_for_test
+components/themes/common/image_url_options.h	10	(file)	declarations of the four functions, see the rows of the .cc
+components/themes/common/image_url_options.cc	35	(file)	option constants of Linux (used), iOS and Android (named constants)
+components/themes/common/image_url_options.cc	35	GetThumbnailImageOptions	get_thumbnail_image_options
+components/themes/common/image_url_options.cc	35	GetImageOptions	get_image_options
+components/themes/common/image_url_options.cc	35	AddOptionsToImageURL	add_options_to_image_url
+components/themes/common/image_url_options.cc	35	RemoveOptionsFromImageURL	remove_options_from_image_url
+components/themes/ntp_background_data.h	82	(file)	enum ErrorType, structs CollectionInfo, CollectionImage, ErrorInfo and CustomBackground, traits CollectionMessage and ImageMessage for the proto
+components/themes/ntp_background_data.cc	73	(file)	constant kFilteringLabel (desktop) in get_filtering_label
+components/themes/ntp_background_data.cc	73	GetFilteringLabel	get_filtering_label
+components/themes/ntp_background_data.cc	73	CollectionInfo::CreateFromProto	CollectionInfo::create_from_proto
+components/themes/ntp_background_data.cc	73	CollectionImage::CreateFromProto	CollectionImage::create_from_proto
+components/themes/ntp_background_data.cc	73	ErrorInfo::ErrorInfo	builtin Default
+components/themes/ntp_background_data.cc	73	ErrorInfo::ClearError	ErrorInfo::clear_error
+components/page_load_metrics/renderer/page_timing_metadata_recorder.h	63	(file)	struct PageTimingMetadataRecorder, struct MonotonicTiming, trait SampleMetadataApplier, enum SampleMetadataScope
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	(file)	no constants outside the functions: g_next_instance_id is NEXT_INSTANCE_ID, a process-wide static atomic; MonotonicTiming's special members are builtin Default, Clone and Copy
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	IsTimeTicksRangeSensible	is_time_ticks_range_sensible
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::PageTimingMetadataRecorder	PageTimingMetadataRecorder::new
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::UpdateMetadata	PageTimingMetadataRecorder::update_metadata
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::ApplyMetadataToPastSamples	SampleMetadataApplier::apply_metadata_to_past_samples
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::UpdateFirstInputDelayMetadata	PageTimingMetadataRecorder::update_first_input_delay_metadata
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::UpdateFirstContentfulPaintMetadata	PageTimingMetadataRecorder::update_first_contentful_paint_metadata
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::CreateInteractionDurationMetadataKey	PageTimingMetadataRecorder::create_interaction_duration_metadata_key
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::AddInteractionDurationMetadata	PageTimingMetadataRecorder::add_interaction_duration_metadata
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::AddInteractionDurationAfterQueueingMetadata	PageTimingMetadataRecorder::add_interaction_duration_after_queueing_metadata
+components/page_load_metrics/renderer/page_timing_metadata_recorder.cc	147	PageTimingMetadataRecorder::UpdateLargestContentfulPaintMetadata	PageTimingMetadataRecorder::update_largest_contentful_paint_metadata
+components/viz/common/display/renderer_settings.h	51	(file)	structs RendererSettings, RendererSettings::OcclusionCullerSettings and DebugRendererSettings; display_id is macOS only and not ported
+components/viz/common/display/renderer_settings.cc	6	(file)	defaults are the Default impls, the copy is Clone, the destructor is builtin
+components/viz/service/debugger/rwlock.h	18	(file)	struct RWLock
+components/viz/service/debugger/rwlock.cc	31	(file)	the constructor is builtin Default
+components/viz/service/debugger/rwlock.cc	31	RWLock::ReadLock	RWLock::read_lock
+components/viz/service/debugger/rwlock.cc	31	RWLock::ReadUnlock	RWLock::read_unlock
+components/viz/service/debugger/rwlock.cc	31	RWLock::WriteLock	RWLock::write_lock
+components/viz/service/debugger/rwlock.cc	31	RWLock::WriteUnLock	RWLock::write_unlock
+components/viz/service/display_embedder/vsync_parameter_listener.h	27	(file)	struct VSyncParameterListener, trait VSyncParameterObserver, constant kMaxTimebaseSkew as MAX_TIMEBASE_SKEW
+components/viz/service/display_embedder/vsync_parameter_listener.cc	31	(file)	the definition of kMaxTimebaseSkew is MAX_TIMEBASE_SKEW
+components/viz/service/display_embedder/vsync_parameter_listener.cc	31	VSyncParameterListener::VSyncParameterListener	VSyncParameterListener::new
+components/viz/service/display_embedder/vsync_parameter_listener.cc	31	VSyncParameterListener::OnVSyncParametersUpdated	VSyncParameterListener::on_vsync_parameters_updated
+components/viz/service/display_embedder/vsync_parameter_listener.cc	31	VSyncParameterListener::ShouldSendUpdate	VSyncParameterListener::should_send_update
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	(file)	trait VideoFramePool
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	VideoFramePool::ReserveVideoFrame	VideoFramePool::reserve_video_frame
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	VideoFramePool::CloneHandleForDelivery	VideoFramePool::clone_handle_for_delivery
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	VideoFramePool::GetNumberOfReservedFrames	VideoFramePool::get_number_of_reserved_frames
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	VideoFramePool::InvalidateBuffers	VideoFramePool::invalidate_buffers
+components/viz/service/frame_sinks/video_capture/video_frame_pool.h	34	VideoFramePool::capacity	VideoFramePool::capacity
+components/viz/service/frame_sinks/video_capture/video_frame_pool.cc	13	(file)	checked_capacity, the CHECK of the constructor
+components/viz/service/frame_sinks/video_capture/video_frame_pool.cc	13	VideoFramePool::VideoFramePool	checked_capacity
+components/viz/service/frame_sinks/video_capture/video_frame_pool.cc	13	VideoFramePool::GetUtilization	VideoFramePool::get_utilization
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.h	64	(file)	struct OAuth2UpgradeTokenFlowResult, struct OAuth2UpgradeTokenFlow, trait ApiCallLoaderFactory; the base class OAuth2ApiCallFlow is FlowInner
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.h	64	OAuth2UpgradeTokenFlow::refresh_token	OAuth2UpgradeTokenFlow::refresh_token
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	(file)	no constants outside the functions: the base class's state machine is FlowInner's state field; the names are PARTIAL_TRAFFIC_ANNOTATION_ID and TRAFFIC_ANNOTATION_ID
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	UpgradeTypeToString	upgrade_type_to_string
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::OAuth2UpgradeTokenFlow	OAuth2UpgradeTokenFlow::new
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::StartWithRegistrationToken	OAuth2UpgradeTokenFlow::start_with_registration_token
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::AbortWithError	OAuth2UpgradeTokenFlow::abort_with_error
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::GetWeakPtr	OAuth2UpgradeTokenFlow::get_weak_ptr
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::CreateApiCallUrl	FlowInner::create_api_call_url
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::CreateApiCallBody	FlowInner::create_api_call_body
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::CreateApiCallBodyContentType	FlowInner::create_api_call_body_content_type
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::ProcessApiCallSuccess	FlowInner::process_api_call_success
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::ProcessApiCallFailure	FlowInner::process_api_call_failure
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::ProcessResult	FlowInner::process_result
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::GetNetworkTrafficAnnotationTag	PARTIAL_TRAFFIC_ANNOTATION_ID (the annotation object is built by the network; only its id is kept)
+components/signin/internal/identity_manager/oauth2_upgrade_token_flow.cc	159	OAuth2UpgradeTokenFlow::CreateAuthorizationHeaderValue	FlowInner::create_authorization_header_value
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.h	14	(file)	(file) fn extract_wallet_pass_from_proto; the data types are in wallet_pass and wallet_barcode
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	(file)	(file) the anonymous functions are private fns; base::Time::FromUTCString is the trait UtcTimeParser
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	ParseTime	parse_time
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	ExtractLoyaltyCardFromProto	extract_loyalty_card_from_proto
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	ExtractEventPassFromProto	extract_event_pass_from_proto
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	ExtractTransitTicketFromProto	extract_transit_ticket_from_proto
+components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.cc	91	ExtractWalletPassFromProto	extract_wallet_pass_from_proto
+components/wallet/core/browser/network/wallet_http_client.h	56	(file)	enums WalletRequestError, PassType and UserEligibility, struct PassUpsertDetails, callback aliases, trait WalletHttpClient
+components/wallet/core/browser/network/wallet_http_client.h	56	WalletHttpClient::UpsertPublicPass	WalletHttpClient::upsert_public_pass
+components/wallet/core/browser/network/wallet_http_client.h	56	WalletHttpClient::UpsertPrivatePass	WalletHttpClient::upsert_private_pass
+components/wallet/core/browser/network/wallet_http_client.h	56	WalletHttpClient::GetUnmaskedPass	WalletHttpClient::get_unmasked_pass
+components/wallet/core/browser/network/wallet_http_client.h	56	WalletHttpClient::GetDetailsForUpsertPass	WalletHttpClient::get_details_for_upsert_pass

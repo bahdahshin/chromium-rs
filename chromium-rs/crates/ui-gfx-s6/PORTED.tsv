@@ -1,0 +1,128 @@
+# C++ file	lines	function	in Rust
+ui/gfx/geometry/cubic_bezier.h	65	(file)	CubicBezier in cubic_bezier.rs; CUBIC_BEZIER_SPLINE_SAMPLES is a constant
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::SampleCurveX	sample_curve_x
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::SampleCurveY	sample_curve_y
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::SampleCurveDerivativeX	sample_curve_derivative_x
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::SampleCurveDerivativeY	sample_curve_derivative_y
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::SolveWithEpsilon	solve_with_epsilon
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::range_min	range_min
+ui/gfx/geometry/cubic_bezier.h	65	CubicBezier::range_max	range_max
+ui/gfx/geometry/cubic_bezier.cc	176	(file)	CubicBezier in cubic_bezier.rs; kBezierEpsilon is BEZIER_EPSILON
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::ToFinite	CubicBezier::to_finite
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::CubicBezier	CubicBezier::new
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::InitCoefficients	CubicBezier::init_coefficients
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::InitGradients	CubicBezier::init_gradients
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::InitRange	CubicBezier::init_range
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::InitSpline	CubicBezier::init_spline
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::GetDefaultEpsilon	CubicBezier::get_default_epsilon
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::SolveCurveX	CubicBezier::solve_curve_x
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::Solve	CubicBezier::solve
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::SlopeWithEpsilon	CubicBezier::slope_with_epsilon
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::Slope	CubicBezier::slope
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::GetX1	CubicBezier::get_x1
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::GetY1	CubicBezier::get_y1
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::GetX2	CubicBezier::get_x2
+ui/gfx/geometry/cubic_bezier.cc	176	CubicBezier::GetY2	CubicBezier::get_y2
+ui/gfx/animation/keyframe/timing_function.h	117	(file)	TimingFunction trait, CubicBezierTimingFunction, StepsTimingFunction, LinearEasingPoint and LinearTimingFunction in timing_function.rs
+ui/gfx/animation/keyframe/timing_function.h	117	TimingFunction::GetType	TimingFunction::get_type
+ui/gfx/animation/keyframe/timing_function.h	117	TimingFunction::GetValue	TimingFunction::get_value
+ui/gfx/animation/keyframe/timing_function.h	117	TimingFunction::Velocity	TimingFunction::velocity
+ui/gfx/animation/keyframe/timing_function.h	117	TimingFunction::Clone	TimingFunction::clone_box
+ui/gfx/animation/keyframe/timing_function.h	117	CubicBezierTimingFunction::ease_type	CubicBezierTimingFunction::ease_type
+ui/gfx/animation/keyframe/timing_function.h	117	CubicBezierTimingFunction::bezier	CubicBezierTimingFunction::bezier
+ui/gfx/animation/keyframe/timing_function.h	117	StepsTimingFunction::steps	StepsTimingFunction::steps
+ui/gfx/animation/keyframe/timing_function.h	117	StepsTimingFunction::step_position	StepsTimingFunction::step_position
+ui/gfx/animation/keyframe/timing_function.h	117	LinearEasingPoint::LinearEasingPoint	LinearEasingPoint::new
+ui/gfx/animation/keyframe/timing_function.h	117	LinearEasingPoint::InputAsFraction	LinearEasingPoint::input_as_fraction
+ui/gfx/animation/keyframe/timing_function.h	117	LinearTimingFunction::Point	LinearTimingFunction::point
+ui/gfx/animation/keyframe/timing_function.h	117	LinearTimingFunction::Points	LinearTimingFunction::points
+ui/gfx/animation/keyframe/timing_function.h	117	LinearTimingFunction::IsTrivial	LinearTimingFunction::is_trivial
+ui/gfx/animation/keyframe/timing_function.cc	185	(file)	TimingFunction trait and the three implementations in timing_function.rs
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::CreatePreset	CubicBezierTimingFunction::create_preset
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::Create	CubicBezierTimingFunction::create
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::CubicBezierTimingFunction	CubicBezierTimingFunction::new
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::GetType	CubicBezierTimingFunction::get_type
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::GetValue	CubicBezierTimingFunction::get_value
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::Velocity	CubicBezierTimingFunction::velocity
+ui/gfx/animation/keyframe/timing_function.cc	185	CubicBezierTimingFunction::Clone	CubicBezierTimingFunction::clone_box
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::Create	StepsTimingFunction::create
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::StepsTimingFunction	StepsTimingFunction::create
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::GetType	StepsTimingFunction::get_type
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::Clone	StepsTimingFunction::clone_box
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::Velocity	StepsTimingFunction::velocity
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::GetValue	StepsTimingFunction::get_value
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::NumberOfJumps	StepsTimingFunction::number_of_jumps
+ui/gfx/animation/keyframe/timing_function.cc	185	StepsTimingFunction::GetStepsStartOffset	StepsTimingFunction::get_steps_start_offset
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::LinearTimingFunction	LinearTimingFunction::create_with_points
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::LinearTimingFunction	builtin Clone
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::Create	LinearTimingFunction::create
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::Create	LinearTimingFunction::create_with_points
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::GetType	LinearTimingFunction::get_type
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::Clone	LinearTimingFunction::clone_box
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::Velocity	LinearTimingFunction::velocity
+ui/gfx/animation/keyframe/timing_function.cc	185	LinearTimingFunction::GetValue	LinearTimingFunction::get_value
+ui/gfx/color_utils.h	91	(file)	Hsl, BlendResult, the contrast constants and the functions in color_utils.rs
+ui/gfx/color_utils.cc	533	(file)	functions, thread-local state and the palette tables in color_utils.rs
+ui/gfx/color_utils.cc	533	calcHue	calc_hue
+ui/gfx/color_utils.cc	533	Linearize	linearize
+ui/gfx/color_utils.cc	533	PickGoogleColor	pick_google_color_from_palette
+ui/gfx/color_utils.cc	533	PickGoogleColorImpl	pick_google_color_impl
+ui/gfx/color_utils.cc	533	PickGoogleColor	pick_google_color
+ui/gfx/color_utils.cc	533	PickGoogleColorTwoBackgrounds	pick_google_color_two_backgrounds
+ui/gfx/color_utils.cc	533	GetContrastRatio	get_contrast_ratio
+ui/gfx/color_utils.cc	533	GetContrastRatio	get_contrast_ratio_4f
+ui/gfx/color_utils.cc	533	GetContrastRatio	get_contrast_ratio_from_luminances
+ui/gfx/color_utils.cc	533	GetRelativeLuminance	get_relative_luminance
+ui/gfx/color_utils.cc	533	GetRelativeLuminance4f	get_relative_luminance_4f
+ui/gfx/color_utils.cc	533	GetLuma	get_luma
+ui/gfx/color_utils.cc	533	SkColorToHSL	sk_color_to_hsl
+ui/gfx/color_utils.cc	533	HSLToSkColor	hsl_to_sk_color
+ui/gfx/color_utils.cc	533	IsWithinHSLRange	is_within_hsl_range
+ui/gfx/color_utils.cc	533	MakeHSLShiftValid	make_hsl_shift_valid
+ui/gfx/color_utils.cc	533	IsHSLShiftMeaningful	is_hsl_shift_meaningful
+ui/gfx/color_utils.cc	533	HSLShift	hsl_shift
+ui/gfx/color_utils.cc	533	AlphaBlend	alpha_blend
+ui/gfx/color_utils.cc	533	AlphaBlend	alpha_blend_float
+ui/gfx/color_utils.cc	533	GetResultingPaintColor	get_resulting_paint_color
+ui/gfx/color_utils.cc	533	IsDark	is_dark
+ui/gfx/color_utils.cc	533	GetColorWithMaxContrast	get_color_with_max_contrast
+ui/gfx/color_utils.cc	533	GetEndpointColorWithMinContrast	get_endpoint_color_with_min_contrast
+ui/gfx/color_utils.cc	533	BlendTowardMaxContrast	blend_toward_max_contrast
+ui/gfx/color_utils.cc	533	PickContrastingColor	pick_contrasting_color
+ui/gfx/color_utils.cc	533	BlendForMinContrast	blend_for_min_contrast
+ui/gfx/color_utils.cc	533	InvertColor	invert_color
+ui/gfx/color_utils.cc	533	DeriveDefaultIconColor	derive_default_icon_color
+ui/gfx/color_utils.cc	533	SkColorToRgbaString	sk_color_to_rgba_string
+ui/gfx/color_utils.cc	533	SkColor4fToRgbaString	sk_color4f_to_rgba_string
+ui/gfx/color_utils.cc	533	SkColorToRgbString	sk_color_to_rgb_string
+ui/gfx/color_utils.cc	533	SkColor4fToRgbString	sk_color4f_to_rgb_string
+ui/gfx/color_utils.cc	533	SetDarkestColorForTesting	set_darkest_color_for_testing
+ui/gfx/color_utils.cc	533	GetLuminancesForTesting	get_luminances_for_testing
+ui/gfx/mojom/color_space_mojom_traits.h	322	(file)	enum traits, the four ID getters, the two array getters and read in color_space_mojom_traits.rs; the array getters are generic over ColorSpaceFields, which ui-gfx-s3 ColorSpace does not implement yet, see lib.rs
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpacePrimaryID, gfx::ColorSpace::PrimaryID>::ToMojom	primary_id_to_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpacePrimaryID, gfx::ColorSpace::PrimaryID>::FromMojom	primary_id_from_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceTransferID, gfx::ColorSpace::TransferID>::ToMojom	transfer_id_to_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceTransferID, gfx::ColorSpace::TransferID>::FromMojom	transfer_id_from_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceMatrixID, gfx::ColorSpace::MatrixID>::ToMojom	matrix_id_to_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceMatrixID, gfx::ColorSpace::MatrixID>::FromMojom	matrix_id_from_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceRangeID, gfx::ColorSpace::RangeID>::ToMojom	range_id_to_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	EnumTraits<gfx::mojom::ColorSpaceRangeID, gfx::ColorSpace::RangeID>::FromMojom	range_id_from_mojom
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::primaries	primaries
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::transfer	transfer
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::matrix	matrix
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::range	range
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::custom_primary_matrix	custom_primary_matrix
+ui/gfx/mojom/color_space_mojom_traits.h	322	StructTraits<gfx::mojom::ColorSpaceDataView, gfx::ColorSpace>::transfer_params	transfer_params
+ui/gfx/mojom/color_space_mojom_traits.cc	37	(file)	read in color_space_mojom_traits.rs, generic over ColorSpaceFields
+ui/gfx/mojom/color_space_mojom_traits.cc	37	StructTraits::Read	read
+ui/gfx/overlay_layer_id.h	54	(file)	OverlayLayerId, VizInternalId and the id types in overlay_layer_id.rs; RenderPassId is a u64
+ui/gfx/overlay_layer_id.cc	88	(file)	OverlayLayerId in overlay_layer_id.rs
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::OverlayLayerId	builtin Default
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::OverlayLayerId	OverlayLayerId::new
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::MakeVizInternal	make_viz_internal
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::MakeVizInternalRenderPass	make_viz_internal_render_pass
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::MakeForTesting	make_for_testing
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::MakeForChildOfSharedQuadStateLayer	make_for_child_of_shared_quad_state_layer
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::shared_quad_state_layer_id	shared_quad_state_layer_id
+ui/gfx/overlay_layer_id.cc	88	OverlayLayerId::ToString	to_string_form
+ui/gfx/text_constants.h	63	(file)	enums in text_constants.rs

@@ -1,0 +1,24 @@
+[package]
+name = "ash-public-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s3 = { path = "../ash-constants-s3" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

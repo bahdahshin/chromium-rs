@@ -1,0 +1,35 @@
+[package]
+name = "chrome-browser-s17"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/navigation_predictor"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s16 = { path = "../chrome-browser-s16" }
+chrome-browser-s7 = { path = "../chrome-browser-s7" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s14 = { path = "../components-autofill-s14" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-domain-reliability-s2 = { path = "../components-domain-reliability-s2" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+components-password-manager-s8 = { path = "../components-password-manager-s8" }
+components-performance-manager-s1 = { path = "../components-performance-manager-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s5 = { path = "../content-public-s5" }
+printing-s1 = { path = "../printing-s1" }
+printing-s2 = { path = "../printing-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

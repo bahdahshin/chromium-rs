@@ -1,0 +1,25 @@
+[package]
+name = "chrome-browser-s36"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser (metrics, policy, notifications and other slices)"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+components-policy-s1 = { path = "../components-policy-s1" }
+components-policy-s3 = { path = "../components-policy-s3" }
+components-sync-s10 = { path = "../components-sync-s10" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-skills-s1 = { path = "../components-skills-s1" }
+services-network-s18 = { path = "../services-network-s18" }

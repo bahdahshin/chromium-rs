@@ -1,0 +1,29 @@
+[package]
+name = "content-browser-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/browser/preloading/prefetch"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-viz-s2 = { path = "../components-viz-s2" }
+content-public-s2 = { path = "../content-public-s2" }
+media-base-s1 = { path = "../media-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+net-http-s1 = { path = "../net-http-s1" }

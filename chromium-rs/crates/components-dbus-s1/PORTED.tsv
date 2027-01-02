@@ -1,0 +1,118 @@
+# C++ file	lines	function	in Rust
+components/dbus/properties/success_barrier_callback.h	10	(file)	success_barrier_callback::success_barrier_callback
+components/dbus/properties/success_barrier_callback.cc	41	(file)	BarrierInfo
+components/dbus/properties/success_barrier_callback.cc	41	BarrierInfo::BarrierInfo	builtin struct literal in success_barrier_callback
+components/dbus/properties/success_barrier_callback.cc	41	BarrierInfo::Run	BarrierInfo::run
+components/dbus/properties/success_barrier_callback.cc	41	SuccessBarrierCallback	success_barrier_callback::success_barrier_callback
+components/dbus/utils/types.h	51	(file)	DBusType, Signature, ScopedFd
+components/dbus/utils/signature.h	198	(file)	signature::get_dbus_type_signature, signature::parse_dbus_signature, signature::parse_dbus_signature_pack, ParsedType
+components/dbus/utils/signature.h	198	SignatureLiteral::SignatureLiteral	builtin &str: a signature is passed as a string slice
+components/dbus/utils/signature.h	198	SignatureLiteral::SignatureLiteral	builtin &str: a signature is passed as a string slice
+components/dbus/utils/signature.h	198	SignatureLiteralSubstring	signature::signature_literal_substring
+components/dbus/utils/signature.h	198	StrJoin	DBusType::signature
+components/dbus/utils/signature.h	198	StrJoin	DBusType::signature
+components/dbus/utils/signature.h	198	GetDBusTypeSignature	signature::get_dbus_type_signature
+components/dbus/utils/variant.h	167	(file)	variant::State, Variant
+components/dbus/utils/variant.h	167	Variant::Wrap	Variant::wrap
+components/dbus/utils/variant.h	167	Variant::Take	Variant::take
+components/dbus/utils/variant.h	167	Variant::signature	Variant::signature
+components/dbus/utils/variant.h	167	Variant::WrapImpl	DBusType::into_state
+components/dbus/utils/variant.cc	236	(file)	State
+components/dbus/utils/variant.cc	236	Variant::Variant	Variant::new
+components/dbus/utils/variant.cc	236	Variant::Variant	builtin Rust move
+components/dbus/utils/variant.cc	236	Variant::operator=	builtin Rust move assignment
+components/dbus/utils/variant.cc	236	Variant::operator==	builtin derived PartialEq for Variant
+components/dbus/utils/variant.cc	236	Variant::Write	Variant::write
+components/dbus/utils/variant.cc	236	Variant::WriteContent	Variant::write_content
+components/dbus/utils/variant.cc	236	Variant::Read	Variant::read
+components/dbus/utils/variant.cc	236	Variant::ReadContent	Variant::read_content
+components/dbus/properties/dbus_properties.h	60	(file)	DbusProperties
+components/dbus/properties/dbus_properties.h	60	DbusProperties::SetProperty	DbusProperties::set_property
+components/dbus/properties/dbus_properties.cc	168	(file)	DbusProperties, DBUS_INTERFACE_PROPERTIES
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::DbusProperties	DbusProperties::new
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::RegisterInterface	DbusProperties::register_interface
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::DeleteProperty	DbusProperties::delete_property
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::PropertyUpdated	property_updated
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::OnExported	on_exported_callback
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::OnGetAllProperties	on_get_all_properties
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::OnGetProperty	on_get_property
+components/dbus/properties/dbus_properties.cc	168	DbusProperties::OnSetProperty	on_set_property
+components/actor/core/task_source_info.h	42	(file)	TaskSourceInfo, Conversation, Client, Provider
+components/actor/core/task_source_info.cc	26	(file)	TaskSourceInfo
+components/actor/core/task_source_info.cc	26	TaskSourceInfo::TaskSourceInfo	TaskSourceInfo::new
+components/actor/core/task_source_info.cc	26	GetConversationId	get_conversation_id
+components/ui_devtools/agent_util.h	11	(file)	CHROMIUM_CODE_SEARCH_URL, CHROMIUM_CODE_SEARCH_SRC_URL
+components/ui_devtools/agent_util.cc	58	(file)	CHROMIUM_CODE_SEARCH_URL, CHROMIUM_CODE_SEARCH_SRC_URL, get_source_code, read_source_file
+components/ui_devtools/agent_util.cc	58	OnSourceFile	missing the reply of the thread-pool read; get_source_code reads on the calling thread, so there is no reply callback
+components/ui_devtools/agent_util.cc	58	ReadSourceFile	read_source_file
+components/ui_devtools/agent_util.cc	58	GetSourceCode	get_source_code
+components/webui/flags/flags_ui_metrics.h	15	(file)	get_switch_uma_id, report_about_flags_histogram, BAD_SWITCH_FORMAT_HISTOGRAM_ID, Sample32
+components/webui/flags/flags_ui_metrics.cc	54	(file)	BAD_SWITCH_FORMAT_HISTOGRAM_ID, Sample32
+components/webui/flags/flags_ui_metrics.cc	54	ReportAboutFlagsHistogramSwitches	report_about_flags_histogram_switches
+components/webui/flags/flags_ui_metrics.cc	54	ReportAboutFlagsHistogramFeatures	report_about_flags_histogram_features
+components/webui/flags/flags_ui_metrics.cc	54	GetSwitchUMAId	get_switch_uma_id
+components/webui/flags/flags_ui_metrics.cc	54	ReportAboutFlagsHistogram	report_about_flags_histogram
+components/login/localized_values_builder.h	29	(file)	LocalizedValuesBuilder, LocalizedStrings
+components/login/localized_values_builder.cc	41	(file)	LocalizedValuesBuilder
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::LocalizedValuesBuilder	LocalizedValuesBuilder::new
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::Add	LocalizedValuesBuilder::add_string
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::Add	LocalizedValuesBuilder::add_utf16
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::Add	LocalizedValuesBuilder::add_message
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::AddF	LocalizedValuesBuilder::add_f
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::AddF	LocalizedValuesBuilder::add_f
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::AddF	LocalizedValuesBuilder::add_f
+components/login/localized_values_builder.cc	41	LocalizedValuesBuilder::AddF	LocalizedValuesBuilder::add_f_message
+components/task_manager/sampling/shared_sampler_win_defines.h	70	(file)	other-system Windows
+components/accessibility/screen_ai/screen_ai_library_provider.h	37	(file)	ScreenAiLibraryProvider, LibraryProviderGetter
+components/accessibility/screen_ai/screen_ai_library_provider.h	37	ScreenAILibraryProvider::GetBinaryPath	ScreenAiLibraryProvider::get_binary_path
+components/accessibility/screen_ai/screen_ai_library_provider.h	37	ScreenAILibraryProvider::RecordUsage	ScreenAiLibraryProvider::record_usage
+components/accessibility/screen_ai/screen_ai_library_provider.h	37	ScreenAILibraryProvider::EnsureLibraryAvailable	ScreenAiLibraryProvider::ensure_library_available
+components/accessibility/screen_ai/screen_ai_library_provider.cc	36	(file)	ScopedLibraryProviderGetterForTesting, set_library_provider_getter
+components/accessibility/screen_ai/screen_ai_library_provider.cc	36	GetLibraryProviderForBrowserContext	get_library_provider_for_browser_context
+components/accessibility/screen_ai/screen_ai_library_provider.cc	36	SetLibraryProviderGetter	set_library_provider_getter
+components/accessibility/screen_ai/screen_ai_library_provider.cc	36	ScopedLibraryProviderGetterForTesting::ScopedLibraryProviderGetterForTesting	ScopedLibraryProviderGetterForTesting::new
+components/accessibility/screen_ai/screen_ai_library_provider.cc	36	ScopedLibraryProviderGetterForTesting:: ~ScopedLibraryProviderGetterForTesting	ScopedLibraryProviderGetterForTesting::drop
+components/collaboration/public/service_status.h	36	(file)	ServiceStatus, SigninStatus, SyncStatus, CollaborationStatus
+components/collaboration/public/service_status.cc	39	(file)	ServiceStatus
+components/collaboration/public/service_status.cc	39	ServiceStatus::IsAllowedToJoin	ServiceStatus::is_allowed_to_join
+components/collaboration/public/service_status.cc	39	ServiceStatus::IsAllowedToCreate	ServiceStatus::is_allowed_to_create
+components/collaboration/public/service_status.cc	39	ServiceStatus::IsAuthenticationValid	ServiceStatus::is_authentication_valid
+components/safety_check/safety_check.h	48	(file)	PasswordsStatus, SafeBrowsingStatus, UpdateStatus
+components/safety_check/safety_check.cc	28	(file)	SAFE_BROWSING_ENABLED_PREF, SAFE_BROWSING_ENHANCED_PREF
+components/safety_check/safety_check.cc	28	GetUnusedSitePermissionsRevocationCleanUpThreshold	get_unused_site_permissions_revocation_clean_up_threshold
+components/safety_check/safety_check.cc	28	CheckSafeBrowsing	check_safe_browsing
+components/webid/federated_identity_data_model.h	44	(file)	DataKey, FederatedIdentityDataModel
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::DataKey::relying_party_requester	DataKey::relying_party_requester
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::DataKey::relying_party_embedder	DataKey::relying_party_embedder
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::DataKey::identity_provider	DataKey::identity_provider
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::DataKey::account_id	DataKey::account_id
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::GetAllDataKeys	FederatedIdentityDataModel::get_all_data_keys
+components/webid/federated_identity_data_model.h	44	FederatedIdentityDataModel::RemoveFederatedIdentityDataByDataKey	FederatedIdentityDataModel::remove_federated_identity_data_by_data_key
+components/webid/federated_identity_data_model.cc	35	(file)	DataKey
+components/webid/federated_identity_data_model.cc	35	FederatedIdentityDataModel::DataKey::DataKey	DataKey::new
+components/webid/federated_identity_data_model.cc	35	FederatedIdentityDataModel::DataKey::operator<	builtin derived PartialOrd and Ord for DataKey
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	(file)	BnplUiDelegate
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::ShowSelectBnplIssuerUi	BnplUiDelegate::show_select_bnpl_issuer_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::UpdateBnplIssuerUi	BnplUiDelegate::update_bnpl_issuer_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::RemoveSelectBnplIssuerOrProgressUi	BnplUiDelegate::remove_select_bnpl_issuer_or_progress_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::ShowBnplTosUi	BnplUiDelegate::show_bnpl_tos_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::RemoveBnplTosOrProgressUi	BnplUiDelegate::remove_bnpl_tos_or_progress_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::ShowProgressUi	BnplUiDelegate::show_progress_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::CloseProgressUi	BnplUiDelegate::close_progress_ui
+components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h	44	BnplUiDelegate::ShowAutofillErrorUi	BnplUiDelegate::show_autofill_error_ui
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	(file)	FooterText, CardUnmaskOtpInputDialogController
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::ShowDialog	CardUnmaskOtpInputDialogController::show_dialog
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::OnDialogClosed	CardUnmaskOtpInputDialogController::on_dialog_closed
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::OnOkButtonClicked	CardUnmaskOtpInputDialogController::on_ok_button_clicked
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::OnNewCodeLinkClicked	CardUnmaskOtpInputDialogController::on_new_code_link_clicked
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetWindowTitle	CardUnmaskOtpInputDialogController::get_window_title
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetTextfieldPlaceholderText	CardUnmaskOtpInputDialogController::get_textfield_placeholder_text
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetExpectedOtpLength	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::IsValidOtp	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetFooterText	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetNewCodeLinkText	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetOkButtonLabel	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetProgressLabel	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetConfirmationMessage	other-system Android
+components/autofill/core/browser/ui/payments/card_unmask_otp_input_dialog_controller.h	38	CardUnmaskOtpInputDialogController::GetWeakPtr	other-system Android
+components/previous_session_info/previous_session_info.h	83	(file)	missing the string constants are defined in a .mm file that is not in the tree; the enums and the class are ported

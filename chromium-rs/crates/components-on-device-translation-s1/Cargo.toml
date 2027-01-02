@@ -1,0 +1,21 @@
+[package]
+name = "components-on-device-translation-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/on_device_translation/public"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-compose-s1 = { path = "../components-compose-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+components-viz-s2 = { path = "../components-viz-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+url-s2 = { path = "../url-s2" }

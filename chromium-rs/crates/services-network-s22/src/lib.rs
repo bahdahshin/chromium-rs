@@ -22,9 +22,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because one test of the proxy
-//! configuration service is not ported, and the values in the others have not
-//! been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -40,11 +39,9 @@
 //!
 //! ## Tests not ported
 //!
-//! - `proxy_config_service_mojo_unittest.cc`: `NonPollingPlatformDoesNotActivateFieldTrial`:
-//!   it registers a field trial override and checks `IsTrialActive`. Not
-//!   ported yet. `chromium-base` has only `hash_field_trial_name`, and the
-//!   `FieldTrialList` of `components-variations-s4` could serve it, since that
-//!   crate depends only on `chromium-base` and `chromium-proto`.
+//! - None of the six tests of `proxy_config_service_mojo_unittest.cc` is left
+//!   out. The field trial check of `NonPollingPlatformDoesNotActivateFieldTrial`
+//!   is modelled, see the differences below.
 //!
 //! The `ignore_errors_cert_verifier_unittest.cc` tests are ported in
 //! `ignore_errors_cert_verifier.rs`. Their certificates are the `CERTIFICATE`
@@ -59,6 +56,10 @@
 //!
 //! ## Differences from the C++
 //!
+//! - `ProxyConfigServiceMojo::new` takes a `FeatureStates` trait, which
+//!   `FeatureList` implements. `chromium-base` has no field trials, so a lookup
+//!   of `kRateLimitProxyConfigPolls` stands for the activation of its field
+//!   trial. The test counts those lookups and does not check `IsTrialActive`.
 //! - `DCHECK` and `CHECK` become `debug_assert!` and `Option`/`bool` results;
 //!   no code path panics on external data.
 //! - `MutablePartialNetworkTrafficAnnotationTag` completing id hash code is

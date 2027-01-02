@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+chrome/browser/readaloud/read_aloud_blocklist.h	17	(file)	read_aloud_blocklist::READ_ALOUD_BLOCKED_DOMAINS, ReadAloudBlocklist
+chrome/browser/readaloud/read_aloud_blocklist.cc	83	(file)	read_aloud_blocklist::DEFAULT_BLOCKED_DOMAINS
+chrome/browser/readaloud/read_aloud_blocklist.cc	83	ReadAloudBlocklist::GetInstance	ReadAloudBlocklist::get_instance
+chrome/browser/readaloud/read_aloud_blocklist.cc	83	ReadAloudBlocklist::IsBlocked	ReadAloudBlocklist::is_blocked
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.h	32	(file)	extension_js_callstacks::ExtensionJSCallStacks (type aliases are the proto types)
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.h	32	ExtensionJSCallStacks::NumCallStacks	ExtensionJSCallStacks::num_call_stacks
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	(file)	extension_js_callstacks::MAX_CALL_STACKS
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	Sha1ForExtensionJSCallStacks	sha1_for_extension_js_call_stacks
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::Add	ExtensionJSCallStacks::add
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::GetAll	ExtensionJSCallStacks::get_all
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::MaxCallStacks	ExtensionJSCallStacks::max_call_stacks
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::ToSignalInfoJSCallStack	ExtensionJSCallStacks::to_signal_info_js_call_stack
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::ToExtensionsStackTrace	ExtensionJSCallStacks::to_extensions_stack_trace
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::GetUniqueId	ExtensionJSCallStacks::get_unique_id
+chrome/browser/safe_browsing/extension_telemetry/extension_js_callstacks.cc	86	ExtensionJSCallStacks::SignalInfoJSCallStackAsString	ExtensionJSCallStacks::signal_info_js_call_stack_as_string
+chrome/browser/signin/signin_ui_chromeos_util.h	11	(file)	signin_ui_chromeos_util (declarations)
+chrome/browser/signin/signin_ui_chromeos_util.cc	68	(file)	signin_ui_chromeos_util (namespace)
+chrome/browser/signin/signin_ui_chromeos_util.cc	68	GetAddAccountSourceFromAccessPoint	get_add_account_source_from_access_point
+chrome/browser/signin/signin_ui_chromeos_util.cc	68	GetAccountReauthSourceFromAccessPoint	get_account_reauth_source_from_access_point
+chrome/browser/skills/skills_glic_mojom_util.h	14	(file)	skills_glic_mojom_util (declarations; glic_mojom stand-in module)
+chrome/browser/skills/skills_glic_mojom_util.cc	69	(file)	skills_glic_mojom_util (namespace; glic_mojom stand-in module)
+chrome/browser/skills/skills_glic_mojom_util.cc	69	SyncPbToGlicMojomSkillSource	sync_pb_to_glic_mojom_skill_source
+chrome/browser/skills/skills_glic_mojom_util.cc	69	GlicMojomToSyncPbSkillSource	glic_mojom_to_sync_pb_skill_source
+chrome/browser/skills/skills_glic_mojom_util.cc	69	SkillToGlicMojomSkillPreview	skill_to_glic_mojom_skill_preview
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.h	77	(file)	tts_audio_output_stream_factory::TtsAudioOutputStreamFactory, BadMessageReporter
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	(file)	tts_audio_output_stream_factory::closer, BadMessageReporter
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::Create	TtsAudioOutputStreamFactory::create
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::TtsAudioOutputStreamFactory	builtin struct literal in TtsAudioOutputStreamFactory::create
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::Initialize	TtsAudioOutputStreamFactory::initialize
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::CreateOutputStream	TtsAudioOutputStreamFactory::create_output_stream
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::CreateSwitchableOutputStream	TtsAudioOutputStreamFactory::create_switchable_output_stream
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::CreateInputStream	TtsAudioOutputStreamFactory::create_input_stream
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::AssociateInputAndOutputForAec	TtsAudioOutputStreamFactory::associate_input_and_output_for_aec
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::BindMuter	TtsAudioOutputStreamFactory::bind_muter
+chrome/browser/speech/extension_api/tts_audio_output_stream_factory.cc	111	TtsAudioOutputStreamFactory::CreateLoopbackStream	TtsAudioOutputStreamFactory::create_loopback_stream
+chrome/browser/sync/sync_startup_tracker.h	50	(file)	sync_startup_tracker::SyncStartupTracker, ServiceStartupState, SyncStartupStateChangedCallback, SyncServiceStartupSource, SyncStartupObserver
+chrome/browser/sync/sync_startup_tracker.cc	79	(file)	sync_startup_tracker::WAIT_TIMEOUT, current_wait_timeout
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::SyncStartupTracker	SyncStartupTracker::new
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::OnStateChanged	SyncStartupTracker::on_state_changed
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::OnSyncShutdown	SyncStartupTracker::on_sync_shutdown
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::OnStartupTimeout	SyncStartupTracker::on_startup_timeout
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::CheckServiceState	SyncStartupTracker::check_service_state
+chrome/browser/sync/sync_startup_tracker.cc	79	SyncStartupTracker::GetServiceStartupState	SyncStartupTracker::get_service_startup_state
+chrome/browser/sync/sync_startup_tracker.cc	79	ScopedSyncStartupTimeoutOverride::ScopedSyncStartupTimeoutOverride	ScopedSyncStartupTimeoutOverride::new
+chrome/browser/sync/sync_startup_tracker.cc	79	ScopedSyncStartupTimeoutOverride::~ScopedSyncStartupTimeoutOverride	builtin Drop for ScopedSyncStartupTimeoutOverride
+chrome/browser/sync_file_system/sync_operation_type.h	18	(file)	sync_operation_type::SyncOperationType
+chrome/browser/sync_file_system/sync_operation_type.cc	29	(file)	sync_operation_type (namespace)
+chrome/browser/sync_file_system/sync_operation_type.cc	29	SyncOperationTypeToString	sync_operation_type_to_string
+chrome/browser/tab/payload_util.h	18	(file)	payload_util (declarations)
+chrome/browser/tab/payload_util.cc	69	(file)	payload_util::KEY_LENGTH, NONCE_LENGTH
+chrome/browser/tab/payload_util.cc	69	GenerateKeyForOtrPayloads	generate_key_for_otr_payloads
+chrome/browser/tab/payload_util.cc	69	SealPayload	seal_payload
+chrome/browser/tab/payload_util.cc	69	OpenPayload	open_payload
+chrome/browser/task_manager/task_manager_metrics_recorder.h	37	(file)	task_manager_metrics_recorder (constants, StartAction, CategoryRecord)
+chrome/browser/task_manager/task_manager_metrics_recorder.cc	41	(file)	task_manager_metrics_recorder (namespace)
+chrome/browser/task_manager/task_manager_metrics_recorder.cc	41	RecordNewOpenEvent	record_new_open_event
+chrome/browser/task_manager/task_manager_metrics_recorder.cc	41	RecordCloseEvent	record_close_event
+chrome/browser/task_manager/task_manager_metrics_recorder.cc	41	RecordTabSwitchEvent	record_tab_switch_event
+chrome/browser/task_manager/task_manager_metrics_recorder.cc	41	RecordEndProcessEvent	record_end_process_event
+chrome/browser/text_selection/utf8_span_converter.h	20	(file)	utf8_span_converter::Utf8ByteSpan
+chrome/browser/text_selection/utf8_span_converter.cc	62	(file)	utf8_span_converter (namespace)
+chrome/browser/text_selection/utf8_span_converter.cc	62	ConvertUtf8SpansToUtf16Ranges	convert_utf8_spans_to_utf16_ranges
+chrome/browser/text_selection/foreign_timezone_detector.h	27	(file)	foreign_timezone_detector::TimeZoneProvider, ForeignTimezoneDetector
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	(file)	foreign_timezone_detector::SystemClock, Exploded, LocalCalendarDay, MAX_CLOCK_MINUTE, civil calendar helpers
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	GetTimezoneRegex	find_match_from
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	PreviousUtf8Codepoint	previous_utf8_codepoint
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	NextUtf8Codepoint	next_utf8_codepoint
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	IsLatinWordChar	is_latin_word_char
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	HasInvalidLeadingContext	has_invalid_leading_context
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ConsumeMinusPrefix	consume_minus_prefix
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	HasInvalidTrailingContext	has_invalid_trailing_context
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ParseClockTime	parse_clock_time
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ParseExplicitUtcOffset	parse_explicit_utc_offset
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	GetTotalUtcOffset	total_utc_offset
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ResolveSourceOffset	resolve_source_offset
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ExplodeLocalCalendarDay	explode_local_calendar_day
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	GetLocalCalendarDay	get_local_calendar_day
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ResolveForeignTimezoneData	resolve_foreign_timezone_data
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	DetectForeignTimezones	detect_foreign_timezones
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ForeignTimezoneDetector::ForeignTimezoneDetector	ForeignTimezoneDetector::new
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ForeignTimezoneDetector::ForeignTimezoneDetector	ForeignTimezoneDetector::with_clock
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ForeignTimezoneDetector::GetSupportedCategories	ForeignTimezoneDetector::get_supported_categories
+chrome/browser/text_selection/foreign_timezone_detector.cc	406	ForeignTimezoneDetector::Detect	ForeignTimezoneDetector::detect
+chrome/browser/text_selection/selection_span_selector.h	20	(file)	selection_span_selector::MAX_BOUNDARY_SNAP_CODE_UNITS, BestMatch
+chrome/browser/text_selection/selection_span_selector.h	20	IsValidNonEmptyRange	is_valid_non_empty_range
+chrome/browser/text_selection/selection_span_selector.cc	218	(file)	selection_span_selector::LABEL_PREFIXES, MAX_LABEL_PREFIX_LEN, is_unicode_whitespace, is_ascii_punctuation, equals_case_insensitive_ascii, payload_index
+chrome/browser/text_selection/selection_span_selector.cc	218	IsIgnoredFillerChar	is_ignored_filler_char
+chrome/browser/text_selection/selection_span_selector.cc	218	IsLabelPrefix	is_label_prefix
+chrome/browser/text_selection/selection_span_selector.cc	218	CountExtraPrefixChars	count_extra_prefix_chars
+chrome/browser/text_selection/selection_span_selector.cc	218	CountExtraSuffixChars	count_extra_suffix_chars
+chrome/browser/text_selection/selection_span_selector.cc	218	IsPayloadLess	is_payload_less
+chrome/browser/text_selection/selection_span_selector.cc	218	SelectBestSpan	select_best_span
+chrome/browser/ttc/core/output_volume_monitor.h	38	(file)	output_volume_monitor::OutputVolumeState, StateChangedCallback, Factory, OutputVolumeMonitor
+chrome/browser/ttc/core/output_volume_monitor.h	38	OutputVolumeMonitor::GetState	OutputVolumeMonitor::get_state
+chrome/browser/ttc/core/output_volume_monitor.cc	23	(file)	output_volume_monitor (namespace)
+chrome/browser/ttc/core/output_volume_monitor.cc	23	GetFactoryForTesting	FACTORY_FOR_TESTING
+chrome/browser/ttc/core/output_volume_monitor.cc	23	OutputVolumeMonitor::ScopedFactoryForTesting::ScopedFactoryForTesting	ScopedFactoryForTesting::new
+chrome/browser/ttc/core/output_volume_monitor.cc	23	OutputVolumeMonitor::Create	create

@@ -1,0 +1,45 @@
+# C++ file	lines	function	in Rust
+ui/events/devices/input_device.h	45	(file)	InputDeviceType, InputDevice (struct with its fields)
+ui/events/devices/input_device.cc	65	(file)	InputDevice::INVALID_ID
+ui/events/devices/input_device.cc	65	operator<<	InputDeviceType::fmt
+ui/events/devices/input_device.cc	65	InputDevice::InputDevice	builtin Default
+ui/events/devices/input_device.cc	65	InputDevice::InputDevice	InputDevice::new
+ui/events/devices/input_device.cc	65	InputDevice::InputDevice	InputDevice::with_details
+ui/events/devices/input_device.cc	65	InputDevice::~InputDevice	builtin Drop
+ui/events/devices/input_device.cc	65	InputDevice::DescribeForLog	InputDevice::describe_for_log
+ui/events/event_constants.h	113	(file)	event_constants module: EF_, ER_ and ED_ constants, EventPhase, the scoped enums
+ui/events/gesture_detection/gesture_listeners.h	66	(file)	GestureListener, DoubleTapListener, SimpleGestureListener, MotionEvent stand-in
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::~GestureListener	builtin Drop
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnDown	GestureListener::on_down
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnShowPress	GestureListener::on_show_press
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnSingleTapUp	GestureListener::on_single_tap_up
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnShortPress	GestureListener::on_short_press
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnLongPress	GestureListener::on_long_press
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnScroll	GestureListener::on_scroll
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnFling	GestureListener::on_fling
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnSwipe	GestureListener::on_swipe
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnTwoFingerTap	GestureListener::on_two_finger_tap
+ui/events/gesture_detection/gesture_listeners.h	66	GestureListener::OnTapCancel	GestureListener::on_tap_cancel
+ui/events/gesture_detection/gesture_listeners.h	66	DoubleTapListener::~DoubleTapListener	builtin Drop
+ui/events/gesture_detection/gesture_listeners.h	66	DoubleTapListener::OnSingleTapConfirmed	DoubleTapListener::on_single_tap_confirmed
+ui/events/gesture_detection/gesture_listeners.h	66	DoubleTapListener::OnDoubleTap	DoubleTapListener::on_double_tap
+ui/events/gesture_detection/gesture_listeners.h	66	DoubleTapListener::OnDoubleTapEvent	DoubleTapListener::on_double_tap_event
+ui/events/gesture_detection/gesture_listeners.h	66	SimpleGestureListener::OnTapCancel	SimpleGestureListener::on_tap_cancel
+ui/events/gesture_detection/gesture_listeners.cc	45	(file)	SimpleGestureListener impls
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnDown	SimpleGestureListener::on_down
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnShowPress	SimpleGestureListener::on_show_press
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnSingleTapUp	SimpleGestureListener::on_single_tap_up
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnShortPress	SimpleGestureListener::on_short_press
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnLongPress	SimpleGestureListener::on_long_press
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnScroll	SimpleGestureListener::on_scroll
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnFling	SimpleGestureListener::on_fling
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnSwipe	SimpleGestureListener::on_swipe
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnTwoFingerTap	SimpleGestureListener::on_two_finger_tap
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnSingleTapConfirmed	SimpleGestureListener::on_single_tap_confirmed
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnDoubleTap	SimpleGestureListener::on_double_tap
+ui/events/gesture_detection/gesture_listeners.cc	45	SimpleGestureListener::OnDoubleTapEvent	SimpleGestureListener::on_double_tap_event
+ui/events/keycodes/dom_us_layout_data.h	573	(file)	entry types and five tables as functions taking name lookups
+ui/events/keycodes/keyboard_codes_posix.h	232	(file)	KeyboardCode alias and VKEY_ constants
+ui/events/keycodes/xkb_keysym.h	517	(file)	missing XKB_KEY_dead_lowline, XKB_KEY_dead_aboveverticalline, XKB_KEY_dead_belowverticalline and XKB_KEY_dead_longsolidusoverlay have no XK_ value in the source tree or the system X11 headers, so no value is given; xkbcommon branch not written
+ui/events/ozone/features.h	38	(file)	ozone_features: feature and parameter statics, property names
+ui/events/ozone/features.cc	30	(file)	ozone_features: feature and parameter statics, property values

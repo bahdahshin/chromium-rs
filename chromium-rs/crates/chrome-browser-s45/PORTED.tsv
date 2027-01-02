@@ -1,0 +1,133 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.h	51	(file)	enum Status, traits SocsCookieConsumer and SocsCookieTransport, struct SocsCookieFetcher
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.h	51	SocsCookieFetcher::Consumer::OnCookieFetched	SocsCookieConsumer::on_cookie_fetched
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.h	51	SocsCookieFetcher::Consumer::OnApiCallFailed	SocsCookieConsumer::on_api_call_failed
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.cc	136	(file)	module socs_cookie_fetcher
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.cc	136	SocsCookieFetcher::SocsCookieFetcher	SocsCookieFetcher::new
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.cc	136	SocsCookieFetcher::StartFetching	SocsCookieFetcher::start_fetching
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.cc	136	SocsCookieFetcher::OnSimpleLoaderComplete	on_simple_loader_complete
+chrome/browser/ash/app_list/search/essential_search/socs_cookie_fetcher.cc	136	SocsCookieFetcher::ProcessValidTokenResponse	process_valid_token_response
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.h	61	(file)	struct WeeklyIntervalTimer, WeeklyIntervalTimerFactory, traits WallClockTimer, TimezoneSource
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.h	61	WeeklyIntervalTimer::time_interval	WeeklyIntervalTimer::time_interval
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	(file)	module weekly_interval_timer
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	GetDuration	get_duration
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	TimeFallsInInterval	time_falls_in_interval
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::Factory::Factory	WeeklyIntervalTimerFactory::new
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::Factory::Factory	WeeklyIntervalTimerFactory::new
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::Factory::Create	WeeklyIntervalTimerFactory::create
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::WeeklyIntervalTimer	WeeklyIntervalTimerFactory::create (the private constructor is the struct literal in create)
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::CheckIntervalAndStartTimer	check_interval_and_start_timer
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::TimezoneChanged	TimezoneListener::timezone_changed
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::InvokeOnStartCallback	check_interval_and_start_timer (the callback call is inlined there)
+chrome/browser/ash/app_mode/auto_sleep/weekly_interval_timer.cc	99	WeeklyIntervalTimer::ScheduleTimerAtNextIntervalStart	schedule_timer_at_next_interval_start
+chrome/browser/ash/app_mode/kiosk_app.h	32	(file)	struct KioskApp
+chrome/browser/ash/app_mode/kiosk_app.h	32	KioskApp::id	KioskApp::id
+chrome/browser/ash/app_mode/kiosk_app.h	32	KioskApp::name	KioskApp::name
+chrome/browser/ash/app_mode/kiosk_app.h	32	KioskApp::icon	KioskApp::icon
+chrome/browser/ash/app_mode/kiosk_app.h	32	KioskApp::url	KioskApp::url
+chrome/browser/ash/app_mode/kiosk_app.cc	24	(file)	none; the class is KioskApp
+chrome/browser/ash/app_mode/kiosk_app.cc	24	KioskApp::KioskApp	KioskApp::new
+chrome/browser/ash/app_mode/kiosk_web_contents_observer.h	28	(file)	struct KioskWebContentsObserver and type LoggerCallback
+chrome/browser/ash/app_mode/kiosk_web_contents_observer.cc	25	(file)	none; the class is KioskWebContentsObserver
+chrome/browser/ash/app_mode/kiosk_web_contents_observer.cc	25	KioskWebContentsObserver::KioskWebContentsObserver	KioskWebContentsObserver::with_web_contents (observes through WebContentsObserverBase of content-public-s3; the destructor is the base destructor)
+chrome/browser/ash/app_mode/kiosk_web_contents_observer.cc	25	KioskWebContentsObserver::OnDidAddMessageToConsole	KioskWebContentsObserver::on_did_add_message_to_console
+chrome/browser/ash/arc/fileapi/arc_select_files_util.h	12	(file)	declarations: is_picker_package_to_exclude, convert_android_activity_to_file_path, convert_file_path_to_android_activity
+chrome/browser/ash/arc/fileapi/arc_select_files_util.cc	44	(file)	constants: PACKAGES_TO_EXCLUDE, ANDROID_ACTIVITY_FILE_PATH_ROOT; the regex is is_activity_name_sane
+chrome/browser/ash/arc/fileapi/arc_select_files_util.cc	44	IsPickerPackageToExclude	is_picker_package_to_exclude
+chrome/browser/ash/arc/fileapi/arc_select_files_util.cc	44	ConvertAndroidActivityToFilePath	convert_android_activity_to_file_path
+chrome/browser/ash/arc/fileapi/arc_select_files_util.cc	44	ConvertFilePathToAndroidActivity	convert_file_path_to_android_activity
+chrome/browser/ash/arc/fileapi/chrome_content_provider_url_util.h	9	(file)	declarations: encode_to_chrome_content_provider_url and decode_from_chrome_content_provider_url
+chrome/browser/ash/arc/fileapi/chrome_content_provider_url_util.cc	24	(file)	constant: CHROME_CONTENT_PROVIDER_URL
+chrome/browser/ash/arc/fileapi/chrome_content_provider_url_util.cc	24	EncodeToChromeContentProviderUrl	encode_to_chrome_content_provider_url
+chrome/browser/ash/arc/fileapi/chrome_content_provider_url_util.cc	24	DecodeFromChromeContentProviderUrl	decode_from_chrome_content_provider_url
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.h	25	(file)	struct InputMethodPrefs and trait StringPrefs
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	(file)	none; constants come from ash_pref_names
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	SplitImeList	split_ime_list
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	InputMethodPrefs::InputMethodPrefs	InputMethodPrefs::new
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	InputMethodPrefs::UpdateEnabledImes	InputMethodPrefs::update_enabled_imes
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	InputMethodPrefs::DisableIme	InputMethodPrefs::disable_ime
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	InputMethodPrefs::GetEnabledImes	InputMethodPrefs::get_enabled_imes
+chrome/browser/ash/arc/input_method_manager/input_method_prefs.cc	63	InputMethodPrefs::SetEnabledImes	InputMethodPrefs::set_enabled_imes
+chrome/browser/ash/borealis/borealis_hardware_checker.h	9	(file)	declarations: has_sufficient_hardware and set_cpu_for_testing
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	(file)	constants: GIBI; enum CpuRegex; the patterns are matches_intel_cpu and matches_amd_cpu
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	GetBoardName	get_board_name
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	IsBoard	is_board
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	BoardIn	board_in
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	CpuRegexMatches	cpu_regex_matches
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	HasMemory	has_memory
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	HasSufficientHardware	has_sufficient_hardware_with
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	InTargetSegment	in_target_segment
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	Check	check
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	HasSufficientHardware	has_sufficient_hardware
+chrome/browser/ash/borealis/borealis_hardware_checker.cc	93	SetCpuForTesting	set_cpu_for_testing
+chrome/browser/ash/borealis/borealis_prefs.h	14	(file)	constants: BOREALIS_INSTALLED_ON_DEVICE, BOREALIS_ALLOWED_FOR_USER, ENGAGEMENT_PREFS_PREFIX, BOREALIS_MIC_ALLOWED, EXTRA_LAUNCH_OPTIONS
+chrome/browser/ash/borealis/borealis_prefs.cc	18	(file)	constants: as in borealis_prefs.h
+chrome/browser/ash/borealis/borealis_prefs.cc	18	RegisterProfilePrefs	register_profile_prefs
+chrome/browser/ash/borealis/infra/transition.h	46	(file)	type aliases Result and OnCompleteCallback, trait TransitionStart, struct Transition and Completion
+chrome/browser/ash/borealis/infra/transition.h	46	Transition::Begin	Transition::begin
+chrome/browser/ash/borealis/infra/transition.h	46	Transition::Start	TransitionStart::start
+chrome/browser/ash/borealis/infra/transition.h	46	Transition::Succeed	Completion::succeed
+chrome/browser/ash/borealis/infra/transition.h	46	Transition::Fail	Completion::fail
+chrome/browser/ash/browser_delegate/browser_type_conversion.h	9	(file)	declarations: to_internal_browser_type and from_internal_browser_type
+chrome/browser/ash/browser_delegate/browser_type_conversion.cc	37	(file)	none; the functions are below
+chrome/browser/ash/browser_delegate/browser_type_conversion.cc	37	ToInternalBrowserType	to_internal_browser_type
+chrome/browser/ash/browser_delegate/browser_type_conversion.cc	37	FromInternalBrowserType	from_internal_browser_type
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.h	21	(file)	struct BlockedAppStore and trait BlockedAppPrefs
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.cc	79	(file)	constants: APP_ID_KEY, BLOCK_TIMESTAMP_KEY, UNINSTALL_TIMESTAMP_KEY
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.cc	79	BlockedAppStore::RegisterProfilePrefs	register_profile_prefs
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.cc	79	BlockedAppStore::BlockedAppStore	BlockedAppStore::new
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.cc	79	BlockedAppStore::GetFromPref	BlockedAppStore::get_from_pref
+chrome/browser/ash/child_accounts/on_device_controls/blocked_app_store.cc	79	BlockedAppStore::SaveToPref	BlockedAppStore::save_to_pref
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.h	22	(file)	struct AppTimeLimitsPolicyBuilder
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.h	22	AppTimeLimitsPolicyBuilder::value	AppTimeLimitsPolicyBuilder::value
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.cc	27	(file)	none; the constants are in chrome_browser_s3::app_time_policy_helpers
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.cc	27	AppTimeLimitsPolicyBuilder::AppTimeLimitsPolicyBuilder	AppTimeLimitsPolicyBuilder::new
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.cc	27	AppTimeLimitsPolicyBuilder::AddAppLimit	AppTimeLimitsPolicyBuilder::add_app_limit
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.cc	27	AppTimeLimitsPolicyBuilder::SetResetTime	AppTimeLimitsPolicyBuilder::set_reset_time
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_policy_builder.cc	27	AppTimeLimitsPolicyBuilder::SetAppActivityReportingEnabled	AppTimeLimitsPolicyBuilder::set_app_activity_reporting_enabled
+chrome/browser/ash/dbus/drive_file_stream_service_provider.h	30	(file)	struct DriveFileStreamServiceProvider, trait DriveFsMethodExporter
+chrome/browser/ash/dbus/drive_file_stream_service_provider.cc	53	(file)	module drive_file_stream_service_provider
+chrome/browser/ash/dbus/drive_file_stream_service_provider.cc	53	DriveFileStreamServiceProvider::Start	DriveFileStreamServiceProvider::start
+chrome/browser/ash/dbus/drive_file_stream_service_provider.cc	53	DriveFileStreamServiceProvider::HandleOpenIpcChannel	DriveFileStreamServiceProvider::handle_open_ipc_channel
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.h	57	(file)	struct BufferingFileStreamWriter
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	(file)	constants: none; the class is BufferingFileStreamWriter
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::BufferingFileStreamWriter	BufferingFileStreamWriter::new
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::~BufferingFileStreamWriter	BufferingFileStreamWriter::drop
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::Write	BufferingFileStreamWriter::write
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::Cancel	BufferingFileStreamWriter::cancel
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::Flush	BufferingFileStreamWriter::flush
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::CopyToIntermediateBuffer	copy_to_intermediate_buffer
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::FlushIntermediateBuffer	flush_intermediate_buffer
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::OnFlushIntermediateBufferCompleted	on_flush_intermediate_buffer_completed
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter:: OnFlushIntermediateBufferForDirectWriteCompleted	on_flush_intermediate_buffer_for_direct_write_completed
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter:: OnFlushIntermediateBufferForBufferedWriteCompleted	on_flush_intermediate_buffer_for_buffered_write_completed
+chrome/browser/ash/file_system_provider/fileapi/buffering_file_stream_writer.cc	150	BufferingFileStreamWriter::OnFlushIntermediateBufferForFlushCompleted	on_flush_intermediate_buffer_for_flush_completed
+chrome/browser/ash/fileapi/file_access_permissions.h	27	(file)	struct FileAccessPermissions
+chrome/browser/ash/fileapi/file_access_permissions.cc	34	(file)	type aliases PathSet and PathAccessMap are the BTreeSet and BTreeMap of the struct; constants: none
+chrome/browser/ash/fileapi/file_access_permissions.cc	34	FileAccessPermissions::GrantAccessPermission	FileAccessPermissions::grant_access_permission
+chrome/browser/ash/fileapi/file_access_permissions.cc	34	FileAccessPermissions::HasAccessPermission	FileAccessPermissions::has_access_permission
+chrome/browser/ash/fileapi/file_access_permissions.cc	34	FileAccessPermissions::RevokePermissions	FileAccessPermissions::revoke_permissions
+chrome/browser/ash/fileapi/file_accumulator.h	23	(file)	struct FileAccumulator
+chrome/browser/ash/fileapi/file_accumulator.h	23	FileAccumulator::max_capacity	max_capacity
+chrome/browser/ash/fileapi/file_accumulator.cc	27	(file)	none; the heap functions are below
+chrome/browser/ash/fileapi/file_accumulator.cc	27	FileAccumulator::FileAccumulator	FileAccumulator::new
+chrome/browser/ash/fileapi/file_accumulator.cc	27	FileAccumulator::Add	FileAccumulator::add
+chrome/browser/ash/fileapi/file_accumulator.cc	27	FileAccumulator::Get	FileAccumulator::get
+chrome/browser/ash/login/gaia_reauth_token_fetcher.h	35	(file)	struct GaiaReauthTokenFetcher, traits ReauthTokenTransport and FetchMetrics
+chrome/browser/ash/login/gaia_reauth_token_fetcher.cc	124	(file)	module gaia_reauth_token_fetcher
+chrome/browser/ash/login/gaia_reauth_token_fetcher.cc	124	GetFetchReauthTokenUrl	get_fetch_reauth_token_url
+chrome/browser/ash/login/gaia_reauth_token_fetcher.cc	124	GaiaReauthTokenFetcher::GaiaReauthTokenFetcher	GaiaReauthTokenFetcher::new
+chrome/browser/ash/login/gaia_reauth_token_fetcher.cc	124	GaiaReauthTokenFetcher::Fetch	GaiaReauthTokenFetcher::fetch
+chrome/browser/ash/login/gaia_reauth_token_fetcher.cc	124	GaiaReauthTokenFetcher::OnSimpleLoaderComplete	on_simple_loader_complete
+chrome/browser/ash/login/hwid_checker.h	8	(file)	declarations: is_hwid_correct and is_machine_hwid_correct
+chrome/browser/ash/login/hwid_checker.cc	152	(file)	constants: HARDWARE_CLASS_KEY, IS_VM_KEY, FORCE_HWID_CHECK_RESULT_FOR_TEST_SWITCH, TEST_TYPE_SWITCH
+chrome/browser/ash/login/hwid_checker.cc	152	CalculateCRC32	calculate_crc32
+chrome/browser/ash/login/hwid_checker.cc	152	CalculateHWIDv2Checksum	calculate_hwid_v2_checksum
+chrome/browser/ash/login/hwid_checker.cc	152	IsCorrectHWIDv2	is_correct_hwid_v2
+chrome/browser/ash/login/hwid_checker.cc	152	IsExceptionalHWID	is_exceptional_hwid
+chrome/browser/ash/login/hwid_checker.cc	152	CalculateExceptionalHWIDChecksum	calculate_exceptional_hwid_checksum
+chrome/browser/ash/login/hwid_checker.cc	152	IsCorrectExceptionalHWID	is_correct_exceptional_hwid
+chrome/browser/ash/login/hwid_checker.cc	152	CalculateHWIDv3Checksum	calculate_hwid_v3_checksum
+chrome/browser/ash/login/hwid_checker.cc	152	IsCorrectHWIDv3	is_correct_hwid_v3
+chrome/browser/ash/login/hwid_checker.cc	152	IsHWIDCorrect	is_hwid_correct
+chrome/browser/ash/login/hwid_checker.cc	152	IsMachineHWIDCorrect	is_machine_hwid_correct

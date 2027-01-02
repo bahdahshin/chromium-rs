@@ -1,0 +1,92 @@
+# C++ file	lines	function	in Rust
+sandbox/linux/bpf_dsl/codegen.h	36	(file)	CodeGen::NULL_NODE, Program, Node
+sandbox/linux/bpf_dsl/codegen.cc	80	(file)	BRANCH_RANGE
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::CodeGen	CodeGen::new
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::~CodeGen	builtin Drop
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::Compile	CodeGen::compile
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::MakeInstruction	CodeGen::make_instruction
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::AppendInstruction	CodeGen::append_instruction
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::WithinRange	CodeGen::within_range
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::Append	CodeGen::append
+sandbox/linux/bpf_dsl/codegen.cc	80	CodeGen::Offset	CodeGen::offset
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	(file)	BoolExprImpl, ResultExprImpl
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	BoolExprImpl::Compile	BoolExprImpl::compile
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	BoolExprImpl::BoolExprImpl	builtin constructor: the trait has none, the protected constructor is not needed
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	BoolExprImpl::~BoolExprImpl	builtin Drop
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	ResultExprImpl::Compile	ResultExprImpl::compile
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	ResultExprImpl::ResultExprImpl	builtin constructor: the trait has none, the protected constructor is not needed
+sandbox/linux/bpf_dsl/bpf_dsl_impl.h	35	ResultExprImpl::~ResultExprImpl	builtin Drop
+sandbox/linux/bpf_dsl/dump_bpf.h	15	(file)	DumpBpf
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	(file)	no code outside functions
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	AluOpToken	alu_op_token
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	JmpOpToken	jmp_op_token
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	DataOffsetName	data_offset_name
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	AppendInstruction	append_instruction
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	DumpBPF::PrintProgram	DumpBpf::print_program
+sandbox/linux/bpf_dsl/dump_bpf.cc	145	DumpBPF::StringPrintProgram	DumpBpf::string_print_program
+sandbox/linux/services/resource_limits.h	18	(file)	Rlimit, RLimit
+sandbox/linux/services/resource_limits.cc	32	(file)	no code outside functions
+sandbox/linux/services/resource_limits.cc	32	ResourceLimits::Lower	lower
+sandbox/linux/services/resource_limits.cc	32	ResourceLimits::LowerSoftAndHardLimits	lower_soft_and_hard_limits
+sandbox/linux/services/resource_limits.cc	32	ResourceLimits::AdjustCurrent	adjust_current
+sandbox/linux/syscall_broker/broker_simple_message.h	53	(file)	BrokerSimpleMessage, MessageSockets, ScopedFd, ReceivedMessage, ControlMessage, EntryType, MAX_MESSAGE_LENGTH
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	(file)	MAX_FILE_DESCRIPTORS, MSG_NOSIGNAL, MSG_TRUNC, MSG_CTRUNC; ALLOW_VLA is not needed, the buffers are arrays or Vec
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::SendRecvMsgWithFlags	BrokerSimpleMessage::send_recv_msg_with_flags
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::SendRecvMsgWithFlagsMultipleFds	BrokerSimpleMessage::send_recv_msg_with_flags_multiple_fds
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::SendMsg	BrokerSimpleMessage::send_msg
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::SendMsgMultipleFds	BrokerSimpleMessage::send_msg_multiple_fds
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::RecvMsgWithFlags	BrokerSimpleMessage::recv_msg_with_flags
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::RecvMsgWithFlagsMultipleFds	BrokerSimpleMessage::recv_msg_with_flags_multiple_fds
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::AddStringToMessage	BrokerSimpleMessage::add_string_to_message
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::AddDataToMessage	BrokerSimpleMessage::add_data_to_message
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::AddIntToMessage	BrokerSimpleMessage::add_int_to_message
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::ReadString	BrokerSimpleMessage::read_string
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::ReadData	BrokerSimpleMessage::read_data
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::ReadInt	BrokerSimpleMessage::read_int
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::ReadBytes	BrokerSimpleMessage::read_bytes
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::ValidateType	BrokerSimpleMessage::validate_type
+sandbox/linux/syscall_broker/broker_simple_message.cc	293	BrokerSimpleMessage::WriteBytes	BrokerSimpleMessage::write_bytes
+sandbox/linux/system_headers/capability.h	31	(file)	LINUX_CAPABILITY_VERSION_3, LINUX_CAPABILITY_U32S_3, CAP_SYS_CHROOT, CAP_SYS_ADMIN, CapHdr, CapData, cap_to_index, cap_to_mask (CAP_TO_INDEX, CAP_TO_MASK)
+net/base/backoff_entry_serializer.h	30	(file)	BackoffEntrySerializer, SerializationFormatVersion
+net/base/backoff_entry_serializer.cc	120	(file)	MAX_FAILURE_COUNT (kMaxFailureCount)
+net/base/backoff_entry_serializer.cc	120	BackoffDurationSafeToSerialize	backoff_duration_safe_to_serialize
+net/base/backoff_entry_serializer.cc	120	BackoffEntrySerializer::SerializeToList	BackoffEntrySerializer::serialize_to_list
+net/base/backoff_entry_serializer.cc	120	BackoffEntrySerializer::DeserializeFromList	BackoffEntrySerializer::deserialize_from_list
+net/base/ip_address_util.h	17	(file)	InAddr, In6Addr
+net/base/ip_address_util.cc	29	(file)	InAddr, In6Addr
+net/base/ip_address_util.cc	29	ToInAddr	to_in_addr
+net/base/ip_address_util.cc	29	ToIn6Addr	to_in6_addr
+net/base/load_flags_to_string.h	8	(file)	load_flags_to_string
+net/base/load_flags_to_string.cc	46	(file)	kInfo: net_base_s2::load_flags::LOAD_FLAG_LIST
+net/base/load_flags_to_string.cc	46	AddLoadPrefix	add_load_prefix
+net/base/load_flags_to_string.cc	46	LoadFlagsToString	load_flags_to_string
+net/base/network_delegate_impl.h	81	(file)	NetworkDelegateImpl, NetworkDelegateImplAdapter
+net/base/network_delegate_impl.cc	91	(file)	NetworkDelegateImpl (the defaults of the trait)
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnBeforeURLRequest	NetworkDelegateImpl::on_before_url_request
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnBeforeStartTransaction	NetworkDelegateImpl::on_before_start_transaction
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnHeadersReceived	NetworkDelegateImpl::on_headers_received
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnBeforeRedirect	NetworkDelegateImpl::on_before_redirect
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnBeforeRetry	NetworkDelegateImpl::on_before_retry
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnResponseStarted	NetworkDelegateImpl::on_response_started
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCompleted	NetworkDelegateImpl::on_completed
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnURLRequestDestroyed	NetworkDelegateImpl::on_url_request_destroyed
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnPACScriptError	NetworkDelegateImpl::on_pac_script_error
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnAnnotateAndMoveUserBlockedCookies	NetworkDelegateImpl::on_annotate_and_move_user_blocked_cookies
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCanSetCookie	NetworkDelegateImpl::on_can_set_cookie
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnShouldForceIgnoreSiteForCookies	NetworkDelegateImpl::on_should_force_ignore_site_for_cookies
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnGetStorageAccessStatus	NetworkDelegateImpl::on_get_storage_access_status
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnForcePrivacyMode	NetworkDelegateImpl::on_force_privacy_mode
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCancelURLRequestWithPolicyViolatingReferrerHeader	NetworkDelegateImpl::on_cancel_url_request_with_policy_violating_referrer_header
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCanQueueReportingReport	NetworkDelegateImpl::on_can_queue_reporting_report
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCanSendReportingReports	NetworkDelegateImpl::on_can_send_reporting_reports
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCanSetReportingClient	NetworkDelegateImpl::on_can_set_reporting_client
+net/base/network_delegate_impl.cc	91	NetworkDelegateImpl::OnCanUseReportingClient	NetworkDelegateImpl::on_can_use_reporting_client
+net/base/network_interfaces_posix.h	9	(file)	should_ignore_interface, is_loopback_or_unspecified_address, set_wifi_options, SockAddr
+net/base/network_interfaces_posix.cc	43	(file)	INADDR_LOOPBACK, SockAddr, contains_bytes
+net/base/network_interfaces_posix.cc	43	ShouldIgnoreInterface	should_ignore_interface
+net/base/network_interfaces_posix.cc	43	IsLoopbackOrUnspecifiedAddress	is_loopback_or_unspecified_address
+net/base/network_interfaces_posix.cc	43	SetWifiOptions	set_wifi_options
+net/base/scheduler/sequence_manager_configurator.h	9	(file)	configure_sequence_manager, is_sequence_manager_configured
+net/base/scheduler/sequence_manager_configurator.cc	24	(file)	SequenceManagerSettings, ThreadOptions, IS_SEQUENCE_MANAGER_CONFIGURED
+net/base/scheduler/sequence_manager_configurator.cc	24	ConfigureSequenceManager	configure_sequence_manager
+net/base/scheduler/sequence_manager_configurator.cc	24	IsSequenceManagerConfigured	is_sequence_manager_configured

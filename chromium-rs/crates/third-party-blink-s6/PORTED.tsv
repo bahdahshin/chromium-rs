@@ -1,0 +1,157 @@
+# C++ file	lines	function	in Rust
+third_party/blink/public/common/manifest/manifest_util.h	34	(file)	manifest_util.rs, the declarations and the definitions of manifest_util.cc
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	(file)	missing the class is ported in third-party-blink-s3, its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::LocalProvider	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::SetBinderForName	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::ResetBinderForName	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::HasInterface	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::GetInterface	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::LocalProvider::GetAssociatedInterface	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::AssociatedInterfaceProvider	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::AssociatedInterfaceProvider	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::GetInterface	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::OverrideBinderForTesting	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/associated_interfaces/associated_interface_provider.cc	93	AssociatedInterfaceProvider::GetEmptyAssociatedInterfaceProvider	missing the class is ported in third-party-blink-s3 (associated_interface_provider.rs), its private LocalProvider is not reachable from here
+third_party/blink/common/crash_helpers.h	10	(file)	declarations of the functions in crash_helpers.rs
+third_party/blink/common/crash_helpers.cc	22	(file)	crash_helpers.rs, both functions abort the process
+third_party/blink/common/crash_helpers.cc	22	CrashIntentionally	crash_intentionally
+third_party/blink/common/crash_helpers.cc	22	BadCastCrashIntentionally	bad_cast_crash_intentionally
+third_party/blink/common/frame/view_transition_state_mojom_traits.cc	55	(file)	view_transition_state_mojom_traits.rs, the domain type is the generated struct
+third_party/blink/common/frame/view_transition_state_mojom_traits.cc	55	StructTraits:: Read	view_transition_element_layered_box_properties_read
+third_party/blink/common/frame/view_transition_state_mojom_traits.cc	55	StructTraits:: Read	view_transition_element_read
+third_party/blink/common/frame/view_transition_state_mojom_traits.cc	55	StructTraits:: Read	view_transition_state_read
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	(file)	record_content_to_visible_time_request_mojom_traits.rs, the Read functions and GetTag
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	StructTraits:: Read	visible_time_tab_switch_reason_read
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	UnionTraits:: GetTag	visible_time_event_reason_get_tag
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	UnionTraits:: Read	visible_time_event_reason_read
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	StructTraits::Read	visible_time_event_read
+third_party/blink/common/page/record_content_to_visible_time_request_mojom_traits.cc	69	StructTraits:: Read	record_content_to_visible_time_request_read
+third_party/blink/common/page/source_effect_allowed_mojom_util.cc	55	(file)	source_effect_allowed.rs, the enum is written there as drag.mojom is not generated
+third_party/blink/common/page/source_effect_allowed_mojom_util.cc	55	SourceEffectAllowedFromString	source_effect_allowed_from_string
+third_party/blink/common/page/source_effect_allowed_mojom_util.cc	55	SourceEffectAllowedToString	source_effect_allowed_to_string
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	(file)	service_worker_router_rule_mojom_traits.rs, the Read functions and GetTag
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	running_status_condition_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	or_condition_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	not_condition_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	request_condition_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	condition_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	cache_source_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	race_network_and_cache_source_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	UnionTraits:: GetTag	source_get_tag
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	UnionTraits:: Read	source_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	rule_read
+third_party/blink/common/service_worker/service_worker_router_rule_mojom_traits.cc	169	StructTraits:: Read	rules_read
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	(file)	tokens_mojom_traits.rs, the union readers
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	UnionTraits::Read	frame_token_read
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	UnionTraits::Read	worker_token_read
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	UnionTraits::Read	worklet_token_read
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	UnionTraits::Read	execution_context_token_read
+third_party/blink/common/tokens/tokens_mojom_traits.cc	172	UnionTraits:: Read	frame_token_read
+third_party/blink/common/user_agent/user_agent_mojom_traits.cc	62	(file)	user_agent_mojom_traits.rs, the read functions
+third_party/blink/common/user_agent/user_agent_mojom_traits.cc	62	StructTraits:: Read	user_agent_brand_version_read
+third_party/blink/common/user_agent/user_agent_mojom_traits.cc	62	StructTraits:: Read	user_agent_metadata_read
+third_party/blink/common/user_agent/user_agent_mojom_traits.cc	62	StructTraits:: Read	user_agent_override_read
+third_party/blink/public/common/frame/frame_visual_properties.h	37	(file)	frame_visual_properties.rs, the accessors and reset_for_testing
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	(file)	frame_visual_properties_mojom_traits.rs, the getters
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::screen_infos	field screen_infos
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::auto_resize_enabled	field auto_resize_enabled
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::is_pinch_gesture_active	field is_pinch_gesture_active
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::zoom_level	field zoom_level
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::css_zoom_factor	field css_zoom_factor
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::page_scale_factor	page_scale_factor
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::compositing_scale_factor	compositing_scale_factor
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::cursor_accessibility_scale_factor	cursor_accessibility_scale_factor
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::visible_viewport_size	field visible_viewport_size
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::min_size_for_auto_resize	field min_size_for_auto_resize
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::max_size_for_auto_resize	field max_size_for_auto_resize
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::root_widget_viewport_segments	field root_widget_viewport_segments
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::compositor_viewport	field compositor_viewport
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::rect_in_local_root	field rect_in_local_root
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::local_frame_size	field local_frame_size
+third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h	79	StructTraits<blink::mojom::FrameVisualPropertiesDataView, blink::FrameVisualProperties>::local_surface_id	field local_surface_id
+third_party/blink/public/common/loader/loading_behavior_flag.h	33	(file)	loading_behavior_flag.rs
+third_party/blink/public/common/loader/loading_behavior_flag.h	33	operator|	BitOr::bitor
+third_party/blink/public/common/loader/loading_behavior_flag.h	33	operator|=	BitOrAssign::bitor_assign
+third_party/blink/public/common/page/content_to_visible_time_reporter.h	48	(file)	content_to_visible_time_reporter.rs, ContentToVisibleTimeReporter and the methods
+third_party/blink/public/common/page/content_to_visible_time_reporter.h	48	ContentToVisibleTimeReporter::ResetTabSwitchStartState	ContentToVisibleTimeReporter::reset_tab_switch_start_state
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	(file)	record_content_to_visible_time_request_mojom_traits.rs, the getters on the domain types of third_party_blink_s4
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits< blink::mojom::VisibleTimeTabSwitchReasonDataView, blink::VisibleTimeEvent::TabSwitchReason>::destination_is_loaded	destination_is_loaded
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits< blink::mojom::VisibleTimeTabSwitchReasonDataView, blink::VisibleTimeEvent::TabSwitchReason>::had_saved_frame_at_start	had_saved_frame_at_start
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits< blink::mojom::VisibleTimeTabSwitchReasonDataView, blink::VisibleTimeEvent::TabSwitchReason>::destination_is_frozen	destination_is_frozen
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	UnionTraits< blink::mojom::VisibleTimeEventReasonDataView, blink::VisibleTimeEvent::Reason>::tab_switch	tab_switch
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	UnionTraits< blink::mojom::VisibleTimeEventReasonDataView, blink::VisibleTimeEvent::Reason>::bfcache_restore	bfcache_restore
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits<blink::mojom::VisibleTimeEventDataView, blink::VisibleTimeEvent>::event_start_time	event_start_time
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits<blink::mojom::VisibleTimeEventDataView, blink::VisibleTimeEvent>::reason	reason
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits< blink::mojom::RecordContentToVisibleTimeRequestDataView, blink::RecordContentToVisibleTimeRequest>::events	events
+third_party/blink/public/common/page/record_content_to_visible_time_request_mojom_traits.h	77	StructTraits< blink::mojom::RecordContentToVisibleTimeRequestDataView, blink::RecordContentToVisibleTimeRequest>::browser_dispatch_time	browser_dispatch_time
+third_party/blink/public/common/page/v8_compile_hints_histograms.h	33	(file)	v8_compile_hints_histograms.rs
+third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h	33	(file)	thread_safe_browser_interface_broker_proxy.rs, get_interface and set_binder_for_testing
+third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h	33	ThreadSafeBrowserInterfaceBrokerProxy::GetInterfaceImpl	ThreadSafeBrowserInterfaceBrokerProxy::get_interface_impl
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	(file)	user_agent_mojom_traits.rs, the getters
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentBrandVersionDataView, ::blink::UserAgentBrandVersion>::brand	brand
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentBrandVersionDataView, ::blink::UserAgentBrandVersion>::version	version
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::brand_version_list	brand_version_list
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::brand_full_version_list	brand_full_version_list
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::full_version	full_version
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::platform	platform
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::platform_version	platform_version
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::architecture	architecture
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::model	model
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::mobile	mobile
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::bitness	bitness
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::wow64	wow64
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentMetadataDataView, ::blink::UserAgentMetadata>::form_factors	form_factors
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentOverrideDataView, ::blink::UserAgentOverride>::ua_string_override	ua_string_override
+third_party/blink/public/common/user_agent/user_agent_mojom_traits.h	83	StructTraits<blink::mojom::UserAgentOverrideDataView, ::blink::UserAgentOverride>::ua_metadata_override	ua_metadata_override
+third_party/blink/public/common/web_package/web_package_request_matcher.h	44	(file)	web_package_request_matcher.rs, the class as a trait
+third_party/blink/public/common/webrtc/rtc_logging_utils.h	44	(file)	rtc_logging_utils.rs
+third_party/blink/public/common/webrtc/rtc_logging_utils.h	44	RTCMetadataValidator::Validate	RtcMetadataValidator::validate
+third_party/blink/public/platform/web_time_range.h	61	(file)	WebTimeRanges::intersect_with, union_with, add, contain, nearest and invert, in web_time_range.rs
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::WebTimeRange	builtin Default
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::WebTimeRange	WebTimeRange::new
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::IsPointInRange	WebTimeRange::is_point_in_range
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::IsOverlappingRange	WebTimeRange::is_overlapping_range
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::IsContiguousWithRange	WebTimeRange::is_contiguous_with_range
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::UnionWithOverlappingOrContiguousRange	WebTimeRange::union_with_overlapping_or_contiguous_range
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRange::IsBeforeRange	WebTimeRange::is_before_range
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::WebTimeRanges	builtin Default
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::WebTimeRanges	WebTimeRanges::with_size
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::size	WebTimeRanges::size
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::empty	WebTimeRanges::is_empty
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::begin	WebTimeRanges::iter
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::end	WebTimeRanges::iter
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::operator[]	WebTimeRanges::get
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::front	WebTimeRanges::front
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::back	WebTimeRanges::back
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::clear	WebTimeRanges::clear
+third_party/blink/public/platform/web_time_range.h	61	WebTimeRanges::operator[]	WebTimeRanges::get_mut
+third_party/blink/public/web/web_security_policy.h	58	(file)	web_security_policy.rs, the class as a trait
+third_party/blink/renderer/bindings/modules/v8/serialization/web_crypto_sub_tags.h	68	(file)	web_crypto_sub_tags.rs
+third_party/blink/renderer/core/accessibility/histogram_macros.h	47	(file)	histogram_macros.rs, the macro
+third_party/blink/renderer/core/css/kleene_value.h	42	(file)	kleene_value.rs
+third_party/blink/renderer/core/css/kleene_value.h	42	KleeneNot	kleene_not
+third_party/blink/renderer/core/css/kleene_value.h	42	KleeneOr	kleene_or
+third_party/blink/renderer/core/css/kleene_value.h	42	KleeneAnd	kleene_and
+third_party/blink/renderer/core/dom/rare_data_update.h	66	(file)	RareDataUpdate::refresh_node_and_unwrap, RareDataUpdateVoid::refresh_node, SetRareData trait
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate::RareDataUpdate	builtin move
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate::RareDataUpdate	RareDataUpdate::upcast
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate::RareDataUpdate	RareDataUpdate::new
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate<void>::RareDataUpdate	RareDataUpdateVoid::move_from
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate<void>::RareDataUpdate	From::from
+third_party/blink/renderer/core/dom/rare_data_update.h	66	RareDataUpdate<void>::RareDataUpdate	RareDataUpdateVoid::new
+third_party/blink/renderer/core/editing/state_machines/text_segmentation_machine_state.h	15	(file)	text_segmentation_machine_state.rs
+third_party/blink/renderer/core/editing/state_machines/text_segmentation_machine_state.cc	16	(file)	text_segmentation_machine_state.rs
+third_party/blink/renderer/core/editing/state_machines/text_segmentation_machine_state.cc	16	operator<<	Display::fmt
+third_party/blink/renderer/core/fullscreen/fullscreen_request_type.h	29	(file)	fullscreen_request_type.rs
+third_party/blink/renderer/core/fullscreen/fullscreen_request_type.h	29	operator|	BitOr::bitor
+third_party/blink/renderer/core/fullscreen/fullscreen_request_type.h	29	operator&	BitAnd::bitand
+third_party/blink/renderer/core/fullscreen/fullscreen_request_type.cc	20	(file)	fullscreen_request_type.rs
+third_party/blink/renderer/core/fullscreen/fullscreen_request_type.cc	20	FullscreenRequestTypeToDebugString	fullscreen_request_type_to_debug_string
+third_party/blink/renderer/core/layout/selection_state.h	16	(file)	selection_state.rs
+third_party/blink/renderer/core/layout/selection_state.cc	22	(file)	selection_state.rs
+third_party/blink/renderer/core/layout/selection_state.cc	22	operator<<	Display::fmt
+third_party/blink/renderer/core/style/text_indent_flags.h	30	(file)	text_indent_flags.rs
+third_party/blink/renderer/core/style/text_indent_flags.h	30	operator|	BitOr::bitor
+third_party/blink/renderer/core/style/text_indent_flags.h	30	operator&	BitAnd::bitand
+third_party/blink/renderer/core/style/text_indent_flags.h	30	operator|=	BitOrAssign::bitor_assign
+third_party/blink/renderer/core/style/text_indent_flags.h	30	operator!	Not::not

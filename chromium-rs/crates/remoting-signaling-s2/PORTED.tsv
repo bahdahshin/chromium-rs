@@ -1,0 +1,125 @@
+# C++ file	lines	function	in Rust
+remoting/signaling/ftl_signal_strategy.h	65	(file)	builtin types FtlListener, DynListener, FtlMessageCallback, DoneCallback, FtlMessagingClientApi, FtlStanzaCodec and the struct FtlSignalStrategy; Core is the private struct Core
+remoting/signaling/ftl_signal_strategy.h	65	FtlSignalStrategy::FtlListener::OnIncomingFtlMessage	FtlListener::on_incoming_ftl_message
+remoting/signaling/ftl_signal_strategy.cc	756	(file)	builtin types SignalingFormat, PendingInitiate, the structs Core and CoreState; the helpers GetNotFoundRetryPolicy and SetIqStanza are get_not_found_retry_policy and Core::build_xmpp
+remoting/signaling/ftl_signal_strategy.cc	756	GetNotFoundRetryPolicy	get_not_found_retry_policy
+remoting/signaling/ftl_signal_strategy.cc	756	SetIqStanza	Core::build_xmpp
+remoting/signaling/ftl_signal_strategy.cc	756	SetIqStanza	Core::build_xmpp
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::Core	Core::new
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::~Core	builtin Drop for Core
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::Connect	Core::connect
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::Disconnect	Core::disconnect
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::GetState	Core::get_state
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::GetError	Core::get_error
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::GetLocalAddress	Core::get_local_address
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::AddListener	Core::add_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::RemoveListener	Core::remove_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::AddFtlListener	Core::add_ftl_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::RemoveFtlListener	Core::remove_ftl_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::SetSendProtobufInInitiate	Core::set_send_protobuf_in_initiate
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::SendMessage	Core::send_message
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::SendReply	Core::send_reply
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::Send	Core::send_jingle
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::SendFtlMessage	Core::send_ftl_message
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::IsSignInError	Core::is_sign_in_error
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnGetOAuthTokenResponse	Core::on_get_oauth_token_response
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnSignInGaiaResponse	Core::on_sign_in_gaia_response
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::StartReceivingMessages	Core::start_receiving_messages
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnReceiveMessagesStreamStarted	Core::on_receive_messages_stream_started
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnReceiveMessagesStreamClosed	Core::on_receive_messages_stream_closed
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnMessageReceived	Core::on_message_received
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::SendMessageImpl	Core::send_message_impl
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::OnSendMessageResponse	Core::on_send_message_response
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::HandleHttpStatusError	Core::handle_http_status_error
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::IsSessionPending	Core::is_session_pending_in
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::ErasePendingInitiates	Core::erase_pending_initiates_in
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::EraseSessionState	Core::erase_session_state
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::GetFormatForMessage	Core::get_format_for_message
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Core::GetFormatForMessage	Core::get_format_for_reply
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::FtlSignalStrategy	missing the constructor that builds FtlRegistrationManager and FtlMessagingClient from a network::SharedURLLoaderFactory and an FtlDeviceIdProvider: those concrete classes are in other crates and the caller builds them; FtlSignalStrategy::new takes them as traits
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::FtlSignalStrategy	missing the protected default constructor: it exists only for the C++ test fixture to subclass, and nothing in this crate needs it
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::~FtlSignalStrategy	builtin Drop for FtlSignalStrategy: the Core is dropped at once, not posted for deletion (see lib.rs)
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Connect	FtlSignalStrategy::connect
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::Disconnect	FtlSignalStrategy::disconnect
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::GetState	FtlSignalStrategy::get_state
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::GetError	FtlSignalStrategy::get_error
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::GetLocalAddress	FtlSignalStrategy::get_local_address
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::AddListener	FtlSignalStrategy::add_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::RemoveListener	FtlSignalStrategy::remove_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::AddFtlListener	FtlSignalStrategy::add_ftl_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::RemoveFtlListener	FtlSignalStrategy::remove_ftl_listener
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::SetSendProtobufInInitiate	FtlSignalStrategy::set_send_protobuf_in_initiate
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::SendMessage	FtlSignalStrategy::send_message
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::SendReply	FtlSignalStrategy::send_reply
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::SendFtlMessage	FtlSignalStrategy::send_ftl_message
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::GetNextId	FtlSignalStrategy::get_next_id
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::IsSignInError	FtlSignalStrategy::is_sign_in_error
+remoting/signaling/ftl_signal_strategy.cc	756	FtlSignalStrategy::CreateCore	FtlSignalStrategy::with_random
+remoting/signaling/corp_messaging_client.h	82	(file)	builtin trait CorpHttpTransport (the calls of ProtobufHttpClient), trait CorpMessagingClientApi (the virtual methods), types MessageCallback and DoneCallback
+remoting/signaling/corp_messaging_client.cc	219	(file)	builtin constants as functions send_message_traffic_annotation and receive_messages_traffic_annotation; the stub paths are get_host_send_message_path and get_host_open_channel_path
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::CorpMessagingClient	CorpMessagingClient::new
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::RegisterMessageCallback	CorpMessagingClient::register_message_callback
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::SendMessage	CorpMessagingClient::send_message
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::StartReceivingMessages	CorpMessagingClient::start_receiving_messages
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::StopReceivingMessages	CorpMessagingClient::stop_receiving_messages
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::IsReceivingMessages	CorpMessagingClient::is_receiving_messages
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::ExecuteRequest	CorpMessagingClient::execute_request
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::OnSendMessageResponse	on_send_message_response
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::OpenReceiveMessagesStream	open_stream_opener
+remoting/signaling/corp_messaging_client.cc	219	CorpMessagingClient::OnMessageReceived	notify_message_received
+remoting/signaling/corp_signal_strategy.h	41	(file)	builtin struct CorpSignalStrategy with the trait SignalStrategy
+remoting/signaling/corp_signal_strategy.cc	288	(file)	builtin constants none; the types are the struct CorpSignalStrategy, the private struct Core and the trait JingleMessageStructConverter
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::Core	CorpSignalStrategy::new
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::Core	CorpSignalStrategy::with_messaging_client
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::Connect	connect
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::Disconnect	disconnect
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::GetState	get_state
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::GetError	get_error
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::GetLocalAddress	get_local_address
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::AddListener	add_listener
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::RemoveListener	remove_listener
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::SendMessage	send_message
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::SendReply	send_reply
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::Send	send_iq
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::GetNextId	get_next_id
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::IsSignInError	is_sign_in_error
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::OnIncomingMessage	on_incoming_message
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::OnChannelReady	on_channel_ready
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::OnSignalingAddressChanged	on_signaling_address_changed
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::OnChannelClosed	on_channel_closed
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Core::SetState	set_state
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::CorpSignalStrategy	CorpSignalStrategy::new
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::CorpSignalStrategy	CorpSignalStrategy::with_messaging_client
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::~CorpSignalStrategy	builtin Drop
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Connect	CorpSignalStrategy::connect
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::Disconnect	CorpSignalStrategy::disconnect
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::GetState	CorpSignalStrategy::get_state
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::GetError	CorpSignalStrategy::get_error
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::GetLocalAddress	CorpSignalStrategy::get_local_address
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::AddListener	CorpSignalStrategy::add_listener
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::RemoveListener	CorpSignalStrategy::remove_listener
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::SendMessage	CorpSignalStrategy::send_message
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::SendReply	CorpSignalStrategy::send_reply
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::GetNextId	CorpSignalStrategy::get_next_id
+remoting/signaling/corp_signal_strategy.cc	288	CorpSignalStrategy::IsSignInError	CorpSignalStrategy::is_sign_in_error
+ipc/message_mojom_traits.h	22	(file)	builtin module message_mojom_traits; the StructTraits class is the module
+ipc/message_mojom_traits.cc	24	(file)	builtin module message_mojom_traits
+ipc/message_mojom_traits.cc	24	StructTraits::bytes	bytes
+ipc/message_mojom_traits.cc	24	StructTraits::handles	handles
+ipc/message_mojom_traits.cc	24	StructTraits::Read	read
+google_apis/common/api_key_request_util.h	30	(file)	builtin constants API_KEY_QUERY_PARAMETER_NAME and API_KEY_HEADER_NAME
+google_apis/common/api_key_request_util.cc	42	(file)	builtin module api_key_request_util
+google_apis/common/api_key_request_util.cc	42	AddDefaultAPIKeyToRequest	add_default_api_key_to_request
+google_apis/common/api_key_request_util.cc	42	AddAPIKeyToRequest	add_api_key_to_request
+google_apis/common/api_key_request_util.cc	42	AddAPIKeyToRequest	add_api_key_to_request_headers
+google_apis/common/api_key_request_util.cc	42	GetAPIKey	get_api_key_from_url
+google_apis/common/api_key_request_util.cc	42	GetAPIKey	get_api_key_from_headers
+sandbox/linux/services/yama.h	23	(file)	builtin constants STATUS_KNOWN, STATUS_PRESENT, STATUS_ENFORCING, STATUS_STRICT_ENFORCING; the class has no instances
+sandbox/linux/services/yama.cc	76	(file)	builtin constants PROC_SYS_KERNEL_DIR and PTRACE_SCOPE_PATH; the access, open and read calls are the trait YamaSystem
+sandbox/linux/services/yama.cc	76	SetYamaPtracersRestriction	set_yama_ptracers_restriction
+sandbox/linux/services/yama.cc	76	CanAccessProcFS	can_access_proc_fs
+sandbox/linux/services/yama.cc	76	Yama::RestrictPtracersToAncestors	Yama::restrict_ptracers_to_ancestors
+sandbox/linux/services/yama.cc	76	Yama::DisableYamaRestrictions	Yama::disable_yama_restrictions
+sandbox/linux/services/yama.cc	76	Yama::GetStatus	Yama::get_status
+sandbox/linux/services/yama.cc	76	Yama::IsPresent	Yama::is_present
+sandbox/linux/services/yama.cc	76	Yama::IsEnforcing	Yama::is_enforcing

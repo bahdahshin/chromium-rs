@@ -1,0 +1,182 @@
+# C++ file	lines	function	in Rust
+ui/base/clipboard/clipboard_util.h	19	(file)	BookmarkData struct; the PNG encoder is generic over SkiaCodecs
+ui/base/clipboard/clipboard_util.cc	29	(file)	constants none; the feature check uses WRITE_BOOKMARK_WITHOUT_TITLE from ui_base_s1
+ui/base/clipboard/clipboard_util.cc	29	EncodeBitmapToPngImpl	encode_bitmap_to_png_impl
+ui/base/clipboard/clipboard_util.cc	29	EncodeBitmapToPng	encode_bitmap_to_png
+ui/base/clipboard/clipboard_util.cc	29	EncodeBitmapToPngAcceptJank	encode_bitmap_to_png_accept_jank
+ui/base/clipboard/clipboard_util.cc	29	ShouldSkipBookmark	should_skip_bookmark
+ui/base/clipboard/url_file_parser.h	10	(file)	kMaximumParsableFileSize as MAXIMUM_PARSABLE_FILE_SIZE
+ui/base/clipboard/url_file_parser.cc	37	(file)	no constants beyond the header ones; the section and key strings are local
+ui/base/clipboard/url_file_parser.cc	37	ExtractURLFromURLFileContents	extract_url_from_url_file_contents
+ui/base/ime/ash/input_method_ukm.h	14	(file)	InputMethodApiOperation enum (values written out from the mojom)
+ui/base/ime/ash/input_method_ukm.cc	23	(file)	UKM builders through UkmEntryBuilder; the ukm::UkmRecorder::Get() call is ukm_recorder::get()
+ui/base/ime/ash/input_method_ukm.cc	23	RecordUkmNonCompliantApi	record_ukm_non_compliant_api
+ui/base/ime/ash/input_method_ukm.cc	23	RecordUkmAssistiveMatch	record_ukm_assistive_match
+ui/base/interaction/element_highlighter.h	35	(file)	Highlight and Backend traits, ElementHighlighter struct
+ui/base/interaction/element_highlighter.h	35	ElementHighlighter::Backend::CanBeHighlighted	Backend::can_be_highlighted
+ui/base/interaction/element_highlighter.h	35	ElementHighlighter::Backend::AddHighlight	Backend::add_highlight
+ui/base/interaction/element_highlighter.h	35	ElementHighlighter::MaybeRegisterBackend	ElementHighlighter::maybe_register_backend
+ui/base/interaction/element_highlighter.cc	39	(file)	thread-local instance in get_element_highlighter
+ui/base/interaction/element_highlighter.cc	39	ElementHighlighter::GetElementHighlighter	get_element_highlighter
+ui/base/interaction/element_highlighter.cc	39	ElementHighlighter::MakeInstanceForTesting	make_instance_for_testing
+ui/base/interaction/element_highlighter.cc	39	ElementHighlighter::CanBeHighlighted	ElementHighlighter::can_be_highlighted
+ui/base/interaction/element_highlighter.cc	39	ElementHighlighter::AddHighlight	ElementHighlighter::add_highlight
+ui/base/l10n/l10n_font_util.h	16	(file)	functions only, no types
+ui/base/l10n/l10n_font_util.cc	23	(file)	parse_count helper; CHECK_GT as assert
+ui/base/l10n/l10n_font_util.cc	23	GetLocalizedContentsWidthForFontList	get_localized_contents_width_for_font_list
+ui/base/l10n/l10n_font_util.cc	23	GetLocalizedContentsHeightForFontList	get_localized_contents_height_for_font_list
+ui/base/mojom/color_mode_mojom_traits.h	32	(file)	MojomColorMode enum
+ui/base/mojom/color_mode_mojom_traits.h	32	EnumTraits<ui::mojom::ColorMode, ui::ColorProviderKey::ColorMode>::ToMojom	to_mojom
+ui/base/mojom/color_mode_mojom_traits.h	32	EnumTraits<ui::mojom::ColorMode, ui::ColorProviderKey::ColorMode>::FromMojom	from_mojom
+ui/base/prediction/kalman_predictor.h	35	(file)	KalmanPredictor (struct)
+ui/base/prediction/kalman_predictor.cc	82	(file)	kAccelerationInfluence, kVelocityInfluence as private consts; InputPredictor constants from ui_base_s5
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::GetName	KalmanPredictor::get_name
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::Reset	KalmanPredictor::reset
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::Update	KalmanPredictor::update
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::HasPrediction	KalmanPredictor::has_prediction
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::GeneratePrediction	KalmanPredictor::generate_prediction
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::TimeInterval	KalmanPredictor::time_interval
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::PredictPosition	KalmanPredictor::predict_position
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::PredictVelocity	KalmanPredictor::predict_velocity
+ui/base/prediction/kalman_predictor.cc	82	KalmanPredictor::PredictAcceleration	KalmanPredictor::predict_acceleration
+ui/base/resource/resource_handle.h	36	(file)	TextEncodingType enum, ResourceHandle trait
+ui/base/resource/resource_handle.h	36	ResourceHandle::~ResourceHandle	builtin Drop of the implementing type
+ui/base/resource/resource_handle.h	36	ResourceHandle::HasResource	ResourceHandle::has_resource
+ui/base/resource/resource_handle.h	36	ResourceHandle::GetStringView	ResourceHandle::get_string_view
+ui/base/resource/resource_handle.h	36	ResourceHandle::GetStaticMemory	ResourceHandle::get_static_memory
+ui/base/resource/resource_handle.h	36	ResourceHandle::GetTextEncodingType	ResourceHandle::get_text_encoding_type
+ui/base/resource/resource_handle.h	36	ResourceHandle::GetResourceScaleFactor	ResourceHandle::get_resource_scale_factor
+ui/base/resource/resource_handle.h	36	ResourceHandle::CheckForDuplicateResources	missing DCHECK_IS_ON-only duplicate check, debug builds of the C++ only
+ui/base/theme_provider.h	33	(file)	ThemeProvider trait
+ui/base/theme_provider.h	33	ThemeProvider::GetTint	ThemeProvider::get_tint
+ui/base/theme_provider.h	33	ThemeProvider::GetDisplayProperty	ThemeProvider::get_display_property
+ui/base/theme_provider.h	33	ThemeProvider::GetImageSkiaNamed	ThemeProvider::get_image_skia_named
+ui/base/theme_provider.h	33	ThemeProvider::ShouldUseNativeFrame	ThemeProvider::should_use_native_frame
+ui/base/theme_provider.h	33	ThemeProvider::HasCustomImage	ThemeProvider::has_custom_image
+ui/base/theme_provider.h	33	ThemeProvider::GetRawData	ThemeProvider::get_raw_data
+ui/base/theme_provider.cc	5	(file)	no code beyond the destructor
+ui/base/theme_provider.cc	5	ThemeProvider::~ThemeProvider	builtin trait without a destructor
+ui/base/ui_base_switches_util.h	8	(file)	no constants
+ui/base/ui_base_switches_util.cc	23	(file)	no constants
+ui/base/ui_base_switches_util.cc	23	IsElasticOverscrollEnabledOnRoot	is_elastic_overscroll_enabled_on_root
+ui/base/ui_base_switches_util.cc	23	IsElasticOverscrollSupported	is_elastic_overscroll_supported (Linux and ChromeOS branch)
+ui/events/null_event_targeter.h	17	(file)	NullEventTargeter (struct)
+ui/events/null_event_targeter.cc	16	(file)	no constants
+ui/events/null_event_targeter.cc	16	NullEventTargeter::NullEventTargeter	NullEventTargeter::new
+ui/events/null_event_targeter.cc	16	NullEventTargeter::~NullEventTargeter	builtin Drop
+ui/events/null_event_targeter.cc	16	NullEventTargeter::FindTargetForEvent	NullEventTargeter::find_target_for_event
+ui/events/null_event_targeter.cc	16	NullEventTargeter::FindNextBestTarget	NullEventTargeter::find_next_best_target
+ui/events/ozone/keyboard/slow_keys_handler.h	44	(file)	OnKeyChangeCallback type
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	(file)	DelayMapKey and constants
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::SlowKeysHandler	SlowKeysHandler::new
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::IsEnabled	SlowKeysHandler::is_enabled
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::SetEnabled	SlowKeysHandler::set_enabled
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::GetDelay	SlowKeysHandler::get_delay
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::SetDelay	SlowKeysHandler::set_delay
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::Clear	SlowKeysHandler::clear
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::UpdateKeyStateAndShouldDispatch	SlowKeysHandler::update_key_state_and_should_dispatch
+ui/events/ozone/keyboard/slow_keys_handler.cc	84	SlowKeysHandler::OnDelayReached	SlowKeysHandler::on_delay_reached
+ui/ozone/platform/drm/gpu/proxy_helpers.h	28	(file)	WaitableEvent struct
+ui/ozone/platform/drm/gpu/proxy_helpers.h	28	CreateSafeRepeatingCallback	create_safe_repeating_callback
+ui/ozone/platform/drm/gpu/proxy_helpers.h	28	CreateSafeOnceCallback	create_safe_once_callback
+ui/ozone/platform/drm/gpu/proxy_helpers.cc	16	(file)	no constants; helpers are in proxy_helpers.rs
+ui/ozone/platform/drm/gpu/proxy_helpers.cc	16	PostSyncTask	post_sync_task
+ui/ozone/public/hardware_capabilities.h	22	(file)	HardwareCapabilities (struct), HardwareCapabilitiesCallback (type alias)
+ui/ozone/public/hardware_capabilities.cc	9	(file)	defaulted special members: builtin Default, Clone
+ui/ozone/public/overlay_surface_candidate.h	56	(file)	OverlayStatus enum, OverlaySurfaceCandidate struct, list aliases
+ui/ozone/public/overlay_surface_candidate.cc	33	(file)	copy, assignment and destruction are builtin
+ui/ozone/public/overlay_surface_candidate.cc	33	OverlaySurfaceCandidate::operator<	OverlaySurfaceCandidate::is_less_than
+ui/ozone/public/overlay_candidates_ozone.h	24	(file)	OverlayCandidatesOzone trait
+ui/ozone/public/overlay_candidates_ozone.h	24	OverlayCandidatesOzone::RegisterOverlayRequirement	OverlayCandidatesOzone::register_overlay_requirement
+ui/ozone/public/overlay_candidates_ozone.h	24	OverlayCandidatesOzone::OnSwapBuffersComplete	OverlayCandidatesOzone::on_swap_buffers_complete
+ui/ozone/public/overlay_candidates_ozone.h	24	OverlayCandidatesOzone::SetSupportedSharedImageFormats	OverlayCandidatesOzone::set_supported_shared_image_formats
+ui/ozone/public/overlay_candidates_ozone.h	24	OverlayCandidatesOzone::NotifyOverlayPromotion	OverlayCandidatesOzone::notify_overlay_promotion
+ui/ozone/public/overlay_candidates_ozone.cc	11	(file)	no code beyond the defaults of the trait
+ui/ozone/public/overlay_candidates_ozone.cc	11	OverlayCandidatesOzone::CheckOverlaySupport	OverlayCandidatesOzone::check_overlay_support
+ui/ozone/public/overlay_candidates_ozone.cc	11	OverlayCandidatesOzone::ObserveHardwareCapabilities	OverlayCandidatesOzone::observe_hardware_capabilities
+ui/ozone/public/overlay_plane.h	24	(file)	OverlayPlane (struct)
+ui/ozone/public/overlay_plane.cc	14	(file)	no constants
+ui/ozone/public/overlay_plane.cc	14	OverlayPlane::OverlayPlane	OverlayPlane::new and OverlayPlane::with_parts
+ui/ozone/public/surface_ozone_canvas.h	30	(file)	SurfaceOzoneCanvas trait with an associated Canvas type
+ui/ozone/public/surface_ozone_canvas.h	30	SurfaceOzoneCanvas::GetCanvas	SurfaceOzoneCanvas::get_canvas
+ui/ozone/public/surface_ozone_canvas.h	30	SurfaceOzoneCanvas::ResizeCanvas	SurfaceOzoneCanvas::resize_canvas
+ui/ozone/public/surface_ozone_canvas.h	30	SurfaceOzoneCanvas::PresentCanvas	SurfaceOzoneCanvas::present_canvas
+ui/ozone/public/surface_ozone_canvas.h	30	SurfaceOzoneCanvas::CreateVSyncProvider	SurfaceOzoneCanvas::create_vsync_provider
+ui/ozone/public/surface_ozone_canvas.cc	20	(file)	defaults are trait default methods
+ui/ozone/public/surface_ozone_canvas.cc	20	SurfaceOzoneCanvas::SupportsAsyncBufferSwap	SurfaceOzoneCanvas::supports_async_buffer_swap
+ui/ozone/public/surface_ozone_canvas.cc	20	SurfaceOzoneCanvas::SupportsOverridePlatformSize	SurfaceOzoneCanvas::supports_override_platform_size
+ui/ozone/public/surface_ozone_canvas.cc	20	SurfaceOzoneCanvas::OnSwapBuffers	SurfaceOzoneCanvas::on_swap_buffers
+ui/ozone/public/surface_ozone_canvas.cc	20	SurfaceOzoneCanvas::MaxFramesPending	SurfaceOzoneCanvas::max_frames_pending
+ash/public/cpp/accessibility_focus_ring_controller.h	34	(file)	AccessibilityFocusRingController trait
+ash/public/cpp/accessibility_focus_ring_controller.h	34	AccessibilityFocusRingController::SetFocusRing	AccessibilityFocusRingController::set_focus_ring
+ash/public/cpp/accessibility_focus_ring_controller.h	34	AccessibilityFocusRingController::HideFocusRing	AccessibilityFocusRingController::hide_focus_ring
+ash/public/cpp/accessibility_focus_ring_controller.h	34	AccessibilityFocusRingController::SetHighlights	AccessibilityFocusRingController::set_highlights
+ash/public/cpp/accessibility_focus_ring_controller.h	34	AccessibilityFocusRingController::HideHighlights	AccessibilityFocusRingController::hide_highlights
+ash/public/cpp/accessibility_focus_ring_controller.h	34	AccessibilityFocusRingController::SetFocusRingObserverForTesting	AccessibilityFocusRingController::set_focus_ring_observer_for_testing
+ash/public/cpp/accessibility_focus_ring_controller.cc	18	(file)	thread-local INSTANCE registry
+ash/public/cpp/accessibility_focus_ring_controller.cc	18	AccessibilityFocusRingController::Get	get
+ash/public/cpp/accessibility_focus_ring_controller.cc	18	AccessibilityFocusRingController::AccessibilityFocusRingController	set_instance
+ash/public/cpp/accessibility_focus_ring_controller.cc	18	AccessibilityFocusRingController::~AccessibilityFocusRingController	clear_instance
+ash/public/cpp/accessibility_focus_ring_info.h	31	(file)	FocusRingBehavior, FocusRingType, FocusRingStackingOrder enums and AccessibilityFocusRingInfo struct
+ash/public/cpp/accessibility_focus_ring_info.cc	9	(file)	constructor and destructor are builtin; operator== is derived PartialEq
+ash/public/cpp/holding_space/holding_space_colors.h	23	(file)	HoldingSpaceColors struct and HoldingSpaceColorVariant enum
+ash/public/cpp/holding_space/holding_space_colors.h	23	HoldingSpaceColors::dark_mode	HoldingSpaceColors::dark_mode
+ash/public/cpp/holding_space/holding_space_colors.h	23	HoldingSpaceColors::light_mode	HoldingSpaceColors::light_mode
+ash/public/cpp/holding_space/holding_space_colors.cc	12	(file)	copy, assignment, destruction and equality are builtin
+ash/public/cpp/holding_space/holding_space_colors.cc	12	HoldingSpaceColors::HoldingSpaceColors	HoldingSpaceColors::new
+ash/public/cpp/lobster/lobster_text_input_context.h	18	(file)	LobsterTextInputContext struct
+ash/public/cpp/lobster/lobster_text_input_context.cc	18	(file)	destructor is builtin
+ash/public/cpp/lobster/lobster_text_input_context.cc	18	LobsterTextInputContext::LobsterTextInputContext	LobsterTextInputContext::new
+ash/public/cpp/lobster/lobster_text_input_context.cc	18	LobsterTextInputContext::LobsterTextInputContext	builtin Default (LobsterTextInputContext::default)
+ash/public/cpp/session/session_controller_client.h	30	(file)	SessionControllerClient trait
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::RequestLockScreen	SessionControllerClient::request_lock_screen
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::RequestSignOut	SessionControllerClient::request_sign_out
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::RequestRestartForUpdate	SessionControllerClient::request_restart_for_update
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::AttemptRestartChrome	SessionControllerClient::attempt_restart_chrome
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::SwitchActiveUser	SessionControllerClient::switch_active_user
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::CycleActiveUser	SessionControllerClient::cycle_active_user
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::ShowMultiProfileLogin	SessionControllerClient::show_multi_profile_login
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::GetSigninScreenPrefService	SessionControllerClient::get_signin_screen_pref_service
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::GetUserPrefService	SessionControllerClient::get_user_pref_service
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::GetProfilePath	SessionControllerClient::get_profile_path
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::IsEligibleForSeaPen	SessionControllerClient::is_eligible_for_sea_pen
+ash/public/cpp/session/session_controller_client.h	30	SessionControllerClient::GetExistingUsersCount	SessionControllerClient::get_existing_users_count
+ash/public/cpp/shelf_item.h	36	(file)	ShelfItem struct and ShelfItems alias
+ash/public/cpp/shelf_item.cc	9	(file)	constructors and destructor are builtin
+ash/public/cpp/shelf_item.cc	9	ShelfItem::IsPinStateForced	ShelfItem::is_pin_state_forced
+ash/public/cpp/shelf_ui_info.h	39	(file)	ScrollableShelfInfo, ShelfState, HotseatSwipeDescriptor and HotseatInfo structs
+ash/public/cpp/shelf_ui_info.cc	9	(file)	constructors, assignment and destructor are builtin
+ash/public/cpp/tab_strip_delegate.h	30	(file)	TabInfo struct and TabStripDelegate trait with a Window associated type
+ash/public/cpp/tab_strip_delegate.h	30	TabStripDelegate::GetTabsListForWindow	TabStripDelegate::get_tabs_list_for_window
+ash/public/cpp/tab_strip_delegate.cc	6	(file)	TabInfo constructors are builtin
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	(file)	WallpaperDriveFsDelegate trait
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	WallpaperDriveFsDelegate::GetWallpaperPath	WallpaperDriveFsDelegate::get_wallpaper_path
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	WallpaperDriveFsDelegate::SaveWallpaper	WallpaperDriveFsDelegate::save_wallpaper
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	WallpaperDriveFsDelegate::GetWallpaperModificationTime	WallpaperDriveFsDelegate::get_wallpaper_modification_time
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	WallpaperDriveFsDelegate::WaitForWallpaperChange	WallpaperDriveFsDelegate::wait_for_wallpaper_change
+ash/public/cpp/wallpaper/wallpaper_drivefs_delegate.h	32	WallpaperDriveFsDelegate::DownloadAndDecodeWallpaper	WallpaperDriveFsDelegate::download_and_decode_wallpaper
+ash/fast_ink/fast_ink_points.h	49	(file)	FastInkPoint and FastInkPoints structs, DEFAULT_COLOR
+ash/fast_ink/fast_ink_points.cc	165	(file)	private time helpers in fast_ink_points.rs
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::FastInkPoints	builtin Default (FastInkPoints::default)
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::AddPoint	FastInkPoints::add_point
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::AddPoint	FastInkPoints::add_point_with_color
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::AddGap	FastInkPoints::add_gap
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::MoveForwardToTime	FastInkPoints::move_forward_to_time
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::UndoLastStroke	FastInkPoints::undo_last_stroke
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::Clear	FastInkPoints::clear
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetBoundingBox	FastInkPoints::get_bounding_box
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetBoundingBoxF	FastInkPoints::get_bounding_box_f
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetOldest	FastInkPoints::get_oldest
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetNewest	FastInkPoints::get_newest
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::IsEmpty	FastInkPoints::is_empty
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetNumberOfPoints	FastInkPoints::get_number_of_points
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::points	FastInkPoints::points
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::GetFadeoutFactor	FastInkPoints::get_fadeout_factor
+ash/fast_ink/fast_ink_points.cc	165	FastInkPoints::Predict	FastInkPoints::predict
+ash/fast_ink/laser/laser_segment_utils.h	28	(file)	functions only, no types
+ash/fast_ink/laser/laser_segment_utils.cc	89	(file)	constants none
+ash/fast_ink/laser/laser_segment_utils.cc	89	QuadraticEquation	quadratic_equation
+ash/fast_ink/laser/laser_segment_utils.cc	89	AngleOfPointInNewCoordinates	angle_of_point_in_new_coordinates
+ash/fast_ink/laser/laser_segment_utils.cc	89	ComputeNormalLineVariables	compute_normal_line_variables
+ash/fast_ink/laser/laser_segment_utils.cc	89	ComputeProjectedPoints	compute_projected_points
+ash/fast_ink/laser/laser_segment_utils.cc	89	IsFirstPointSmallerAngle	is_first_point_smaller_angle

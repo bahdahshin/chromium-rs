@@ -1,0 +1,36 @@
+[package]
+name = "content-browser-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/browser/ai"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+content-browser-s1 = { path = "../content-browser-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s4 = { path = "../content-public-s4" }
+content-public-s5 = { path = "../content-public-s5" }
+content-public-s6 = { path = "../content-public-s6" }
+content-public-s7 = { path = "../content-public-s7" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s6 = { path = "../net-base-s6" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+third-party-api = { path = "../third-party-api" }
+url-s1 = { path = "../url-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-4 = { path = "../url-4" }

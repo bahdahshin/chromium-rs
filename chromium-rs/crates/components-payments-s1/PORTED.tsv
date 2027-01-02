@@ -1,0 +1,80 @@
+# C++ file	lines	function	in Rust
+components/payments/core/features.h	59	(file)	features: constants and the CredentialDiscoveryMode enum, in features.rs
+components/payments/core/features.h	59	CredentialDiscoveryModeToString	credential_discovery_mode_to_string
+components/payments/core/features.cc	111	(file)	features: the feature definitions, in features.rs
+components/payments/core/native_error_strings.h	113	(file)	native_error_strings: the names of the messages, as constants
+components/payments/core/native_error_strings.cc	261	(file)	native_error_strings: every message, as a constant in native_error_strings.rs
+components/payments/core/secure_payment_confirmation_metrics.h	41	(file)	secure_payment_confirmation_metrics: the enums and histogram names
+components/payments/core/secure_payment_confirmation_metrics.cc	45	(file)	secure_payment_confirmation_metrics: the recording functions
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordEnrollSystemPromptResult	record_enroll_system_prompt_result
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordBrowserBoundKeyInclusion	record_browser_bound_key_inclusion
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordBrowserBoundKeyCreation	record_browser_bound_key_creation
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordBrowserBoundKeyRetrieval	record_browser_bound_key_retrieval
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordBrowserBoundKeyMetadataUpdated	record_browser_bound_key_metadata_updated
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordOSStoreUplift	record_os_store_uplift
+components/payments/core/secure_payment_confirmation_metrics.cc	45	RecordWebDatabaseHasOrphanedCredentials	record_web_database_has_orphaned_credentials
+components/webapps/browser/install_result_code.h	47	(file)	install_result_code: the InstallResultCode enum
+components/webapps/browser/install_result_code.cc	122	(file)	install_result_code: the functions of the enum
+components/webapps/browser/install_result_code.cc	122	IsSuccess	is_success
+components/webapps/browser/install_result_code.cc	122	IsNewInstall	is_new_install
+components/webapps/browser/install_result_code.cc	122	operator<<	builtin Display (fmt::Display writes name)
+components/webapps/isolated_web_apps/types/update_channel.h	32	(file)	update_channel: the UpdateChannel type
+components/webapps/isolated_web_apps/types/update_channel.h	32	UpdateChannel::ToString	as_str
+components/webapps/isolated_web_apps/types/update_channel.cc	32	(file)	update_channel: the type and its functions
+components/webapps/isolated_web_apps/types/update_channel.cc	32	UpdateChannel::UpdateChannel	builtin constructor (private, struct literal in create)
+components/webapps/isolated_web_apps/types/update_channel.cc	32	UpdateChannel::default_channel	default_channel
+components/webapps/isolated_web_apps/types/update_channel.cc	32	UpdateChannel::Create	create
+components/webapps/isolated_web_apps/types/update_channel.cc	32	PrintTo	builtin Display (fmt::Display writes the name)
+components/media_router/browser/route_message_util.h	23	(file)	route_message_util: the message conversions
+components/media_router/browser/route_message_util.cc	39	(file)	route_message_util: the message conversions
+components/media_router/browser/route_message_util.cc	39	RouteMessageFromValue	route_message_from_value
+components/media_router/browser/route_message_util.cc	39	RouteMessageFromString	route_message_from_string
+components/media_router/browser/route_message_util.cc	39	RouteMessageFromData	route_message_from_data
+components/media_router/browser/route_message_util.cc	39	PresentationConnectionFromRouteMessage	presentation_connection_from_route_message
+components/media_router/common/providers/cast/channel/enum_table.h	176	(file)	enum_table: EnumTable and its entries
+components/media_router/common/providers/cast/channel/enum_table.h	176	str	field string
+components/media_router/common/providers/cast/channel/enum_table.h	176	has_str	has_str
+components/media_router/common/providers/cast/channel/enum_table.h	176	GenericEnumTableEntry::GenericEnumTableEntry	builtin constructor
+components/media_router/common/providers/cast/channel/enum_table.h	176	GenericEnumTableEntry::GenericEnumTableEntry	builtin constructor
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::Entry::Entry	builtin constructor
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::Entry::Entry	builtin constructor
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::EnumTable	new
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::EnumTable	new_non_consecutive
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::GetString	get_string
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::GetString	get_string_or_notreached
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::GetEnum	get_enum
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::EnumTable	with_sorted
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::DataAsGenericEntrySpan	field data
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumTable::FindNonConsecutiveEntry	find_non_consecutive_entry
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumToString	enum_to_string
+components/media_router/common/providers/cast/channel/enum_table.h	176	EnumToString	enum_to_string_constant
+components/media_router/common/providers/cast/channel/enum_table.h	176	StringToEnum	string_to_enum
+components/media_router/common/providers/cast/channel/enum_table.cc	30	(file)	enum_table: the lookups of the entries
+components/media_router/common/providers/cast/channel/enum_table.cc	30	GenericEnumTableEntry::FindByString	find_by_string
+components/media_router/common/providers/cast/channel/enum_table.cc	30	GenericEnumTableEntry::FindByValue	find_by_value
+components/gcm_driver/registration_info.h	76	(file)	registration_info: RegistrationInfo and its types
+components/gcm_driver/registration_info.h	76	RegistrationInfo::GetType	get_type
+components/gcm_driver/registration_info.h	76	RegistrationInfo::GetSerializedKey	get_serialized_key
+components/gcm_driver/registration_info.h	76	RegistrationInfo::GetSerializedValue	get_serialized_value
+components/gcm_driver/registration_info.h	76	RegistrationInfo::Deserialize	deserialize
+components/gcm_driver/registration_info.cc	197	(file)	registration_info: the types, serialization and comparison
+components/gcm_driver/registration_info.cc	197	RegistrationInfo::BuildFromString	build_from_string
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::FromRegistrationInfo	from_registration_info
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::FromRegistrationInfo	from_registration_info
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::GetType	get_type
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::GetSerializedKey	get_serialized_key
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::GetSerializedValue	get_serialized_value
+components/gcm_driver/registration_info.cc	197	GCMRegistrationInfo::Deserialize	deserialize
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::FromRegistrationInfo	from_registration_info
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::FromRegistrationInfo	from_registration_info
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::GetType	get_type
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::GetSerializedKey	get_serialized_key
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::GetSerializedValue	get_serialized_value
+components/gcm_driver/registration_info.cc	197	InstanceIDTokenInfo::Deserialize	deserialize
+components/gcm_driver/registration_info.cc	197	RegistrationInfoComparer::operator()	registration_info_less
+components/supervised_user/core/common/pref_names.h	50	(file)	pref_names: the preference names
+components/supervised_user/core/common/supervised_user_constants.h	118	(file)	supervised_user_constants: enums, constants and helpers
+components/supervised_user/core/common/supervised_user_constants.cc	118	(file)	supervised_user_constants: the constants and helpers
+components/supervised_user/core/common/supervised_user_constants.cc	118	WebFilterTypeToDisplayString	web_filter_type_to_display_string
+components/supervised_user/core/common/supervised_user_constants.cc	118	GetFilteringContextName	get_filtering_context_name
+components/supervised_user/core/common/supervised_user_constants.cc	118	GetHistogramValueForTransitionType	get_histogram_value_for_transition_type

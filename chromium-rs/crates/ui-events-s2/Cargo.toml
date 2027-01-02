@@ -1,0 +1,15 @@
+[package]
+name = "ui-events-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/events/keycodes"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromium-base = { path = "../chromium-base" }
+ui-events-s1 = { path = "../ui-events-s1" }

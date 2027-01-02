@@ -1,0 +1,136 @@
+# C++ file	lines	function	in Rust
+ash/system/brightness_control_delegate.h	39	(file)	module brightness_control_delegate: BrightnessControlDelegate trait and BrightnessChangeSource, AmbientLightSensorEnabledChangeSource
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::~BrightnessControlDelegate	builtin Drop
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::HandleBrightnessDown	BrightnessControlDelegate::handle_brightness_down
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::HandleBrightnessUp	BrightnessControlDelegate::handle_brightness_up
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::SetBrightnessPercent	BrightnessControlDelegate::set_brightness_percent
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::GetBrightnessPercent	BrightnessControlDelegate::get_brightness_percent
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::SetAmbientLightSensorEnabled	BrightnessControlDelegate::set_ambient_light_sensor_enabled
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::GetAmbientLightSensorEnabled	BrightnessControlDelegate::get_ambient_light_sensor_enabled
+ash/system/brightness_control_delegate.h	39	BrightnessControlDelegate::HasAmbientLightSensor	BrightnessControlDelegate::has_ambient_light_sensor
+ash/system/diagnostics/async_log.h	26	(file)	module diagnostics::async_log: AsyncLog struct
+ash/system/diagnostics/async_log.cc	56	(file)	module diagnostics::async_log: SequencedTaskRunner trait and background runner
+ash/system/diagnostics/async_log.cc	56	CreateFile	create_file
+ash/system/diagnostics/async_log.cc	56	AppendImpl	append_impl
+ash/system/diagnostics/async_log.cc	56	AsyncLog::AsyncLog	AsyncLog::new
+ash/system/diagnostics/async_log.cc	56	AsyncLog::Append	AsyncLog::append
+ash/system/diagnostics/async_log.cc	56	AsyncLog::GetContents	AsyncLog::get_contents
+ash/system/diagnostics/async_log.cc	56	AsyncLog::SetTaskRunnerForTesting	AsyncLog::set_task_runner_for_testing
+ash/system/diagnostics/networking_log.h	46	(file)	module diagnostics::networking_log: NetworkingLog struct; types in diagnostics::networking_mojom
+ash/system/diagnostics/networking_log.cc	364	(file)	module diagnostics::networking_log: section titles, formatting helpers
+ash/system/diagnostics/networking_log.cc	364	GetSubnetMask	get_subnet_mask
+ash/system/diagnostics/networking_log.cc	364	GetSecurityType	get_security_type
+ash/system/diagnostics/networking_log.cc	364	GetSsid	get_ssid
+ash/system/diagnostics/networking_log.cc	364	GetBssid	get_bssid
+ash/system/diagnostics/networking_log.cc	364	HasJoinedWiFiNetwork	has_joined_wifi_network
+ash/system/diagnostics/networking_log.cc	364	HasLeftWiFiNetwork	has_left_wifi_network
+ash/system/diagnostics/networking_log.cc	364	HasRoamedAccessPoint	has_roamed_access_point
+ash/system/diagnostics/networking_log.cc	364	AddWifiInfoToLog	add_wifi_info_to_log
+ash/system/diagnostics/networking_log.cc	364	GetBoolAsString	get_bool_as_string
+ash/system/diagnostics/networking_log.cc	364	GetCellularRoamingState	get_cellular_roaming_state
+ash/system/diagnostics/networking_log.cc	364	GetCellularLockType	get_cellular_lock_type
+ash/system/diagnostics/networking_log.cc	364	AddCellularInfoToLog	add_cellular_info_to_log
+ash/system/diagnostics/networking_log.cc	364	GetEthernetAuthenticationType	get_ethernet_authentication_type
+ash/system/diagnostics/networking_log.cc	364	AddEthernetInfoToLog	add_ethernet_info_to_log
+ash/system/diagnostics/networking_log.cc	364	AddTypePropertiesToLog	add_type_properties_to_log
+ash/system/diagnostics/networking_log.cc	364	AddIPConfigPropertiesToLog	add_ip_config_properties_to_log
+ash/system/diagnostics/networking_log.cc	364	GetNetworkStateString	get_network_state_string
+ash/system/diagnostics/networking_log.cc	364	GetNetworkType	get_network_type
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::NetworkingLog	NetworkingLog::new
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::GetNetworkInfo	NetworkingLog::get_network_info
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::GetNetworkEvents	NetworkingLog::get_network_events
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::GetLogFilePath	NetworkingLog::get_log_file_path
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::UpdateNetworkList	NetworkingLog::update_network_list
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::UpdateNetworkState	NetworkingLog::update_network_state
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogEvent	NetworkingLog::log_event
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogNetworkAdded	NetworkingLog::log_network_added
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogNetworkRemoved	NetworkingLog::log_network_removed
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogNetworkChanges	NetworkingLog::log_network_changes
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogNetworkStateChanged	NetworkingLog::log_network_state_changed
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogJoinedWiFiNetwork	NetworkingLog::log_joined_wifi_network
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogLeftWiFiNetwork	NetworkingLog::log_left_wifi_network
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::LogWiFiRoamedAccessPoint	NetworkingLog::log_wifi_roamed_access_point
+ash/system/diagnostics/networking_log.cc	364	NetworkingLog::update_network_list_call_count_for_testing	NetworkingLog::update_network_list_call_count_for_test
+ash/system/diagnostics/routine_log.h	38	(file)	module diagnostics::routine_log: RoutineCategory and RoutineLog struct
+ash/system/diagnostics/routine_log.cc	138	(file)	module diagnostics::routine_log: formatting helpers
+ash/system/diagnostics/routine_log.cc	138	GetCurrentDateTimeAsString	time_format::get_current_date_time_as_string
+ash/system/diagnostics/routine_log.cc	138	GetRoutineLogCategoryString	get_routine_log_category_string
+ash/system/diagnostics/routine_log.cc	138	getRoutineResultString	get_routine_result_string
+ash/system/diagnostics/routine_log.cc	138	getRoutineTypeString	get_routine_type_string
+ash/system/diagnostics/routine_log.cc	138	GetRoutineCategory	get_routine_category
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::RoutineLog	RoutineLog::new
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::LogRoutineStarted	RoutineLog::log_routine_started
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::LogRoutineCompleted	RoutineLog::log_routine_completed
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::LogRoutineCompleted	RoutineLog::log_routine_completed_with_details
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::LogRoutineCancelled	RoutineLog::log_routine_cancelled
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::GetContentsForCategory	RoutineLog::get_contents_for_category
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::Append	RoutineLog::append
+ash/system/diagnostics/routine_log.cc	138	RoutineLog::GetLogFilePath	RoutineLog::get_log_file_path
+ash/system/diagnostics/telemetry_log.h	30	(file)	module diagnostics::telemetry_log: TelemetryLog struct
+ash/system/diagnostics/telemetry_log.cc	145	(file)	module diagnostics::telemetry_log: section titles, battery state names
+ash/system/diagnostics/telemetry_log.cc	145	GetCurrentDateTimeWithTimeZoneAsString	time_format::get_current_date_time_with_time_zone_as_string
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::UpdateSystemInfo	TelemetryLog::update_system_info
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::UpdateBatteryChargeStatus	TelemetryLog::update_battery_charge_status
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::UpdateBatteryHealth	TelemetryLog::update_battery_health
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::UpdateMemoryUsage	TelemetryLog::update_memory_usage
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::UpdateCpuUsage	TelemetryLog::update_cpu_usage
+ash/system/diagnostics/telemetry_log.cc	145	TelemetryLog::GetContents	TelemetryLog::get_contents
+ash/system/focus_mode/focus_mode_histogram_names.h	96	(file)	module focus_mode::focus_mode_histogram_names: constants and enums
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.h	51	(file)	module focus_mode::sounds::focus_mode_sounds_delegate: FocusModeSoundsDelegate trait, Playlist, Track
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.h	51	FocusModeSoundsDelegate::GetNextTrack	FocusModeSoundsDelegate::get_next_track
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.h	51	FocusModeSoundsDelegate::GetPlaylists	FocusModeSoundsDelegate::get_playlists
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.cc	40	(file)	module focus_mode::sounds::focus_mode_sounds_delegate: Display impls of Playlist and Track
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.cc	40	FocusModeSoundsDelegate::Playlist::Playlist	Playlist::new
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.cc	40	FocusModeSoundsDelegate::Playlist::ToString	Playlist::fmt
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.cc	40	FocusModeSoundsDelegate::Track::Track	Track::new
+ash/system/focus_mode/sounds/focus_mode_sounds_delegate.cc	40	FocusModeSoundsDelegate::Track::ToString	Track::fmt
+ash/system/focus_mode/sounds/soundscape/soundscape_types.h	45	(file)	module focus_mode::sounds::soundscape::soundscape_types: SoundscapeTrack, SoundscapePlaylist, SoundscapeConfiguration
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	(file)	module focus_mode::sounds::soundscape::soundscape_types: constants, BaseUuid trait (base::Uuid), helpers
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	ValidString	valid_string
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	ValidList	valid_list
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	BestLocalizedName	best_localized_name
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	SoundscapeTrack::FromValue	SoundscapeTrack::from_value
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	SoundscapeTrack::SoundscapeTrack	SoundscapeTrack::new
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	SoundscapePlaylist::FromValue	SoundscapePlaylist::from_value
+ash/system/focus_mode/sounds/soundscape/soundscape_types.cc	166	SoundscapeConfiguration::ParseConfiguration	SoundscapeConfiguration::parse_configuration
+ash/system/keyboard_brightness_control_delegate.h	37	(file)	module keyboard_brightness_control_delegate: KeyboardBrightnessControlDelegate trait and enums
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::~KeyboardBrightnessControlDelegate	builtin Drop
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleKeyboardBrightnessDown	KeyboardBrightnessControlDelegate::handle_keyboard_brightness_down
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleKeyboardBrightnessUp	KeyboardBrightnessControlDelegate::handle_keyboard_brightness_up
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleToggleKeyboardBacklight	KeyboardBrightnessControlDelegate::handle_toggle_keyboard_backlight
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleSetKeyboardBrightness	KeyboardBrightnessControlDelegate::handle_set_keyboard_brightness
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleGetKeyboardBrightness	KeyboardBrightnessControlDelegate::handle_get_keyboard_brightness
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleSetKeyboardAmbientLightSensorEnabled	KeyboardBrightnessControlDelegate::handle_set_keyboard_ambient_light_sensor_enabled
+ash/system/keyboard_brightness_control_delegate.h	37	KeyboardBrightnessControlDelegate::HandleGetKeyboardAmbientLightSensorEnabled	KeyboardBrightnessControlDelegate::handle_get_keyboard_ambient_light_sensor_enabled
+ash/system/model/update_model.h	58	(file)	module model::update_model: UpdateObserver trait and UpdateModel struct
+ash/system/model/update_model.h	58	UpdateObserver::~UpdateObserver	builtin Drop
+ash/system/model/update_model.h	58	UpdateObserver::OnUpdateAvailable	UpdateObserver::on_update_available
+ash/system/model/update_model.h	58	UpdateModel::update_required	UpdateModel::update_required
+ash/system/model/update_model.h	58	UpdateModel::factory_reset_required	UpdateModel::factory_reset_required
+ash/system/model/update_model.h	58	UpdateModel::rollback	UpdateModel::rollback
+ash/system/model/update_model.h	58	UpdateModel::relaunch_notification_state	UpdateModel::relaunch_notification_state
+ash/system/model/update_model.h	58	UpdateModel::update_over_cellular_available	UpdateModel::update_over_cellular_available
+ash/system/model/update_model.h	58	UpdateModel::update_deferred	UpdateModel::update_deferred
+ash/system/model/update_model.h	58	UpdateModel::show_eol_notice	UpdateModel::show_eol_notice
+ash/system/model/update_model.h	58	UpdateModel::show_extended_updates_notice	UpdateModel::show_extended_updates_notice
+ash/system/model/update_model.cc	52	(file)	module model::update_model: methods of UpdateModel
+ash/system/model/update_model.cc	52	UpdateModel::AddObserver	UpdateModel::add_observer
+ash/system/model/update_model.cc	52	UpdateModel::RemoveObserver	UpdateModel::remove_observer
+ash/system/model/update_model.cc	52	UpdateModel::SetUpdateAvailable	UpdateModel::set_update_available
+ash/system/model/update_model.cc	52	UpdateModel::SetRelaunchNotificationState	UpdateModel::set_relaunch_notification_state
+ash/system/model/update_model.cc	52	UpdateModel::SetUpdateOverCellularAvailable	UpdateModel::set_update_over_cellular_available
+ash/system/model/update_model.cc	52	UpdateModel::SetUpdateDeferred	UpdateModel::set_update_deferred
+ash/system/model/update_model.cc	52	UpdateModel::SetShowEolNotice	UpdateModel::set_show_eol_notice
+ash/system/model/update_model.cc	52	UpdateModel::SetShowExtendedUpdatesNotice	UpdateModel::set_show_extended_updates_notice
+ash/system/model/update_model.cc	52	UpdateModel::GetSeverity	UpdateModel::severity
+ash/system/model/update_model.cc	52	UpdateModel::ResetUpdateAvailable	UpdateModel::reset_update_available
+ash/system/model/update_model.cc	52	UpdateModel::NotifyUpdateAvailable	UpdateModel::notify_update_available
+ash/system/notification_center/message_center_constants.h	108	(file)	module notification_center::message_center_constants: constants; gfx::Insets values as functions
+ash/system/palette/palette_ids.h	41	(file)	module palette::palette_ids: PaletteGroup, PaletteToolId, PaletteTrayOptions, PaletteModeCancelType, PaletteInvocationMethod
+ash/system/palette/palette_ids.cc	32	(file)	module palette::palette_ids: conversion functions
+ash/system/palette/palette_ids.cc	32	PaletteToolIdToPaletteTrayOptions	palette_tool_id_to_palette_tray_options
+ash/system/palette/palette_ids.cc	32	PaletteToolIdToPaletteModeCancelType	palette_tool_id_to_palette_mode_cancel_type
+ash/system/time/astronomer_util.h	18	(file)	module time::astronomer_util: SunRiseSetError, SunRiseSetTime, LocalTimeZone trait
+ash/system/time/astronomer_util.cc	108	(file)	module time::astronomer_util: calendar helpers and sunrise calculation
+ash/system/time/astronomer_util.cc	108	GetTime	get_time
+ash/system/time/astronomer_util.cc	108	GetSunriseSunset	get_sunrise_sunset

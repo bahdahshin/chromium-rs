@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+components/viz/common/display/overlay_strategy.h	24	(file)	OverlayStrategy
+components/viz/common/display/overlay_strategy.cc	28	(file)	parse_overlay_strategies
+components/viz/common/display/overlay_strategy.cc	28	ParseOverlayStrategies	parse_overlay_strategies
+components/viz/common/resources/returned_resource.h	46	(file)	ReturnedResource
+components/viz/common/resources/returned_resource.cc	36	(file)	ReturnedResourceViz
+components/viz/common/resources/returned_resource.cc	36	ReturnedResource::ReturnedResource	builtin new
+components/viz/common/resources/returned_resource.cc	36	ReturnedResourceViz::ReturnedResourceViz	builtin new
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	(file)	FrameSinkBundleId
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleId::FrameSinkBundleId	FrameSinkBundleId::new
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleId::is_valid	is_valid
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleId::client_id	client_id
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleId::bundle_id	bundle_id
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleId::hash	hash
+components/viz/common/surfaces/frame_sink_bundle_id.h	30	FrameSinkBundleIdHash::operator()	builtin Hash
+components/viz/host/compositing_mode_reporter_impl.h	25	(file)	CompositingModeReporterImpl
+components/viz/host/compositing_mode_reporter_impl.cc	22	(file)	CompositingModeReporterImpl
+components/viz/host/compositing_mode_reporter_impl.cc	22	CompositingModeReporterImpl::BindReceiver	CompositingModeReporterImpl::bind_receiver
+components/viz/host/compositing_mode_reporter_impl.cc	22	CompositingModeReporterImpl::SetUsingSoftwareCompositing	CompositingModeReporterImpl::set_using_software_compositing
+components/viz/host/compositing_mode_reporter_impl.cc	22	CompositingModeReporterImpl::AddCompositingModeWatcher	CompositingModeReporterImpl::add_compositing_mode_watcher
+components/viz/service/display_embedder/output_device_backing.h	49	(file)	OutputDeviceBacking
+components/viz/service/display_embedder/output_device_backing.h	49	OutputDeviceBacking::Client::GetViewportPixelSize	get_viewport_pixel_size
+components/viz/service/display_embedder/output_device_backing.h	49	OutputDeviceBacking::Client::ReleaseCanvas	release_canvas
+components/viz/service/display_embedder/output_device_backing.cc	156	(file)	OutputDeviceBacking
+components/viz/service/display_embedder/output_device_backing.cc	156	GetViewportSizeInBytes	get_viewport_size_in_bytes
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::~OutputDeviceBacking	builtin Drop
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::ClientResized	client_resized
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::RegisterClient	register_client
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::UnregisterClient	unregister_client
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::GetSharedMemoryRegion	get_shared_memory_region
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::GetMaxViewportBytes	get_max_viewport_bytes
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::GetMaxViewportSize	get_max_viewport_size
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::GetOrCreateDXObjects	get_or_create_dx_objects
+components/viz/service/display_embedder/output_device_backing.cc	156	OutputDeviceBacking::GetOrCreateStagingTexture	get_or_create_staging_texture
+components/services/app_service/public/cpp/file_handler_info.h	23	(file)	FileHandlerInfo
+components/services/app_service/public/cpp/file_handler_info.cc	13	(file)	FileHandlerInfo
+components/services/app_service/public/cpp/file_handler_info.cc	13	FileHandlerInfo::FileHandlerInfo	builtin Default
+components/services/app_service/public/cpp/icon_cache.h	61	(file)	IconCache
+components/services/app_service/public/cpp/icon_cache.cc	135	(file)	IconCache
+components/services/app_service/public/cpp/icon_cache.cc	135	RecordIconLoadMethodMetrics	record_icon_load_method_metrics
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::Value::Value	builtin struct literal
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::Value::AsIconValue	as_icon_value
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::IconCache	IconCache::new
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::GetIconKey	get_icon_key
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::LoadIconFromIconKey	load_icon_from_icon_key
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::SweepReleasedIcons	sweep_released_icons
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::RemoveIcon	remove_icon
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::Update	update
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::OnLoadIcon	on_load_icon
+components/services/app_service/public/cpp/icon_cache.cc	135	IconCache::OnRelease	on_release
+components/services/app_service/public/cpp/icon_effects.h	34	(file)	IconEffects
+components/services/app_service/public/cpp/icon_effects.h	34	operator|	builtin BitOr
+components/services/app_service/public/cpp/icon_effects.h	34	operator|=	builtin BitOrAssign
+components/services/app_service/public/cpp/icon_effects.h	34	operator&	builtin BitAnd
+components/services/app_service/public/cpp/icon_effects.h	34	operator&=	builtin BitAndAssign
+components/services/patch/public/cpp/patch.h	23	(file)	puff_patch
+components/services/patch/public/cpp/patch.cc	63	(file)	puff_patch
+components/services/patch/public/cpp/patch.cc	63	PatchParams::PatchParams	builtin struct literal
+components/services/patch/public/cpp/patch.cc	63	PatchParams::file_patcher	field file_patcher
+components/services/patch/public/cpp/patch.cc	63	PatchParams::TakeCallback	take_callback
+components/services/patch/public/cpp/patch.cc	63	PatchDone	patch_done
+components/services/patch/public/cpp/patch.cc	63	PuffPatch	puff_patch
+components/services/patch/public/cpp/patch.cc	63	ZucchiniPatch	zucchini_patch
+components/cast/message_port/message_port.h	28	(file)	MessagePort
+components/cast/message_port/message_port.h	28	MessagePort::Receiver::OnMessage	on_message
+components/cast/message_port/message_port.h	28	MessagePort::Receiver::OnPipeError	on_pipe_error
+components/cast/message_port/message_port.h	28	MessagePort::PostMessage	post_message
+components/cast/message_port/message_port.h	28	MessagePort::PostMessageWithTransferables	post_message_with_transferables
+components/cast/message_port/message_port.h	28	MessagePort::SetReceiver	set_receiver
+components/cast/message_port/message_port.h	28	MessagePort::Close	close
+components/cast/message_port/message_port.h	28	MessagePort::CanPostMessage	can_post_message
+components/cast/message_port/message_port.cc	5	(file)	Port
+components/cast/api_bindings/manager.h	43	(file)	Manager
+components/cast/api_bindings/manager.h	43	Manager::AddBinding	add_binding
+components/cast/api_bindings/manager.h	43	Manager::origin	origin
+components/cast/api_bindings/manager.cc	185	(file)	Manager
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::DisconnectableMessagePort	DisconnectableMessagePort::new
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::GetWeakPtr	DisconnectableMessagePort::get_weak_ptr
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::TakePort	take_port
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::Disconnect	disconnect
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::PostMessage	DisconnectableMessagePort::post_message
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::PostMessageWithTransferables	post_message_with_transferables
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::SetReceiver	set_receiver
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::Close	close
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::CanPostMessage	can_post_message
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::OnMessage	on_message
+components/cast/api_bindings/manager.cc	185	Manager::DisconnectableMessagePort::OnPipeError	on_pipe_error
+components/cast/api_bindings/manager.cc	185	Manager::~Manager	builtin Drop
+components/cast/api_bindings/manager.cc	185	Manager::RegisterPortHandler	register_port_handler
+components/cast/api_bindings/manager.cc	185	Manager::UnregisterPortHandler	unregister_port_handler
+components/cast/api_bindings/manager.cc	185	Manager::WrapPort	wrap_port
+components/cast/api_bindings/manager.cc	185	Manager::UnwrapPort	unwrap_port
+components/cast/api_bindings/manager.cc	185	Manager::OnPortConnected	on_port_connected
+components/cast/api_bindings/manager.cc	185	Manager::SetOrigin	set_origin
+components/cast/api_bindings/scoped_api_binding.h	42	(file)	ScopedApiBinding
+components/cast/api_bindings/scoped_api_binding.h	42	ScopedApiBinding::Delegate::GetPortName	get_port_name
+components/cast/api_bindings/scoped_api_binding.h	42	ScopedApiBinding::Delegate::OnConnected	on_connected
+components/cast/api_bindings/scoped_api_binding.h	42	ScopedApiBinding::Delegate::OnMessage	on_message
+components/cast/api_bindings/scoped_api_binding.h	42	ScopedApiBinding::Delegate::OnDisconnected	on_disconnected
+components/cast/api_bindings/scoped_api_binding.cc	58	(file)	ScopedApiBinding
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::ScopedApiBinding	ScopedApiBinding::new
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::~ScopedApiBinding	builtin Drop
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::OnPortConnected	on_port_connected
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::SendMessage	send_message
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::OnMessage	on_message
+components/cast/api_bindings/scoped_api_binding.cc	58	ScopedApiBinding::OnPipeError	on_pipe_error
+components/wallet/core/browser/data_models/wallet_barcode.h	32	(file)	WalletBarcode
+components/wallet/core/browser/data_models/boarding_pass.h	26	(file)	BoardingPass
+components/wallet/core/browser/data_models/boarding_pass.cc	145	(file)	BoardingPass
+components/wallet/core/browser/data_models/boarding_pass.cc	145	IsLeapYear	is_leap_year
+components/wallet/core/browser/data_models/boarding_pass.cc	145	GetFlightDate	get_flight_date
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::StringStream	StringStream::new
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::Get	get
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::GetStripped	get_stripped
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::GetInt	get_int
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::Skip	skip
+components/wallet/core/browser/data_models/boarding_pass.cc	145	StringStream::HasError	has_error
+components/wallet/core/browser/data_models/boarding_pass.cc	145	RemoveLeadingZeros	remove_leading_zeros
+components/wallet/core/browser/data_models/boarding_pass.cc	145	BoardingPass::FromBarcode	BoardingPass::from_barcode
+components/wallet/core/browser/data_models/wallet_pass.h	90	(file)	PassCategory
+components/wallet/core/browser/data_models/wallet_pass.cc	37	(file)	WalletPass
+components/wallet/core/browser/data_models/wallet_pass.cc	37	WalletPass::GetPassCategory	get_pass_category
+components/wallet/core/common/wallet_features.h	14	(file)	K_WALLET_SAVE_URL
+components/wallet/core/common/wallet_features.cc	17	(file)	K_WALLET_SAVE_URL

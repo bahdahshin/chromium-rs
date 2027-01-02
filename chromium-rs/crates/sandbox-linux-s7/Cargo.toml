@@ -1,0 +1,30 @@
+[package]
+name = "sandbox-linux-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's sandbox/linux/bpf_dsl"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s5 = { path = "../net-base-s5" }
+net-base-s7 = { path = "../net-base-s7" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+net-extras-s1 = { path = "../net-extras-s1" }
+url-s2 = { path = "../url-s2" }
+sandbox-linux-s1 = { path = "../sandbox-linux-s1" }
+sandbox-linux-s5 = { path = "../sandbox-linux-s5" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

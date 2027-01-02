@@ -1,0 +1,140 @@
+# C++ file	lines	function	in Rust
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.h	26	(file)	KeyboardDiagnosticEventInfo, AshEventReporter trait, HEALTHD_REPORTER_INITIALIZATION_TIMEOUT and the HealthdEventReporter struct; the mojom keyboard type is the generic K
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.cc	44	(file)	the functions below; the service request is made by the caller
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.cc	44	ExtractSetToVector	extract_set_to_vector
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.cc	44	HealthdEventReporter::HealthdEventReporter	HealthdEventReporter::new
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.cc	44	HealthdEventReporter::AddKeyEventForNextReport	HealthdEventReporter::add_key_event_for_next_report
+ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.cc	44	HealthdEventReporter::ReportKeyboardDiagnosticEvent	HealthdEventReporter::report_keyboard_diagnostic_event
+ash/webui/diagnostics_ui/backend/session_log_async_helper.h	21	(file)	trait FileWriter, FileSystemWriter and struct SessionLogAsyncHelper
+ash/webui/diagnostics_ui/backend/session_log_async_helper.cc	58	(file)	constants for the section headers and NO_ROUTINES_RUN; the functions below
+ash/webui/diagnostics_ui/backend/session_log_async_helper.cc	58	GetRoutineResultsString	get_routine_results_string
+ash/webui/diagnostics_ui/backend/session_log_async_helper.cc	58	SessionLogAsyncHelper::CreateSessionLogOnBlockingPool	SessionLogAsyncHelper::create_session_log_on_blocking_pool
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.h	36	(file)	NavigationView enum and the DiagnosticsMetricsMessageHandler struct
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	(file)	metric name and message name constants; the functions below
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	IsValidNavigationViewValue	is_valid_navigation_view_value
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	ConvertToNavigationView	convert_to_navigation_view
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	EmitScreenOpenDuration	emit_screen_open_duration
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::DiagnosticsMetricsMessageHandler	DiagnosticsMetricsMessageHandler::new
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::~DiagnosticsMetricsMessageHandler	builtin Drop
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::RegisterMessages	DiagnosticsMetricsMessageHandler::register_messages
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::GetCurrentViewForTesting	DiagnosticsMetricsMessageHandler::get_current_view_for_testing
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::GetElapsedNavigationTimeDeltaForTesting	DiagnosticsMetricsMessageHandler::get_elapsed_navigation_time_delta_for_testing
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::SetWebUiForTesting	DiagnosticsMetricsMessageHandler::set_web_ui_for_testing
+ash/webui/diagnostics_ui/diagnostics_metrics_message_handler.cc	86	DiagnosticsMetricsMessageHandler::HandleRecordNavigation	DiagnosticsMetricsMessageHandler::handle_record_navigation
+ash/webui/eche_app_ui/eche_uid_provider.h	39	(file)	ECHE_APP_SEED_PREF, SEED_SIZE_IN_BYTE, Ed25519KeyPair, Ed25519KeyGenerator trait and the EcheUidProvider struct
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	(file)	the functions below; the PA_LOG calls are not ported
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::EcheUidProvider	EcheUidProvider::new
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::GetUid	EcheUidProvider::get_uid
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::GenerateKeyPair	EcheUidProvider::generate_key_pair
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::ConvertStringToBinary	EcheUidProvider::convert_string_to_binary
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::ConvertBinaryToString	EcheUidProvider::convert_binary_to_string
+ash/webui/eche_app_ui/eche_uid_provider.cc	88	EcheUidProvider::Bind	EcheUidProvider::bind
+ash/webui/print_management/backend/print_management_handler.h	33	(file)	PRINTING_DETAILS_SUBPAGE_PATH, LaunchSource, PrintManagementHandlerInterface trait and PrintManagementHandler struct
+ash/webui/print_management/backend/print_management_handler.cc	38	(file)	metric name constants; the functions below
+ash/webui/print_management/backend/print_management_handler.cc	38	PrintManagementHandler::PrintManagementHandler	PrintManagementHandler::new
+ash/webui/print_management/backend/print_management_handler.cc	38	PrintManagementHandler::LaunchPrinterSettings	PrintManagementHandler::launch_printer_settings
+ash/webui/print_management/backend/print_management_handler.cc	38	PrintManagementHandler::RecordGetPrintJobsRequestDuration	PrintManagementHandler::record_get_print_jobs_request_duration
+ash/webui/print_management/backend/print_management_handler.cc	38	PrintManagementHandler::BindInterface	PrintManagementHandler::bind_interface
+ash/power/hid_battery_util.h	11	(file)	the three declared functions below, which are defined in the .cc
+ash/power/hid_battery_util.cc	38	(file)	constants HID_BATTERY_PREFIX, HID_BATTERY_SUFFIX, PREFIX_AND_SUFFIX_LEN and BLUETOOTH_ADDRESS_LEN; the regex is is_bluetooth_address
+ash/power/hid_battery_util.cc	38	IsHIDBattery	is_hid_battery
+ash/power/hid_battery_util.cc	38	ExtractHIDBatteryIdentifier	extract_hid_battery_identifier
+ash/power/hid_battery_util.cc	38	ExtractBluetoothAddressFromHIDBatteryPath	extract_bluetooth_address_from_hid_battery_path
+ash/scanner/scanner_disclaimer.h	22	(file)	enums ScannerDisclaimerType and ScannerEntryPoint
+ash/scanner/scanner_disclaimer.cc	37	(file)	constants: the three pref names; the enum values are in the .h rows
+ash/scanner/scanner_disclaimer.cc	37	AckPrefForEntryPoint	ack_pref_for_entry_point
+ash/scanner/scanner_disclaimer.cc	37	GetScannerDisclaimerType	get_scanner_disclaimer_type
+ash/scanner/scanner_disclaimer.cc	37	SetScannerDisclaimerAcked	set_scanner_disclaimer_acked
+ash/scanner/scanner_disclaimer.cc	37	SetAllScannerDisclaimersUnackedForTest	set_all_scanner_disclaimers_unacked_for_test
+ash/rgb_keyboard/histogram_util.h	31	(file)	constants for the histogram names, enums RgbKeyboardCapabilityType and RgbKeyboardBacklightChangeType; RgbKeyboardCapabilities has the names of rgbkbd::RgbKeyboardCapabilities without numbers; the integer value is taken from the caller by emit_rgb_keyboard_capability_type
+ash/rgb_keyboard/histogram_util.cc	31	(file)	the prefix constant and the functions below
+ash/rgb_keyboard/histogram_util.cc	31	GetCapabilityTypeStr	get_capability_type_str
+ash/rgb_keyboard/histogram_util.cc	31	EmitRgbKeyboardCapabilityType	emit_rgb_keyboard_capability_type
+ash/rgb_keyboard/histogram_util.cc	31	EmitRgbBacklightChangeType	emit_rgb_backlight_change_type
+ash/lobster/lobster_metrics_recorder.h	10	(file)	declarations of the two functions, which are in the .cc rows
+ash/lobster/lobster_metrics_recorder.cc	56	(file)	constant LOBSTER_STATE_HISTOGRAM; the thread-local sink histograms()
+ash/lobster/lobster_metrics_recorder.cc	56	RecordLobsterState	record_lobster_state
+ash/lobster/lobster_metrics_recorder.cc	56	RecordLobsterBlockedReason	record_lobster_blocked_reason
+ash/quick_pair/pairing/pairer_broker.h	35	(file)	traits PairerBrokerObserver and PairerBroker
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnPairingStart	on_pairing_start
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnHandshakeComplete	on_handshake_complete
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnDevicePaired	on_device_paired
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnAccountKeyWrite	on_account_key_write
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnDisplayPasskey	on_display_passkey
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnPairingComplete	on_pairing_complete
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::Observer::OnPairFailure	on_pair_failure
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::AddObserver	add_observer
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::RemoveObserver	remove_observer
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::PairDevice	pair_device
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::IsPairing	is_pairing
+ash/quick_pair/pairing/pairer_broker.h	35	PairerBroker::StopPairing	stop_pairing
+ash/quick_pair/repository/fast_pair/fast_pair_image_decoder.h	24	(file)	trait FastPairImageDecoder and type DecodeImageCallback
+ash/quick_pair/repository/fast_pair/fast_pair_image_decoder.h	24	FastPairImageDecoder::DecodeImageFromUrl	decode_image_from_url
+ash/quick_pair/repository/fast_pair/fast_pair_image_decoder.h	24	FastPairImageDecoder::DecodeImage	decode_image
+ash/quick_pair/repository/fast_pair/fast_pair_image_decoder.cc	7	(file)	the constructor and destructor are empty in C++ and the trait has no state, so nothing is ported
+ash/ambient/ui/jitter_calculator.h	28	(file)	RandomBinaryGenerator and the struct JitterCalculator (type and struct)
+ash/ambient/ui/jitter_calculator.h	28	JitterCalculator::config	config
+ash/ambient/ui/jitter_calculator.cc	54	(file)	the constructors and methods below; no constants in the file
+ash/ambient/ui/jitter_calculator.cc	54	JitterCalculator::JitterCalculator	new
+ash/ambient/ui/jitter_calculator.cc	54	JitterCalculator::JitterCalculator	new_with_random_binary_generator
+ash/ambient/ui/jitter_calculator.cc	54	JitterCalculator::Calculate	calculate
+ash/ambient/ui/jitter_calculator.cc	54	JitterCalculator::AssertCurrentTranslationWithinBounds	assert_current_translation_within_bounds
+ash/login/ui/management_disclosure_field_trial.h	16	(file)	functions register_local_state_prefs and create; ASH_EXPORT has no Rust equivalent
+ash/login/ui/management_disclosure_field_trial.cc	94	(file)	constants TRIAL_NAME, the group names and TOTAL_PROBABILITY; the functions below
+ash/login/ui/management_disclosure_field_trial.cc	94	CreateFieldTrial	create_field_trial
+ash/login/ui/management_disclosure_field_trial.cc	94	SetFeatureState	set_feature_state
+ash/login/ui/management_disclosure_field_trial.cc	94	CreateFirstRunTrial	create_first_run_trial
+ash/login/ui/management_disclosure_field_trial.cc	94	CreateSubsequentRunTrial	create_subsequent_run_trial
+ash/login/ui/management_disclosure_field_trial.cc	94	RegisterLocalStatePrefs	register_local_state_prefs
+ash/login/ui/management_disclosure_field_trial.cc	94	Create	create
+ash/system/scheduled_feature/schedule_utils.h	19	(file)	struct Position
+ash/system/scheduled_feature/schedule_utils.cc	103	(file)	constant ONE_DAY; struct Slot and the cyclic schedule; DVLOG output is not ported
+ash/system/scheduled_feature/schedule_utils.cc	103	ToString	schedule_to_string
+ash/system/scheduled_feature/schedule_utils.cc	103	IsValidTimestamp	is_valid_timestamp
+ash/system/scheduled_feature/schedule_utils.cc	103	BuildSchedule	build_schedule
+ash/system/scheduled_feature/schedule_utils.cc	103	GetNextSlot	get_next_slot
+ash/system/scheduled_feature/schedule_utils.cc	103	GetCurrentPosition	get_current_position
+ash/system/scheduled_feature/schedule_utils.cc	103	ShiftWithinOneDayFrom	shift_within_one_day_from
+ash/edusumer/graduation_utils.h	10	(file)	functions has_upcoming_graduation_enablement_change and is_eligible_for_graduation
+ash/edusumer/graduation_utils.cc	115	(file)	constants for the dict keys; the functions below
+ash/edusumer/graduation_utils.cc	115	GetLocalMidnightTimeForDate	get_local_midnight_time_for_date
+ash/edusumer/graduation_utils.cc	115	IsPolicyEnabled	is_policy_enabled
+ash/edusumer/graduation_utils.cc	115	HasUpcomingGraduationEnablementChange	has_upcoming_graduation_enablement_change
+ash/edusumer/graduation_utils.cc	115	IsEligibleForGraduation	is_eligible_for_graduation
+ash/quick_insert/model/quick_insert_emoji_history_model.h	33	(file)	struct EmojiHistoryItem and struct QuickInsertEmojiHistoryModel
+ash/quick_insert/model/quick_insert_emoji_history_model.cc	89	(file)	constants MAX_RECENT_EMOJI, EMOJI_HISTORY_VALUE_FIELD_NAME, EMOJI_HISTORY_TIMESTAMP_FIELD_NAME and EMOJI_PICKER_HISTORY; operator== is the derived PartialEq
+ash/quick_insert/model/quick_insert_emoji_history_model.cc	89	ConvertEmojiCategoryToString	convert_emoji_category_to_string
+ash/quick_insert/model/quick_insert_emoji_history_model.cc	89	QuickInsertEmojiHistoryModel::QuickInsertEmojiHistoryModel	QuickInsertEmojiHistoryModel::new
+ash/quick_insert/model/quick_insert_emoji_history_model.cc	89	QuickInsertEmojiHistoryModel::GetRecentEmojis	QuickInsertEmojiHistoryModel::get_recent_emojis
+ash/quick_insert/model/quick_insert_emoji_history_model.cc	89	QuickInsertEmojiHistoryModel::UpdateRecentEmoji	QuickInsertEmojiHistoryModel::update_recent_emoji
+ash/quick_insert/search/quick_insert_search_debouncer.h	18	(file)	the class QuickInsertSearchDebouncer (its timer is a TaskQueue task)
+ash/quick_insert/search/quick_insert_search_debouncer.cc	15	(file)	no constants in the file
+ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::QuickInsertSearchDebouncer	new
+ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::RequestSearch	request_search
+ash/quick_insert/search/quick_insert_search_debouncer.cc	15	QuickInsertSearchDebouncer::IsSearchPending	is_search_pending
+skia/ext/google_logging.cc	63	(file)	SkLogPriority, the LOGGING_* severities and the trait LogSink in skia_google_logging; the functions below
+skia/ext/google_logging.cc	63	SkLog_FileLine	sk_log_file_line
+skia/ext/google_logging.cc	63	SkDebugf_FileLine	sk_debugf_file_line
+skia/ext/google_logging.cc	63	SkAbort_FileLine	sk_abort_file_line
+skia/ext/opacity_filter_canvas.h	39	(file)	trait SkPaintFilterCanvas, SkPaint, SrcRectConstraint and the struct OpacityFilterCanvas
+skia/ext/opacity_filter_canvas.cc	56	(file)	SkPaint and the struct OpacityFilterCanvas; the functions below
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::OpacityFilterCanvas	OpacityFilterCanvas::new
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onFilter	OpacityFilterCanvas::on_filter
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImage2	OpacityFilterCanvas::on_draw_image2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawImageRect2	OpacityFilterCanvas::on_draw_image_rect2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawEdgeAAImageSet2	OpacityFilterCanvas::on_draw_edge_aa_image_set2
+skia/ext/opacity_filter_canvas.cc	56	OpacityFilterCanvas::onDrawPicture	OpacityFilterCanvas::on_draw_picture
+skia/public/mojom/skcolorspace_mojom_traits.h	112	(file)	traits SkColorSpace, SkColorSpaceFactory and the three DataView traits; the structs SkcmsMatrix3x3 and SkcmsTransferFunction
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::vals	matrix3x3_vals
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsMatrix3x3DataView, ::skcms_Matrix3x3>::Read	matrix3x3_read
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::g	field g
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::a	field a
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::b	field b
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::c	field c
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::d	field d
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::e	field e
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::f	field f
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkcmsTransferFunctionDataView, ::skcms_TransferFunction>::Read	transfer_function_read
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_linear	color_space_to_linear
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::to_xyzd50	color_space_to_xyzd50
+skia/public/mojom/skcolorspace_mojom_traits.h	112	StructTraits<skia::mojom::SkColorSpaceDataView, ::sk_sp<SkColorSpace>>::Read	color_space_read

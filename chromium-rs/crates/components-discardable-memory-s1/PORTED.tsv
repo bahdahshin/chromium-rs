@@ -1,0 +1,83 @@
+# C++ file	lines	function	in Rust
+components/discardable_memory/common/discardable_shared_memory_heap.h	126	(file)	types and constants: in discardable_shared_memory_heap.rs, DumpId and the two traits
+components/discardable_memory/common/discardable_shared_memory_heap.h	126	DiscardableSharedMemoryHeap::Span::shared_memory	Span::shared_memory
+components/discardable_memory/common/discardable_shared_memory_heap.h	126	DiscardableSharedMemoryHeap::Span::set_is_locked	Span::set_is_locked
+components/discardable_memory/common/discardable_shared_memory_heap.h	126	DiscardableSharedMemoryHeap::Span::first_block	Span::first_block
+components/discardable_memory/common/discardable_shared_memory_heap.h	126	DiscardableSharedMemoryHeap::Span::num_blocks	Span::num_blocks
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	(file)	types and constants: in discardable_shared_memory_heap.rs
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	IsInFreeList	SpanData::in_free_list
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::Span::Span	Span::new
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::ScopedMemorySegment	builtin struct literal in grow
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::Span::memory	Span::memory
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::~ScopedMemorySegment	ScopedMemorySegment::destroy
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::IsUsed	ScopedMemorySegment::is_used
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::IsResident	ScopedMemorySegment::is_resident
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::ContainsSpan	ScopedMemorySegment::contains_span
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::CreateMemoryAllocatorDump	ScopedMemorySegment::create_memory_allocator_dump
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ScopedMemorySegment::OnMemoryDump	ScopedMemorySegment::on_memory_dump
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::DiscardableSharedMemoryHeap	DiscardableSharedMemoryHeap::new
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::~DiscardableSharedMemoryHeap	DiscardableSharedMemoryHeap::drop
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::Grow	DiscardableSharedMemoryHeap::grow
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::MergeIntoFreeLists	DiscardableSharedMemoryHeap::merge_into_free_lists
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::Split	DiscardableSharedMemoryHeap::split
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::SearchFreeLists	DiscardableSharedMemoryHeap::search_free_lists
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ReleaseFreeMemory	DiscardableSharedMemoryHeap::release_free_memory
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ReleasePurgedMemory	DiscardableSharedMemoryHeap::release_purged_memory
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::GetSize	DiscardableSharedMemoryHeap::get_size
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::GetFreelistSize	DiscardableSharedMemoryHeap::get_freelist_size
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::GetResidentSize	DiscardableSharedMemoryHeap::get_resident_size
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::OnMemoryDump	DiscardableSharedMemoryHeap::on_memory_dump
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::InsertIntoFreeList	DiscardableSharedMemoryHeap::insert_into_free_list
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::RemoveFromFreeList	DiscardableSharedMemoryHeap::remove_from_free_list
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::Carve	DiscardableSharedMemoryHeap::carve
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::RegisterSpan	DiscardableSharedMemoryHeap::register_span
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::UnregisterSpan	DiscardableSharedMemoryHeap::unregister_span
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::IsMemoryUsed	DiscardableSharedMemoryHeap::is_memory_used
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::IsMemoryResident	DiscardableSharedMemoryHeap::is_memory_resident
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::ReleaseMemory	DiscardableSharedMemoryHeap::release_memory
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::OnMemoryDump	DiscardableSharedMemoryHeap::segment_on_memory_dump
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::CreateMemoryAllocatorDump	DiscardableSharedMemoryHeap::create_memory_allocator_dump
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::BlocksToSize	DiscardableSharedMemoryHeap::blocks_to_size
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::SizeToBlocks	DiscardableSharedMemoryHeap::size_to_blocks
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::SpanBeginKey	span_begin_key
+components/discardable_memory/common/discardable_shared_memory_heap.cc	389	DiscardableSharedMemoryHeap::SpanEndKey	span_end_key
+components/stream_transport/internal/probe_payload.h	45	(file)	constants and types: in probe_payload.rs
+components/stream_transport/internal/probe_payload.cc	265	(file)	constants and types: in probe_payload.rs
+components/stream_transport/internal/probe_payload.cc	265	ValidateMaxCount	validate_max_count
+components/stream_transport/internal/probe_payload.cc	265	ValidateInclusiveBounds	validate_inclusive_bounds
+components/stream_transport/internal/probe_payload.cc	265	ValidateResponseSpecFieldBounds	validate_response_spec_field_bounds
+components/stream_transport/internal/probe_payload.cc	265	SanitizeProbeId	sanitize_probe_id
+components/stream_transport/internal/probe_payload.cc	265	ComputeProbeSeed	compute_probe_seed
+components/stream_transport/internal/probe_payload.cc	265	NextSplitMix64	next_split_mix64
+components/stream_transport/internal/probe_payload.cc	265	AppendBase32Stream	append_base32_stream
+components/stream_transport/internal/probe_payload.cc	265	BuildDeterministicPayload	build_deterministic_payload
+components/stream_transport/internal/probe_payload.cc	265	ValidateProbeRequest	validate_probe_request
+components/stream_transport/internal/probe_payload.cc	265	GenerateProbeRequestPayload	generate_probe_request_payload
+components/stream_transport/internal/probe_payload.cc	265	GenerateProbeResponsePayload	generate_probe_response_payload
+components/stream_transport/internal/probe_payload.cc	265	BuildProbeRequest	build_probe_request
+components/stream_transport/internal/probe_payload.cc	265	VerifyProbeRequestPayload	verify_probe_request_payload
+components/stream_transport/internal/probe_payload.cc	265	VerifyProbeResponsePayload	verify_probe_response_payload
+components/ssl_errors/error_info.h	52	(file)	types and constants: in error_info.rs, ErrorType, StringId and the traits
+components/ssl_errors/error_info.h	52	ErrorInfo::details	ErrorInfo::details
+components/ssl_errors/error_info.h	52	ErrorInfo::short_description	ErrorInfo::short_description
+components/ssl_errors/error_info.cc	261	(file)	types and constants: in error_info.rs
+components/ssl_errors/error_info.cc	261	ErrorInfo::ErrorInfo	ErrorInfo::new
+components/ssl_errors/error_info.cc	261	ErrorInfo::CreateError	ErrorInfo::create_error
+components/ssl_errors/error_info.cc	261	ErrorInfo::NetErrorToErrorType	ErrorInfo::net_error_to_error_type
+components/ssl_errors/error_info.cc	261	ErrorInfo::GetErrorsForCertStatus	ErrorInfo::get_errors_for_cert_status
+components/compose/core/browser/compose_features.h	22	(file)	constants: in compose_features.rs, one Feature per C++ feature
+components/compose/core/browser/compose_features.cc	33	(file)	constants: in compose_features.rs, one Feature per C++ feature
+components/compose/core/browser/compose_utils.h	14	(file)	types and constants: in compose_utils.rs
+components/compose/core/browser/compose_utils.cc	60	(file)	constants: in compose_utils.rs, WHITESPACE and SEPARATOR
+components/compose/core/browser/compose_utils.cc	60	RemoveLastCharIfInvalid	remove_last_char_if_invalid
+components/compose/core/browser/compose_utils.cc	60	IsWordCountWithinBounds	is_word_count_within_bounds
+components/compose/core/browser/compose_utils.cc	60	GetTrimmedPageText	get_trimmed_page_text
+components/compose/core/browser/config.h	52	(file)	types and constants: in config.rs, Config and DialogFallbackPositioningStrategy
+components/compose/core/browser/config.cc	141	(file)	constants: in config.rs, the default countries
+components/compose/core/browser/config.cc	141	GetMutableConfig	with_mutable_config
+components/compose/core/browser/config.cc	141	GetFieldTrialParamByFeatureAsUnsignedInt	unsigned_param
+components/compose/core/browser/config.cc	141	GetFieldTrialParamAsSplitString	split_param_string
+components/compose/core/browser/config.cc	141	GetComposeConfig	get_compose_config
+components/compose/core/browser/config.cc	141	GetMutableConfigForTesting	get_mutable_config_for_testing
+components/compose/core/browser/config.cc	141	ResetConfigForTesting	reset_config_for_testing
+components/compose/core/browser/config.cc	141	Config::Config	Config::from_features

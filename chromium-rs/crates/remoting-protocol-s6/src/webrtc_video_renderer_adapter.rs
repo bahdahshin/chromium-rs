@@ -19,7 +19,7 @@
 //! raw pointer. In Rust the adapter is an `Rc` that the track holds a `Weak` to,
 //! so [`WebrtcVideoRendererAdapter::new`] returns an `Rc`.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, VecDeque};
 use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
@@ -35,7 +35,9 @@ use remoting_base_s4::compound_buffer::CompoundBuffer;
 use remoting_codec_s1::desktop_frame::{DesktopFrame, FourCc, FOURCC_ABGR, FOURCC_ARGB};
 use remoting_codec_s1::desktop_region::{rect_make_size, DesktopRegion};
 use remoting_codec_s1::libyuv::{Libyuv, PlaneRef, YuvRef};
-use remoting_codec_s1::utils::convert_yuv_to_desktop_frame;
+use remoting_codec_s1::utils::{
+    convert_yuv_to_desktop_frame, ScopedParallelConversionCpuCapForTesting,
+};
 use remoting_protocol_s1::frame_consumer::{FrameConsumer, PixelFormat};
 use remoting_protocol_s2::frame_stats::{ClientFrameStats, FrameStats, HostFrameStats};
 use remoting_protocol_s2::video_renderer::VideoRenderer;
@@ -230,6 +232,9 @@ struct ConvertJob {
     rgb_frame: Box<dyn DesktopFrame + Send>,
     pixel_format: PixelFormat,
     client_stats: ClientFrameStats,
+    /// The worker cap of the adapter for this job, or 0 for none. It is set only
+    /// by tests.
+    cpu_cap: i32,
 }
 
 /// The result of a conversion, which goes back to the thread of the adapter.
@@ -254,6 +259,10 @@ fn run_converter(
     libyuv: Arc<dyn Libyuv + Send + Sync>,
 ) {
     for job in jobs {
+        // The codec reads its worker cap on the thread that converts, so the cap
+        // of the adapter is set here, for this conversion only.
+        let _cap =
+            (job.cpu_cap > 0).then(|| ScopedParallelConversionCpuCapForTesting::new(job.cpu_cap));
         let frame = convert_yuv_to_rgb(&*job.buffer, job.rgb_frame, job.pixel_format, &*libyuv);
         let converted = Converted {
             rtp_timestamp: job.rtp_timestamp,
@@ -323,6 +332,9 @@ pub struct WebrtcVideoRendererAdapter<R: AdapterRenderer> {
     task_queue: TaskQueue,
     /// The worker thread's inbox.
     converter: mpsc::Sender<ConvertJob>,
+    /// The worker cap of the conversions of this adapter, or 0 for none. Only
+    /// tests set it, through `set_parallel_cpu_cap_for_testing`.
+    parallel_cpu_cap: Cell<i32>,
     /// `client_stats_queue_`: client statistics that wait for their host
     /// statistics.
     client_stats_queue: RefCell<VecDeque<(u32, ClientFrameStats)>>,
@@ -360,6 +372,7 @@ impl<R: AdapterRenderer> WebrtcVideoRendererAdapter<R> {
             })),
             task_queue,
             converter,
+            parallel_cpu_cap: Cell::new(0),
             client_stats_queue: RefCell::new(VecDeque::new()),
             host_stats_queue: RefCell::new(VecDeque::new()),
         });
@@ -379,6 +392,20 @@ impl<R: AdapterRenderer> WebrtcVideoRendererAdapter<R> {
     /// `MakeTraceFlowId()`: the flow id of a frame, in this adapter's prefix.
     pub fn make_trace_flow_id(&self, rtp_timestamp: u32) -> u64 {
         self.trace_flow_id_prefix | u64::from(rtp_timestamp)
+    }
+
+    /// Makes the conversions that this adapter starts use at most `max_workers`
+    /// workers, as `ScopedParallelConversionCpuCapForTesting` does in C++. The
+    /// C++ override is global, so it cannot be set on the test thread here: the
+    /// adapter passes it with each conversion, and the worker thread applies it.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `max_workers` is not positive.
+    #[cfg(test)]
+    pub(crate) fn set_parallel_cpu_cap_for_testing(&self, max_workers: i32) {
+        assert!(max_workers > 0, "max_workers must be positive");
+        self.parallel_cpu_cap.set(max_workers);
     }
 
     /// `SetMediaStream()`. The adapter removes itself from the track it was a
@@ -465,6 +492,7 @@ impl<R: AdapterRenderer> WebrtcVideoRendererAdapter<R> {
             rgb_frame,
             pixel_format,
             client_stats,
+            cpu_cap: self.parallel_cpu_cap.get(),
         });
     }
 

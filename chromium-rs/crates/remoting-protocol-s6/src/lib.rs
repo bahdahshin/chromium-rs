@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two tests of the video renderer
-//! do not reach the parallel conversion that the C++ tests force.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -63,9 +63,11 @@
 //!   ported, since the Rust socket is not destroyed there.
 //! - `remoting/protocol/webrtc_video_renderer_adapter_unittest.cc`: all 7
 //!   `TEST_F` cases are ported in `webrtc_video_renderer_adapter/tests.rs`.
-//!   The fixture's `FakeVideoRenderer` and `ScopedParallelConversionCpuCapForTesting`
-//!   are written for the tests or taken from `remoting-codec-s1`. The expected
-//!   values come from the test's own `Libyuv`, not from libyuv.
+//!   The fixture's `FakeVideoRenderer` is written for the tests, and the cap of
+//!   the parallel conversion is `ScopedParallelConversionCpuCapForTesting` of
+//!   `remoting-codec-s1`, applied on the worker thread through the adapter's
+//!   `set_parallel_cpu_cap_for_testing`. The expected values come from the
+//!   test's own `Libyuv`, not from libyuv.
 //! - `remoting/signaling/ftl_message_channel_strategy_unittest.cc`: all 11
 //!   `TEST_F` cases are ported in `ftl_message_channel_strategy/channel_tests.rs`,
 //!   with the [`message_channel`] of this crate. The stream opener is a fake
@@ -153,8 +155,11 @@
 //!   the consumer's call. The renderer is borrowed during that call.
 //! - `webrtc_video_renderer_adapter`: a failed `CHECK` on the worker thread ends
 //!   that thread, not the process, and the frames after it are not converted.
-//! - `webrtc_video_renderer_adapter`: `ScopedParallelConversionCpuCapForTesting`
-//!   is thread-local, so the worker does not see the cap that a test sets.
+//! - `webrtc_video_renderer_adapter`: the C++ global cap of the parallel
+//!   conversion is not set on the test thread. Each adapter has its own cap
+//!   (`set_parallel_cpu_cap_for_testing`, 0 for none), which the worker thread
+//!   applies to each conversion with `ScopedParallelConversionCpuCapForTesting`,
+//!   since the codec keeps the cap per thread.
 //! - `webrtc_video_renderer_adapter`: `SetVideoStatsChannel` opens the new
 //!   statistics channel before it stores the dispatcher, where the C++ stores
 //!   it first.

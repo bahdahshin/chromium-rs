@@ -1,0 +1,33 @@
+[package]
+name = "ash-system-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/system/bluetooth/hid_preserving_controller"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+ash-constants-s2 = { path = "../ash-constants-s2" }
+ash-system-s2 = { path = "../ash-system-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-common-s1 = { path = "../content-common-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s4 = { path = "../content-public-s4" }
+content-public-s6 = { path = "../content-public-s6" }
+content-public-s7 = { path = "../content-public-s7" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+net-base-s4 = { path = "../net-base-s4" }
+services-network-s7 = { path = "../services-network-s7" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

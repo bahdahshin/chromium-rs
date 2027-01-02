@@ -1,0 +1,185 @@
+# C++ file	lines	function	in Rust
+media/base/audio_bus_pool.h	45	(file)	module audio_bus_pool
+media/base/audio_bus_pool.h	45	AudioBusPool::GetAudioBus	AudioBusPool::get_audio_bus
+media/base/audio_bus_pool.h	45	AudioBusPool::TryGetAudioBus	AudioBusPool::try_get_audio_bus
+media/base/audio_bus_pool.h	45	AudioBusPool::InsertAudioBus	AudioBusPool::insert_audio_bus
+media/base/audio_bus_pool.cc	54	(file)	module audio_bus_pool
+media/base/audio_bus_pool.cc	54	AudioBusPoolImpl::AudioBusPoolImpl	AudioBusPoolImpl::new
+media/base/audio_bus_pool.cc	54	AudioBusPoolImpl::GetAudioBus	AudioBusPoolImpl::get_audio_bus
+media/base/audio_bus_pool.cc	54	AudioBusPoolImpl::TryGetAudioBus	AudioBusPoolImpl::try_get_audio_bus
+media/base/audio_bus_pool.cc	54	AudioBusPoolImpl::InsertAudioBus	AudioBusPoolImpl::insert_audio_bus
+media/base/audio_bus_pool.cc	54	AudioBusPoolImpl::AudioBusPoolImpl	AudioBusPoolImpl::with_create_audio_bus
+media/base/audio_block_fifo.h	37	(file)	module audio_block_fifo
+media/base/audio_block_fifo.h	37	AudioBlockFifo::available_blocks	AudioBlockFifo::available_blocks
+media/base/audio_block_fifo.cc	131	(file)	module audio_block_fifo
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::AudioBlockFifo	AudioBlockFifo::new
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::Push	AudioBlockFifo::push
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::PushSilence	AudioBlockFifo::push_silence
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::Consume	AudioBlockFifo::consume
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::Clear	AudioBlockFifo::clear
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::GetAvailableFrames	AudioBlockFifo::get_available_frames
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::GetUnfilledFrames	AudioBlockFifo::get_unfilled_frames
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::IncreaseCapacity	AudioBlockFifo::increase_capacity
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::PushInternal	AudioBlockFifo::push_internal
+media/base/audio_block_fifo.cc	131	AudioBlockFifo::~AudioBlockFifo	builtin Drop
+media/base/audio_fifo.h	27	(file)	module audio_fifo
+media/base/audio_fifo.h	27	AudioFifo::frames	AudioFifo::frames
+media/base/audio_fifo.h	27	AudioFifo::max_frames	AudioFifo::max_frames
+media/base/audio_fifo.cc	93	(file)	module audio_fifo
+media/base/audio_fifo.cc	93	GetSizes	get_sizes
+media/base/audio_fifo.cc	93	UpdatePos	update_pos
+media/base/audio_fifo.cc	93	AudioFifo::AudioFifo	AudioFifo::new
+media/base/audio_fifo.cc	93	AudioFifo::Push	AudioFifo::push
+media/base/audio_fifo.cc	93	AudioFifo::Push	AudioFifo::push_n
+media/base/audio_fifo.cc	93	AudioFifo::Consume	AudioFifo::consume
+media/base/audio_fifo.cc	93	AudioFifo::Clear	AudioFifo::clear
+media/base/audio_processing_metadata.h	17	(file)	module audio_processing_metadata
+media/base/audio_processing_metadata.cc	29	(file)	module audio_processing_metadata
+media/base/audio_processing_metadata.cc	29	IsVoiceIsolationEffortInRange	is_voice_isolation_effort_in_range
+media/base/audio_processing_metadata.cc	29	AudioProcessingMetadata::FromAudioInputBufferParameters	AudioProcessingMetadata::from_audio_input_buffer_parameters
+media/base/audio_processing_metadata.cc	29	AudioProcessingMetadata::WriteToAudioInputBufferParameters	AudioProcessingMetadata::write_to_audio_input_buffer_parameters
+media/base/audio_push_fifo.h	28	(file)	module audio_push_fifo
+media/base/audio_push_fifo.h	28	AudioPushFifo::frames_per_buffer	AudioPushFifo::frames_per_buffer
+media/base/audio_push_fifo.cc	57	(file)	module audio_push_fifo
+media/base/audio_push_fifo.cc	57	AudioPushFifo::AudioPushFifo	AudioPushFifo::new
+media/base/audio_push_fifo.cc	57	AudioPushFifo::Reset	AudioPushFifo::reset
+media/base/audio_push_fifo.cc	57	AudioPushFifo::Push	AudioPushFifo::push
+media/base/audio_push_fifo.cc	57	AudioPushFifo::Flush	AudioPushFifo::flush
+media/base/audio_renderer.h	35	(file)	module audio_renderer
+media/base/audio_renderer.h	35	AudioRenderer::Initialize	AudioRenderer::initialize
+media/base/audio_renderer.h	35	AudioRenderer::GetTimeSource	AudioRenderer::get_time_source
+media/base/audio_renderer.h	35	AudioRenderer::Flush	AudioRenderer::flush
+media/base/audio_renderer.h	35	AudioRenderer::StartPlaying	AudioRenderer::start_playing
+media/base/audio_renderer.h	35	AudioRenderer::SetVolume	AudioRenderer::set_volume
+media/base/audio_renderer.h	35	AudioRenderer::SetLatencyHint	AudioRenderer::set_latency_hint
+media/base/audio_renderer.h	35	AudioRenderer::SetPreservesPitch	AudioRenderer::set_preserves_pitch
+media/base/audio_renderer.h	35	AudioRenderer::SetRenderMutedAudio	AudioRenderer::set_render_muted_audio
+media/base/audio_renderer.h	35	AudioRenderer::SetWasPlayedWithUserActivationAndHighMediaEngagement	AudioRenderer::set_was_played_with_user_activation_and_high_media_engagement
+media/base/audio_renderer.cc	5	(file)	module audio_renderer
+media/base/audio_renderer.cc	5	AudioRenderer::AudioRenderer	builtin default
+media/base/audio_renderer.cc	5	AudioRenderer::~AudioRenderer	builtin destructor
+media/base/callback_timeout_helpers.h	104	(file)	module callback_timeout_helpers
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::CallbackWithTimeoutHelper	CallbackWithTimeoutHelper::with_bound_args
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::CallbackWithTimeoutHelper	CallbackWithTimeoutHelper::new
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::~CallbackWithTimeoutHelper	builtin Drop
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::Run	CallbackWithTimeoutHelper::run
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::RunWithReason	run_with_reason
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::ScheduleTimeoutCallback	schedule_timeout_callback
+media/base/callback_timeout_helpers.h	104	CallbackWithTimeoutHelper<void(Args...)>::OnTimeout	on_timeout
+media/base/callback_timeout_helpers.h	104	WrapCallbackWithTimeoutHandler	wrap_callback_with_timeout_handler
+media/base/callback_timeout_helpers.h	104	WrapCallbackWithDefaultInvokeIfTimeout	wrap_callback_with_default_invoke_if_timeout
+media/base/cdm_initialized_promise.h	25	(file)	module cdm_initialized_promise
+media/base/cdm_initialized_promise.cc	18	(file)	module cdm_initialized_promise
+media/base/cdm_initialized_promise.cc	18	CdmInitializedPromise::CdmInitializedPromise	CdmInitializedPromise::new
+media/base/cdm_initialized_promise.cc	18	CdmInitializedPromise::resolve	CdmInitializedPromise::resolve
+media/base/cdm_initialized_promise.cc	18	CdmInitializedPromise::reject	CdmInitializedPromise::reject
+media/base/feedback_signal_accumulator.h	59	(file)	module feedback_signal_accumulator
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::FeedbackSignalAccumulator	FeedbackSignalAccumulator::new
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::Reset	FeedbackSignalAccumulator::reset
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::reset_time	FeedbackSignalAccumulator::reset_time
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::Update	FeedbackSignalAccumulator::update
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::update_time	FeedbackSignalAccumulator::update_time
+media/base/feedback_signal_accumulator.h	59	FeedbackSignalAccumulator::current	FeedbackSignalAccumulator::current
+media/base/video_renderer_sink.h	31	(file)	module video_renderer_sink
+media/base/video_renderer_sink.h	31	VideoRendererSink::RenderCallback::Render	RenderCallback::render
+media/base/video_renderer_sink.h	31	VideoRendererSink::RenderCallback::OnFrameDropped	RenderCallback::on_frame_dropped
+media/base/video_renderer_sink.h	31	VideoRendererSink::RenderCallback::GetPreferredRenderInterval	RenderCallback::get_preferred_render_interval
+media/base/video_renderer_sink.h	31	VideoRendererSink::RenderCallback::~RenderCallback	builtin destructor
+media/base/video_renderer_sink.h	31	VideoRendererSink::Start	VideoRendererSink::start
+media/base/video_renderer_sink.h	31	VideoRendererSink::Stop	VideoRendererSink::stop
+media/base/video_renderer_sink.h	31	VideoRendererSink::PaintSingleFrame	VideoRendererSink::paint_single_frame
+media/base/video_renderer_sink.h	31	VideoRendererSink::~VideoRendererSink	builtin destructor
+media/base/null_video_sink.h	57	(file)	module null_video_sink
+media/base/null_video_sink.h	57	NullVideoSink::set_tick_clock_for_testing	NullVideoSink::set_tick_clock_for_testing
+media/base/null_video_sink.h	57	NullVideoSink::set_stop_cb	NullVideoSink::set_stop_cb
+media/base/null_video_sink.h	57	NullVideoSink::is_started	NullVideoSink::is_started
+media/base/null_video_sink.h	57	NullVideoSink::set_background_render	NullVideoSink::set_background_render
+media/base/null_video_sink.h	57	NullVideoSink::set_render_cb	NullVideoSink::set_render_cb
+media/base/null_video_sink.cc	85	(file)	module null_video_sink
+media/base/null_video_sink.cc	85	NullVideoSink::NullVideoSink	NullVideoSink::new
+media/base/null_video_sink.cc	85	NullVideoSink::~NullVideoSink	builtin Drop
+media/base/null_video_sink.cc	85	NullVideoSink::Start	NullVideoSink::start
+media/base/null_video_sink.cc	85	NullVideoSink::Stop	NullVideoSink::stop
+media/base/null_video_sink.cc	85	NullVideoSink::CallRender	call_render
+media/base/null_video_sink.cc	85	NullVideoSink::PaintSingleFrame	NullVideoSink::paint_single_frame
+media/base/offloading_audio_encoder.h	36	(file)	module offloading_audio_encoder
+media/base/offloading_audio_encoder.cc	63	(file)	module offloading_audio_encoder
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::OffloadingAudioEncoder	OffloadingAudioEncoder::new
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::OffloadingAudioEncoder	missing the constructor that creates a thread pool runner; chromium-base has no thread pool, and the encoders and their callbacks are not Send, so the caller gives the work runner
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::Initialize	OffloadingAudioEncoder::initialize
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::Encode	OffloadingAudioEncoder::encode
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::Flush	OffloadingAudioEncoder::flush
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::~OffloadingAudioEncoder	builtin Drop
+media/base/offloading_audio_encoder.cc	63	OffloadingAudioEncoder::WrapCallback	OffloadingAudioEncoder::wrap_status_cb
+media/base/tuneable.h	20	(file)	module tuneable
+media/base/tuneable.h	20	Tuneable::value	Tuneable::value
+media/base/tuneable.h	20	Tuneable::set_for_testing	Tuneable::set_for_testing
+media/base/tuneable.cc	52	(file)	module tuneable
+media/base/tuneable.cc	52	GetParam	TuneableValue::get_param
+media/base/tuneable.cc	52	GetParam<int>	TuneableValue::get_param
+media/base/tuneable.cc	52	GetParam<base::TimeDelta>	TuneableValue::get_param
+media/base/tuneable.cc	52	Tuneable::Tuneable	Tuneable::new
+media/base/tuneable.cc	52	Tuneable::~Tuneable	builtin Drop
+media/cdm/output_protection.h	35	(file)	module output_protection
+media/cdm/output_protection.h	35	OutputProtection::QueryStatus	OutputProtection::query_status
+media/cdm/output_protection.h	35	OutputProtection::EnableProtection	OutputProtection::enable_protection
+media/cast/common/mod_util.h	40	(file)	module mod_util
+media/cast/common/mod_util.h	40	ModMapOldest	mod_map_oldest
+media/cast/common/mod_util.h	40	ModMapPrevious	mod_map_previous
+media/video/gpu_video_accelerator_factories.h	88	(file)	module gpu_video_accelerator_factories
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::IsGpuVideoDecodeAcceleratorEnabled	GpuVideoAcceleratorFactories::is_gpu_video_decode_accelerator_enabled
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::IsGpuVideoEncodeAcceleratorEnabled	GpuVideoAcceleratorFactories::is_gpu_video_encode_accelerator_enabled
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetChannelToken	GpuVideoAcceleratorFactories::get_channel_token
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetCommandBufferRouteId	GpuVideoAcceleratorFactories::get_command_buffer_route_id
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::IsDecoderConfigSupported	GpuVideoAcceleratorFactories::is_decoder_config_supported
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetDecoderType	GpuVideoAcceleratorFactories::get_decoder_type
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::IsDecoderSupportKnown	GpuVideoAcceleratorFactories::is_decoder_support_known
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::NotifyDecoderSupportKnown	GpuVideoAcceleratorFactories::notify_decoder_support_known
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::CreateVideoDecoder	GpuVideoAcceleratorFactories::create_video_decoder
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetSupportedVideoDecoderConfigs	GpuVideoAcceleratorFactories::get_supported_video_decoder_configs
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetVideoEncodeAcceleratorSupportedProfiles	GpuVideoAcceleratorFactories::get_video_encode_accelerator_supported_profiles
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::IsEncoderSupportKnown	GpuVideoAcceleratorFactories::is_encoder_support_known
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::NotifyEncoderSupportKnown	GpuVideoAcceleratorFactories::notify_encoder_support_known
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::CreateVideoEncodeAccelerator	GpuVideoAcceleratorFactories::create_video_encode_accelerator
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::ShouldUseMappableSharedImagesForVideoFrames	GpuVideoAcceleratorFactories::should_use_mappable_shared_images_for_video_frames
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::VideoFrameOutputFormat	GpuVideoAcceleratorFactories::video_frame_output_format
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::SharedImageInterface	GpuVideoAcceleratorFactories::shared_image_interface
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::CreateSharedMemoryRegion	GpuVideoAcceleratorFactories::create_shared_memory_region
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetTaskRunner	GpuVideoAcceleratorFactories::get_task_runner
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetMediaContextProvider	GpuVideoAcceleratorFactories::get_media_context_provider
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::ContextCapabilities	GpuVideoAcceleratorFactories::context_capabilities
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::SetRenderingColorSpace	GpuVideoAcceleratorFactories::set_rendering_color_space
+media/video/gpu_video_accelerator_factories.h	88	GpuVideoAcceleratorFactories::GetRenderingColorSpace	GpuVideoAcceleratorFactories::rendering_color_space
+media/video/gpu_video_accelerator_factories.cc	10	(file)	module gpu_video_accelerator_factories
+media/video/gpu_video_accelerator_factories.cc	10	GpuVideoAcceleratorFactories::IsDecoderConfigSupportedOrUnknown	GpuVideoAcceleratorFactories::is_decoder_config_supported_or_unknown
+media/video/offloading_video_encoder.h	41	(file)	module offloading_video_encoder
+media/video/offloading_video_encoder.cc	83	(file)	module offloading_video_encoder
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::OffloadingVideoEncoder	OffloadingVideoEncoder::new
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::OffloadingVideoEncoder	missing the constructor that creates a thread pool runner; chromium-base has no thread pool, and the encoders and their callbacks are not Send, so the caller gives the work runner
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::Initialize	OffloadingVideoEncoder::initialize
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::Encode	OffloadingVideoEncoder::encode
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::ChangeOptions	OffloadingVideoEncoder::change_options
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::Flush	OffloadingVideoEncoder::flush
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::~OffloadingVideoEncoder	builtin Drop
+media/video/offloading_video_encoder.cc	83	OffloadingVideoEncoder::WrapCallback	OffloadingVideoEncoder::wrap_status_cb
+media/webrtc/voice_isolation/stft_voice_isolation.h	58	(file)	module stft_voice_isolation
+media/webrtc/voice_isolation/stft_voice_isolation.h	58	WindowedFft::fft_window_for_testing	WindowedFft::fft_window_for_testing
+media/webrtc/voice_isolation/stft_voice_isolation.h	58	WindowedFft::inv_fft_window_for_testing	WindowedFft::inv_fft_window_for_testing
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	(file)	module stft_voice_isolation
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	transform	transform2
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	transform	accumulate
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	ComputeHannWindow	compute_hann_window
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	ComputeInvHannWindow	compute_inv_hann_window
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::WindowedFft	WindowedFft::new
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::ForwardTransform	WindowedFft::forward_transform
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::InverseTransform	WindowedFft::inverse_transform
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::Clear	WindowedFft::clear
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::DelayFrames	WindowedFft::delay_frames
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	WindowedFft::~WindowedFft	builtin Drop
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::~StftVoiceIsolation	builtin Drop
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::StftVoiceIsolation	StftVoiceIsolation::new
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::ProcessAudio	StftVoiceIsolation::process_audio
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::FrameSize	StftVoiceIsolation::frame_size
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::FramesPerSecond	StftVoiceIsolation::frames_per_second
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::ClearBuffers	StftVoiceIsolation::clear_buffers
+media/webrtc/voice_isolation/stft_voice_isolation.cc	219	StftVoiceIsolation::AlgorithmicDelay	StftVoiceIsolation::algorithmic_delay

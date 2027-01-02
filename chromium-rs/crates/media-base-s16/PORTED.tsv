@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+media/base/audio_buffer_queue.h	90	(file)	AudioBufferQueue
+media/base/audio_buffer_queue.h	90	AudioBufferQueue::frames	AudioBufferQueue::frames
+media/base/audio_buffer_queue.cc	180	(file)	no code outside functions
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::AudioBufferQueue	AudioBufferQueue::new
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::Clear	AudioBufferQueue::clear
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::Append	AudioBufferQueue::append
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::ReadFrames	AudioBufferQueue::read_frames
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::PeekFrames	AudioBufferQueue::peek_frames
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::SeekFrames	AudioBufferQueue::seek_frames
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::FrontTimestamp	AudioBufferQueue::front_timestamp
+media/base/audio_buffer_queue.cc	180	AudioBufferQueue::InternalRead	AudioBufferQueue::internal_read
+media/base/audio_limiter.h	152	(file)	AudioLimiter
+media/base/audio_limiter.cc	253	(file)	AudioLimiter
+media/base/audio_limiter.cc	253	AudioLimiter::PendingOutput::PendingOutput	AudioLimiter::limit_peaks_partial (struct literal of PendingOutput)
+media/base/audio_limiter.cc	253	AudioLimiter::AudioLimiter	AudioLimiter::new
+media/base/audio_limiter.cc	253	AudioLimiter::LimitPeaks	AudioLimiter::limit_peaks
+media/base/audio_limiter.cc	253	AudioLimiter::LimitPeaksPartial	AudioLimiter::limit_peaks_partial
+media/base/audio_limiter.cc	253	AudioLimiter::Flush	AudioLimiter::flush
+media/base/audio_limiter.cc	253	AudioLimiter::FeedInput	AudioLimiter::feed_input
+media/base/audio_limiter.cc	253	AudioLimiter::UpdateGain	AudioLimiter::update_gain
+media/base/audio_limiter.cc	253	AudioLimiter::WriteLimitedFrameToOutput	AudioLimiter::write_limited_frame_to_output
+media/base/callback_holder.h	74	(file)	CallbackHolder
+media/base/callback_holder.h	74	CallbackHolder::CallbackHolder	CallbackHolder::new
+media/base/callback_holder.h	74	CallbackHolder::~CallbackHolder	CallbackHolder::drop
+media/base/callback_holder.h	74	CallbackHolder::SetCallback	CallbackHolder::set_callback
+media/base/callback_holder.h	74	CallbackHolder::IsNull	CallbackHolder::is_null
+media/base/callback_holder.h	74	CallbackHolder::HoldCallback	CallbackHolder::hold_callback
+media/base/callback_holder.h	74	CallbackHolder::RunOrHold	CallbackHolder::run_or_hold
+media/base/callback_holder.h	74	CallbackHolder::RunOrHold	CallbackHolder::run_or_hold
+media/base/callback_holder.h	74	CallbackHolder::RunHeldCallback	CallbackHolder::run_held_callback
+media/base/limiting_audio_queue.h	72	(file)	LimitingAudioQueue
+media/base/limiting_audio_queue.cc	60	(file)	LimitingAudioQueue
+media/base/limiting_audio_queue.cc	60	LimitingAudioQueue::LimitingAudioQueue	LimitingAudioQueue::new
+media/base/limiting_audio_queue.cc	60	LimitingAudioQueue::Push	LimitingAudioQueue::push
+media/base/limiting_audio_queue.cc	60	LimitingAudioQueue::Flush	LimitingAudioQueue::flush
+media/base/limiting_audio_queue.cc	60	LimitingAudioQueue::Clear	LimitingAudioQueue::clear
+media/base/metadata_track.h	74	(file)	MetadataTrack
+media/base/metadata_track.h	74	MetadataTrack::TimeDeltaLimits::min	MetadataIntervals::new
+media/base/metadata_track.h	74	MetadataTrack::TimeDeltaLimits::max	MetadataIntervals::make_entry
+media/base/metadata_track.cc	50	(file)	MetadataTrack
+media/base/metadata_track.cc	50	MetadataTrack::MetadataTrack	MetadataTrack::new
+media/base/metadata_track.cc	50	MetadataTrack::InsertMetadataBuffer	MetadataTrack::insert_metadata_buffer
+media/base/metadata_track.cc	50	MetadataTrack::TryAttachMetadata	MetadataTrack::try_attach_metadata
+media/base/metadata_track.cc	50	MetadataTrack::Reset	MetadataTrack::reset
+media/base/renderer_client.h	73	(file)	RendererClient
+media/base/renderer_client.h	73	RendererClient::OnError	RendererClient::on_error
+media/base/renderer_client.h	73	RendererClient::OnFallback	RendererClient::on_fallback
+media/base/renderer_client.h	73	RendererClient::OnEnded	RendererClient::on_ended
+media/base/renderer_client.h	73	RendererClient::OnStatisticsUpdate	RendererClient::on_statistics_update
+media/base/renderer_client.h	73	RendererClient::OnBufferingStateChange	RendererClient::on_buffering_state_change
+media/base/renderer_client.h	73	RendererClient::OnWaiting	RendererClient::on_waiting
+media/base/renderer_client.h	73	RendererClient::OnAudioConfigChange	RendererClient::on_audio_config_change
+media/base/renderer_client.h	73	RendererClient::OnVideoConfigChange	RendererClient::on_video_config_change
+media/base/renderer_client.h	73	RendererClient::OnVideoNaturalSizeChange	RendererClient::on_video_natural_size_change
+media/base/renderer_client.h	73	RendererClient::OnVideoOpacityChange	RendererClient::on_video_opacity_change
+media/base/renderer_client.h	73	RendererClient::OnVideoFrameRateChange	RendererClient::on_video_frame_rate_change
+media/base/renderer_client.cc	13	(file)	no code outside functions
+media/base/renderer_client.cc	13	RendererClient::IsVideoStreamAvailable	RendererClient::is_video_stream_available
+media/base/video_thumbnail_decoder.h	64	(file)	VideoThumbnailDecoder
+media/base/video_thumbnail_decoder.cc	100	(file)	VideoThumbnailDecoder
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::VideoThumbnailDecoder	VideoThumbnailDecoder::new
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::Start	VideoThumbnailDecoder::start
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::OnVideoDecoderInitialized	VideoThumbnailDecoder::on_video_decoder_initialized
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::OnVideoBufferDecoded	VideoThumbnailDecoder::on_video_buffer_decoded
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::OnEosBufferDecoded	VideoThumbnailDecoder::on_eos_buffer_decoded
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::OnVideoFrameDecoded	VideoThumbnailDecoder::on_video_frame_decoded
+media/base/video_thumbnail_decoder.cc	100	VideoThumbnailDecoder::NotifyComplete	VideoThumbnailDecoder::notify_complete
+media/capture/video/chromeos/display_rotation_observer.h	47	(file)	ScreenObserverDelegate
+media/capture/video/chromeos/display_rotation_observer.cc	47	(file)	ScreenObserverDelegate
+media/capture/video/chromeos/display_rotation_observer.cc	47	ScreenObserverDelegate::ScreenObserverDelegate	ScreenObserverDelegate::new
+media/capture/video/chromeos/display_rotation_observer.cc	47	ScreenObserverDelegate::OnDisplayRotationChanged	ScreenObserverDelegate::on_display_rotation_changed
+media/gfx/resource_sync_token_client.h	48	(file)	ResourceSyncTokenClient
+media/gfx/resource_sync_token_client.cc	58	(file)	ResourceSyncTokenClient
+media/gfx/resource_sync_token_client.cc	58	ResourceSyncTokenClient::ResourceSyncTokenClient	ResourceSyncTokenClient::new
+media/gfx/resource_sync_token_client.cc	58	ResourceSyncTokenClient::GenerateSyncToken	SyncTokenClient::generate_sync_token
+media/gfx/resource_sync_token_client.cc	58	ResourceSyncTokenClient::WaitSyncToken	SyncTokenClient::wait_sync_token
+media/gfx/video_overlay_factory.h	43	(file)	VideoOverlayFactory
+media/gfx/video_overlay_factory.h	43	VideoOverlayFactory::overlay_plane_id	VideoOverlayFactory::overlay_plane_id
+media/gfx/video_overlay_factory.cc	38	(file)	VideoOverlayFactory
+media/gfx/video_overlay_factory.cc	38	VideoOverlayFactory::VideoOverlayFactory	VideoOverlayFactory::new
+media/gfx/video_overlay_factory.cc	38	VideoOverlayFactory::CreateFrame	VideoOverlayFactory::create_frame
+media/webrtc/voice_isolation/buffered_voice_isolation.h	72	(file)	BufferedVoiceIsolation
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	(file)	BufferedVoiceIsolation
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	GetValidatedInternalFrameSize	BufferedVoiceIsolation::new (its checks are inline)
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::BufferedVoiceIsolation	BufferedVoiceIsolation::new
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::ProcessAudio	VoiceIsolationComponent::process_audio (and BufferedVoiceIsolation::process_audio_in_place)
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::FrameSize	VoiceIsolationComponent::frame_size
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::FramesPerSecond	VoiceIsolationComponent::frames_per_second
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::ClearBuffers	VoiceIsolationComponent::clear_buffers
+media/webrtc/voice_isolation/buffered_voice_isolation.cc	113	BufferedVoiceIsolation::AlgorithmicDelay	VoiceIsolationComponent::algorithmic_delay
+media/cast/openscreen/config_conversions.h	34	(file)	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	(file)	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToVideoDecoderConfigCodecProfile	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToAudioDecoderConfigCodec	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToVideoDecoderConfigCodec	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToAudioCaptureConfigCodec	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToVideoCaptureConfigCodec	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToAudioCaptureConfig	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToVideoCaptureConfig	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToAudioDecoderConfig	missing openscreen::cast capture config types are not in the tree
+media/cast/openscreen/config_conversions.cc	166	ToVideoDecoderConfig	missing openscreen::cast capture config types are not in the tree
+gpu/ipc/common/context_result_mojom_traits.h	49	(file)	context_result_mojom_traits
+gpu/ipc/common/context_result_mojom_traits.h	49	EnumTraits<gpu::mojom::ContextResult, gpu::ContextResult>::ToMojom	context_result_to_mojom
+gpu/ipc/common/context_result_mojom_traits.h	49	EnumTraits<gpu::mojom::ContextResult, gpu::ContextResult>::FromMojom	context_result_from_mojom
+gpu/ipc/common/context_type_mojom_traits.h	48	(file)	context_type_mojom_traits
+gpu/ipc/common/context_type_mojom_traits.h	48	EnumTraits<gpu::mojom::ContextType, gpu::ContextType>::ToMojom	context_type_to_mojom
+gpu/ipc/common/context_type_mojom_traits.h	48	EnumTraits<gpu::mojom::ContextType, gpu::ContextType>::FromMojom	context_type_from_mojom
+gpu/ipc/common/scheduling_priority_mojom_traits.h	50	(file)	scheduling_priority_mojom_traits
+gpu/ipc/common/scheduling_priority_mojom_traits.h	50	EnumTraits<gpu::mojom::SchedulingPriority, gpu::SchedulingPriority>::ToMojom	scheduling_priority_to_mojom
+gpu/ipc/common/scheduling_priority_mojom_traits.h	50	EnumTraits<gpu::mojom::SchedulingPriority, gpu::SchedulingPriority>::FromMojom	scheduling_priority_from_mojom
+gpu/ipc/common/shared_image_pool_id_mojom_traits.h	30	(file)	shared_image_pool_id_mojom_traits
+gpu/ipc/common/shared_image_pool_id_mojom_traits.h	30	StructTraits<gpu::mojom::SharedImagePoolIdDataView, gpu::SharedImagePoolId>::value	shared_image_pool_id_to_mojom
+gpu/ipc/common/shared_image_pool_id_mojom_traits.cc	21	(file)	shared_image_pool_id_mojom_traits
+gpu/ipc/common/shared_image_pool_id_mojom_traits.cc	21	StructTraits::Read	shared_image_pool_id_from_mojom
+gpu/ipc/common/sync_token_mojom_traits.h	52	(file)	sync_token_mojom_traits
+gpu/ipc/common/sync_token_mojom_traits.h	52	StructTraits<gpu::mojom::SyncTokenDataView, gpu::SyncToken>::verified_flush	sync_token_to_mojom
+gpu/ipc/common/sync_token_mojom_traits.h	52	StructTraits<gpu::mojom::SyncTokenDataView, gpu::SyncToken>::namespace_id	sync_token_to_mojom
+gpu/ipc/common/sync_token_mojom_traits.h	52	StructTraits<gpu::mojom::SyncTokenDataView, gpu::SyncToken>::command_buffer_id	sync_token_to_mojom
+gpu/ipc/common/sync_token_mojom_traits.h	52	StructTraits<gpu::mojom::SyncTokenDataView, gpu::SyncToken>::release_count	sync_token_to_mojom
+gpu/ipc/common/sync_token_mojom_traits.h	52	StructTraits<gpu::mojom::SyncTokenDataView, gpu::SyncToken>::Read	sync_token_from_mojom
+gpu/vulkan/vulkan_crash_keys.h	27	(file)	vulkan_crash_keys
+gpu/vulkan/vulkan_crash_keys.cc	23	(file)	vulkan_crash_keys
+third_party/blink/renderer/modules/xr/xr_velocity.h	49	(file)	XrVelocity
+third_party/blink/renderer/modules/xr/xr_velocity.cc	37	(file)	XrVelocity
+third_party/blink/renderer/modules/xr/xr_velocity.cc	37	XRVelocity::At	XrVelocity::at
+third_party/blink/renderer/modules/xr/xr_velocity.cc	37	XRVelocityFromMojo	xr_velocity_from_mojo (takes XrVelocityMojo)
+third_party/blink/renderer/modules/xr/xr_velocity.cc	37	RelativeXRVelocity	relative_xr_velocity
+third_party/blink/renderer/platform/fonts/opentype/color_table_lookup.h	20	(file)	ColorTableLookup
+third_party/blink/renderer/platform/fonts/opentype/color_table_lookup.cc	67	(file)	ColorTableLookup
+third_party/blink/renderer/platform/fonts/opentype/color_table_lookup.cc	67	ColorTableLookup::TypefaceHasAnySupportedColorTable	typeface_has_any_supported_color_table
+third_party/blink/renderer/platform/graphics/predefined_color_space.h	37	(file)	PredefinedColorSpace
+third_party/blink/renderer/platform/graphics/predefined_color_space.cc	47	(file)	PredefinedColorSpace
+third_party/blink/renderer/platform/graphics/predefined_color_space.cc	47	PredefinedColorSpaceToGfxColorSpace	predefined_color_space_to_gfx_color_space
+third_party/blink/renderer/platform/graphics/predefined_color_space.cc	47	PredefinedColorSpaceToSkColorSpace	predefined_color_space_to_sk_color_space
+third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_media_log.h	29	(file)	RtcVideoEncoderMediaLog
+third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_media_log.cc	25	(file)	RtcVideoEncoderMediaLog
+third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_media_log.cc	25	RTCVideoEncoderMediaLog::AddLogRecordLocked	RtcVideoEncoderMediaLog::add_log_record_locked

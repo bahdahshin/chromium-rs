@@ -1,0 +1,180 @@
+# C++ file	lines	function	in Rust
+sandbox/linux/bpf_dsl/cons.h	54	(file)	cons::List, cons::Cell, cons::ListIterator
+sandbox/linux/bpf_dsl/cons.h	54	Cons	cons::cons
+sandbox/linux/bpf_dsl/cons.h	54	Cell::Cell	cons::Cell::new
+sandbox/linux/bpf_dsl/cons.h	54	Cell::head	cons::Cell::head
+sandbox/linux/bpf_dsl/cons.h	54	Cell::tail	cons::Cell::tail
+sandbox/linux/bpf_dsl/cons.h	54	begin	cons::begin
+sandbox/linux/bpf_dsl/cons.h	54	end	cons::end
+sandbox/linux/bpf_dsl/cons.h	54	ListIterator::ListIterator	cons::ListIterator::end
+sandbox/linux/bpf_dsl/cons.h	54	ListIterator::ListIterator	cons::ListIterator::new
+sandbox/linux/bpf_dsl/cons.h	54	ListIterator::operator*	cons::ListIterator::get
+sandbox/linux/bpf_dsl/cons.h	54	ListIterator::operator++	cons::ListIterator::advance
+sandbox/linux/bpf_dsl/linux_syscall_ranges.h	37	(file)	missing MIPS and AArch64 ranges come from kernel headers that are not in this port; x86_64, x86 and arm are in linux_syscall_ranges
+sandbox/linux/bpf_dsl/syscall_set.h	54	(file)	syscall_set::SyscallSet, syscall_set::SyscallIterator
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::SyscallSet	builtin Clone
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::~SyscallSet	builtin Drop
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::All	SyscallSet::all
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::ValidOnly	SyscallSet::valid_only
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::InvalidOnly	SyscallSet::invalid_only
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::SyscallSet	SyscallSet::new
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::Iterator::Iterator	builtin Clone
+sandbox/linux/bpf_dsl/syscall_set.h	54	SyscallSet::Iterator::~Iterator	builtin Drop
+sandbox/linux/bpf_dsl/syscall_set.cc	97	(file)	syscall_set::Set, syscall_set::SyscallRange, VALID_SYSCALL_RANGES
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::begin	SyscallSet::begin
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::end	SyscallSet::end
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::IsValid	SyscallSet::is_valid
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::Iterator::Iterator	SyscallIterator::new
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::Iterator::operator*	SyscallIterator::value
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::Iterator::operator++	SyscallIterator::advance
+sandbox/linux/bpf_dsl/syscall_set.cc	97	SyscallSet::Iterator::NextSyscall	SyscallIterator::next_syscall
+sandbox/linux/bpf_dsl/syscall_set.cc	97	operator==	builtin PartialEq (SyscallSet derives it; SyscallIterator::eq for iterators)
+sandbox/linux/bpf_dsl/syscall_set.cc	97	operator!=	builtin PartialEq::ne
+sandbox/linux/services/namespace_utils.h	22	(file)	namespace_utils::NamespaceUtils, namespace_utils::CLONE_NEW* constants, namespace_utils::GenericIdT
+sandbox/linux/services/namespace_utils.cc	77	(file)	namespace_utils::kProcSelfSetgroups (PROC_SELF_SETGROUPS), path_exists
+sandbox/linux/services/namespace_utils.cc	77	NamespaceUtils::WriteToIdMapFile	NamespaceUtils::write_to_id_map_file
+sandbox/linux/services/namespace_utils.cc	77	NamespaceUtils::KernelSupportsUnprivilegedNamespace	NamespaceUtils::kernel_supports_unprivileged_namespace
+sandbox/linux/services/namespace_utils.cc	77	NamespaceUtils::KernelSupportsDenySetgroups	NamespaceUtils::kernel_supports_deny_setgroups
+sandbox/linux/services/namespace_utils.cc	77	NamespaceUtils::DenySetgroups	NamespaceUtils::deny_setgroups
+sandbox/linux/services/thread_helpers.h	20	(file)	thread_helpers::ThreadHelpers, thread_helpers::ThreadControl (trait for base::Thread)
+sandbox/linux/services/thread_helpers.cc	131	(file)	thread_helpers::ASSERT_* messages, proc_path, run_while_true, ThreadAction
+sandbox/linux/services/thread_helpers.cc	131	IsSingleThreadedImpl	thread_helpers::is_single_threaded_impl
+sandbox/linux/services/thread_helpers.cc	131	IsThreadPresentInProcFS	thread_helpers::is_thread_present_in_proc_fs
+sandbox/linux/services/thread_helpers.cc	131	IsNotThreadPresentInProcFS	thread_helpers::is_not_thread_present_in_proc_fs
+sandbox/linux/services/thread_helpers.cc	131	RunWhileTrue	thread_helpers::run_while_true
+sandbox/linux/services/thread_helpers.cc	131	IsMultiThreaded	thread_helpers::is_multi_threaded
+sandbox/linux/services/thread_helpers.cc	131	ChangeThreadStateAndWatchProcFS	thread_helpers::change_thread_state_and_watch_proc_fs
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::IsSingleThreaded	ThreadHelpers::is_single_threaded_with_fd
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::IsSingleThreaded	ThreadHelpers::is_single_threaded
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::AssertSingleThreaded	ThreadHelpers::assert_single_threaded_with_fd
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::AssertSingleThreaded	ThreadHelpers::assert_single_threaded
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::StartThreadAndWatchProcFS	ThreadHelpers::start_thread_and_watch_proc_fs
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::StopThreadAndWatchProcFS	ThreadHelpers::stop_thread_and_watch_proc_fs
+sandbox/linux/services/thread_helpers.cc	131	ThreadHelpers::GetAssertSingleThreadedErrorMessageForTests	ThreadHelpers::get_assert_single_threaded_error_message_for_tests
+sandbox/linux/suid/common/sandbox.h	30	(file)	suid_sandbox: SUID_SANDBOX_* and *_ENVIRONMENT_VAR_NAME constants, ZYGOTE_ID_FD, MSG_CHROOT_*, SuidSandboxExitCode
+sandbox/linux/suid/client/setuid_sandbox_client.h	26	(file)	setuid_sandbox_client::SetuidSandboxClient, setuid_sandbox_client::Environment, setuid_sandbox_client::ChrootIpc
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	(file)	setuid_sandbox_client::ProcessEnvironment, setuid_sandbox_client::is_valid_variable_name
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	IsFileSystemAccessDenied	setuid_sandbox_client::is_file_system_access_denied
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	GetHelperApi	setuid_sandbox_client::get_helper_api
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	EnvToInt	setuid_sandbox_client::env_to_int
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	GetHelperPID	setuid_sandbox_client::get_helper_pid
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	GetIPCDescriptor	setuid_sandbox_client::get_ipc_descriptor
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::Create	SetuidSandboxClient::create
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::SetuidSandboxClient	SetuidSandboxClient::create_with_environment
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::CloseDummyFile	SetuidSandboxClient::close_dummy_file
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::ChrootMe	SetuidSandboxClient::chroot_me
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::IsSuidSandboxUpToDate	SetuidSandboxClient::is_suid_sandbox_up_to_date
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::IsSuidSandboxChild	SetuidSandboxClient::is_suid_sandbox_child
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::IsInNewPIDNamespace	SetuidSandboxClient::is_in_new_pid_namespace
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::IsInNewNETNamespace	SetuidSandboxClient::is_in_new_net_namespace
+sandbox/linux/suid/client/setuid_sandbox_client.cc	106	SetuidSandboxClient::IsSandboxed	SetuidSandboxClient::is_sandboxed
+sandbox/linux/suid/common/suid_unsafe_environment_variables.h	52	(file)	suid_unsafe_environment_variables::SUID_UNSAFE_ENVIRONMENT_VARIABLES
+sandbox/linux/suid/common/suid_unsafe_environment_variables.h	52	SandboxSavedEnvironmentVariable	suid_unsafe_environment_variables::sandbox_saved_environment_variable
+sandbox/linux/suid/client/setuid_sandbox_host.h	27	(file)	setuid_sandbox_host::SetuidSandboxHost, setuid_sandbox_host::LaunchOptions, ClosedPipes, CommandLine, ScopedFd
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	(file)	setuid_sandbox_host::current_uid, setuid_sandbox_host::OsString helpers, setuid_sandbox_host::CHROME_SANDBOX_NAME and PROC_SELF_EXE
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetSandboxAPIEnvironmentVariable	setuid_sandbox_host::set_sandbox_api_environment_variable
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	UnsetExpectedEnvironmentVariables	setuid_sandbox_host::unset_expected_environment_variables
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	CreateSavedVariableName	suid_unsafe_environment_variables::sandbox_saved_environment_variable (the copy is made in save_suid_unsafe_environment_variables)
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SaveSUIDUnsafeEnvironmentVariables	setuid_sandbox_host::save_suid_unsafe_environment_variables
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	GetDevelSandboxPath	setuid_sandbox_host::get_devel_sandbox_path
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::Create	SetuidSandboxHost::create
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::SetuidSandboxHost	SetuidSandboxHost::create_with_environment
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::IsDisabledViaEnvironment	SetuidSandboxHost::is_disabled_via_environment
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::GetSandboxBinaryPath	SetuidSandboxHost::get_sandbox_binary_path
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::PrependWrapper	SetuidSandboxHost::prepend_wrapper
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::SetupLaunchOptions	SetuidSandboxHost::setup_launch_options
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::SetupLaunchEnvironment	SetuidSandboxHost::setup_launch_environment
+sandbox/linux/suid/client/setuid_sandbox_host.cc	164	SetuidSandboxHost::DescribeExitCode	SetuidSandboxHost::describe_exit_code
+sandbox/linux/syscall_broker/broker_channel.h	17	(file)	broker_channel::SocketPairs (trait for socketpair and shutdown)
+sandbox/linux/syscall_broker/broker_channel.cc	18	(file)	broker_channel (module)
+sandbox/linux/syscall_broker/broker_channel.cc	18	BrokerChannel::CreatePair	broker_channel::create_pair
+sandbox/linux/system_headers/i386_linux_ucontext.h	64	(file)	i386_linux_ucontext::StackT, LibcFpreg, LibcFpstate, GregT, McontextT, UcontextT, REG_* indices
+sandbox/linux/system_headers/linux_landlock.h	63	(file)	linux_landlock::LandlockRulesetAttr, LandlockPathBeneathAttr, LANDLOCK_* constants
+sandbox/linux/system_headers/linux_prctl.h	42	(file)	linux_prctl::PR_* and ARCH_* constants
+sandbox/linux/system_headers/linux_time.h	42	(file)	linux_time::CPUCLOCK_*, CLOCK_* constants, make_process_cpuclock, make_thread_cpuclock
+sandbox/policy/sandbox_delegate.h	33	(file)	sandbox_delegate::SandboxDelegate (trait; Windows methods are other-system)
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::~SandboxDelegate	builtin Drop
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::GetSandboxType	SandboxDelegate::get_sandbox_type
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::GetSandboxTag	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::DisableDefaultPolicy	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::GetAppContainerId	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::InitializeConfig	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::PreSpawnTarget	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::PostSpawnTarget	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::ShouldUnsandboxedRunInJob	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::CetCompatible	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::RestrictCoreSharing	other-system Windows
+sandbox/policy/sandbox_delegate.h	33	SandboxDelegate::GetSecurityAttributeName	other-system Windows
+pdf/flatten_pdf_result.h	17	(file)	flatten_pdf_result::FlattenPdfResult (fields are private, read with pdf() and page_count())
+pdf/flatten_pdf_result.cc	18	(file)	flatten_pdf_result (module)
+pdf/flatten_pdf_result.cc	18	FlattenPdfResult::FlattenPdfResult	FlattenPdfResult::new
+pdf/pdf_accessibility_data_handler.h	30	(file)	pdf_accessibility_data_handler::PdfAccessibilityDataHandler (trait, associated types)
+pdf/pdf_accessibility_data_handler.h	30	PdfAccessibilityDataHandler::SetAccessibilityViewportInfo	PdfAccessibilityDataHandler::set_accessibility_viewport_info
+pdf/pdf_accessibility_data_handler.h	30	PdfAccessibilityDataHandler::SetAccessibilityDocInfo	PdfAccessibilityDataHandler::set_accessibility_doc_info
+pdf/pdf_accessibility_data_handler.h	30	PdfAccessibilityDataHandler::SetAccessibilityPageInfo	PdfAccessibilityDataHandler::set_accessibility_page_info
+pdf/pdf_accessibility_data_handler.h	30	PdfAccessibilityDataHandler::OnHasSearchifyText	PdfAccessibilityDataHandler::on_has_searchify_text
+pdf/pdf_annotation_agent.h	52	(file)	pdf_annotation_agent::PdfAnnotationAgent, pdf_annotation_agent::Container (trait), AnnotationAgentHost (trait), AnnotationType, AttachmentResult, Selector, DomNodeIdType
+pdf/pdf_annotation_agent.h	52	PdfAnnotationAgent::Container::FindAndHighlightTextFragments	Container::find_and_highlight_text_fragments
+pdf/pdf_annotation_agent.h	52	PdfAnnotationAgent::Container::ScrollTextFragmentIntoView	Container::scroll_text_fragment_into_view
+pdf/pdf_annotation_agent.h	52	PdfAnnotationAgent::Container::RemoveTextFragments	Container::remove_text_fragments
+pdf/pdf_annotation_agent.h	52	PdfAnnotationAgent::operator<<	builtin Display for State (prints the number of the state)
+pdf/pdf_annotation_agent.cc	62	(file)	pdf_annotation_agent (module); the mojo receiver and remote are the caller's (on_disconnect), the host is the trait AnnotationAgentHost
+pdf/pdf_annotation_agent.cc	62	PdfAnnotationAgent::PdfAnnotationAgent	PdfAnnotationAgent::new
+pdf/pdf_annotation_agent.cc	62	PdfAnnotationAgent::~PdfAnnotationAgent	builtin Drop
+pdf/pdf_annotation_agent.cc	62	PdfAnnotationAgent::ScrollIntoView	PdfAnnotationAgent::scroll_into_view
+pdf/pdf_annotation_agent.cc	62	PdfAnnotationAgent::RemoveTextFragments	PdfAnnotationAgent::remove_text_fragments
+pdf/pdf_annotation_agent.cc	62	PdfAnnotationAgent::SetState	PdfAnnotationAgent::set_state
+pdf/pdf_rect.h	48	(file)	pdf_rect::PdfRect (the fields have the FS_RECTF order, #[repr(C)])
+pdf/pdf_rect.h	48	PdfRect::PdfRect	builtin Default
+pdf/pdf_rect.h	48	PdfRect::PdfRect	PdfRect::from (From<RectF>)
+pdf/pdf_rect.h	48	PdfRect::PdfRect	PdfRect::new
+pdf/pdf_rect.h	48	PdfRect::left	PdfRect::left
+pdf/pdf_rect.h	48	PdfRect::bottom	PdfRect::bottom
+pdf/pdf_rect.h	48	PdfRect::right	PdfRect::right
+pdf/pdf_rect.h	48	PdfRect::top	PdfRect::top
+pdf/pdf_rect.h	48	PdfRect::writable_left	PdfRect::writable_left
+pdf/pdf_rect.h	48	PdfRect::writable_bottom	PdfRect::writable_bottom
+pdf/pdf_rect.h	48	PdfRect::writable_right	PdfRect::writable_right
+pdf/pdf_rect.h	48	PdfRect::writable_top	PdfRect::writable_top
+pdf/pdf_rect.h	48	PdfRect::width	PdfRect::width
+pdf/pdf_rect.h	48	PdfRect::height	PdfRect::height
+pdf/pdf_rect.h	48	PdfRect::IsEmpty	PdfRect::is_empty
+pdf/pdf_rect.h	48	PdfRect::offsetof_left	PdfRect::offsetof_left
+pdf/pdf_rect.h	48	PdfRect::offsetof_bottom	PdfRect::offsetof_bottom
+pdf/pdf_rect.h	48	PdfRect::offsetof_right	PdfRect::offsetof_right
+pdf/pdf_rect.h	48	PdfRect::offsetof_top	PdfRect::offsetof_top
+pdf/pdf_rect.cc	60	(file)	pdf_rect::cpp_max, cpp_min (std::max and std::min of the C++)
+pdf/pdf_rect.cc	60	PdfRect::AsGfxRectF	PdfRect::as_gfx_rect_f
+pdf/pdf_rect.cc	60	PdfRect::Offset	PdfRect::offset
+pdf/pdf_rect.cc	60	PdfRect::Normalize	PdfRect::normalize
+pdf/pdf_rect.cc	60	PdfRect::Scale	PdfRect::scale
+pdf/pdf_rect.cc	60	PdfRect::Intersect	PdfRect::intersect
+pdf/pdf_rect.cc	60	PdfRect::Union	PdfRect::union
+pdf/loader/document_loader.h	34	(file)	document_loader::DocumentLoader and DocumentLoaderClient (traits)
+pdf/loader/document_loader.h	34	DocumentLoader::Client::CreateURLLoader	DocumentLoaderClient::create_url_loader
+pdf/loader/document_loader.h	34	DocumentLoader::Client::OnPendingRequestComplete	DocumentLoaderClient::on_pending_request_complete
+pdf/loader/document_loader.h	34	DocumentLoader::Client::OnNewDataReceived	DocumentLoaderClient::on_new_data_received
+pdf/loader/document_loader.h	34	DocumentLoader::Client::OnDocumentComplete	DocumentLoaderClient::on_document_complete
+pdf/loader/document_loader.h	34	DocumentLoader::Client::OnDocumentCanceled	DocumentLoaderClient::on_document_canceled
+pdf/loader/document_loader.h	34	DocumentLoader::Init	DocumentLoader::init
+pdf/loader/document_loader.h	34	DocumentLoader::GetBlock	DocumentLoader::get_block
+pdf/loader/document_loader.h	34	DocumentLoader::IsDataAvailable	DocumentLoader::is_data_available
+pdf/loader/document_loader.h	34	DocumentLoader::RequestData	DocumentLoader::request_data
+pdf/loader/document_loader.h	34	DocumentLoader::IsDocumentComplete	DocumentLoader::is_document_complete
+pdf/loader/document_loader.h	34	DocumentLoader::GetDocumentSize	DocumentLoader::get_document_size
+pdf/loader/document_loader.h	34	DocumentLoader::BytesReceived	DocumentLoader::bytes_received
+pdf/loader/document_loader.h	34	DocumentLoader::ClearPendingRequests	DocumentLoader::clear_pending_requests
+pdf/loader/document_loader.h	34	DocumentLoader::GetFileNameFromContentDisposition	DocumentLoader::get_file_name_from_content_disposition
+pdf/loader/url_loader_wrapper.h	30	(file)	url_loader_wrapper::URLLoaderWrapper (trait)
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::~URLLoaderWrapper	builtin Drop
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::GetContentLength	URLLoaderWrapper::get_content_length
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::IsAcceptRangesBytes	URLLoaderWrapper::is_accept_ranges_bytes
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::IsContentEncoded	URLLoaderWrapper::is_content_encoded
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::GetContentType	URLLoaderWrapper::get_content_type
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::GetContentDisposition	URLLoaderWrapper::get_content_disposition
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::GetStatusCode	URLLoaderWrapper::get_status_code
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::IsMultipart	URLLoaderWrapper::is_multipart
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::GetByteRangeStart	URLLoaderWrapper::get_byte_range_start
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::Close	URLLoaderWrapper::close
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::OpenRange	URLLoaderWrapper::open_range
+pdf/loader/url_loader_wrapper.h	30	URLLoaderWrapper::ReadResponseBody	URLLoaderWrapper::read_response_body

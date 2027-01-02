@@ -1,0 +1,18 @@
+[package]
+name = "components-speech-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/speech"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+net-http-s12 = { path = "../net-http-s12" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }

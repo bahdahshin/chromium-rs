@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+components/payments/core/error_logger.h	18	(file)	ErrorLogger, ErrorLog
+components/payments/core/error_logger.cc	17	(file)	ErrorLogger, ErrorLog
+components/payments/core/error_logger.cc	17	ErrorLogger::DisableInTest	disable_in_test
+components/payments/core/error_logger.cc	17	ErrorLogger::Warn	warn
+components/payments/core/error_logger.cc	17	ErrorLogger::Error	error
+components/payments/content/developer_console_logger.h	22	(file)	DeveloperConsoleLogger
+components/payments/content/developer_console_logger.h	22	DeveloperConsoleLogger::web_contents	web_contents
+components/payments/content/developer_console_logger.cc	29	(file)	DeveloperConsoleLogger
+components/payments/content/developer_console_logger.cc	29	DeveloperConsoleLogger::DeveloperConsoleLogger	new
+components/payments/content/developer_console_logger.cc	29	DeveloperConsoleLogger::Warn	warn
+components/payments/content/developer_console_logger.cc	29	DeveloperConsoleLogger::Error	error
+components/payments/core/payment_currency_amount.h	11	(file)	payment_currency_amount_from_value_dict, payment_currency_amount_to_value_dict
+components/payments/core/payment_currency_amount.cc	31	(file)	payment_currency_amount_from_value_dict, payment_currency_amount_to_value_dict
+components/payments/core/payment_currency_amount.cc	31	PaymentCurrencyAmountFromValueDict	payment_currency_amount_from_value_dict
+components/payments/core/payment_currency_amount.cc	31	PaymentCurrencyAmountToValueDict	payment_currency_amount_to_value_dict
+components/payments/core/payment_item.h	24	(file)	PaymentItem
+components/payments/core/payment_item.cc	53	(file)	PaymentItem
+components/payments/core/payment_item.cc	53	PaymentItem::PaymentItem	builtin Default
+components/payments/core/payment_item.cc	53	PaymentItem::PaymentItem	builtin Clone
+components/payments/core/payment_item.cc	53	PaymentItem::operator==	builtin PartialEq
+components/payments/core/payment_item.cc	53	PaymentItem::operator=	builtin Clone
+components/payments/core/payment_item.cc	53	PaymentItem::FromValueDict	from_value_dict
+components/payments/core/payment_item.cc	53	PaymentItem::ToValueDict	to_value_dict
+components/payments/core/payment_method_data.h	20	(file)	PaymentMethodData
+components/payments/core/payment_method_data.cc	38	(file)	PaymentMethodData
+components/payments/core/payment_method_data.cc	38	PaymentMethodData::FromValueDict	from_value_dict
+components/payments/core/payment_details_modifier.h	22	(file)	PaymentDetailsModifier
+components/payments/core/payment_details_modifier.cc	46	(file)	PaymentDetailsModifier
+components/payments/core/payment_details_modifier.cc	46	PaymentDetailsModifier::PaymentDetailsModifier	builtin Default
+components/payments/core/payment_details_modifier.cc	46	PaymentDetailsModifier::operator=	builtin Clone
+components/payments/core/payment_details_modifier.cc	46	PaymentDetailsModifier::operator==	builtin PartialEq
+components/payments/core/payment_details_modifier.cc	46	PaymentDetailsModifier::ToValueDict	to_value_dict
+components/payments/core/payment_shipping_option.h	23	(file)	PaymentShippingOption
+components/payments/core/payment_shipping_option.cc	58	(file)	PaymentShippingOption
+components/payments/core/payment_shipping_option.cc	58	PaymentShippingOption::PaymentShippingOption	builtin Default
+components/payments/core/payment_shipping_option.cc	58	PaymentShippingOption::PaymentShippingOption	builtin Clone
+components/payments/core/payment_shipping_option.cc	58	PaymentShippingOption::operator==	builtin PartialEq
+components/payments/core/payment_shipping_option.cc	58	PaymentShippingOption::operator=	builtin Clone
+components/payments/core/payment_shipping_option.cc	58	PaymentShippingOption::FromValueDict	from_value_dict
+components/payments/core/payment_details.h	27	(file)	PaymentDetails
+components/payments/core/payment_details.cc	126	(file)	PaymentDetails
+components/payments/core/payment_details.cc	126	PaymentDetails::PaymentDetails	builtin Default
+components/payments/core/payment_details.cc	126	PaymentDetails::operator=	builtin Clone
+components/payments/core/payment_details.cc	126	PaymentDetails::operator==	builtin PartialEq
+components/payments/core/payment_details.cc	126	PaymentDetails::FromValueDict	from_value_dict
+components/payments/content/payment_request_converter.h	13	(file)	convert_payment_details, convert_payment_method_data, get_basic_card_network_name
+components/payments/content/payment_request_converter.cc	118	(file)	mojom (local subset), convert_payment_item, convert_payment_details_modifier, convert_payment_shipping_option
+components/payments/content/payment_request_converter.cc	118	ConvertPaymentItem	convert_payment_item
+components/payments/content/payment_request_converter.cc	118	ConvertPaymentDetailsModifier	convert_payment_details_modifier
+components/payments/content/payment_request_converter.cc	118	ConvertPaymentShippingOption	convert_payment_shipping_option
+components/payments/content/payment_request_converter.cc	118	GetBasicCardNetworkName	get_basic_card_network_name
+components/payments/content/payment_request_converter.cc	118	ConvertPaymentMethodData	convert_payment_method_data
+components/payments/content/payment_request_converter.cc	118	ConvertPaymentDetails	convert_payment_details
+components/chromeos_camera/dmabuf_utils.h	19	(file)	construct_video_frame, PlatformHandleSource
+components/chromeos_camera/dmabuf_utils.cc	117	(file)	verify_mjpeg_buffer_handle, construct_video_frame
+components/chromeos_camera/dmabuf_utils.cc	117	VerifyMjpegBufferHandle	verify_mjpeg_buffer_handle
+components/chromeos_camera/dmabuf_utils.cc	117	ConstructVideoFrame	construct_video_frame
+components/gwp_asan/client/lightweight_detector/shared_state.h	44	(file)	SharedState
+components/gwp_asan/client/lightweight_detector/shared_state.h	44	SharedState::Init	init
+components/gwp_asan/client/lightweight_detector/shared_state.h	44	SharedState::Get	get
+components/gwp_asan/client/lightweight_detector/shared_state.h	44	SharedState::ResetForTesting	reset_for_testing
+components/gwp_asan/common/pack_stack_trace.h	17	(file)	pack, unpack
+components/gwp_asan/common/pack_stack_trace.cc	83	(file)	pack, unpack, var_int_encode, var_int_decode, zigzag_encode, zigzag_decode
+components/gwp_asan/common/pack_stack_trace.cc	83	VarIntEncode	var_int_encode
+components/gwp_asan/common/pack_stack_trace.cc	83	VarIntDecode	var_int_decode
+components/gwp_asan/common/pack_stack_trace.cc	83	ZigzagEncode	zigzag_encode
+components/gwp_asan/common/pack_stack_trace.cc	83	ZigzagDecode	zigzag_decode
+components/gwp_asan/common/pack_stack_trace.cc	83	Pack	pack
+components/gwp_asan/common/pack_stack_trace.cc	83	Unpack	unpack
+components/link_header_util/link_header_util.h	19	(file)	split_link_header, parse_link_header_value, parse_link_header_value_in_range
+components/link_header_util/link_header_util.cc	129	(file)	ValueTokenizer, split_link_header, parse_link_header_value, parse_link_header_value_in_range
+components/link_header_util/link_header_util.cc	129	ValueTokenizer::ValueTokenizer	new
+components/link_header_util/link_header_util.cc	129	ValueTokenizer::token_begin	field token_begin
+components/link_header_util/link_header_util.cc	129	ValueTokenizer::token_end	field token_end
+components/link_header_util/link_header_util.cc	129	ValueTokenizer::GetNext	get_next
+components/link_header_util/link_header_util.cc	129	ValueTokenizer::GetNextInternal	get_next_internal
+components/link_header_util/link_header_util.cc	129	ExtractURL	extract_url
+components/link_header_util/link_header_util.cc	129	SplitLinkHeader	split_link_header
+components/link_header_util/link_header_util.cc	129	ParseLinkHeaderValue	parse_link_header_value
+components/link_header_util/link_header_util.cc	129	ParseLinkHeaderValue	parse_link_header_value_in_range
+components/tracing/common/tracing_scenarios_config.h	35	(file)	TRACING_TRIGGERS, FIELD_TRACING, PRESET_TRACING, FIELD_TRACING_ANONYMIZED, FIELD_TRACING_FORCE_UPLOADS, STARTUP_FIELD_TRACING, FIELD_TRACING_UPLOAD_LIMIT_KB, ENABLE_BACKGROUND_TRACING
+components/tracing/common/tracing_scenarios_config.cc	114	(file)	TRACING_TRIGGERS, FIELD_TRACING, PRESET_TRACING, FIELD_TRACING_ANONYMIZED, FIELD_TRACING_FORCE_UPLOADS, STARTUP_FIELD_TRACING, FIELD_TRACING_UPLOAD_LIMIT_KB, ENABLE_BACKGROUND_TRACING
+components/tracing/common/tracing_scenarios_config.cc	114	BASE_FEATURE_PARAM	FIELD_TRACING_ANONYMIZED
+components/tracing/common/tracing_scenarios_config.cc	114	GetPresetTracingScenariosConfig	get_preset_tracing_scenarios_config
+components/tracing/common/tracing_scenarios_config.cc	114	GetFieldTracingScenariosConfig	get_field_tracing_scenarios_config
+components/tracing/common/tracing_scenarios_config.cc	114	GetTracingTriggerRulesConfig	get_tracing_trigger_rules_config
+components/tracing/common/tracing_scenarios_config.cc	114	ParseSerializedTracingScenariosConfig	parse_serialized_tracing_scenarios_config
+components/tracing/common/tracing_scenarios_config.cc	114	ParseEncodedTracingScenariosConfig	parse_encoded_tracing_scenarios_config
+components/tracing/common/tracing_scenarios_config.cc	114	IsBackgroundTracingEnabledFromCommandLine	is_background_tracing_enabled_from_command_line
+components/remote_cocoa/browser/scoped_cg_window_id.h	41	(file)	ScopedCGWindowID
+components/remote_cocoa/browser/scoped_cg_window_id.h	41	ScopedCGWindowID::Observer::OnScopedCGWindowIDDestroyed	on_scoped_cg_window_id_destroyed
+components/remote_cocoa/browser/scoped_cg_window_id.h	41	ScopedCGWindowID::Observer::OnScopedCGWindowIDMouseMoved	on_scoped_cg_window_id_mouse_moved
+components/remote_cocoa/browser/scoped_cg_window_id.h	41	ScopedCGWindowID::GetFrameSinkId	get_frame_sink_id
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	(file)	ScopedCGWindowID, MAP
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	GetMap	MAP
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::ScopedCGWindowID	new
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::~ScopedCGWindowID	builtin Drop
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::AddObserver	add_observer
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::RemoveObserver	remove_observer
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::OnMouseMoved	on_mouse_moved
+components/remote_cocoa/browser/scoped_cg_window_id.cc	56	ScopedCGWindowID::Get	get
+components/remote_cocoa/common/file_path_with_access_grant.h	61	(file)	FilePathWithAccessGrant, MAX_FILE_ACCESS_GRANT_SIZE
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::path_without_acquiring_access	path_without_acquiring_access
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::has_access_grant	has_access_grant
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::access_grant	access_grant
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::FilePathWithAccessGrant	builtin Default
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::FilePathWithAccessGrant(base::FilePath)	from_path
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::FilePathWithAccessGrant	builtin Clone
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::operator=(const FilePathWithAccessGrant&)	builtin Clone
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::FilePathWithAccessGrant	builtin Clone
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::operator=(FilePathWithAccessGrant&&)	builtin Clone
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::~FilePathWithAccessGrant	builtin Drop
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::operator==	builtin PartialEq
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::CreateWithAccessGrant	create_with_access_grant
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::CreateWithRawAccessGrantForTesting	create_with_raw_access_grant_for_testing
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::SetAcquireAccessCallbackForTesting	missing defined in file_path_with_access_grant.mm, which is not in the source tree
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::AcquireAccess	acquire_access
+components/remote_cocoa/common/file_path_with_access_grant.h	61	FilePathWithAccessGrant::FilePathWithAccessGrant(base::FilePath, std::vector<uint8_t>)	from_parts
+components/remote_cocoa/common/file_path_with_access_grant.h	61	remote_cocoa::CreateFilePathsWithAccessGrants	create_file_paths_with_access_grants
+components/remote_cocoa/common/file_path_with_access_grant.h	61	remote_cocoa::WrapFilePathsWithoutAccessGrants	wrap_file_paths_without_access_grants
+components/remote_cocoa/common/file_path_with_access_grant.h	61	remote_cocoa::AcquireAccessAndExtractFilePaths	acquire_access_and_extract_file_paths
+components/keyed_service/core/dependency_graph.h	36	(file)	DependencyGraph
+components/keyed_service/core/dependency_graph.cc	125	(file)	DependencyGraph, escape
+components/keyed_service/core/dependency_graph.cc	125	Escape	escape
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::AddNode	add_node
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::RemoveNode	remove_node
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::AddEdge	add_edge
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::GetConstructionOrder	get_construction_order
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::GetDestructionOrder	get_destruction_order
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::BuildConstructionOrder	build_construction_order
+components/keyed_service/core/dependency_graph.cc	125	DependencyGraph::DumpAsGraphviz	dump_as_graphviz

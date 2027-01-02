@@ -1,0 +1,25 @@
+[package]
+name = "components-webauthn-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/webauthn/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-webapps-s1 = { path = "../components-webapps-s1" }
+components-webui-s1 = { path = "../components-webui-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s4 = { path = "../device-fido-s4" }
+device-fido-s5 = { path = "../device-fido-s5" }
+services-network-s9 = { path = "../services-network-s9" }
+services-network-s22 = { path = "../services-network-s22" }
+url-s3 = { path = "../url-s3" }

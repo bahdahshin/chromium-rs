@@ -1,0 +1,15 @@
+[package]
+name = "extensions-common-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's extensions/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }

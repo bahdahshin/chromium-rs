@@ -1,0 +1,178 @@
+# C++ file	lines	function	in Rust
+net/socket/bandwidth_throttle.h	79	(file)	in bandwidth_throttle.rs
+net/socket/bandwidth_throttle.cc	162	(file)	in bandwidth_throttle.rs
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CancellationHandle::CancellationHandle	builtin Default
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CancellationHandle::CancellationHandle	builtin Default
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CancellationHandle::operator=	builtin move assignment
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CancellationHandle::~CancellationHandle	builtin Drop
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CancellationHandle::Cancel	cancel
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::PendingRequest::PendingRequest	builtin struct literal
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::BandwidthThrottle	new
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::~BandwidthThrottle	builtin Drop
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::throughput_bytes_per_sec	throughput_bytes_per_sec
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::RequestBytes	request_bytes
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::OnCancellationHandleCancelled	on_cancellation_handle_cancelled
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::CheckValidSequence	missing CheckValidSequence: the Rust type is Rc-based and not Send, so there is no sequence check
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::RefillTokens	refill_tokens
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::DropCancelledFrontRequests	drop_cancelled_front_requests
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::ProcessQueue	process_queue
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::ScheduleDrainTimer	schedule_drain_timer
+net/socket/bandwidth_throttle.cc	162	BandwidthThrottle::OnDrainTimer	on_drain_timer
+net/socket/read_multiple_emulator.h	35	(file)	in read_multiple_emulator.rs
+net/socket/read_multiple_emulator.cc	46	(file)	in read_multiple_emulator.rs
+net/socket/read_multiple_emulator.cc	46	ReadMultipleEmulator::ReadMultipleEmulator	new
+net/socket/read_multiple_emulator.cc	46	ReadMultipleEmulator::ReadMultiple	read_multiple
+net/socket/read_multiple_emulator.cc	46	ReadMultipleEmulator::OnReadComplete	on_read_complete
+net/socket/server_socket.h	32	(file)	missing server_socket.h is ported in net-socket-s2 as the ServerSocket trait
+net/socket/server_socket.h	32	ServerSocket::Listen	missing ported in net-socket-s2 server_socket.rs as the ServerSocket trait (listen)
+net/socket/server_socket.h	32	ServerSocket::GetLocalAddress	missing ported in net-socket-s2 server_socket.rs as the ServerSocket trait (get_local_address)
+net/socket/server_socket.h	32	ServerSocket::Accept	missing ported in net-socket-s2 server_socket.rs as the ServerSocket trait (accept)
+net/socket/server_socket.cc	26	(file)	missing server_socket.cc is ported in net-socket-s2 as the ServerSocket trait
+net/socket/server_socket.cc	26	ServerSocket::ListenWithAddressAndPort	missing ported in net-socket-s2 server_socket.rs as the ServerSocket trait (listen_with_address_and_port)
+net/socket/server_socket.cc	26	ServerSocket::Accept	missing ported in net-socket-s2 server_socket.rs as the ServerSocket trait (accept with peer address)
+net/socket/socks_client_socket.h	103	(file)	in socks_client_socket.rs
+net/socket/socks_client_socket.cc	346	(file)	in socks_client_socket.rs
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::SOCKSClientSocket	new
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::~SOCKSClientSocket	builtin Drop
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::Connect	connect
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::Disconnect	disconnect
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::IsConnected	is_connected
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::IsConnectedAndIdle	is_connected_and_idle
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::NetLog	net_log
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::WasEverUsed	was_ever_used
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetNegotiatedProtocol	get_negotiated_protocol
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetSSLInfo	get_ssl_info
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetTotalReceivedBytes	get_total_received_bytes
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::ApplySocketTag	apply_socket_tag
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::Read	read
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::ReadIfReady	read_if_ready
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::CancelReadIfReady	cancel_read_if_ready
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::Write	write
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::SetReceiveBufferSize	set_receive_buffer_size
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::SetSendBufferSize	set_send_buffer_size
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoCallback	do_callback
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::OnIOComplete	on_io_complete
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::OnReadWriteComplete	on_read_write_complete
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoLoop	do_loop
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoResolveHost	do_resolve_host
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoResolveHostComplete	do_resolve_host_complete
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::BuildHandshakeWriteBuffer	build_handshake_write_buffer
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoHandshakeWrite	do_handshake_write
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoHandshakeWriteComplete	do_handshake_write_complete
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoHandshakeRead	do_handshake_read
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::DoHandshakeReadComplete	do_handshake_read_complete
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetPeerAddress	get_peer_address
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetLocalAddress	get_local_address
+net/socket/socks_client_socket.cc	346	SOCKSClientSocket::GetResolveErrorInfo	get_resolve_error_info
+net/socket/websocket_stream_socket.h	60	(file)	in websocket_stream_socket.rs
+net/socket/websocket_stream_socket.cc	109	(file)	in websocket_stream_socket.rs
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::WebSocketStreamSocket	new
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::Read	read
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::ReadIfReady	read_if_ready
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::CancelReadIfReady	cancel_read_if_ready
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::Write	write
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::SetReceiveBufferSize	set_receive_buffer_size
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::SetSendBufferSize	set_send_buffer_size
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::SetDnsAliases	set_dns_aliases
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetDnsAliases	get_dns_aliases
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::Connect	connect
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::Disconnect	disconnect
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::IsConnected	is_connected
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::IsConnectedAndIdle	is_connected_and_idle
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetPeerAddress	get_peer_address
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetLocalAddress	get_local_address
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::NetLog	net_log
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::WasEverUsed	was_ever_used
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetNegotiatedProtocol	get_negotiated_protocol
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetSSLInfo	get_ssl_info
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::GetTotalReceivedBytes	get_total_received_bytes
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::ApplySocketTag	apply_socket_tag
+net/socket/websocket_stream_socket.cc	109	WebSocketStreamSocket::OnWebSocketEndpointLockObtained	on_websocket_endpoint_lock_obtained
+net/ntlm/ntlm_buffer_writer.h	56	(file)	in ntlm_buffer_writer.rs
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::GetLength	get_length
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::GetCursor	get_cursor
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::IsEndOfBuffer	is_end_of_buffer
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::GetBuffer	get_buffer
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::Pass	pass
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::WriteAvPairHeader	write_av_pair_header
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::AdvanceCursor	advance_cursor
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::GetSubspanAtCursor	span_at_cursor_mut
+net/ntlm/ntlm_buffer_writer.h	56	NtlmBufferWriter::GetSubspanAtCursor	span_at_cursor_mut
+net/ntlm/ntlm_buffer_writer.cc	136	(file)	in ntlm_buffer_writer.rs
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::NtlmBufferWriter	new
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::CanWrite	can_write
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUInt16	write_uint16
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUInt32	write_uint32
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUInt64	write_uint64
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteFlags	write_flags
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteBytes	write_bytes
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteZeros	write_zeros
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteSecurityBuffer	write_security_buffer
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteAvPairHeader	write_av_pair_header
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteAvPairTerminator	write_av_pair_terminator
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteAvPair	write_av_pair
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUtf8String	write_utf8_string
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUtf16AsUtf8String	write_utf16_as_utf8_string
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUtf8AsUtf16String	write_utf8_as_utf16_string
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteUtf16String	write_utf16_string
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteSignature	write_signature
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteMessageType	write_message_type
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::WriteMessageHeader	write_message_header
+net/ntlm/ntlm_buffer_writer.cc	136	NtlmBufferWriter::SetCursor	set_cursor
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.h	59	(file)	in shared_dictionary_header_checker_source_stream.rs
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	(file)	in shared_dictionary_header_checker_source_stream.rs
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	RecordHeaderValidationFailure	record_header_validation_failure
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	GetSignatureSize	signature_size
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	GetHeaderSize	header_size
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	GetExpectedSignature	expected_signature
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream:: SharedDictionaryHeaderCheckerSourceStream	new
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::Read	read
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::Description	description
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::MayHaveMoreBytes	may_have_more_bytes
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::ReadHeader	read_header
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::OnReadCompleted	on_read_completed
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::CheckHeaderBuffer	check_header_buffer
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::HeaderCheckCompleted	header_check_completed
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::GetSignatureInBuffer	check_header_buffer
+net/shared_dictionary/shared_dictionary_header_checker_source_stream.cc	185	SharedDictionaryHeaderCheckerSourceStream::GetHashInBuffer	check_header_buffer
+gpu/ipc/common/command_buffer_mojom_traits.h	38	(file)	in command_buffer_mojom_traits.rs
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::get_offset	get_offset
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::token	token
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::release_count	release_count
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::error	error
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::context_lost_reason	context_lost_reason
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::generation	generation
+gpu/ipc/common/command_buffer_mojom_traits.h	38	StructTraits< gpu::mojom::CommandBufferStateDataView, gpu::CommandBuffer::State>::set_get_buffer_count	set_get_buffer_count
+gpu/ipc/common/command_buffer_mojom_traits.cc	18	(file)	in command_buffer_mojom_traits.rs
+gpu/ipc/common/command_buffer_mojom_traits.cc	18	StructTraits:: Read	read
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	(file)	missing the whole file is not ported: gpu-command-buffer-client-s1 keeps these fields private
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::SharedImageExportResultDataView, gpu::SharedImageExportResult>::write_sync_token	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (write_sync_token)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::SharedImageExportResultDataView, gpu::SharedImageExportResult>::read_sync_tokens	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (read_sync_tokens)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::SharedImageExportResultDataView, gpu::SharedImageExportResult>::Read	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (Read)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::mailbox	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (mailbox)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::metadata	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (metadata)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::creation_sync_token	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (creation_sync_token)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::write_sync_token	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (write_sync_token)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::read_sync_tokens	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (read_sync_tokens)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::debug_label	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (debug_label)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::texture_target	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (texture_target)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::is_software	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (is_software)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::buffer_handle	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (buffer_handle)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::buffer_usage	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (buffer_usage)
+gpu/ipc/common/exported_shared_image_mojom_traits.h	113	StructTraits< gpu::mojom::ExportedSharedImageDataView, gpu::ExportedSharedImage>::Read	missing the gpu ExportedSharedImage and SharedImageExportResult in gpu-command-buffer-client-s1 do not expose this field (Read)
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	(file)	in vulkan_ycbcr_info_mojom_traits.rs
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::image_format	image_format
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::external_format	external_format
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::suggested_ycbcr_model	suggested_ycbcr_model
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::suggested_ycbcr_range	suggested_ycbcr_range
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::suggested_xchroma_offset	suggested_xchroma_offset
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::suggested_ychroma_offset	suggested_ychroma_offset
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::format_features	format_features
+gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h	54	StructTraits<gpu::mojom::VulkanYCbCrInfoDataView, gpu::VulkanYCbCrInfo>::Read	read
+gpu/ipc/service/context_url.h	18	(file)	in context_url.rs
+gpu/ipc/service/context_url.h	18	ContextUrl::url	url
+gpu/ipc/service/context_url.h	18	ContextUrl::hash	hash
+gpu/ipc/service/context_url.h	18	ContextUrl::is_empty	is_empty
+gpu/ipc/service/context_url.cc	27	(file)	in context_url.rs
+gpu/ipc/service/context_url.cc	27	ContextUrl::SetActiveUrl	set_active_url
+gpu/ipc/service/context_url.cc	27	ContextUrl::ContextUrl	new

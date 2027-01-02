@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	(file)	SettingsOverriddenDialogController trait, ShowParams, SettingOption, DialogResult
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	SettingsOverriddenDialogController::ShouldShow	should_show
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	SettingsOverriddenDialogController::GetShowParams	get_show_params
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	SettingsOverriddenDialogController::GetImageFetcher	get_image_fetcher
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	SettingsOverriddenDialogController::OnDialogWillBeShown	on_dialog_will_be_shown
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.h	55	SettingsOverriddenDialogController::HandleDialogResult	handle_dialog_result
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.cc	27	(file)	ShowParams::new
+chrome/browser/ui/extensions/settings_overridden_dialog_controller.cc	27	SettingsOverriddenDialogController::ShowParams::ShowParams	ShowParams::new
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	(file)	ImmersiveModeController trait, ImmersiveRevealedLock, AnimateReveal, ImmersiveModeObserver
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	chrome::CreateImmersiveModeController	create_immersive_mode_controller
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveRevealStarted	on_immersive_reveal_started
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveRevealEnded	on_immersive_reveal_ended
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveModeControllerDestroyed	on_immersive_mode_controller_destroyed
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveFullscreenEntered	on_immersive_fullscreen_entered
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Observer::OnImmersiveFullscreenExited	on_immersive_fullscreen_exited
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::Init	init
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::SetEnabled	set_enabled
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::IsEnabled	is_enabled
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::IsRevealed	is_revealed
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::GetTopContainerVerticalOffset	get_top_container_vertical_offset
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::GetRevealedLock	get_revealed_lock
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::OnFindBarVisibleBoundsChanged	on_find_bar_visible_bounds_changed
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::ShouldStayImmersiveAfterExitingFullscreen	should_stay_immersive_after_exiting_fullscreen
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::GetMinimumContentOffset	get_minimum_content_offset
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::GetExtraInfobarOffset	get_extra_infobar_offset
+chrome/browser/ui/immersive/immersive_mode_controller.h	75	ImmersiveModeController::OnContentFullscreenChanged	on_content_fullscreen_changed
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	(file)	ImmersiveModeControllerBase, from_browser, register_controller
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::From	from_browser
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::From	from_browser
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::ImmersiveModeController	register_controller
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::~ImmersiveModeController	builtin Drop of ImmersiveModeControllerBase, which notifies the observers
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::AddObserver	add_observer
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::ShouldMoveTopContainerToOverlayView	should_move_top_container_to_overlay_view
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::OnTabStripStateChanged	on_tab_strip_state_changed
+chrome/browser/ui/immersive/immersive_mode_controller.cc	28	ImmersiveModeController::RemoveObserver	remove_observer
+chrome/browser/ui/omnibox/omnibox_popup_state_manager.h	28	(file)	OmniboxPopupState, OmniboxPopupStateManager
+chrome/browser/ui/omnibox/omnibox_popup_state_manager.h	28	OmniboxPopupStateManager::popup_state	popup_state
+chrome/browser/ui/omnibox/omnibox_popup_state_manager.cc	18	(file)	OmniboxPopupStateManager
+chrome/browser/ui/omnibox/omnibox_popup_state_manager.cc	18	OmniboxPopupStateManager::SetPopupState	set_popup_state
+chrome/browser/ui/omnibox/omnibox_popup_state_manager.cc	18	OmniboxPopupStateManager::AddPopupStateChangedCallback	add_popup_state_changed_callback
+chrome/browser/ui/page_action/page_action_icon_type.h	42	(file)	PageActionIconType
+chrome/browser/ui/read_anything/read_anything_enums.h	112	(file)	ReadAnythingCloseReason, ReadAnythingOmniboxChipDecision, ReadAnythingOpenTrigger
+chrome/browser/ui/read_anything/read_anything_enums.h	112	ReadAnythingToSidePanelOpenTrigger	read_anything_to_side_panel_open_trigger
+chrome/browser/ui/read_anything/read_anything_enums.h	112	SidePanelToReadAnythingOpenTrigger	side_panel_to_read_anything_open_trigger
+chrome/browser/ui/search_promotion/register_search_promotion_task.h	56	(file)	SearchPromotionExitCode, RegisterSearchPromotionTask
+chrome/browser/ui/search_promotion/register_search_promotion_task.h	56	RegisterSearchPromotionTask::post_install_url	post_install_url
+chrome/browser/ui/search_promotion/register_search_promotion_task.h	56	RegisterSearchPromotionTask::extension_id	extension_id
+chrome/browser/ui/search_promotion/register_search_promotion_task.h	56	RegisterSearchPromotionTask::escape_hatch_url	escape_hatch_url
+chrome/browser/ui/search_promotion/register_search_promotion_task.h	56	RegisterSearchPromotionTask::escape_hatch_time	escape_hatch_time
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	(file)	search_promotion_exit_code_to_string, RegisterSearchPromotionTask
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	SearchPromotionExitCodeToString	search_promotion_exit_code_to_string
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::RegisterSearchPromotionTask	new
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::GetTaskType	task_type
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::GetTimeout	timeout
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::AppendCommandLineSwitches	append_command_line_switches
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::GetTaskName	task_name
+chrome/browser/ui/search_promotion/register_search_promotion_task.cc	111	RegisterSearchPromotionTask::FromCommandLine	from_command_line
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	(file)	ToStringName
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	ToString	to_string_name
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	ToString	to_string_name
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	ToString	to_string_name
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	ToString	to_string_name
+chrome/browser/ui/side_panel/side_panel_enums_utils.h	129	ToString	to_string_name
+chrome/browser/ui/signin/chrome_signout_confirmation_prompt.h	31	(file)	ChromeSignoutConfirmationChoice, AccountExtensionsSignoutChoice, ChromeSignoutConfirmationPromptVariant
+chrome/browser/ui/signin/chrome_signout_confirmation_prompt.cc	66	(file)	ChromeSignoutConfirmationPromptVariant, record_chrome_signout_confirmation_prompt_metrics
+chrome/browser/ui/signin/chrome_signout_confirmation_prompt.cc	66	RecordChromeSignoutConfirmationPromptMetrics	record_chrome_signout_confirmation_prompt_metrics
+chrome/browser/ui/signin/chrome_signout_confirmation_prompt.cc	66	RecordAccountExtensionsSignoutChoice	record_account_extensions_signout_choice
+chrome/browser/ui/tabs/vertical_tab_strip_metrics.h	18	(file)	VerticalTabStripEntryPoint
+chrome/browser/ui/tabs/vertical_tab_strip_metrics.cc	59	(file)	record_vertical_tab_strip_mode_changed
+chrome/browser/ui/tabs/vertical_tab_strip_metrics.cc	59	RecordVerticalTabStripModeChanged	record_vertical_tab_strip_mode_changed
+chrome/browser/ui/views/media_preview/media_preview_metrics.h	45	(file)	UiLocation, PreviewType, Context, MediaPreviewDeviceSelectionUserAction
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	(file)	bucket_lower_bound, location_string, preview_type_string
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetMediaPreviewDurationHistogram	bucket_lower_bound
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetTotalVisiblePreviewDurationHistogram	bucket_lower_bound
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetPreviewDelayTimeHistogram	bucket_lower_bound
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetUiLocationString	location_string
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetPreviewTypeString	preview_type_string
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetUiLocationAndPreviewTypeString	ui_location_and_preview_type_string
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	GetUiLocationAndPreviewTypeStringAllowingBoth	ui_location_and_preview_type_string_allowing_both
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	UmaHistogramLinearCounts	uma_histogram_linear_counts
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	Context::Context	new
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPageInfoNumInUseDevices	record_page_info_num_in_use_devices
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordMediaPreviewDuration	record_media_preview_duration
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordDeviceSelectionTotalDevices	record_device_selection_total_devices
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordDeviceSelectionAction	record_device_selection_action
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPreviewCameraPixelHeight	record_preview_camera_pixel_height
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPreviewVideoExpectedFPS	record_preview_video_expected_fps
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPreviewVideoActualFPS	record_preview_video_actual_fps
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPreviewVideoFramesRenderedPercent	record_preview_video_frames_rendered_percent
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordTotalVisiblePreviewDuration	record_total_visible_preview_duration
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordTimeToActionWithoutPreview	record_time_to_action_without_preview
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordPreviewDelayTime	record_preview_delay_time
+chrome/browser/ui/views/media_preview/media_preview_metrics.cc	170	RecordVideoCaptureError	record_video_capture_error
+chrome/browser/ui/views/payments/payment_request_dialog_view_ids.h	61	(file)	DialogViewId
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.h	53	(file)	FlowResult, FlowState, EduCoexistenceStateTracker
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	(file)	EduCoexistenceStateTracker, with_instance
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::Get	with_instance
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::SetEduConsentCallback	set_edu_consent_callback
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::OnDialogClosed	on_dialog_closed
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::OnDialogCreated	on_dialog_created
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::OnConsentLogged	on_consent_logged
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::OnWebUiStateChanged	on_web_ui_state_changed
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::GetInfoForWebUIForTest	get_info_for_web_ui_for_test
+chrome/browser/ui/webui/ash/edu_coexistence/edu_coexistence_state_tracker.cc	93	EduCoexistenceStateTracker::GetInSessionHistogramNameForTest	get_in_session_histogram_name_for_test
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	(file)	mojom::StatusCode, mojom::WebUIMetricEvent and the trait functions below
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::ToMojom	status_code_to_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::StatusCode, ash::LobsterErrorCode>::FromMojom	status_code_from_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::preview_data_url	feedback_preview_data_url
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::fields	feedback_preview_fields
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	StructTraits<lobster::mojom::FeedbackPreviewDataView, ash::LobsterFeedbackPreview>::Read	feedback_preview_read
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::ToMojom	web_ui_metric_event_to_mojom
+chrome/browser/ui/webui/ash/lobster/lobster_mojom_traits.h	180	EnumTraits<lobster::mojom::WebUIMetricEvent, ash::LobsterMetricState>::FromMojom	web_ui_metric_event_from_mojom
+chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.h	19	(file)	PARENT_ACCESS_*_HISTOGRAM_BASE, FlowType
+chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.cc	31	(file)	FlowType
+chrome/browser/ui/webui/ash/parent_access/parent_access_metrics_utils.cc	31	GetHistogramTitleForFlowType	get_histogram_title_for_flow_type
+chrome/browser/ui/webui/ash/settings/constants/constants_util.h	11	(file)	all_sections, all_subpages, all_settings
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	(file)	ALL_SECTIONS, ALL_SUBPAGES, ALL_SETTINGS and the mojom enums
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	All	ALL_SECTIONS
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSections	all_sections
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSubpages	all_subpages
+chrome/browser/ui/webui/ash/settings/constants/constants_util.cc	55	AllSettings	all_settings
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	(file)	RequestType, Style, DrivePickerHostRequest
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::type	request_type
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::set_style	set_style
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::style	style
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::has_result_handler	has_result_handler
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.h	34	DrivePickerHostRequest::TakeResultHandler	take_result_handler
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.cc	13	(file)	DrivePickerHostRequest
+chrome/browser/ui/webui/drive_picker_host/drive_picker_host_request.cc	13	DrivePickerHostRequest::DrivePickerHostRequest	new
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.h	34	(file)	PageHandler trait, ScrollState, SearchEngineChoiceHandler
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	(file)	ChoiceSelectedCallback, ReceiverTarget
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::SearchEngineChoiceHandler	new
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::DisplayDialog	display_dialog
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleSearchEngineChoiceSelected	handle_search_engine_choice_selected
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleLearnMoreLinkClicked	handle_learn_more_link_clicked
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::HandleMoreButtonClicked	handle_more_button_clicked
+chrome/browser/ui/webui/search_engine_choice/search_engine_choice_handler.cc	46	SearchEngineChoiceHandler::RecordScrollState	record_scroll_state

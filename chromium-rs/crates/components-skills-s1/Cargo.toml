@@ -1,0 +1,31 @@
+[package]
+name = "components-skills-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/skills/public, components/reporting, components/unexportable_keys, components/affiliations, components/language and components/private_verification_tokens"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-download-s1 = { path = "../components-download-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-on-device-translation-s1 = { path = "../components-on-device-translation-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

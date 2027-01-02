@@ -1,0 +1,197 @@
+# C++ file	lines	function	in Rust
+ui/base/identifier/unique_identifier.h	151	(file)	UniqueIdentifier, UniqueIdentifierProvider, unique_identifier_type!, unique_identifier_value! (types and macros)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifier::UniqueIdentifier	UniqueIdentifier::new
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifier::operator!	UniqueIdentifier::is_set
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::operator!	is_set (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::GetName	get_name (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::FromName	from_name (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::GetRawValue	raw_value (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::FromRawValue	from_raw_value (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::GetIdentifier	identifier (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	UniqueIdentifierImpl::UniqueIdentifierImpl	builtin constructor via new (unique_identifier_type! macro)
+ui/base/identifier/unique_identifier.h	151	PrintTo	builtin Debug
+ui/base/identifier/unique_identifier.h	151	operator<<	builtin Display
+ui/base/identifier/unique_identifier.cc	62	(file)	known-identifier registry (thread_local in unique_identifier.rs)
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::GetName	UniqueIdentifier::get_name
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::GetRawValue	UniqueIdentifier::get_raw_value
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::FromRawValue	UniqueIdentifier::from_raw_value
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::FromName	UniqueIdentifier::from_name
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::RegisterKnownIdentifier	UniqueIdentifier::register_known_identifier
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::ClearKnownIdentifiersForTesting	UniqueIdentifier::clear_known_identifiers_for_testing
+ui/base/identifier/unique_identifier.cc	62	UniqueIdentifier::GetKnownIdentifiers	KNOWN_IDENTIFIERS (thread_local BTreeMap in unique_identifier.rs, ordered by address)
+ui/base/identifier/unique_identifier.cc	62	PrintTo	builtin Debug
+ui/base/identifier/unique_identifier.cc	62	operator<<	builtin Display
+ui/base/interaction/element_identifier.h	116	(file)	ElementIdentifier, ElementContext (unique_identifier_type! and struct)
+ui/base/interaction/element_identifier.h	116	ElementContext::ElementContext	ElementContext::from_authority (the authority is a ContextAuthority argument in place of PassKey)
+ui/base/interaction/element_identifier.h	116	ElementContext::operator!	ElementContext::is_set
+ui/base/interaction/element_identifier.h	116	ElementContext::CreateFakeContextForTesting	ElementContext::create_fake_context_for_testing
+ui/base/interaction/element_identifier.h	116	ElementContext::CreateFakeContextForTesting	ElementContext::create_fake_context_for_testing_ref
+ui/base/interaction/element_identifier.h	116	ElementContext::ElementContext	ElementContext::from_authority (the authority is a ContextAuthority argument in place of PassKey)
+ui/base/interaction/element_identifier.h	116	ElementIdentifierPropertyCasterHelper::GetRawValue	ElementIdentifier::to_int64
+ui/base/interaction/element_identifier.h	116	ClassPropertyCaster<ElementIdentifier>::ToInt64	ElementIdentifier::to_int64
+ui/base/interaction/element_identifier.h	116	ClassPropertyCaster<ElementIdentifier>::FromInt64	ElementIdentifier::from_int64
+ui/base/interaction/element_identifier.cc	14	(file)	ElementIdentifier and ElementContext statics (none needed beyond the macro)
+ui/base/interaction/element_identifier.cc	14	PrintTo	builtin Debug
+ui/base/interaction/element_identifier.cc	14	operator<<	builtin Display
+ui/base/identifier/typed_identifier.h	61	(file)	TypedIdentifier, UntypedIdentifier, typed_identifier_value! (the plain DECLARE and DEFINE forms; the class and local forms are unique_identifier_value! with TypedIdentifier::new)
+ui/base/identifier/typed_identifier.h	61	TypedIdentifier::TypedIdentifier	TypedIdentifier::new
+ui/base/identifier/typed_identifier.h	61	TypedIdentifier::identifier	TypedIdentifier::identifier
+ui/base/identifier/typed_identifier.h	61	TypedIdentifier::operator!	TypedIdentifier::is_set
+ui/base/identifier/typed_identifier.h	61	PrintTo	builtin Debug
+ui/base/identifier/typed_identifier.h	61	operator<<	builtin Display
+ui/base/unowned_user_data/unowned_user_data_host.h	46	(file)	UnownedUserDataHost, UntypedKey, Key
+ui/base/unowned_user_data/unowned_user_data_host.h	46	UnownedUserDataHost::Set	UnownedUserDataHost::set
+ui/base/unowned_user_data/unowned_user_data_host.h	46	UnownedUserDataHost::Erase	UnownedUserDataHost::erase
+ui/base/unowned_user_data/unowned_user_data_host.h	46	UnownedUserDataHost::Get	UnownedUserDataHost::get
+ui/base/unowned_user_data/unowned_user_data_host.h	46	UnownedUserDataHost::Get	UnownedUserDataHost::get
+ui/base/unowned_user_data/unowned_user_data_host.cc	23	(file)	UnownedUserDataHost (no statics)
+ui/base/unowned_user_data/unowned_user_data_host.cc	23	UnownedUserDataHost::~UnownedUserDataHost	builtin Drop
+ui/base/unowned_user_data/unowned_user_data_host.cc	23	UnownedUserDataHost::SetImpl	UnownedUserDataHost::set_impl
+ui/base/unowned_user_data/unowned_user_data_host.cc	23	UnownedUserDataHost::EraseImpl	UnownedUserDataHost::erase_impl
+ui/base/unowned_user_data/unowned_user_data_host.cc	23	UnownedUserDataHost::GetImpl	UnownedUserDataHost::get_impl
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	(file)	UserData trait and user_data! macro
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	AssertSingleUnownedUserDataInHierarchy	missing compile-time check of C++ inheritance; Rust has no inheritance, and a subclass is a value of its base type
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	ScopedUnownedUserData::ScopedUnownedUserData	ScopedUnownedUserData::new
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	ScopedUnownedUserData::~ScopedUnownedUserData	builtin Drop
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	ScopedUnownedUserData::Get	ScopedUnownedUserData::get
+ui/base/unowned_user_data/scoped_unowned_user_data.h	72	ScopedUnownedUserData::Get	ScopedUnownedUserData::get
+ui/base/interaction/safe_castable.h	71	(file)	SafeCastable, SafeCastTarget, SafeCastableExt, safe_castable_class! and friends
+ui/base/interaction/safe_castable.h	71	SafeCastable::IsA	SafeCastableExt::is_a
+ui/base/interaction/safe_castable.h	71	SafeCastable::AsA	SafeCastableExt::as_a
+ui/base/interaction/safe_castable.h	71	SafeCastable::AsA	SafeCastableExt::as_a
+ui/base/interaction/safe_castable.h	71	SafeCastable::GetSafeCastableClassName	SafeCastable::safe_castable_class_name
+ui/base/interaction/safe_castable.h	71	SafeCastable::CheckImplementationHierarchy	SafeCastable::check_implementation_hierarchy
+ui/base/interaction/safe_castable.cc	14	(file)	SafeCastable (no statics)
+ui/base/interaction/safe_castable.cc	14	SafeCastable::ToString	SafeCastable::to_string_repr
+ui/base/interaction/safe_castable.cc	14	PrintTo	builtin Debug
+ui/base/interaction/safe_castable.cc	14	operator<<	SafeCastable::to_string_repr
+ui/base/interaction/element_tracker.h	176	(file)	TrackedElement, ElementTrackerFrameworkDelegate, ElementTracker, SafeElementReference
+ui/base/interaction/element_tracker.h	176	TrackedElement::identifier	TrackedElement::identifier
+ui/base/interaction/element_tracker.h	176	TrackedElement::context	TrackedElement::context
+ui/base/interaction/element_tracker.h	176	ElementTrackerFrameworkDelegate::NotifyElementShown	ElementTrackerFrameworkDelegate::notify_element_shown
+ui/base/interaction/element_tracker.h	176	ElementTrackerFrameworkDelegate::NotifyElementActivated	ElementTrackerFrameworkDelegate::notify_element_activated
+ui/base/interaction/element_tracker.h	176	ElementTrackerFrameworkDelegate::NotifyElementHidden	ElementTrackerFrameworkDelegate::notify_element_hidden
+ui/base/interaction/element_tracker.h	176	ElementTrackerFrameworkDelegate::NotifyCustomEvent	ElementTrackerFrameworkDelegate::notify_custom_event
+ui/base/interaction/element_tracker.h	176	SafeElementReference::get	SafeElementReference::get
+ui/base/interaction/element_tracker.h	176	SafeElementReference::operator!	SafeElementReference::is_set
+ui/base/interaction/element_tracker.h	176	SafeElementReference::operator==	builtin PartialEq
+ui/base/interaction/element_tracker.h	176	SafeElementReference::operator==	SafeElementReference::eq_element
+ui/base/interaction/element_tracker.h	176	SafeElementReference::get_as	SafeElementReference::with_as
+ui/base/interaction/element_tracker.cc	509	(file)	ElementTracker thread_local instance (ELEMENT_TRACKER), ElementRef, ElementData, GcFrame
+ui/base/interaction/element_tracker.cc	509	FilterCallback	filter_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::ElementData	ElementTracker::new_element_data
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::identifier	ElementData::identifier (stored in ElementData, equal to the key)
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::context	ElementData::context (stored in ElementData, equal to the key)
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::HasElement	ElementData::has_element
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::empty	ElementData::is_empty
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::num_elements	ElementData::num_elements
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::elements	field elements
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::AddElementShownCallback	ElementTracker::subscribe
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::AddElementActivatedCallback	ElementTracker::subscribe
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::AddElementHiddenCallback	ElementTracker::subscribe
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::AddCustomEventCallback	ElementTracker::subscribe
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::NotifyElementShown	ElementTracker::notify_shown_in_data
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::NotifyElementActivated	ElementTracker::notify_activated
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::NotifyElementHidden	ElementTracker::notify_hidden_parts
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementData::NotifyCustomEvent	ElementTracker::notify_custom
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::Frame::Frame	GcFrame::new
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::Frame::~Frame	builtin Drop of GcFrame
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::Frame::Add	GcFrame::add
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::GarbageCollector	ElementTracker::new
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::AddCandidate	ElementTracker::gc_add_candidate
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::IncrementFrameCount	ElementTracker::gc_increment_frame_count
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GarbageCollector::DecrementFrameCount	ElementTracker::gc_decrement_frame_count
+ui/base/interaction/element_tracker.cc	509	TrackedElement::TrackedElement	ElementTracker::notify_shown checks CHECK(id) and CHECK(context) (a trait has no constructor, so the check runs when the element is shown)
+ui/base/interaction/element_tracker.cc	509	TrackedElement::GetScreenBounds	TrackedElement::get_screen_bounds
+ui/base/interaction/element_tracker.cc	509	TrackedElement::GetNativeView	TrackedElement::get_native_view
+ui/base/interaction/element_tracker.cc	509	TrackedElement::GetSecondaryIdentifier	TrackedElement::get_secondary_identifier
+ui/base/interaction/element_tracker.cc	509	TrackedElement::ToString	describe_tracked_element
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetElementTracker	ElementTracker::get_element_tracker
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetFrameworkDelegate	ElementTracker::get_framework_delegate
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetUniqueElement	ElementTracker::get_unique_element
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetFirstMatchingElement	ElementTracker::get_first_matching_element
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetElementInAnyContext	ElementTracker::get_element_in_any_context
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetAllMatchingElements	ElementTracker::get_all_matching_elements
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetAllMatchingElementsInAnyContext	ElementTracker::get_all_matching_elements_in_any_context
+ui/base/interaction/element_tracker.cc	509	ElementTracker::IsElementVisible	ElementTracker::is_element_visible
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetAllContextsForTesting	ElementTracker::get_all_contexts_for_testing
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetAllElementsForTesting	ElementTracker::get_all_elements_for_testing
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddAnyElementShownCallbackForTesting	ElementTracker::add_any_element_shown_callback_for_testing
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementShownCallback	ElementTracker::add_element_shown_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementShownInAnyContextCallback	ElementTracker::add_element_shown_in_any_context_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementActivatedCallback	ElementTracker::add_element_activated_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementActivatedInAnyContextCallback	ElementTracker::add_element_activated_in_any_context_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementHiddenCallback	ElementTracker::add_element_hidden_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddElementHiddenInAnyContextCallback	ElementTracker::add_element_hidden_in_any_context_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddCustomEventCallback	ElementTracker::add_custom_event_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddCustomEventInAnyContextCallback	ElementTracker::add_custom_event_in_any_context_callback
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddCustomEventCallback	ElementTracker::add_custom_event_callback_with_id
+ui/base/interaction/element_tracker.cc	509	ElementTracker::AddCustomEventInAnyContextCallback	ElementTracker::add_custom_event_in_any_context_callback_with_id
+ui/base/interaction/element_tracker.cc	509	ElementTracker::ElementTracker	ElementTracker::new
+ui/base/interaction/element_tracker.cc	509	ElementTracker::NotifyElementShown	ElementTracker::notify_shown
+ui/base/interaction/element_tracker.cc	509	ElementTracker::NotifyElementActivated	ElementTracker::notify_activated
+ui/base/interaction/element_tracker.cc	509	ElementTracker::NotifyElementHidden	ElementTracker::notify_hidden
+ui/base/interaction/element_tracker.cc	509	ElementTracker::NotifyCustomEvent	ElementTracker::notify_custom_event
+ui/base/interaction/element_tracker.cc	509	ElementTracker::GetOrAddElementData	ElementTracker::get_or_add_element_data
+ui/base/interaction/element_tracker.cc	509	ElementTracker::Unwrap	ElementIdentifier::identifier
+ui/base/interaction/element_tracker.cc	509	ElementTracker::Unwrap	CustomElementEventType::identifier
+ui/base/interaction/element_tracker.cc	509	ElementTracker::MaybeCleanup	ElementTracker::maybe_cleanup
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::SafeElementReference	builtin Default
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::SafeElementReference	SafeElementReference::from_element
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::SafeElementReference	builtin Clone
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::operator=	SafeElementReference::set
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::operator=	builtin move
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::operator=	builtin Clone
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::Subscribe	subscribe
+ui/base/interaction/element_tracker.cc	509	SafeElementReference::OnElementHidden	on_element_hidden
+ui/base/unowned_user_data/user_data_factory.h	117	(file)	UserDataFactoryWithOwner, ScopedOverride, Entries
+ui/base/unowned_user_data/user_data_factory.h	117	UserDataFactory::TypedEntry::TypedEntry	builtin struct literal of TypedEntry
+ui/base/unowned_user_data/user_data_factory.h	117	UserDataFactory::GetEntry	UserDataFactoryWithOwner::get_entry
+ui/base/unowned_user_data/user_data_factory.h	117	UserDataFactoryWithOwner::CreateInstance	UserDataFactoryWithOwner::create_instance
+ui/base/unowned_user_data/user_data_factory.h	117	UserDataFactoryWithOwner::CreateInstanceWithFactoryMethod	UserDataFactoryWithOwner::create_instance_with_factory_method
+ui/base/unowned_user_data/user_data_factory.h	117	UserDataFactoryWithOwner::AddOverrideForTesting	UserDataFactoryWithOwner::add_override_for_testing
+ui/base/unowned_user_data/user_data_factory.cc	46	(file)	UserDataFactory statics (none, factory is a shared handle)
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::ScopedOverride::~ScopedOverride	builtin Drop
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::ScopedOverride::ScopedOverride	ScopedOverride::new
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::ScopedOverride::operator=	builtin move
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::ScopedOverride::ScopedOverride	builtin Default
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::ScopedOverride::Release	ScopedOverride::drop
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::~UserDataFactory	builtin Drop of Entries
+ui/base/unowned_user_data/user_data_factory.cc	46	UserDataFactory::AddEntry	UserDataFactoryWithOwner::add_override_for_testing
+ui/base/data_transfer_policy/data_transfer_endpoint.h	52	(file)	EndpointType, DataTransferEndpointOptions, DataTransferEndpoint
+ui/base/data_transfer_policy/data_transfer_endpoint.h	52	DataTransferEndpoint::IsUrlType	DataTransferEndpoint::is_url_type
+ui/base/data_transfer_policy/data_transfer_endpoint.h	52	DataTransferEndpoint::type	DataTransferEndpoint::endpoint_type
+ui/base/data_transfer_policy/data_transfer_endpoint.h	52	DataTransferEndpoint::off_the_record	DataTransferEndpoint::off_the_record
+ui/base/data_transfer_policy/data_transfer_endpoint.h	52	DataTransferEndpoint::notify_if_restricted	DataTransferEndpoint::notify_if_restricted
+ui/base/data_transfer_policy/data_transfer_endpoint.cc	41	(file)	DataTransferEndpointOptions default (no statics)
+ui/base/data_transfer_policy/data_transfer_endpoint.cc	41	DataTransferEndpoint::DataTransferEndpoint	DataTransferEndpoint::from_url
+ui/base/data_transfer_policy/data_transfer_endpoint.cc	41	DataTransferEndpoint::DataTransferEndpoint	DataTransferEndpoint::from_type
+ui/base/data_transfer_policy/data_transfer_endpoint.cc	41	DataTransferEndpoint::GetURL	DataTransferEndpoint::get_url
+ui/base/data_transfer_policy/data_transfer_endpoint.cc	41	DataTransferEndpoint::IsSameURLWith	DataTransferEndpoint::is_same_url_with
+ui/base/data_transfer_policy/data_transfer_policy_controller.h	45	(file)	DataTransferPolicyController trait, FileInfo, PastedContent
+ui/base/data_transfer_policy/data_transfer_policy_controller.h	45	DataTransferPolicyController::IsClipboardReadAllowed	DataTransferPolicyController::is_clipboard_read_allowed
+ui/base/data_transfer_policy/data_transfer_policy_controller.h	45	DataTransferPolicyController::PasteIfAllowed	DataTransferPolicyController::paste_if_allowed
+ui/base/data_transfer_policy/data_transfer_policy_controller.h	45	DataTransferPolicyController::DropIfAllowed	DataTransferPolicyController::drop_if_allowed
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	(file)	CONTROLLERS (thread_local ControllerStack)
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	GetControllerStack	CONTROLLERS (thread_local ControllerStack)
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::Get	data_transfer_policy_controller::get
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::HasInstance	data_transfer_policy_controller::has_instance
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::DeleteInstance	data_transfer_policy_controller::delete_instance (removes the base controller from the stack; the Rust object is not deleted, its owner drops it)
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::DataTransferPolicyController	data_transfer_policy_controller::register_controller
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::~DataTransferPolicyController	builtin Drop of ControllerRegistration
+ui/base/data_transfer_policy/data_transfer_policy_controller.cc	56	DataTransferPolicyController::GetParentController	data_transfer_policy_controller::get_parent_controller
+ui/touch_selection/touch_selection_menu_runner.h	45	(file)	TouchSelectionMenuClient, TouchSelectionMenuRunner
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuClient::IsCommandIdEnabled	TouchSelectionMenuClient::is_command_id_enabled
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuClient::ExecuteCommand	TouchSelectionMenuClient::execute_command
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuClient::RunContextMenu	TouchSelectionMenuClient::run_context_menu
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuClient::ShouldShowQuickMenu	TouchSelectionMenuClient::should_show_quick_menu
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuClient::GetSelectedText	TouchSelectionMenuClient::get_selected_text
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuRunner::IsMenuAvailable	TouchSelectionMenuRunner::is_menu_available
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuRunner::OpenMenu	TouchSelectionMenuRunner::open_menu
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuRunner::CloseMenu	TouchSelectionMenuRunner::close_menu
+ui/touch_selection/touch_selection_menu_runner.h	45	TouchSelectionMenuRunner::IsRunning	TouchSelectionMenuRunner::is_running
+ui/touch_selection/touch_selection_menu_runner.cc	23	(file)	RUNNER (thread_local registry)
+ui/touch_selection/touch_selection_menu_runner.cc	23	TouchSelectionMenuClient::GetWeakPtr	touch_selection_menu_runner::get_weak_ptr
+ui/touch_selection/touch_selection_menu_runner.cc	23	TouchSelectionMenuRunner::~TouchSelectionMenuRunner	builtin Drop of RunnerRegistration
+ui/touch_selection/touch_selection_menu_runner.cc	23	TouchSelectionMenuRunner::GetInstance	touch_selection_menu_runner::get_instance
+ui/touch_selection/touch_selection_menu_runner.cc	23	TouchSelectionMenuRunner::TouchSelectionMenuRunner	touch_selection_menu_runner::register_runner

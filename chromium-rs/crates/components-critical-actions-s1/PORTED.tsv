@@ -1,0 +1,121 @@
+# C++ file	lines	function	in Rust
+components/critical_actions/core/browser/critical_action_types.h	135	(file)	ActionType, ActionSource, OpenConversationResult, FormFillType, FormFillTypes, OpenConversationSource, MetadataDropReason, MessageId, kMaxConversationAnchorIdLength, kMaxMetadataLength
+components/critical_actions/core/browser/critical_action_types.cc	332	(file)	FORM_FILL_TYPES_KEY, form_fill_type_string, ALL_FORM_FILL_TYPES
+components/critical_actions/core/browser/critical_action_types.cc	332	ParseMetadataDict	parse_metadata_dict
+components/critical_actions/core/browser/critical_action_types.cc	332	FormFillTypeFromString	form_fill_type_from_string
+components/critical_actions/core/browser/critical_action_types.cc	332	ParseFormFillTypes	parse_form_fill_types
+components/critical_actions/core/browser/critical_action_types.cc	332	GetContactInfoTypeName	contact_info_type_name
+components/critical_actions/core/browser/critical_action_types.cc	332	JoinFormFillTypeNames	CriticalActionStrings::format_narrow_list
+components/critical_actions/core/browser/critical_action_types.cc	332	GetContactInfoLabel	get_contact_info_label
+components/critical_actions/core/browser/critical_action_types.cc	332	IsGranularFormFill	is_granular_form_fill
+components/critical_actions/core/browser/critical_action_types.cc	332	GetFormFillGroup	get_form_fill_group
+components/critical_actions/core/browser/critical_action_types.cc	332	SetFormFillTypes	set_form_fill_types
+components/critical_actions/core/browser/critical_action_types.cc	332	IsValidMetadata	is_valid_metadata
+components/critical_actions/core/browser/critical_action_types.cc	332	RecordMetadataDropped	record_metadata_dropped
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::GetLabel	CriticalActionEntry::get_label
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::GetTooltip	CriticalActionEntry::get_tooltip
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::GetFormFillTypes	CriticalActionEntry::get_form_fill_types
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::AddFormFillTypes	CriticalActionEntry::add_form_fill_types
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::Builder	CriticalActionEntryBuilder::new
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetCriticalActionId	CriticalActionEntryBuilder::set_critical_action_id
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetTimestamp	CriticalActionEntryBuilder::set_timestamp
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetActionType	CriticalActionEntryBuilder::set_action_type
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetActionSource	CriticalActionEntryBuilder::set_action_source
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetConversationId	CriticalActionEntryBuilder::set_conversation_id
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetConversationAnchorId	CriticalActionEntryBuilder::set_conversation_anchor_id
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetActorTaskId	CriticalActionEntryBuilder::set_actor_task_id
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetMetadata	CriticalActionEntryBuilder::set_metadata
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::SetVisitId	CriticalActionEntryBuilder::set_visit_id
+components/critical_actions/core/browser/critical_action_types.cc	332	CriticalActionEntry::Builder::Build	CriticalActionEntryBuilder::build
+components/ttc/app/public/error_codes.h	23	(file)	ErrorCode
+components/ttc/app/public/error_codes.cc	36	(file)	ErrorCode (Display)
+components/ttc/app/public/error_codes.cc	36	operator<<	ErrorCode::fmt
+components/ttc/features.h	17	(file)	module items (TTC, TTC_LIVE_RECIPE, LIVE_RECIPE, TTC_SETUP_TIMEOUT)
+components/ttc/features.cc	16	(file)	module items (TTC, TTC_LIVE_RECIPE, LIVE_RECIPE, TTC_SETUP_TIMEOUT)
+components/ttc/app/public/server_journal_event.h	40	(file)	ServerJournalEvent, ServerJournalEventType, ServerJournalEventTrack, ServerJournalEventDetail
+components/ttc/app/public/server_journal_event.cc	11	(file)	ServerJournalEvent, ServerJournalEventType, ServerJournalEventTrack, ServerJournalEventDetail
+components/ttc/app/public/debug_sink.h	121	(file)	DebugSink trait and the frame types
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnCaptureFormat	DebugSink::on_capture_format
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnCaptureMuted	DebugSink::on_capture_muted
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnMicLevel	DebugSink::on_mic_level
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnOutputVolume	DebugSink::on_output_volume
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnClientFrame	DebugSink::on_client_frame
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnFrameDropped	DebugSink::on_frame_dropped
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnTransportStateChanged	DebugSink::on_transport_state_changed
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnServerFrame	DebugSink::on_server_frame
+components/ttc/app/public/debug_sink.h	121	DebugSink::OnRenderError	DebugSink::on_render_error
+components/ttc/app/public/page_context_types.h	54	(file)	PageRestrictionReason, TabContextInfo, SharedPageContext, RestrictedPageContext, ClearedPageContext, PageContextUpdate
+components/ttc/app/public/page_context_types.cc	58	(file)	PageRestrictionReason, TabContextInfo, SharedPageContext, RestrictedPageContext, ClearedPageContext
+components/ttc/app/public/page_context_types.cc	58	TabContextInfo::TabContextInfo	TabContextInfo::new
+components/ttc/app/public/page_context_types.cc	58	SharedPageContext::SharedPageContext	SharedPageContext::new
+components/ttc/app/public/page_context_types.cc	58	operator<<	PageRestrictionReason::fmt
+components/ttc/app/public/page_context_types.cc	58	operator<<	TabContextInfo::fmt
+components/ttc/app/public/page_context_types.cc	58	operator<<	SharedPageContext::fmt
+components/ttc/app/public/page_context_types.cc	58	operator<<	RestrictedPageContext::fmt
+components/ttc/app/public/page_context_types.cc	58	operator<<	ClearedPageContext::fmt
+components/page_content_annotations/core/page_content_annotation_type.h	24	(file)	AnnotationType, CategoryType, Category
+components/page_content_annotations/core/page_content_annotation_type.cc	17	(file)	annotation_type_to_string
+components/page_content_annotations/core/page_content_annotation_type.cc	17	AnnotationTypeToString	annotation_type_to_string
+components/page_content_annotations/core/page_content_annotations_common.h	78	(file)	WeightedIdentifier, BatchAnnotationResult, PageContentAnnotationsResult, BatchAnnotationCallback
+components/page_content_annotations/core/page_content_annotations_common.h	78	WeightedIdentifier::value	WeightedIdentifier::value
+components/page_content_annotations/core/page_content_annotations_common.h	78	WeightedIdentifier::weight	WeightedIdentifier::weight
+components/page_content_annotations/core/page_content_annotations_common.h	78	BatchAnnotationResult::input	BatchAnnotationResult::input
+components/page_content_annotations/core/page_content_annotations_common.h	78	BatchAnnotationResult::type	BatchAnnotationResult::annotation_type
+components/page_content_annotations/core/page_content_annotations_common.h	78	BatchAnnotationResult::visibility_score	BatchAnnotationResult::visibility_score
+components/page_content_annotations/core/page_content_annotations_common.cc	168	(file)	CreateEmptyBatchAnnotationResults, GenerateRapporNoisedScore, PageContentAnnotationsResult
+components/page_content_annotations/core/page_content_annotations_common.cc	168	WeightedIdentifier::WeightedIdentifier	WeightedIdentifier::new
+components/page_content_annotations/core/page_content_annotations_common.cc	168	WeightedIdentifier::operator==	WeightedIdentifier::eq
+components/page_content_annotations/core/page_content_annotations_common.cc	168	WeightedIdentifier::ToString	WeightedIdentifier::to_string_repr
+components/page_content_annotations/core/page_content_annotations_common.cc	168	WeightedIdentifier::AsValue	WeightedIdentifier::as_value
+components/page_content_annotations/core/page_content_annotations_common.cc	168	operator<<	WeightedIdentifier::fmt
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::HasOutputForType	BatchAnnotationResult::has_output_for_type
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::AsValue	BatchAnnotationResult::as_value
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::ToJSON	BatchAnnotationResult::to_json
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::ToString	BatchAnnotationResult::to_string_repr
+components/page_content_annotations/core/page_content_annotations_common.cc	168	operator<<	BatchAnnotationResult::fmt
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::CreateContentVisibilityResult	BatchAnnotationResult::create_content_visibility_result
+components/page_content_annotations/core/page_content_annotations_common.cc	168	BatchAnnotationResult::CreateEmptyAnnotationsResult	BatchAnnotationResult::create_empty_annotations_result
+components/page_content_annotations/core/page_content_annotations_common.cc	168	CreateEmptyBatchAnnotationResults	create_empty_batch_annotation_results
+components/page_content_annotations/core/page_content_annotations_common.cc	168	PageContentAnnotationsResult::CreateContentVisibilityScoreResult	PageContentAnnotationsResult::create_content_visibility_score_result
+components/page_content_annotations/core/page_content_annotations_common.cc	168	PageContentAnnotationsResult::CreateCategoryResults	PageContentAnnotationsResult::create_category_results
+components/page_content_annotations/core/page_content_annotations_common.cc	168	PageContentAnnotationsResult::GetType	PageContentAnnotationsResult::get_type
+components/page_content_annotations/core/page_content_annotations_common.cc	168	PageContentAnnotationsResult::GetContentVisibilityScore	PageContentAnnotationsResult::get_content_visibility_score
+components/page_content_annotations/core/page_content_annotations_common.cc	168	PageContentAnnotationsResult::GetCategoryResults	PageContentAnnotationsResult::get_category_results
+components/page_content_annotations/core/page_content_annotations_common.cc	168	GenerateRapporNoisedScore	generate_rappor_noised_score
+components/page_content_annotations/core/page_content_extraction_types.h	28	(file)	RefCountedAnnotatedPageContent, ExtractedPageContentResult
+components/page_content_annotations/core/page_content_extraction_types.cc	33	(file)	ExtractedPageContentResult (Default and Clone are derived)
+components/page_content_annotations/core/page_content_extraction_types.cc	33	ExtractedPageContentResult::ExtractedPageContentResult	builtin Default
+components/page_content_annotations/core/page_content_extraction_types.cc	33	ExtractedPageContentResult::ExtractedPageContentResult	ExtractedPageContentResult::new
+components/page_content_annotations/core/page_content_extraction_types.cc	33	ExtractedPageContentResult::operator=	builtin Clone
+components/page_content_annotations/core/page_stability_state.h	22	(file)	PageStabilityState
+components/page_content_annotations/core/page_stability_state.cc	36	(file)	page_stability_state_to_string
+components/page_content_annotations/core/page_stability_state.cc	36	PageStabilityStateToString	page_stability_state_to_string
+components/page_content_annotations/core/page_stability_state.cc	36	operator<<	PageStabilityState::fmt
+components/webapps/browser/navigation_capturing_log.h	25	(file)	NavigationCapturingLog
+components/webapps/browser/navigation_capturing_log.cc	33	(file)	NavigationCapturingLog
+components/webapps/browser/navigation_capturing_log.cc	33	NavigationCapturingLog::NavigationCapturingLog	NavigationCapturingLog::new
+components/webapps/browser/navigation_capturing_log.cc	33	NavigationCapturingLog::LogData	NavigationCapturingLog::log_data
+components/webapps/browser/navigation_capturing_log.cc	33	NavigationCapturingLog::GetLog	NavigationCapturingLog::get_log
+components/webapps/browser/uninstall_result_code.h	17	(file)	UninstallResultCode
+components/webapps/browser/uninstall_result_code.cc	35	(file)	UninstallResultCode
+components/webapps/browser/uninstall_result_code.cc	35	UninstallSucceeded	uninstall_succeeded
+components/webapps/browser/uninstall_result_code.cc	35	operator<<	UninstallResultCode::fmt
+components/webapps/isolated_web_apps/key_distribution/iwa_key_distribution_histograms.h	52	(file)	histogram name constants and the enums of the component
+components/webapps/isolated_web_apps/types/iwa_version.h	43	(file)	IwaVersion, IwaVersionParseError, MAX_NUMBER_OF_COMPONENTS
+components/webapps/isolated_web_apps/types/iwa_version.h	43	IwaVersion::GetString	IwaVersion::get_string
+components/webapps/isolated_web_apps/types/iwa_version.h	43	IwaVersion::version	IwaVersion::version
+components/webapps/isolated_web_apps/types/iwa_version.h	43	IwaVersion::operator<=>	IwaVersion::cmp
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	(file)	IwaVersion, IwaVersionParseError, MAX_NUMBER_OF_COMPONENTS
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	ParseIwaVersion	parse_iwa_version_string
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	ParseIwaVersion	IwaVersion::create_from_components
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	IwaVersion::Create	IwaVersion::create_from_string
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	IwaVersion::Create	IwaVersion::create_from_components
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	IwaVersion::IwaVersion	builtin private struct literal
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	IwaVersion::GetErrorString	IwaVersion::get_error_string
+components/webapps/isolated_web_apps/types/iwa_version.cc	102	operator<<	IwaVersion::fmt
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.h	45	(file)	IwaUpdateCheckAndPrepareSuccess, IwaUpdateCheckAndPrepareError, IwaUpdateCheckAndPrepareResult
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.cc	59	(file)	IwaUpdateCheckAndPrepareSuccess, IwaUpdateCheckAndPrepareError, IwaUpdateCheckAndPrepareResult
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.cc	59	IwaUpdateCheckAndPrepareSuccessToString	iwa_update_check_and_prepare_success_to_string
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.cc	59	IwaUpdateCheckAndPrepareErrorToString	iwa_update_check_and_prepare_error_to_string
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.cc	59	operator<<	IwaUpdateCheckAndPrepareSuccess::fmt
+components/webapps/isolated_web_apps/types/update_check_and_prepare_result.cc	59	operator<<	IwaUpdateCheckAndPrepareError::fmt

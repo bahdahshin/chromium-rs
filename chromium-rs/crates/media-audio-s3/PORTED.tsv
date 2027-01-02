@@ -1,0 +1,130 @@
+# C++ file	lines	function	in Rust
+media/audio/alive_checker.h	59	(file)	alive_checker.rs: AliveChecker
+media/audio/alive_checker.cc	106	(file)	alive_checker.rs: AliveChecker
+media/audio/alive_checker.cc	106	AliveChecker::AliveChecker	AliveChecker::new
+media/audio/alive_checker.cc	106	AliveChecker::AliveChecker	AliveChecker::with_power_observer_factory
+media/audio/alive_checker.cc	106	AliveChecker::AliveChecker	AliveChecker::create
+media/audio/alive_checker.cc	106	AliveChecker::~AliveChecker	builtin Drop
+media/audio/alive_checker.cc	106	AliveChecker::Start	AliveChecker::start
+media/audio/alive_checker.cc	106	AliveChecker::DetectedDead	AliveChecker::detected_dead
+media/audio/alive_checker.cc	106	AliveChecker::NotifyAlive	AliveChecker::notify_alive
+media/audio/alive_checker.cc	106	AliveChecker::CheckIfAlive	check_if_alive
+media/audio/alive_checker.cc	106	AliveChecker::SetLastAliveNotificationTimeToNow	set_last_alive_notification_time_to_now
+media/audio/audio_input_stream_data_interceptor.h	51	(file)	audio_input_stream_data_interceptor.rs: AudioInputStreamDataInterceptor
+media/audio/audio_input_stream_data_interceptor.h	51	AudioInputStreamDataInterceptor::GetUnderlyingStreamForTesting	AudioInputStreamDataInterceptor::get_underlying_stream_for_testing
+media/audio/audio_input_stream_data_interceptor.cc	81	(file)	audio_input_stream_data_interceptor.rs: AudioInputStreamDataInterceptor
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::AudioInputStreamDataInterceptor	AudioInputStreamDataInterceptor::new
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::~AudioInputStreamDataInterceptor	builtin Drop
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::Open	AudioInputStreamDataInterceptor::open
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::Start	AudioInputStreamDataInterceptor::start
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::Stop	AudioInputStreamDataInterceptor::stop
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::Close	AudioInputStreamDataInterceptor::close
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::GetMaxVolume	AudioInputStreamDataInterceptor::get_max_volume
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::SetVolume	AudioInputStreamDataInterceptor::set_volume
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::GetVolume	AudioInputStreamDataInterceptor::get_volume
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::IsMuted	AudioInputStreamDataInterceptor::is_muted
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::SetAutomaticGainControl	AudioInputStreamDataInterceptor::set_automatic_gain_control
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::GetAutomaticGainControl	AudioInputStreamDataInterceptor::get_automatic_gain_control
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::SetOutputDeviceForAec	AudioInputStreamDataInterceptor::set_output_device_for_aec
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::OnData	AudioInputCallback::on_data
+media/audio/audio_input_stream_data_interceptor.cc	81	AudioInputStreamDataInterceptor::OnError	AudioInputCallback::on_error
+media/audio/reconfigurable_audio_bus_pool.h	32	(file)	reconfigurable_audio_bus_pool.rs: ReconfigurableAudioBusPoolImpl
+media/audio/reconfigurable_audio_bus_pool.cc	53	(file)	reconfigurable_audio_bus_pool.rs: ReconfigurableAudioBusPoolImpl
+media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::ReconfigurableAudioBusPoolImpl	ReconfigurableAudioBusPoolImpl::new
+media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::GetAudioBus	ReconfigurableAudioBusPoolImpl::get_audio_bus
+media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::TryGetAudioBus	ReconfigurableAudioBusPoolImpl::try_get_audio_bus
+media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::InsertAudioBus	ReconfigurableAudioBusPoolImpl::insert_audio_bus
+media/audio/reconfigurable_audio_bus_pool.cc	53	ReconfigurableAudioBusPoolImpl::Reconfigure	ReconfigurableAudioBusPoolImpl::reconfigure
+media/renderers/decrypting_renderer.h	64	(file)	decrypting_renderer.rs: DecryptingRenderer
+media/renderers/decrypting_renderer.cc	146	(file)	decrypting_renderer.rs: DecryptingRenderer
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::DecryptingRenderer	DecryptingRenderer::new
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::~DecryptingRenderer	builtin Drop
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Initialize	DecryptingRenderer::initialize
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetCdm	DecryptingRenderer::set_cdm
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetLatencyHint	DecryptingRenderer::set_latency_hint
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPreservesPitch	DecryptingRenderer::set_preserves_pitch
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetWasPlayedWithUserActivationAndHighMediaEngagement	DecryptingRenderer::set_was_played_with_user_activation_and_high_media_engagement
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::Flush	DecryptingRenderer::flush
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::StartPlayingFrom	DecryptingRenderer::start_playing_from
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetPlaybackRate	DecryptingRenderer::set_playback_rate
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::SetVolume	DecryptingRenderer::set_volume
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetMediaTime	DecryptingRenderer::get_media_time
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnTracksChanged	DecryptingRenderer::on_tracks_changed
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::GetRendererType	DecryptingRenderer::get_renderer_type
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::CreateAndInitializeDecryptingMediaResource	create_and_initialize
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::InitializeRenderer	initialize_renderer
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasEncryptedStream	has_encrypted_stream
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::HasDecryptingMediaResourceForTesting	DecryptingRenderer::has_decrypting_media_resource_for_testing
+media/renderers/decrypting_renderer.cc	146	DecryptingRenderer::OnWaiting	on_waiting
+cc/tiles/mipmap_util.h	18	(file)	mipmap_util.rs: MipMapUtil
+cc/tiles/mipmap_util.cc	68	(file)	mipmap_util.rs: scale_axis_to_mip_level (private) and the MipMapUtil type
+cc/tiles/mipmap_util.cc	68	ScaleAxisToMipLevel	scale_axis_to_mip_level
+cc/tiles/mipmap_util.cc	68	MipMapUtil::GetLevelForSize	MipMapUtil::get_level_for_size
+cc/tiles/mipmap_util.cc	68	MipMapUtil::GetScaleAdjustmentForLevel	MipMapUtil::get_scale_adjustment_for_level
+cc/tiles/mipmap_util.cc	68	MipMapUtil::GetSizeForLevel	MipMapUtil::get_size_for_level
+cc/tiles/mipmap_util.cc	68	MipMapUtil::GetScaleAdjustmentForSize	MipMapUtil::get_scale_adjustment_for_size
+cc/metrics/shared_metrics_buffer.h	30	(file)	shared_metrics_buffer.rs: SharedMetricsBuffer
+cc/metrics/shared_metrics_buffer.h	30	SharedMetricsBuffer::Read	SharedMetricsBuffer::read
+cc/metrics/shared_metrics_buffer.h	30	SharedMetricsBuffer::Write	SharedMetricsBuffer::write
+cc/slim/damage_data.h	19	(file)	damage_data.rs: DamageData, RenderPassDamageData, FrameDamageData
+cc/slim/damage_data.cc	12	(file)	damage_data.rs
+cc/slim/damage_data.cc	12	DamageData::DamageData	DamageData::new
+cc/slim/damage_data.cc	12	SortRenderPassDamageData	sort_render_pass_damage_data
+cc/slim/filter.h	35	(file)	filter.rs: FilterType
+cc/slim/filter.h	35	Filter::CreateBrightness	Filter::create_brightness
+cc/slim/filter.h	35	Filter::CreateSaturation	Filter::create_saturation
+cc/slim/filter.h	35	Filter::CreateBlur	Filter::create_blur
+cc/slim/filter.h	35	Filter::type	Filter::filter_type
+cc/slim/filter.h	35	Filter::amount	Filter::amount
+cc/slim/filter.h	35	Filter::tile_mode	Filter::tile_mode
+cc/slim/filter.cc	8	(file)	builtin derive(Clone, Copy, PartialEq)
+cc/slim/filter.cc	8	Filter::Filter	builtin Filter::new
+cc/mojom/browser_controls_state_mojom_traits.h	36	(file)	browser_controls_state_mojom_traits.rs: to_mojom, from_mojom
+cc/mojom/browser_controls_state_mojom_traits.h	36	EnumTraits<cc::mojom::BrowserControlsState, cc::BrowserControlsState>::ToMojom	to_mojom
+cc/mojom/browser_controls_state_mojom_traits.h	36	EnumTraits<cc::mojom::BrowserControlsState, cc::BrowserControlsState>::FromMojom	from_mojom
+cc/paint/clear_for_opaque_raster.h	19	(file)	clear_for_opaque_raster.rs
+cc/paint/clear_for_opaque_raster.cc	52	(file)	clear_for_opaque_raster.rs
+cc/paint/clear_for_opaque_raster.cc	52	CalculateClearForOpaqueRasterRects	calculate_clear_for_opaque_raster_rects
+media/mojo/mojom/overlay_info_mojom_traits.h	25	(file)	overlay_info_mojom_traits.rs: to_mojom, from_mojom
+media/mojo/mojom/overlay_info_mojom_traits.h	25	StructTraits<media::mojom::OverlayInfoDataView, media::OverlayInfo>::routing_token	to_mojom
+media/mojo/mojom/overlay_info_mojom_traits.h	25	StructTraits<media::mojom::OverlayInfoDataView, media::OverlayInfo>::is_fullscreen	to_mojom
+media/mojo/mojom/overlay_info_mojom_traits.h	25	StructTraits<media::mojom::OverlayInfoDataView, media::OverlayInfo>::is_persistent_video	to_mojom
+media/mojo/mojom/overlay_info_mojom_traits.cc	13	(file)	overlay_info_mojom_traits.rs: from_mojom
+media/mojo/mojom/overlay_info_mojom_traits.cc	13	StructTraits::Read	from_mojom
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	(file)	video_aspect_ratio_mojom_traits.rs: to_mojom, from_mojom, VideoAspectRatioParts (the impl for media_base_s3::VideoAspectRatio is missing: no accessors)
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::type	to_mojom_type
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::value	to_mojom_value
+media/mojo/mojom/video_aspect_ratio_mojom_traits.h	36	StructTraits<media::mojom::VideoAspectRatioDataView, media::VideoAspectRatio>::Read	from_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	(file)	video_color_space_mojom_traits.rs: to_mojom, from_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::primaries	to_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::transfer	to_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::matrix	to_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::range	to_mojom
+media/mojo/mojom/video_color_space_mojom_traits.h	35	StructTraits<media::mojom::VideoColorSpaceDataView, media::VideoColorSpace>::Read	from_mojom
+media/mojo/services/mojo_video_encoder_metrics_provider_service.h	31	(file)	mojo_video_encoder_metrics_provider_service.rs: MojoVideoEncoderMetricsProviderService
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	(file)	mojo_video_encoder_metrics_provider_service.rs: MojoVideoEncoderMetricsProviderService
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::EncoderMetricsHandler	EncoderMetricsHandler::new
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::~EncoderMetricsHandler	EncoderMetricsHandler::drop
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::EncoderMetricsHandler	builtin move constructor
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::SetEncodedFrameCount	EncoderMetricsHandler::set_encoded_frame_count
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::SetError	EncoderMetricsHandler::set_error
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::ReportMetrics	EncoderMetricsHandler::drop
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::ReportUKM	EncoderMetricsHandler::report_ukm
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::UseCaseStr	EncoderMetricsHandler::use_case_str
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::EncoderMetricsHandler::ReportUMA	EncoderMetricsHandler::report_uma
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::Create	MojoVideoEncoderMetricsProviderService::create
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::MojoVideoEncoderMetricsProviderService	MojoVideoEncoderMetricsProviderService::new
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::Initialize	MojoVideoEncoderMetricsProviderService::initialize
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::SetEncodedFrameCount	MojoVideoEncoderMetricsProviderService::set_encoded_frame_count
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::SetError	MojoVideoEncoderMetricsProviderService::set_error
+media/mojo/services/mojo_video_encoder_metrics_provider_service.cc	193	MojoVideoEncoderMetricsProviderService::Complete	MojoVideoEncoderMetricsProviderService::complete
+media/video/alpha_video_encoder_wrapper.h	49	(file)	alpha_video_encoder_wrapper.rs: AlphaVideoEncoderWrapper
+media/video/alpha_video_encoder_wrapper.cc	185	(file)	alpha_video_encoder_wrapper.rs: AlphaVideoEncoderWrapper, wrap_as_i420_video_frame
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::AlphaVideoEncoderWrapper	AlphaVideoEncoderWrapper::new
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::Initialize	AlphaVideoEncoderWrapper::initialize
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::Encode	AlphaVideoEncoderWrapper::encode
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::ChangeOptions	AlphaVideoEncoderWrapper::change_options
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::~AlphaVideoEncoderWrapper	builtin Drop
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::Flush	AlphaVideoEncoderWrapper::flush
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::YuvOutputCallback	output_recorder
+media/video/alpha_video_encoder_wrapper.cc	185	AlphaVideoEncoderWrapper::AlphaOutputCallback	output_recorder

@@ -1,0 +1,27 @@
+[package]
+name = "chromeos-ash-s41"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/services/device_sync/proto"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s17 = { path = "../chromeos-ash-s17" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s40 = { path = "../chromeos-ash-s40" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-bluetooth-s6 = { path = "../device-bluetooth-s6" }
+device-fido-s2 = { path = "../device-fido-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

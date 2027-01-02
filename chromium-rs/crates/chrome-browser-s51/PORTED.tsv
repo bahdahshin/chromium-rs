@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/dbus/smb_fs_service_provider.h	25	(file)	missing needs the dbus ExportedObject and MethodCall reader, and PendingConnectionManager::OpenIpcChannel, as traits; not written
+chrome/browser/ash/dbus/smb_fs_service_provider.cc	54	(file)	missing needs the dbus ExportedObject and MethodCall reader, and PendingConnectionManager::OpenIpcChannel, as traits; not written
+chrome/browser/ash/dbus/smb_fs_service_provider.cc	54	SmbFsServiceProvider::Start	missing needs the dbus ExportedObject and MethodCall reader, and PendingConnectionManager::OpenIpcChannel, as traits; not written
+chrome/browser/ash/dbus/smb_fs_service_provider.cc	54	SmbFsServiceProvider::HandleOpenIpcChannel	missing needs the dbus ExportedObject and MethodCall reader, and PendingConnectionManager::OpenIpcChannel, as traits; not written
+chrome/browser/ash/input_method/diacritics_insensitive_string_comparator.h	21	(file)	missing needs base::i18n::Transliterator (no crate provides CreateTransliterator); not written
+chrome/browser/ash/input_method/diacritics_insensitive_string_comparator.cc	21	(file)	missing needs base::i18n::Transliterator (no crate provides CreateTransliterator); not written
+chrome/browser/ash/input_method/diacritics_insensitive_string_comparator.cc	21	DiacriticsInsensitiveStringComparator::DiacriticsInsensitiveStringComparator	missing needs base::i18n::Transliterator (no crate provides CreateTransliterator); not written
+chrome/browser/ash/input_method/diacritics_insensitive_string_comparator.cc	21	DiacriticsInsensitiveStringComparator::Equal	missing needs base::i18n::Transliterator (no crate provides CreateTransliterator); not written
+chrome/browser/ash/input_method/input_method_options_observer.h	18	(file)	OnInputMethodOptionsChanged, InputMethodOptionsObserver
+chrome/browser/ash/input_method/input_method_options_observer.cc	12	(file)	InputMethodOptionsObserver
+chrome/browser/ash/input_method/input_method_options_observer.cc	12	InputMethodOptionsObserver::InputMethodOptionsObserver	InputMethodOptionsObserver::new
+chrome/browser/ash/input_method/input_method_options_observer.cc	12	InputMethodOptionsObserver::Observe	InputMethodOptionsObserver::observe
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.h	25	(file)	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	(file)	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::AddSettingsObserver	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::PrepareTrustedValues	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::GetBoolean	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::GetInteger	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::GetList	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/ash/policy/reporting/metrics_reporting/cros_reporting_settings.cc	33	CrosReportingSettings::GetReportingEnabled	missing needs the policy settings observer and trusted values API; not written
+chrome/browser/browser_switcher/alternative_browser_driver.h	47	(file)	missing needs process launch for the alternative browser; not written
+chrome/browser/browser_switcher/alternative_browser_driver.h	47	AlternativeBrowserDriver::TryLaunch	missing needs process launch for the alternative browser; not written
+chrome/browser/browser_switcher/alternative_browser_driver.h	47	AlternativeBrowserDriver::GetBrowserName	missing needs process launch for the alternative browser; not written
+chrome/browser/browser_switcher/alternative_browser_driver.h	47	AlternativeBrowserDriver::GetBrowserType	missing needs process launch for the alternative browser; not written
+chrome/browser/crash_upload_list/crash_upload_list_chromeos.h	21	(file)	missing needs the crash upload list base class and JSON log parsing; not written
+chrome/browser/crash_upload_list/crash_upload_list_chromeos.cc	28	(file)	missing needs the crash upload list base class and JSON log parsing; not written
+chrome/browser/crash_upload_list/crash_upload_list_chromeos.cc	28	CrashUploadListChromeOS::CrashUploadListChromeOS	missing needs the crash upload list base class and JSON log parsing; not written
+chrome/browser/crash_upload_list/crash_upload_list_chromeos.cc	28	CrashUploadListChromeOS::TryParseJsonLogEntry	missing needs the crash upload list base class and JSON log parsing; not written
+chrome/browser/crash_upload_list/crash_upload_list_chromeos.cc	28	CrashUploadListChromeOS::CrashUploadInfo::CrashUploadInfo	missing needs the crash upload list base class and JSON log parsing; not written
+chrome/browser/glic/media/glic_media_link_helper.h	29	(file)	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.h	29	GlicMediaLinkHelper::web_contents	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	(file)	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	IsSupportedYouTubeHost	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::GlicMediaLinkHelper	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::MaybeReplaceNavigation	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::ExtractTimeFromQueryIfExists	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::ExtractVideoNameIfExists	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::YouTubeEmbedHelper	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::YouTubeHelper	missing needs WebContents and media session access as traits; not written
+chrome/browser/glic/media/glic_media_link_helper.cc	119	GlicMediaLinkHelper::GetMediaSessionIfExists	missing needs WebContents and media session access as traits; not written
+chrome/browser/media/autoplay_policy_status_observer.h	38	(file)	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/autoplay_policy_status_observer.cc	30	(file)	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/autoplay_policy_status_observer.cc	30	AutoplayPolicyStatusObserver::AutoplayPolicyStatusObserver	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/autoplay_policy_status_observer.cc	30	AutoplayPolicyStatusObserver::SetPolicyStatus	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/autoplay_policy_status_observer.cc	30	AutoplayPolicyStatusObserver::PrimaryPageChanged	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/autoplay_policy_status_observer.cc	30	AutoplayPolicyStatusObserver::MediaStartedPlaying	missing needs the autoplay policy observer (WebContents, media session); not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	(file)	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	ThumbnailCapturer::Consumer::OnRecurrentCaptureResult	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	ThumbnailCapturer::Consumer::OnSourceListUpdated	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	ThumbnailCapturer::Start	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	ThumbnailCapturer::GetFrameDeliveryMethod	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.h	36	ThumbnailCapturer::GetSourceList	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	(file)	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	ThumbnailCapturer::SetMaxFrameRate	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	ThumbnailCapturer::GetDelegatedSourceListController	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	ThumbnailCapturer::CaptureFrame	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	ThumbnailCapturer::SelectSource	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/thumbnail_capturer.cc	19	ThumbnailCapturer::SelectSources	missing needs the desktop capturer interface and thumbnail image types; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.h	22	(file)	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	(file)	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::DesktopCapturerWrapper	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::Start	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::GetFrameDeliveryMethod	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::GetDelegatedSourceListController	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::CaptureFrame	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::GetSourceList	missing needs the desktop capturer interface; not written
+chrome/browser/media/webrtc/desktop_capturer_wrapper.cc	28	DesktopCapturerWrapper::SelectSource	missing needs the desktop capturer interface; not written
+chrome/browser/metrics/structured/chrome_event_storage.h	25	(file)	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	(file)	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	ChromeEventStorage::AddEvent	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	ChromeEventStorage::TakeEvents	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	ChromeEventStorage::RecordedEventsCount	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	ChromeEventStorage::Purge	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/metrics/structured/chrome_event_storage.cc	24	ChromeEventStorage::CopyEvents	missing needs the structured metrics event storage and pref service; not written
+chrome/browser/notifications/scheduler/internal/icon_converter_result.h	26	(file)	icon_converter_result.rs: EncodeResult and DecodeResult structs
+chrome/browser/notifications/scheduler/internal/icon_converter_result.cc	19	(file)	icon_converter_result.rs: constructors are EncodeResult::new and DecodeResult::new; destructors are Drop-free
+chrome/browser/notifications/scheduler/internal/icon_converter_result.cc	19	EncodeResult::EncodeResult	EncodeResult::new
+chrome/browser/notifications/scheduler/internal/icon_converter_result.cc	19	EncodeResult::operator==	EncodeResult::eq (PartialEq)
+chrome/browser/notifications/scheduler/internal/icon_converter_result.cc	19	DecodeResult::DecodeResult	DecodeResult::new
+chrome/browser/notifications/scheduler/internal/icon_converter_result.cc	19	DecodeResult::operator==	DecodeResult::eq (PartialEq)
+chrome/browser/notifications/scheduler/public/display_agent.h	25	(file)	missing needs NotificationData and the notification display interface; not written
+chrome/browser/notifications/scheduler/public/display_agent.h	25	DisplayAgent::ShowNotification	missing needs NotificationData and the notification display interface; not written
+chrome/browser/notifications/scheduler/public/display_agent.cc	19	(file)	missing needs NotificationData and the notification display interface; not written
+chrome/browser/notifications/scheduler/public/display_agent.cc	19	DisplayAgentDefault::ShowNotification	missing needs NotificationData and the notification display interface; not written
+chrome/browser/notifications/scheduler/public/display_agent.cc	19	DisplayAgent::Create	missing needs NotificationData and the notification display interface; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.h	35	(file)	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.h	35	CrossOriginNavigationObserver::TriggerCrossOriginNavigationForTesting	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	(file)	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	BuildAllowedMainDomains	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	CrossOriginNavigationObserver::CrossOriginNavigationObserver	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	CrossOriginNavigationObserver::NavigationEntryCommitted	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	CrossOriginNavigationObserver::IsNavigationAllowed	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/password_manager/password_change/cross_origin_navigation_observer.cc	80	CrossOriginNavigationObserver::NotifyCrossOriginNavigation	missing needs WebContents navigation observer as a trait; not written
+chrome/browser/policy/client_data_delegate_desktop.h	17	(file)	ClientDataDelegateDesktop
+chrome/browser/policy/client_data_delegate_desktop.cc	16	(file)	ClientDataDelegateDesktop
+chrome/browser/policy/client_data_delegate_desktop.cc	16	ClientDataDelegateDesktop::FillRegisterBrowserRequest	ClientDataDelegateDesktop::fill_register_browser_request
+chrome/browser/safe_browsing/client_side_detection/intelligent_scan_delegate/client_side_detection_intelligent_scan_delegate_desktop.h	26	(file)	missing needs the intelligent scan delegate base class and the OS helpers; not written
+chrome/browser/safe_browsing/client_side_detection/intelligent_scan_delegate/client_side_detection_intelligent_scan_delegate_desktop.cc	26	(file)	missing needs the intelligent scan delegate base class and the OS helpers; not written
+chrome/browser/safe_browsing/client_side_detection/intelligent_scan_delegate/client_side_detection_intelligent_scan_delegate_desktop.cc	26	ClientSideDetectionIntelligentScanDelegateDesktop:: ClientSideDetectionIntelligentScanDelegateDesktop	missing needs the intelligent scan delegate base class and the OS helpers; not written
+chrome/browser/safe_browsing/client_side_detection/intelligent_scan_delegate/client_side_detection_intelligent_scan_delegate_desktop.cc	26	ClientSideDetectionIntelligentScanDelegateDesktop::GetServerModelVersion	missing needs the intelligent scan delegate base class and the OS helpers; not written
+chrome/browser/safe_browsing/client_side_detection/intelligent_scan_delegate/client_side_detection_intelligent_scan_delegate_desktop.cc	26	ClientSideDetectionIntelligentScanDelegateDesktop:: ShouldRequestIntelligentScanForPlatformTrigger	missing needs the intelligent scan delegate base class and the OS helpers; not written
+chrome/browser/storage_access_api/site_pair_cache.h	23	(file)	site_pair_cache.rs: SitePairCache fields (origin and site layers); the default constructor is SitePairCache::new
+chrome/browser/storage_access_api/site_pair_cache.cc	17	(file)	site_pair_cache.rs: constructors and destructor are Default and Drop-free BTreeSets
+chrome/browser/storage_access_api/site_pair_cache.cc	17	SitePairCache::Insert	SitePairCache::insert
+chrome/browser/storage_access_api/site_pair_cache.cc	17	SitePairCache::Clear	SitePairCache::clear
+chrome/browser/ui/autofill/email_verifier/email_verification_prompt_utils.h	14	(file)	email_verification_prompt_utils.rs: EmailVerificationPromptBody struct; the EmailVerifierStrings trait takes the l10n_util lookups; MessageId enum without build-time numbers
+chrome/browser/ui/autofill/email_verifier/email_verification_prompt_utils.cc	23	(file)	email_verification_prompt_utils.rs: MessageId enum
+chrome/browser/ui/autofill/email_verifier/email_verification_prompt_utils.cc	23	FormatEmailVerificationPromptBody	format_email_verification_prompt_body
+chrome/browser/ui/confirm_bubble_model.h	22	(file)	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.h	22	ConfirmBubbleModel::GetTitle	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.h	22	ConfirmBubbleModel::GetMessageText	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	(file)	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::GetButtonLabel	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::Accept	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::Cancel	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::GetLinkText	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::GetHelpPageURL	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/confirm_bubble_model.cc	21	ConfirmBubbleModel::OpenHelpPage	missing needs the confirm bubble model base class and its text types; not written
+chrome/browser/ui/frame/window_frame_util.h	20	(file)	window_frame_util.rs: WindowFrameUtil constants; SkAlpha is u8; private constructor is the private tuple field
+chrome/browser/ui/frame/window_frame_util.cc	13	(file)	window_frame_util.rs: constants and the SK_AlphaOPAQUE value (255, SkColor.h not in tree)
+chrome/browser/ui/frame/window_frame_util.cc	13	WindowFrameUtil::CalculateWindowsCaptionButtonBackgroundAlpha	WindowFrameUtil::calculate_windows_caption_button_background_alpha
+chrome/browser/ui/frame/window_frame_util.cc	13	WindowFrameUtil::GetWindowsCaptionButtonAreaSize	WindowFrameUtil::get_windows_caption_button_area_size
+chrome/services/util_win/uia_window_identity.h	12	(file)	other-system Windows
+chrome/services/util_win/uia_window_identity.cc	34	(file)	other-system Windows
+chrome/services/util_win/uia_window_identity.cc	34	IsChromeWindowClass	other-system Windows
+chrome/services/util_win/uia_window_identity.cc	34	IsExpectedWindow	other-system Windows
+remoting/host/chromeos/skia_bitmap_desktop_frame.h	22	(file)	missing needs the desktop frame base class (remoting-host); not written
+remoting/host/chromeos/skia_bitmap_desktop_frame.cc	24	(file)	missing needs the desktop frame base class (remoting-host); not written
+remoting/host/chromeos/skia_bitmap_desktop_frame.cc	24	SkiaBitmapDesktopFrame::Create	missing needs the desktop frame base class (remoting-host); not written
+remoting/host/chromeos/skia_bitmap_desktop_frame.cc	24	SkiaBitmapDesktopFrame::SkiaBitmapDesktopFrame	missing needs the desktop frame base class (remoting-host); not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	(file)	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::rX	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::rY	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::gX	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::gY	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::bX	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::bY	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::wX	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::wY	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/public/mojom/skcolorspace_primaries_mojom_traits.h	55	StructTraits<skia::mojom::SkColorSpacePrimariesDataView, ::SkColorSpacePrimaries>::Read	missing needs the generated mojom traits for SkColorSpacePrimaries; not written
+skia/ext/skcolorspace_ext.h	7	(file)	skcolorspace_ext.rs: SkColorSpaceApi trait; the ColorSpace struct of third-party-api implements it
+skia/ext/skcolorspace_ext.cc	48	(file)	skcolorspace_ext.rs: tolerance constants 0.001 and 0.01 as in the C++
+skia/ext/skcolorspace_ext.cc	48	ApproximatelyEqual	approximately_equal
+ui/base/webui/i18n_source_stream.h	38	(file)	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	(file)	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	I18nSourceStream::~I18nSourceStream	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	I18nSourceStream::Create	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	I18nSourceStream::I18nSourceStream	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	I18nSourceStream::GetTypeAsString	missing needs the i18n template replacement and the source stream base class; not written
+ui/base/webui/i18n_source_stream.cc	48	I18nSourceStream::FilterData	missing needs the i18n template replacement and the source stream base class; not written
+ui/gl/scoped_gl_framebuffer.h	15	(file)	scoped_gl_framebuffer.rs: ScopedGlFramebuffer struct; DeleteGLFramebufferTraits is its Drop
+ui/gl/scoped_gl_framebuffer.cc	21	(file)	scoped_gl_framebuffer.rs: INVALID_FRAMEBUFFER constant and the current-context slot
+ui/gl/scoped_gl_framebuffer.cc	21	DeleteGLFramebufferTraits::InvalidValue	INVALID_FRAMEBUFFER (0)
+ui/gl/scoped_gl_framebuffer.cc	21	DeleteGLFramebufferTraits::Free	ScopedGlFramebuffer::drop
+ui/gl/scoped_gl_framebuffer.cc	21	CreateScopedGLFramebuffer	create_scoped_gl_framebuffer
+ui/display/mojom/screen_infos_mojom_traits.h	30	(file)	missing needs the generated mojom traits for ScreenInfos; not written
+ui/display/mojom/screen_infos_mojom_traits.h	30	StructTraits<display::mojom::ScreenInfosDataView, display::ScreenInfos>::screen_infos	missing needs the generated mojom traits for ScreenInfos; not written
+ui/display/mojom/screen_infos_mojom_traits.h	30	StructTraits<display::mojom::ScreenInfosDataView, display::ScreenInfos>::current_display_id	missing needs the generated mojom traits for ScreenInfos; not written
+ui/display/mojom/screen_infos_mojom_traits.h	30	StructTraits<display::mojom::ScreenInfosDataView, display::ScreenInfos>::system_cursor_size	missing needs the generated mojom traits for ScreenInfos; not written
+ui/display/mojom/screen_infos_mojom_traits.cc	19	(file)	missing needs the generated mojom traits for ScreenInfos; not written
+ui/display/mojom/screen_infos_mojom_traits.cc	19	StructTraits:: Read	missing needs the generated mojom traits for ScreenInfos; not written
+media/cdm/cenc_decryptor.h	12	(file)	decrypt_cenc_buffer
+media/cdm/cenc_decryptor.cc	86	(file)	REQUIRED_KEY_BYTES, ClearBytesBufferSel
+media/cdm/cenc_decryptor.cc	86	CopySubsamples	copy_subsamples
+media/cdm/cenc_decryptor.cc	86	DecryptCencBuffer	decrypt_cenc_buffer
+media/base/demuxer_memory_limit_cast.cc	55	(file)	demuxer_memory_limit_cast.rs: base::ByteSize is usize
+media/base/demuxer_memory_limit_cast.cc	55	GetDemuxerStreamAudioMemoryLimit	get_demuxer_stream_audio_memory_limit
+media/base/demuxer_memory_limit_cast.cc	55	GetDemuxerStreamVideoMemoryLimit	get_demuxer_stream_video_memory_limit
+media/base/demuxer_memory_limit_cast.cc	55	GetDemuxerMemoryLimit	get_demuxer_memory_limit

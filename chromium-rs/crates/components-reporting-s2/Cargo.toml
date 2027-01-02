@@ -1,0 +1,31 @@
+[package]
+name = "components-reporting-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/reporting/util"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-download-s2 = { path = "../components-download-s2" }
+components-enterprise-s1 = { path = "../components-enterprise-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-send-tab-to-self-s1 = { path = "../components-send-tab-to-self-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-skills-s1 = { path = "../components-skills-s1" }
+components-variations-s2 = { path = "../components-variations-s2" }
+third-party-api = { path = "../third-party-api" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+url-s2 = { path = "../url-s2" }

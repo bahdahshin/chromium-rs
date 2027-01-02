@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+components/download/public/background_service/features.h	19	(file)	(file) DOWNLOAD_SERVICE_FEATURE, BACKGROUND_FETCH_CORS_ENFORCEMENT, PAUSE_PREDICTION_MODEL_DOWNLOADS_DURING_NAVIGATION and the two FeatureParam constants
+components/download/public/background_service/features.cc	20	(file)	(file) the same feature constants, with their names and default states
+components/download/internal/background_service/config.h	63	(file)	(file) the config name constants, DEFAULT_NAVIGATION_COMPLETION_DELAY and DEFAULT_NAVIGATION_TIMEOUT_DELAY, and struct Configuration
+components/download/internal/background_service/config.cc	112	(file)	(file) the default values of the constructor and the constants of the Finch defaults
+components/download/internal/background_service/config.cc	112	GetFinchConfigUInt	get_finch_config_u32
+components/download/internal/background_service/config.cc	112	Configuration::CreateFromFinch	create_from_finch
+components/download/internal/background_service/config.cc	112	Configuration::Configuration	default
+components/download/public/background_service/client.h	69	(file)	(file) trait Client, FailureReason, GetUploadDataCallback and DownloadRequestParameters
+components/download/public/background_service/client.h	69	Client::OnServiceInitialized	on_service_initialized
+components/download/public/background_service/client.h	69	Client::OnServiceUnavailable	on_service_unavailable
+components/download/public/background_service/client.h	69	Client::OnDownloadSucceeded	on_download_succeeded
+components/download/public/background_service/client.h	69	Client::CanServiceRemoveDownloadedFile	can_service_remove_downloaded_file
+components/download/public/background_service/client.h	69	Client::GetUploadData	get_upload_data
+components/download/public/background_service/client.cc	24	(file)	(file) the default methods of Client and the default ctor of DownloadRequestParameters
+components/download/public/background_service/client.cc	24	Client::OnDownloadStarted	on_download_started
+components/download/public/background_service/client.cc	24	Client::OnDownloadUpdated	on_download_updated
+components/download/public/background_service/client.cc	24	Client::OnDownloadFailed	on_download_failed
+components/download/public/background_service/client.cc	24	Client::RequiresCustomRequestParameters	requires_custom_request_parameters
+components/download/public/background_service/clients.h	27	(file)	(file) enum DownloadClient and DownloadClientMap
+components/download/public/background_service/clients.cc	29	(file)	(file) the string table of BackgroundDownloadClientToString
+components/download/public/background_service/clients.cc	29	BackgroundDownloadClientToString	background_download_client_to_string
+components/download/public/background_service/download_params.h	102	(file)	(file) SchedulingParams, RequestParams, DownloadParams, Priority, NetworkRequirements, BatteryRequirements, StartResult and CustomData
+components/download/public/background_service/download_params.cc	25	(file)	(file) the constructors and the equality of the parameter types
+components/download/public/background_service/download_params.cc	25	SchedulingParams::SchedulingParams	default
+components/download/public/background_service/download_params.cc	25	RequestParams::RequestParams	new
+components/download/public/background_service/download_params.cc	25	DownloadParams::DownloadParams	default
+components/download/internal/background_service/entry.h	51	(file)	(file) struct Entry state enum and the fields of the entry
+components/download/internal/background_service/entry.cc	70	(file)	(file) the constant and the helper functions of entry.cc
+components/download/internal/background_service/entry.cc	70	AreHeadersEqual	are_headers_equal
+components/download/internal/background_service/entry.cc	70	Entry::Entry	default
+components/download/internal/background_service/entry.cc	70	Entry::Entry	from_params
+components/download/internal/background_service/entry.cc	70	Entry::operator==	eq
+components/download/internal/background_service/entry.cc	70	Entry::EstimateMemoryUsage	estimate_memory_usage
+components/download/internal/background_service/proto_conversions.h	45	(file)	(file) struct ProtoConversions, with its conversions as associated functions, and the proto messages of proto.rs
+components/download/internal/background_service/proto_conversions.cc	347	(file)	(file) the conversions, the RawHeaderDeps helper, and the unit tests
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::RequestStateToProto	request_state_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::RequestStateFromProto	request_state_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::DownloadClientToProto	download_client_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::DownloadClientFromProto	download_client_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::NetworkRequirementsFromProto	network_requirements_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::NetworkRequirementsToProto	network_requirements_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::BatteryRequirementsFromProto	battery_requirements_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::BatteryRequirementsToProto	battery_requirements_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::SchedulingPriorityFromProto	scheduling_priority_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::SchedulingPriorityToProto	scheduling_priority_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::SchedulingParamsFromProto	scheduling_params_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::SchedulingParamsToProto	scheduling_params_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::RequestParamsFromProto	request_params_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::RequestParamsToProto	request_params_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::EntryFromProto	entry_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::EntryToProto	entry_to_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::EntryVectorFromProto	entry_vector_from_proto
+components/download/internal/background_service/proto_conversions.cc	347	ProtoConversions::EntryVectorToProto	entry_vector_to_proto
+components/download/public/common/download_path_reservation_tracker.h	55	(file)	(file) enum PathValidationResult, MAX_UNIQUE_FILES, FilenameConflictAction, the callback types and the trait DownloadPathReservationTracker
+components/download/public/common/download_path_reservation_tracker.h	55	IsPathValidationSuccessful	is_path_validation_successful
+components/data_sharing/public/logger.h	39	(file)	(file) trait Logger, trait Observer and struct Entry
+components/data_sharing/public/logger.h	39	Logger::Observer::OnNewLog	on_new_log
+components/data_sharing/public/logger.h	39	Logger::AddObserver	add_observer
+components/data_sharing/public/logger.h	39	Logger::RemoveObserver	remove_observer
+components/data_sharing/public/logger.h	39	Logger::ShouldEnableDebugLogs	should_enable_debug_logs
+components/data_sharing/public/logger.h	39	Logger::Log	log
+components/data_sharing/public/logger.cc	14	(file)	(file) the Entry constructor of logger.cc, with the derived equality
+components/data_sharing/public/logger.cc	14	Logger::Entry::Entry	new
+components/sqlite_vfs/pending_file_set.h	28	(file)	(file) struct PendingFileSet and the file handle type File
+components/sqlite_vfs/pending_file_set.cc	25	(file)	(file) the special members, which Rust provides
+components/sqlite_vfs/pending_file_set.cc	25	PendingFileSet::ComputeTotalFileSize	compute_total_file_size
+components/sqlite_vfs/pending_file_set.cc	25	PendingFileSet::IsNewDatabase	is_new_database
+components/unexportable_keys/background_task_type.h	22	(file)	(file) enum BackgroundTaskType
+components/unexportable_keys/background_task_type.cc	31	(file)	(file) the suffix table
+components/unexportable_keys/background_task_type.cc	31	GetBackgroundTaskTypeSuffixForHistograms	get_background_task_type_suffix_for_histograms
+components/browser_actuator/public/browser_actuator_task_client.h	47	(file)	(file) trait BrowserActuatorTaskClient, Observer, UseCase, CompletionStatus, ExecutionMode, StartTaskOptions and Result
+components/browser_actuator/public/browser_actuator_task_client.h	47	BrowserActuatorTaskClient::Observer::OnTaskCompleted	on_task_completed
+components/browser_actuator/public/browser_actuator_task_client.h	47	BrowserActuatorTaskClient::StartTask	start_task
+components/browser_actuator/public/browser_actuator_task_client.h	47	BrowserActuatorTaskClient::Cancel	cancel
+components/browser_actuator/public/browser_actuator_task_client.cc	11	(file)	(file) the default methods of the observer and the constructors
+components/browser_actuator/public/browser_actuator_task_client.cc	11	BrowserActuatorTaskClient::Observer::OnTaskStarted	on_task_started
+components/browser_actuator/public/browser_actuator_task_client.cc	11	BrowserActuatorTaskClient::Observer::OnWorklogUpdate	on_worklog_update
+components/private_ai/common/private_ai_logger.h	31	(file)	(file) struct Location and the trait Observer
+components/private_ai/common/private_ai_logger.h	31	PrivateAiLogger::Observer::OnLogInfo	on_log_info
+components/private_ai/common/private_ai_logger.h	31	PrivateAiLogger::Observer::OnLogError	on_log_error
+components/private_ai/common/private_ai_logger.cc	27	(file)	(file) struct PrivateAiLogger. Logging with VLOG and LOG is not ported
+components/private_ai/common/private_ai_logger.cc	27	PrivateAiLogger::LogInfo	log_info
+components/private_ai/common/private_ai_logger.cc	27	PrivateAiLogger::LogError	log_error
+components/private_ai/common/private_ai_logger.cc	27	PrivateAiLogger::AddObserver	add_observer
+components/private_ai/common/private_ai_logger.cc	27	PrivateAiLogger::RemoveObserver	remove_observer
+components/account_manager_core/account.h	34	(file)	(file) enum AccountType and struct AccountKey
+components/account_manager_core/account.h	34	AccountKey::id	id
+components/account_manager_core/account.h	34	AccountKey::account_type	account_type
+components/account_manager_core/account.cc	25	(file)	(file) struct Account
+components/account_manager_core/account.cc	25	AccountKey::FromGaiaId	from_gaia_id
+components/account_manager_core/account.cc	25	AccountKey::AccountKey	new
+components/account_manager_core/account.cc	25	operator<<	builtin Display::fmt
+components/account_manager_core/account.cc	25	operator<<	builtin Display::fmt
+components/media_message_center/media_notification_item.h	50	(file)	(file) enum Source, SourceType, the histogram names and trait MediaNotificationItem
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::SetView	set_view
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::OnMediaSessionActionButtonPressed	on_media_session_action_button_pressed
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::SeekTo	seek_to
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::Dismiss	dismiss
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::SetVolume	set_volume
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::SetMute	set_mute
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::RequestMediaRemoting	request_media_remoting
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::GetSource	get_source
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::GetSourceType	get_source_type
+components/media_message_center/media_notification_item.h	50	MediaNotificationItem::GetSourceId	get_source_id
+components/media_message_center/media_notification_item.cc	9	(file)	(file) the histogram names as constants
+components/media_router/common/media_route_provider_helper.h	11	(file)	(file) the declarations, as provider_id_to_string and provider_id_from_string
+components/media_router/common/media_route_provider_helper.cc	48	(file)	(file) enum MediaRouteProviderId and the string constants
+components/media_router/common/media_route_provider_helper.cc	48	ProviderIdToString	provider_id_to_string
+components/media_router/common/media_route_provider_helper.cc	48	ProviderIdFromString	provider_id_from_string
+components/permissions/permission_request_enums.h	61	(file)	(file) enums PermissionRequestGestureType, PermissionRequestRelevance, PermissionRequestLikelihood, PermissionAiRelevanceModel, PermissionPredictionSource, LanguageDetectionStatus, PredictionModelType, PermissionPredictionSupportedType
+components/webrtc/media_capture_indicator.h	47	(file)	(file) trait MediaCaptureObserver, trait MediaCaptureIndicator and its provided methods
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsCapturingVideoChanged	on_is_capturing_video_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsCapturingAudioChanged	on_is_capturing_audio_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsBeingMirroredChanged	on_is_being_mirrored_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsCapturingTabChanged	on_is_capturing_tab_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsCapturingWindowChanged	on_is_capturing_window_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::Observer::OnIsCapturingDisplayChanged	on_is_capturing_display_changed
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::IsCapturingVideo	is_capturing_video
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::IsCapturingAudio	is_capturing_audio
+components/webrtc/media_capture_indicator.h	47	MediaCaptureIndicator::observers	observers
+components/webrtc/media_capture_indicator.cc	16	(file)	(file) the constructors of MediaCaptureIndicator. The destructor's check that the observer list is empty (ObserverList check_empty, which dumps a report in this C++ version) is not ported: the trait does not own the list
+components/webrtc/media_capture_indicator.cc	16	MediaCaptureIndicator::Observer::~Observer	missing the CHECK in the destructor of the observer that it is no longer in the list: the list holds Weak references, and the observer does not know its list, so the check cannot be made
+components/webrtc/media_capture_indicator.cc	16	MediaCaptureIndicator::AddObserver	add_observer
+components/webrtc/media_capture_indicator.cc	16	MediaCaptureIndicator::RemoveObserver	remove_observer
+components/page_image_service/metrics_util.h	43	(file)	(file) the histogram-name constants, enums PageImageServiceBackend, PageImageServiceResult, PageImageServiceConsentStatus and enum ClientId
+components/page_image_service/metrics_util.h	43	UmaHistogramEnumerationForClient	uma_histogram_enumeration_for_client
+components/page_image_service/metrics_util.cc	23	(file)	(file) the constants and enums
+components/page_image_service/metrics_util.cc	23	ClientIdToString	client_id_to_string

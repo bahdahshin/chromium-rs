@@ -1,0 +1,147 @@
+# C++ file	lines	function	in Rust
+cc/base/histograms.h	8	(file)	no constants or types; the functions are in the module histograms
+cc/base/histograms.cc	35	(file)	no constants or types; the functions are in the module histograms
+cc/base/histograms.cc	35	GetClientNameLock	client_name_lock
+cc/base/histograms.cc	35	SetClientNameForMetrics	set_client_name_for_metrics
+cc/base/histograms.cc	35	GetClientNameForMetrics	get_client_name_for_metrics
+cc/base/index_rect.h	38	(file)	no constants or types; IndexRect is a struct in the module index_rect
+cc/base/index_rect.h	38	IndexRect::IndexRect	IndexRect::new
+cc/base/index_rect.h	38	IndexRect::left	IndexRect::left
+cc/base/index_rect.h	38	IndexRect::right	IndexRect::right
+cc/base/index_rect.h	38	IndexRect::top	IndexRect::top
+cc/base/index_rect.h	38	IndexRect::bottom	IndexRect::bottom
+cc/base/index_rect.h	38	IndexRect::num_indices_x	IndexRect::num_indices_x
+cc/base/index_rect.h	38	IndexRect::num_indices_y	IndexRect::num_indices_y
+cc/base/index_rect.h	38	IndexRect::is_valid	IndexRect::is_valid
+cc/base/index_rect.h	38	IndexRect::is_in_positive_quadrant	IndexRect::is_in_positive_quadrant
+cc/base/index_rect.h	38	IndexRect::valid_column	IndexRect::valid_column
+cc/base/index_rect.h	38	IndexRect::valid_row	IndexRect::valid_row
+cc/base/index_rect.cc	18	(file)	no constants or types; the functions are in the module index_rect
+cc/base/index_rect.cc	18	IndexRect::ClampTo	IndexRect::clamp_to
+cc/base/index_rect.cc	18	IndexRect::Contains	IndexRect::contains
+cc/base/index_rect.cc	18	IndexRect::ToString	IndexRect::to_string_form
+cc/base/reverse_spiral_iterator.h	40	(file)	no constants or types; ReverseSpiralIterator is a struct in the module reverse_spiral_iterator
+cc/base/reverse_spiral_iterator.h	40	ReverseSpiralIterator::index_x	ReverseSpiralIterator::index_x
+cc/base/reverse_spiral_iterator.h	40	ReverseSpiralIterator::index_y	ReverseSpiralIterator::index_y
+cc/base/reverse_spiral_iterator.h	40	ReverseSpiralIterator::current_step_count	ReverseSpiralIterator::current_step_count
+cc/base/reverse_spiral_iterator.cc	132	(file)	no constants or types; the functions are in the module reverse_spiral_iterator
+cc/base/reverse_spiral_iterator.cc	132	ReverseSpiralIterator::ReverseSpiralIterator	ReverseSpiralIterator::default
+cc/base/reverse_spiral_iterator.cc	132	ReverseSpiralIterator::ReverseSpiralIterator	ReverseSpiralIterator::new
+cc/base/reverse_spiral_iterator.cc	132	ReverseSpiralIterator::operator++	ReverseSpiralIterator::advance
+cc/base/reverse_spiral_iterator.cc	132	ReverseSpiralIterator::needs_direction_switch	ReverseSpiralIterator::needs_direction_switch
+cc/base/reverse_spiral_iterator.cc	132	ReverseSpiralIterator::switch_direction	ReverseSpiralIterator::switch_direction
+cc/base/rolling_time_delta_history.h	30	(file)	no constants or types; RollingTimeDeltaHistory is a struct in the module rolling_time_delta_history
+cc/base/rolling_time_delta_history.h	30	RollingTimeDeltaHistory::sample_count	RollingTimeDeltaHistory::sample_count
+cc/base/rolling_time_delta_history.cc	63	(file)	no constants or types; the functions are in the module rolling_time_delta_history
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::RollingTimeDeltaHistory	RollingTimeDeltaHistory::new
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::InsertSample	RollingTimeDeltaHistory::insert_sample
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::RemoveOldestSample	RollingTimeDeltaHistory::remove_oldest_sample
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::Clear	RollingTimeDeltaHistory::clear
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::Percentile	RollingTimeDeltaHistory::percentile
+cc/base/rolling_time_delta_history.cc	63	RollingTimeDeltaHistory::ComputePercentile	RollingTimeDeltaHistory::compute_percentile
+cc/base/rtree.h	470	(file)	no constants or types; RTree is a struct in the module rtree, and its constants K_MIN_CHILDREN and K_MAX_CHILDREN are private
+cc/base/rtree.h	470	RTree::has_valid_bounds	RTree::has_valid_bounds
+cc/base/rtree.h	470	RTree::Branch::Branch	Branch::leaf
+cc/base/rtree.h	470	RTree::Build	RTree::build
+cc/base/rtree.h	470	RTree::Build	RTree::build_from_spans
+cc/base/rtree.h	470	RTree::PackLeafNode	RTree::pack_leaf_node
+cc/base/rtree.h	470	RTree::BuildLevel0MultiLeaf	RTree::build_level0_multi_leaf
+cc/base/rtree.h	470	RTree::BuildLevel0	RTree::build_level0
+cc/base/rtree.h	470	RTree::BuildDirect	RTree::build_direct
+cc/base/rtree.h	470	RTree::Build	RTree::build_from_functions
+cc/base/rtree.h	470	RTree::AllocateNodeAtLevel	RTree::push_node
+cc/base/rtree.h	470	RTree::BuildRecursive	RTree::build_recursive
+cc/base/rtree.h	470	RTree::Search	RTree::search_with_handler
+cc/base/rtree.h	470	RTree::Search	RTree::search
+cc/base/rtree.h	470	RTree::SearchRefs	RTree::search_refs
+cc/base/rtree.h	470	RTree::SearchRecursive	RTree::search_recursive
+cc/base/rtree.h	470	RTree::SearchRecursiveFallback	RTree::search_recursive_fallback
+cc/base/rtree.h	470	RTree::bounds	RTree::bounds
+cc/base/rtree.h	470	RTree::GetAllBoundsForTracing	RTree::get_all_bounds_for_tracing
+cc/base/rtree.h	470	RTree::GetAllBoundsRecursive	RTree::get_all_bounds_recursive
+cc/scheduler/begin_frame_tracker.h	45	(file)	no constants or types; BeginFrameTracker is a struct in the module begin_frame_tracker
+cc/scheduler/begin_frame_tracker.h	45	BeginFrameTracker::DangerousMethodHasStarted	BeginFrameTracker::dangerous_method_has_started
+cc/scheduler/begin_frame_tracker.h	45	BeginFrameTracker::DangerousMethodHasFinished	BeginFrameTracker::dangerous_method_has_finished
+cc/scheduler/begin_frame_tracker.h	45	BeginFrameTracker::HasFinished	BeginFrameTracker::has_finished
+cc/scheduler/begin_frame_tracker.cc	104	(file)	no constants or types; the functions are in the module begin_frame_tracker
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::BeginFrameTracker	BeginFrameTracker::new
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::Start	BeginFrameTracker::start
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::Current	BeginFrameTracker::current
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::Finish	BeginFrameTracker::finish
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::Last	BeginFrameTracker::last
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::HasLast	BeginFrameTracker::has_last
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::Interval	BeginFrameTracker::interval
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::AsProtozeroInto	BeginFrameTracker::as_protozero_into
+cc/scheduler/begin_frame_tracker.cc	104	BeginFrameTracker::DangerousMethodCurrentOrLast	BeginFrameTracker::dangerous_method_current_or_last
+cc/scheduler/scheduler_settings.h	30	(file)	no constants or types; SchedulerSettings is a struct in the module scheduler_settings
+cc/scheduler/scheduler_settings.cc	24	(file)	no constants or types; the functions are in the module scheduler_settings
+cc/scheduler/scheduler_settings.cc	24	SchedulerSettings::AsValue	SchedulerSettings::as_value
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	(file)	no constants or types; the traits are in the module gamepad_mojom_traits, and the enums and data views of mojom are in its module mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadQuaternionDataView, device::GamepadQuaternion>::IsNull	GamepadQuaternionTraits::is_null
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadQuaternionDataView, device::GamepadQuaternion>::x	GamepadQuaternionTraits::x
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadQuaternionDataView, device::GamepadQuaternion>::y	GamepadQuaternionTraits::y
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadQuaternionDataView, device::GamepadQuaternion>::z	GamepadQuaternionTraits::z
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadQuaternionDataView, device::GamepadQuaternion>::w	GamepadQuaternionTraits::w
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadVectorDataView, device::GamepadVector>::IsNull	GamepadVectorTraits::is_null
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadVectorDataView, device::GamepadVector>::x	GamepadVectorTraits::x
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadVectorDataView, device::GamepadVector>::y	GamepadVectorTraits::y
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadVectorDataView, device::GamepadVector>::z	GamepadVectorTraits::z
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadButtonDataView, device::GamepadButton>::pressed	GamepadButtonTraits::pressed
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadButtonDataView, device::GamepadButton>::touched	GamepadButtonTraits::touched
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadButtonDataView, device::GamepadButton>::value	GamepadButtonTraits::value
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadButtonDataView, device::GamepadButton>::type	GamepadButtonTraits::button_type
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadHapticActuatorDataView, device::GamepadHapticActuator>::IsNull	GamepadHapticActuatorTraits::is_null
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadHapticActuatorDataView, device::GamepadHapticActuator>::type	GamepadHapticActuatorTraits::actuator_type
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::IsNull	GamepadPoseTraits::is_null
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::orientation	GamepadPoseTraits::orientation
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::position	GamepadPoseTraits::position
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::angular_velocity	GamepadPoseTraits::angular_velocity
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::linear_velocity	GamepadPoseTraits::linear_velocity
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::angular_acceleration	GamepadPoseTraits::angular_acceleration
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadPoseDataView, device::GamepadPose>::linear_acceleration	GamepadPoseTraits::linear_acceleration
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::touch_id	GamepadTouchTraits::touch_id
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::surface_id	GamepadTouchTraits::surface_id
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::has_surface_dimensions	GamepadTouchTraits::has_surface_dimensions
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::x	GamepadTouchTraits::x
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::y	GamepadTouchTraits::y
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::surface_width	GamepadTouchTraits::surface_width
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadTouchDataView, device::GamepadTouch>::surface_height	GamepadTouchTraits::surface_height
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::connected	GamepadTraits::connected
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::timestamp	GamepadTraits::timestamp
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::axes	GamepadTraits::axes
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::buttons	GamepadTraits::buttons
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::vibration_actuator	GamepadTraits::vibration_actuator
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::pose	GamepadTraits::pose
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::touch_events	GamepadTraits::touch_events
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::hand	GamepadTraits::hand
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::display_id	GamepadTraits::display_id
+device/gamepad/public/cpp/gamepad_mojom_traits.h	177	StructTraits<device::mojom::GamepadDataView, device::Gamepad>::mapping	GamepadTraits::mapping
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	(file)	no constants or types; the traits are in the module gamepad_mojom_traits
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits::SetToNull	GamepadQuaternionTraits::set_to_null
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadQuaternionTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits::SetToNull	GamepadVectorTraits::set_to_null
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadVectorTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits::ToMojom	GamepadButtonTypeTraits::to_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits:: FromMojom	GamepadButtonTypeTraits::from_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadButtonTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits:: ToMojom	GamepadHapticActuatorTypeTraits::to_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits:: FromMojom	GamepadHapticActuatorTypeTraits::from_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: SetToNull	GamepadHapticActuatorTraits::set_to_null
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadHapticActuatorTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadTouchTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits::SetToNull	GamepadPoseTraits::set_to_null
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits:: Read	GamepadPoseTraits::read
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits::ToMojom	GamepadMappingTraits::to_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits::FromMojom	GamepadMappingTraits::from_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits::ToMojom	GamepadHandTraits::to_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	EnumTraits::FromMojom	GamepadHandTraits::from_mojom
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits::id	GamepadTraits::id
+device/gamepad/public/cpp/gamepad_mojom_traits.cc	270	StructTraits::Read	GamepadTraits::read
+device/vr/create_anchor_request.h	35	(file)	no constants or types; CreateAnchorRequest is a struct in the module create_anchor_request, and CreateAnchorCallback is a type alias there
+device/vr/create_anchor_request.cc	31	(file)	no constants or types; the functions are in the module create_anchor_request
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::CreateAnchorRequest	CreateAnchorRequest::new
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::GetNativeOriginInformation	CreateAnchorRequest::get_native_origin_information
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::GetNativeOriginFromAnchor	CreateAnchorRequest::get_native_origin_from_anchor
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::GetRequestStartTime	CreateAnchorRequest::get_request_start_time
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::GetPlaneId	CreateAnchorRequest::get_plane_id
+device/vr/create_anchor_request.cc	31	CreateAnchorRequest::TakeCallback	CreateAnchorRequest::take_callback

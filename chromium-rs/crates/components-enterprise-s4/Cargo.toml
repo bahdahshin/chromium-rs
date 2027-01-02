@@ -1,0 +1,56 @@
+[package]
+name = "components-enterprise-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/enterprise/connectors/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-enterprise-s1 = { path = "../components-enterprise-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-language-detection-s1 = { path = "../components-language-detection-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-offline-pages-s1 = { path = "../components-offline-pages-s1" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-search-engines-s1 = { path = "../components-search-engines-s1" }
+components-search-provider-logos-s1 = { path = "../components-search-provider-logos-s1" }
+components-services-s1 = { path = "../components-services-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-user-education-s2 = { path = "../components-user-education-s2" }
+components-viz-s2 = { path = "../components-viz-s2" }
+components-viz-s3 = { path = "../components-viz-s3" }
+components-webapps-s1 = { path = "../components-webapps-s1" }
+content-public-s10 = { path = "../content-public-s10" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s7 = { path = "../content-public-s7" }
+crypto-s2 = { path = "../crypto-s2" }
+device-fido-s1 = { path = "../device-fido-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s22 = { path = "../services-network-s22" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }

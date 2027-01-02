@@ -1,0 +1,28 @@
+[package]
+name = "components-services-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/services/app_service/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-download-s1 = { path = "../components-download-s1" }
+components-services-s1 = { path = "../components-services-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s7 = { path = "../content-public-s7" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s4 = { path = "../net-http-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -1,0 +1,154 @@
+# C++ file	lines	function	in Rust
+components/sync_device_info/device_count_metrics_provider.h	25	(file)	device_count_metrics_provider
+components/sync_device_info/device_count_metrics_provider.cc	58	(file)	device_count_metrics_provider
+components/sync_device_info/device_count_metrics_provider.cc	58	GetCount	get_count
+components/sync_device_info/device_count_metrics_provider.cc	58	RecordDeviceCountMetric	record_device_count_metric
+components/sync_device_info/device_count_metrics_provider.cc	58	DeviceCountMetricsProvider::DeviceCountMetricsProvider	DeviceCountMetricsProvider::new
+components/sync_device_info/device_count_metrics_provider.cc	58	DeviceCountMetricsProvider::ProvideCurrentSessionData	MetricsProvider::provide_current_session_data
+components/sync_device_info/device_info_prefs.h	26	(file)	device_info_prefs
+components/sync_device_info/device_info_prefs.cc	91	(file)	device_info_prefs
+components/sync_device_info/device_info_prefs.cc	91	GetMaxTimeDeltaLocalCacheGuidsStored	get_max_time_delta_local_cache_guids_stored
+components/sync_device_info/device_info_prefs.cc	91	MatchesGuidInDictionary	matches_guid_in_dictionary
+components/sync_device_info/device_info_prefs.cc	91	DeviceInfoPrefs::RegisterProfilePrefs	register_profile_prefs
+components/sync_device_info/device_info_prefs.cc	91	DeviceInfoPrefs::DeviceInfoPrefs	DeviceInfoPrefs::new
+components/sync_device_info/device_info_prefs.cc	91	DeviceInfoPrefs::IsRecentLocalCacheGuid	DeviceInfoPrefs::is_recent_local_cache_guid
+components/sync_device_info/device_info_prefs.cc	91	DeviceInfoPrefs::AddLocalCacheGuid	DeviceInfoPrefs::add_local_cache_guid
+components/sync_device_info/device_info_prefs.cc	91	DeviceInfoPrefs::GarbageCollectExpiredCacheGuids	DeviceInfoPrefs::garbage_collect_expired_cache_guids
+components/sync_device_info/device_info_sync_client.h	36	(file)	DeviceInfoSyncClient
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetSigninScopedDeviceId	DeviceInfoSyncClient::get_signin_scoped_device_id
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetSendTabToSelfReceivingType	DeviceInfoSyncClient::get_send_tab_to_self_receiving_type
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetLocalSharingInfo	DeviceInfoSyncClient::get_local_sharing_info
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetFCMRegistrationToken	DeviceInfoSyncClient::get_fcm_registration_token
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetInterestedDataTypes	DeviceInfoSyncClient::get_interested_data_types
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetPhoneAsASecurityKeyInfo	DeviceInfoSyncClient::get_phone_as_a_security_key_info
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::IsUmaEnabledOnCrOSDevice	DeviceInfoSyncClient::is_uma_enabled_on_cros_device
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetDesktopToIOSPromoReceivingEnabled	DeviceInfoSyncClient::get_desktop_to_ios_promo_receiving_enabled
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetDesktopToIOSPromoReceivingTypes	DeviceInfoSyncClient::get_desktop_to_ios_promo_receiving_types
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetGlicExperimentalTriggeringInfo	DeviceInfoSyncClient::get_glic_experimental_triggering_info
+components/sync_device_info/device_info_sync_client.h	36	DeviceInfoSyncClient::GetLocalPersonalContextInfo	DeviceInfoSyncClient::get_local_personal_context_info
+components/sync_device_info/device_info_sync_client.cc	9	(file)	DeviceInfoSyncClient
+components/sync_device_info/device_info_sync_client.cc	9	DeviceInfoSyncClient::GetLocalBrowserActuatorInfo	DeviceInfoSyncClient::get_local_browser_actuator_info
+components/sync_device_info/device_info_util.h	22	(file)	CLIENT_TAG_PREFIX, ACTIVE_THRESHOLD, DeviceInfoUtil
+components/sync_device_info/device_info_util.cc	36	(file)	PULSE_INTERVAL
+components/sync_device_info/device_info_util.cc	36	Age	age
+components/sync_device_info/device_info_util.cc	36	DeviceInfoUtil::GetPulseInterval	DeviceInfoUtil::get_pulse_interval
+components/sync_device_info/device_info_util.cc	36	DeviceInfoUtil::CalculatePulseDelay	DeviceInfoUtil::calculate_pulse_delay
+components/sync_device_info/device_info_util.cc	36	DeviceInfoUtil::IsActive	DeviceInfoUtil::is_active
+components/sync_device_info/device_info_util.cc	36	DeviceInfoUtil::SpecificsToTag	DeviceInfoUtil::specifics_to_tag
+components/sync_device_info/device_info_util.cc	36	DeviceInfoUtil::TagToCacheGuid	DeviceInfoUtil::tag_to_cache_guid
+components/sync_device_info/device_name_util.h	12	(file)	device_name_util
+components/sync_device_info/device_name_util.cc	207	(file)	device_name_util
+components/sync_device_info/device_name_util.cc	207	GetDeviceNameFormatStringId	get_device_name_format_string_id
+components/sync_device_info/device_name_util.cc	207	CapitalizeWords	capitalize_words
+components/sync_device_info/device_name_util.cc	207	IsWindowsNameLikelyAutogenerated	is_windows_name_likely_autogenerated
+components/sync_device_info/device_name_util.cc	207	IsClientNameHighQuality	is_client_name_high_quality
+components/sync_device_info/device_name_util.cc	207	GetDisambiguationLabel	get_disambiguation_label
+components/sync_device_info/device_name_util.cc	207	FormatNameWithDisambiguation	format_name_with_disambiguation
+components/sync_device_info/device_name_util.cc	207	DeviceNameDisambiguator::AddDeviceToCounts	DeviceNameDisambiguator::add_device_to_counts
+components/sync_device_info/device_name_util.cc	207	DeviceNameDisambiguator::DeviceNameDisambiguator	DeviceNameDisambiguator::new
+components/sync_device_info/device_name_util.cc	207	DeviceNameDisambiguator::GetDisambiguatedDisplayName	DeviceNameDisambiguator::get_disambiguated_display_name
+components/sync_device_info/device_name_util.cc	207	GetDeviceDisplayName	get_device_display_name
+components/sync_device_info/device_name_util.cc	207	GetDeviceDisplayNames	get_device_display_names
+components/sync_user_events/user_event_data_type_controller.h	30	(file)	user_event_data_type_controller
+components/sync_user_events/user_event_data_type_controller.cc	39	(file)	user_event_data_type_controller
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::UserEventDataTypeController	UserEventDataTypeController::new
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::~UserEventDataTypeController	UserEventDataTypeController::drop
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::Stop	UserEventDataTypeController::stop
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::GetPreconditionState	UserEventDataTypeController::get_precondition_state
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::OnStateChanged	UserEventDataTypeController::on_state_changed
+components/sync_user_events/user_event_data_type_controller.cc	39	UserEventDataTypeController::OnSyncShutdown	UserEventDataTypeController::on_sync_shutdown
+components/on_device_translation/service/file_operation_proxy_impl.h	26	(file)	FileOperationProxyImpl, BadMessageReporter
+components/on_device_translation/service/file_operation_proxy_impl.cc	52	(file)	FileOperationProxyImpl
+components/on_device_translation/service/file_operation_proxy_impl.cc	52	FileOperationProxyImpl::FileOperationProxyImpl	FileOperationProxyImpl::new
+components/on_device_translation/service/file_operation_proxy_impl.cc	52	FileOperationProxyImpl::FileExists	FileOperationProxyImpl::file_exists
+components/on_device_translation/service/file_operation_proxy_impl.cc	52	FileOperationProxyImpl::Open	FileOperationProxyImpl::open
+components/on_device_translation/service/file_operation_proxy_impl.cc	52	FileOperationProxyImpl::GetFilePath	FileOperationProxyImpl::get_file_path
+components/favicon/core/favicon_url.h	20	(file)	FaviconUrl
+components/favicon/core/favicon_url.cc	12	(file)	FaviconUrl
+components/favicon/core/favicon_url.cc	12	FaviconURL::FaviconURL	FaviconUrl::default
+components/favicon/core/favicon_url.cc	12	FaviconURL::FaviconURL	FaviconUrl::new
+components/favicon/core/favicon_url.cc	12	FaviconURL::~FaviconURL	builtin Drop
+components/favicon/content/favicon_url_util.h	12	(file)	ContentFaviconUrl
+components/favicon/content/favicon_url_util.cc	38	(file)	ContentFaviconIconType
+components/favicon/content/favicon_url_util.cc	38	IconTypeFromContentIconType	icon_type_from_content_icon_type
+components/favicon/content/favicon_url_util.cc	38	FaviconURLFromContentFaviconURL	favicon_url_from_content_favicon_url
+components/favicon/content/favicon_url_util.cc	38	FaviconURLsFromContentFaviconURLs	favicon_urls_from_content_favicon_urls
+components/no_state_prefetch/browser/no_state_prefetch_history.h	42	(file)	NoStatePrefetchHistory
+components/no_state_prefetch/browser/no_state_prefetch_history.h	42	NoStatePrefetchHistory::Entry::Entry	Entry::default
+components/no_state_prefetch/browser/no_state_prefetch_history.h	42	NoStatePrefetchHistory::Entry::Entry	Entry::new
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	(file)	Entry, NoStatePrefetchHistory
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	NoStatePrefetchHistory::NoStatePrefetchHistory	NoStatePrefetchHistory::new
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	NoStatePrefetchHistory::~NoStatePrefetchHistory	builtin Drop (the sequence check is not ported)
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	NoStatePrefetchHistory::AddEntry	NoStatePrefetchHistory::add_entry
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	NoStatePrefetchHistory::Clear	NoStatePrefetchHistory::clear
+components/no_state_prefetch/browser/no_state_prefetch_history.cc	41	NoStatePrefetchHistory::CopyEntriesAsValue	NoStatePrefetchHistory::copy_entries_as_value
+components/webapps/common/manifest_id.h	34	(file)	ValidManifestId
+components/webapps/common/manifest_id.h	34	ValidManifestId::AbslHashValue	builtin derive Hash
+components/webapps/common/manifest_id.cc	54	(file)	ValidManifestId
+components/webapps/common/manifest_id.cc	54	ValidManifestId::Create	ValidManifestId::create
+components/webapps/common/manifest_id.cc	54	ValidManifestId::Create	ValidManifestId::create_from_gurl
+components/webapps/common/manifest_id.cc	54	ValidManifestId::ValidManifestId	ValidManifestId::new
+components/webapps/common/manifest_id.cc	54	ValidManifestId::is_valid	ValidManifestId::is_valid
+components/webapps/common/manifest_id.cc	54	ValidManifestId::spec	ValidManifestId::spec
+components/webapps/common/manifest_id.cc	54	ValidManifestId::value	ValidManifestId::value
+components/webapps/common/manifest_id.cc	54	operator<=>	builtin derive Ord
+components/webapps/common/manifest_id.cc	54	ValidManifestId::operator==	ValidManifestId::eq
+components/webapps/common/manifest_id.cc	54	operator<<	ValidManifestId::fmt
+components/ukm/singular_ukm_entry.h	61	(file)	singular_ukm_entry
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::Create	SingularUkmEntry::create
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::~SingularUkmEntry	SingularUkmEntry (Drop)
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::EntryBuilder::~EntryBuilder	EntryBuilder (Drop)
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::EntryBuilder::operator->	EntryBuilder::entry
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::EntryBuilder::EntryBuilder	SingularUkmEntry::builder
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::Builder	SingularUkmEntry::builder
+components/ukm/singular_ukm_entry.h	61	SingularUkmEntry::SingularUkmEntry	SingularUkmEntry::create
+components/ukm/singular_ukm_entry.cc	28	(file)	singular_ukm_entry
+components/ukm/singular_ukm_entry.cc	28	MojoSingularUkmInterface::~MojoSingularUkmInterface	MojoSingularUkmInterface (Drop)
+components/ukm/singular_ukm_entry.cc	28	MojoSingularUkmInterface::Submit	MojoSingularUkmInterface::submit
+components/ukm/singular_ukm_entry.cc	28	CreateSingularUkmInterface	create_singular_ukm_interface
+components/viz/common/resources/peak_gpu_memory_tracker_util.h	17	(file)	SequenceLocation
+components/viz/common/resources/peak_gpu_memory_tracker_util.cc	31	(file)	SEQUENCE_NUM_GENERATOR_BROWSER and SEQUENCE_NUM_GENERATOR_GPU
+components/viz/common/resources/peak_gpu_memory_tracker_util.cc	31	GetNextSequenceNumber	get_next_sequence_number
+components/viz/common/resources/peak_gpu_memory_tracker_util.cc	31	SetSequenceNumberGeneratorForTesting	set_sequence_number_generator_for_testing
+components/viz/common/resources/peak_gpu_memory_tracker_util.cc	31	GetPeakMemoryUsageRequestLocation	get_peak_memory_usage_request_location
+components/viz/service/frame_sinks/begin_frame_tracker.h	20	(file)	BeginFrameTracker
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	(file)	BeginFrameTracker
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	BeginFrameTracker::SentBeginFrame	BeginFrameTracker::sent_begin_frame
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	BeginFrameTracker::ReceivedAck	BeginFrameTracker::received_ack
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	BeginFrameTracker::ShouldThrottleBeginFrame	BeginFrameTracker::should_throttle_begin_frame
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	BeginFrameTracker::ShouldStopBeginFrame	BeginFrameTracker::should_stop_begin_frame
+components/viz/service/frame_sinks/begin_frame_tracker.cc	24	BeginFrameTracker::MatchesLastSent	BeginFrameTracker::matches_last_sent
+components/visibility_timer/visibility_timer_tab_helper.h	32	(file)	visibility_timer_tab_helper
+components/visibility_timer/visibility_timer_tab_helper.cc	62	(file)	visibility_timer_tab_helper
+components/visibility_timer/visibility_timer_tab_helper.cc	62	VisibilityTimerTabHelper::PostTaskAfterVisibleDelay	VisibilityTimerTabHelper::post_task_after_visible_delay
+components/visibility_timer/visibility_timer_tab_helper.cc	62	VisibilityTimerTabHelper::OnVisibilityChanged	VisibilityTimerTabHelper::on_visibility_changed
+components/visibility_timer/visibility_timer_tab_helper.cc	62	VisibilityTimerTabHelper::VisibilityTimerTabHelper	VisibilityTimerTabHelper::new
+components/visibility_timer/visibility_timer_tab_helper.cc	62	VisibilityTimerTabHelper::RunTask	run_task
+components/visibility_timer/visibility_timer_tab_helper.cc	62	VisibilityTimerTabHelper::StartNextTaskTimer	start_next_task_timer
+components/input/tap_suppression_controller.h	36	(file)	TapSuppressionController, Config, State
+components/input/tap_suppression_controller.cc	60	(file)	Config, TapSuppressionController
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::Config::Config	Config::default
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::TapSuppressionController	TapSuppressionController::new and with_now
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::GestureFlingCancelStoppedFling	TapSuppressionController::gesture_fling_cancel_stopped_fling
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::ShouldSuppressTapDown	TapSuppressionController::should_suppress_tap_down
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::ShouldSuppressTapEnd	TapSuppressionController::should_suppress_tap_end
+components/input/tap_suppression_controller.cc	60	TapSuppressionController::Now	system_ticks_now
+components/update_client/patch/patch_impl.h	23	(file)	patch_impl
+components/update_client/patch/patch_impl.cc	74	(file)	patch_impl
+components/update_client/patch/patch_impl.cc	74	CheckFiles	check_files
+components/update_client/patch/patch_impl.cc	74	PatcherImpl::PatcherImpl	PatchChromiumFactory::create (struct literal)
+components/update_client/patch/patch_impl.cc	74	PatcherImpl::PatchPuffPatch	PatcherImpl::patch_puff_patch_files
+components/update_client/patch/patch_impl.cc	74	PatcherImpl::PatchZucchini	PatcherImpl::patch_zucchini_files
+components/update_client/patch/patch_impl.cc	74	PatchChromiumFactory::PatchChromiumFactory	PatchChromiumFactory::new
+components/update_client/patch/patch_impl.cc	74	PatchChromiumFactory::Create	PatchChromiumFactory::create
+components/guest_contents/browser/guest_contents_handle.h	31	(file)	guest_contents_handle
+components/guest_contents/browser/guest_contents_handle.h	31	GuestContentsHandle::id	GuestContentsHandle::id
+components/guest_contents/browser/guest_contents_handle.cc	67	(file)	guest_contents_handle
+components/guest_contents/browser/guest_contents_handle.cc	67	GetGuestContentsMap	GUEST_CONTENTS_MAP
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::CreateForWebContents	GuestContentsHandle::create_for_web_contents
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::FromID	GuestContentsHandle::from_id
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::GuestContentsHandle	GuestContentsHandle::create_for_web_contents
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::~GuestContentsHandle	GuestContentsHandle (Drop)
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::AttachToOuterWebContents	GuestContentsHandle::attach_to_outer_web_contents
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::DetachFromOuterWebContents	GuestContentsHandle::detach_from_outer_web_contents
+components/guest_contents/browser/guest_contents_handle.cc	67	GuestContentsHandle::WebContentsDestroyed	GuestContentsHandle::web_contents_destroyed

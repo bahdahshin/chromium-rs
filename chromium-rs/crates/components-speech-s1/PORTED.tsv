@@ -1,0 +1,158 @@
+# C++ file	lines	function	in Rust
+components/speech/audio_buffer.h	50	(file)	AudioChunk, AudioBuffer, Samples16Mut
+components/speech/audio_buffer.h	50	AudioChunk::bytes_per_sample	AudioChunk::bytes_per_sample
+components/speech/audio_buffer.h	50	AudioChunk::data	AudioChunk::data
+components/speech/audio_buffer.h	50	AudioChunk::writable_data	AudioChunk::writable_data
+components/speech/audio_buffer.cc	115	(file)	AudioChunk, AudioBuffer, Samples16Mut
+components/speech/audio_buffer.cc	115	VerifyBytesPerSample	verify_bytes_per_sample
+components/speech/audio_buffer.cc	115	MakeBackingData	AudioChunk::with_length zeroed bytes
+components/speech/audio_buffer.cc	115	AudioChunk::AudioChunk	AudioChunk::new
+components/speech/audio_buffer.cc	115	AudioChunk::AudioChunk	AudioChunk::with_length
+components/speech/audio_buffer.cc	115	AudioChunk::AudioChunk	AudioChunk::from_bytes
+components/speech/audio_buffer.cc	115	AudioChunk::AudioChunk	AudioChunk::from_span
+components/speech/audio_buffer.cc	115	AudioChunk::IsEmpty	AudioChunk::is_empty
+components/speech/audio_buffer.cc	115	AudioChunk::NumSamples	AudioChunk::num_samples
+components/speech/audio_buffer.cc	115	AudioChunk::GetSample16	AudioChunk::get_sample16
+components/speech/audio_buffer.cc	115	AudioChunk::AsStringView	AudioChunk::as_string_view
+components/speech/audio_buffer.cc	115	AudioChunk::AsString	AudioChunk::as_string
+components/speech/audio_buffer.cc	115	AudioChunk::SamplesData16AsSpan	AudioChunk::samples_data16_as_span
+components/speech/audio_buffer.cc	115	AudioChunk::SamplesData16AsWriteableSpan	AudioChunk::samples_data16_as_writeable_span
+components/speech/audio_buffer.cc	115	AudioBuffer::AudioBuffer	AudioBuffer::new
+components/speech/audio_buffer.cc	115	AudioBuffer::~AudioBuffer	builtin Drop
+components/speech/audio_buffer.cc	115	AudioBuffer::Enqueue	AudioBuffer::enqueue
+components/speech/audio_buffer.cc	115	AudioBuffer::DequeueSingleChunk	AudioBuffer::dequeue_single_chunk
+components/speech/audio_buffer.cc	115	AudioBuffer::DequeueAll	AudioBuffer::dequeue_all
+components/speech/audio_buffer.cc	115	AudioBuffer::Clear	AudioBuffer::clear
+components/speech/audio_buffer.cc	115	AudioBuffer::IsEmpty	AudioBuffer::is_empty
+components/speech/endpointer/energy_endpointer_params.h	94	(file)	EnergyEndpointerParams fields
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::frame_period	field frame_period
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_frame_period	field frame_period
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::frame_duration	field frame_duration
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_frame_duration	field frame_duration
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::endpoint_margin	field endpoint_margin
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_endpoint_margin	field endpoint_margin
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::onset_window	field onset_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_onset_window	field onset_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::speech_on_window	field speech_on_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_speech_on_window	field speech_on_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::offset_window	field offset_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_offset_window	field offset_window
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::onset_detect_dur	field onset_detect_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_onset_detect_dur	field onset_detect_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::onset_confirm_dur	field onset_confirm_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_onset_confirm_dur	field onset_confirm_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::on_maintain_dur	field on_maintain_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_on_maintain_dur	field on_maintain_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::offset_confirm_dur	field offset_confirm_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_offset_confirm_dur	field offset_confirm_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::decision_threshold	field decision_threshold
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_decision_threshold	field decision_threshold
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::min_decision_threshold	field min_decision_threshold
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_min_decision_threshold	field min_decision_threshold
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::fast_update_dur	field fast_update_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_fast_update_dur	field fast_update_dur
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::sample_rate	field sample_rate
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_sample_rate	field sample_rate
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::min_fundamental_frequency	field min_fundamental_frequency
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_min_fundamental_frequency	field min_fundamental_frequency
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::max_fundamental_frequency	field max_fundamental_frequency
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_max_fundamental_frequency	field max_fundamental_frequency
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::contamination_rejection_period	field contamination_rejection_period
+components/speech/endpointer/energy_endpointer_params.h	94	EnergyEndpointerParams::set_contamination_rejection_period	field contamination_rejection_period
+components/speech/endpointer/energy_endpointer_params.cc	44	(file)	EnergyEndpointerParams
+components/speech/endpointer/energy_endpointer_params.cc	44	EnergyEndpointerParams::EnergyEndpointerParams	EnergyEndpointerParams::new
+components/speech/endpointer/energy_endpointer_params.cc	44	EnergyEndpointerParams::SetDefaults	EnergyEndpointerParams::set_defaults
+components/speech/endpointer/energy_endpointer_params.cc	44	EnergyEndpointerParams::operator=	builtin Clone
+components/speech/endpointer/energy_endpointer.h	59	(file)	EpStatus, EnergyEndpointer
+components/speech/endpointer/energy_endpointer.h	59	EnergyEndpointer::estimating_environment	EnergyEndpointer::estimating_environment
+components/speech/endpointer/energy_endpointer.cc	279	(file)	EpStatus, EnergyEndpointer, HistoryRing
+components/speech/endpointer/energy_endpointer.cc	279	RMS	rms
+components/speech/endpointer/energy_endpointer.cc	279	Secs2Usecs	secs2usecs
+components/speech/endpointer/energy_endpointer.cc	279	GetDecibel	get_decibel
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::HistoryRing::HistoryRing	HistoryRing::new
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::HistoryRing::SetRing	HistoryRing::set_ring
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::HistoryRing::Insert	HistoryRing::insert
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::HistoryRing::EndTime	HistoryRing::end_time
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::HistoryRing::RingSum	HistoryRing::ring_sum
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::EnergyEndpointer	EnergyEndpointer::new
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::TimeToFrame	EnergyEndpointer::time_to_frame
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::Restart	EnergyEndpointer::restart
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::Init	EnergyEndpointer::init
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::StartSession	EnergyEndpointer::start_session
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::EndSession	EnergyEndpointer::end_session
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::SetEnvironmentEstimationMode	EnergyEndpointer::set_environment_estimation_mode
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::SetUserInputMode	EnergyEndpointer::set_user_input_mode
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::ProcessAudioFrame	EnergyEndpointer::process_audio_frame
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::GetNoiseLevelDb	EnergyEndpointer::get_noise_level_db
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::UpdateLevels	EnergyEndpointer::update_levels
+components/speech/endpointer/energy_endpointer.cc	279	EnergyEndpointer::Status	EnergyEndpointer::status
+components/speech/speech_recognizer_fsm.h	76	(file)	FsmState, FsmEvent, FsmEventArgs, FsmBase
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::DispatchEvent	SpeechRecognizerFsm::dispatch_event
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::ProcessAudioPipeline	SpeechRecognizerFsm::process_audio_pipeline
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::PrepareRecognition	SpeechRecognizerFsm::prepare_recognition
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::StartRecording	SpeechRecognizerFsm::start_recording
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::StartRecognitionEngine	SpeechRecognizerFsm::start_recognition_engine
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::WaitEnvironmentEstimationCompletion	SpeechRecognizerFsm::wait_environment_estimation_completion
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::DetectUserSpeechOrTimeout	SpeechRecognizerFsm::detect_user_speech_or_timeout
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::StopCaptureAndWaitForResult	SpeechRecognizerFsm::stop_capture_and_wait_for_result
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::ProcessIntermediateResult	SpeechRecognizerFsm::process_intermediate_result
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::ProcessFinalResult	SpeechRecognizerFsm::process_final_result
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::AbortSilently	SpeechRecognizerFsm::abort_silently
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::AbortWithError	SpeechRecognizerFsm::abort_with_error
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::Abort	SpeechRecognizerFsm::abort
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::DetectEndOfSpeech	SpeechRecognizerFsm::detect_end_of_speech
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::UpdateRecognitionContext	SpeechRecognizerFsm::update_recognition_context
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::DoNothing	SpeechRecognizerFsm::do_nothing
+components/speech/speech_recognizer_fsm.h	76	SpeechRecognizerFsm::NotFeasible	SpeechRecognizerFsm::not_feasible
+components/speech/speech_recognizer_fsm.cc	176	(file)	SpeechRecognizerFsm, FsmBase
+components/speech/speech_recognizer_fsm.cc	176	SpeechRecognizerFsm::FSMEventArgs::FSMEventArgs	FsmEventArgs::new
+components/speech/speech_recognizer_fsm.cc	176	SpeechRecognizerFsm::FSMEventArgs::FSMEventArgs	builtin Clone
+components/speech/speech_recognizer_fsm.cc	176	SpeechRecognizerFsm::ExecuteTransitionAndGetNextState	SpeechRecognizerFsm::execute_transition_and_get_next_state
+components/profile_metrics/state.h	30	(file)	UnconsentedPrimaryAccountType, StateSuffix
+components/profile_metrics/state.cc	70	(file)	DeleteProfileContext
+components/profile_metrics/state.cc	70	GetStateSuffix	get_state_suffix
+components/profile_metrics/state.cc	70	LogProfileAccountType	log_profile_account_type
+components/profile_metrics/state.cc	70	LogProfileSyncEnabled	log_profile_sync_enabled
+components/profile_metrics/state.cc	70	LogProfileDaysSinceLastUse	log_profile_days_since_last_use
+components/profile_metrics/state.cc	70	LogProfileDeletionContext	log_profile_deletion_context
+components/on_device_ai/ai_utils.h	43	(file)	LanguageCodes, ModelStreamingResponseStatus, OnErrorReceiver
+components/on_device_ai/ai_utils.h	43	SendClientRemoteError	send_client_remote_error
+components/on_device_ai/ai_utils.h	43	SendStreamingStatus	send_streaming_status
+components/on_device_ai/ai_utils.h	43	SendStreamingStatus	send_streaming_status
+components/on_device_ai/ai_utils.cc	62	(file)	ModelStreamingResponseStatus
+components/on_device_ai/ai_utils.cc	62	ConvertOnDeviceError	convert_on_device_error
+components/on_device_ai/ai_utils.cc	62	GetEnabledLanguagesForFeature	get_enabled_languages_for_feature
+components/one_time_tokens/core/browser/one_time_token_retrieval_error.h	37	(file)	OneTimeTokenRetrievalError
+components/one_time_tokens/core/browser/one_time_token_retrieval_error.cc	68	(file)	OneTimeTokenRetrievalError
+components/one_time_tokens/core/browser/one_time_token_retrieval_error.cc	68	operator<<	OneTimeTokenRetrievalError::name
+components/input/timeout_monitor.h	29	(file)	TimeoutMonitor, TimeoutHandler
+components/input/timeout_monitor.cc	78	(file)	TimeoutMonitor, check_timed_out
+components/input/timeout_monitor.cc	78	TimeoutMonitor::TimeoutMonitor	TimeoutMonitor::new
+components/input/timeout_monitor.cc	78	TimeoutMonitor::~TimeoutMonitor	builtin Drop
+components/input/timeout_monitor.cc	78	TimeoutMonitor::Start	TimeoutMonitor::start
+components/input/timeout_monitor.cc	78	TimeoutMonitor::Restart	TimeoutMonitor::restart
+components/input/timeout_monitor.cc	78	TimeoutMonitor::Stop	TimeoutMonitor::stop
+components/input/timeout_monitor.cc	78	TimeoutMonitor::StartImpl	start_impl
+components/input/timeout_monitor.cc	78	TimeoutMonitor::CheckTimedOut	check_timed_out
+components/input/timeout_monitor.cc	78	TimeoutMonitor::IsRunning	TimeoutMonitor::is_running
+components/input/timeout_monitor.cc	78	TimeoutMonitor::GetCurrentDelay	TimeoutMonitor::get_current_delay
+components/touch_to_search/core/browser/resolved_search_term.h	57	(file)	QuickActionCategory, ResolvedSearchTerm
+components/touch_to_search/core/browser/resolved_search_term.cc	58	(file)	ResolvedSearchTerm
+components/touch_to_search/core/browser/resolved_search_term.cc	58	ResolvedSearchTerm::ResolvedSearchTerm	ResolvedSearchTerm::new
+components/touch_to_search/core/browser/resolved_search_term.cc	58	ResolvedSearchTerm::ResolvedSearchTerm	ResolvedSearchTerm::new_with_fields
+components/certificate_matching/certificate_principal_pattern.h	43	(file)	CertificatePrincipalPattern
+components/certificate_matching/certificate_principal_pattern.h	43	CertificatePrincipalPattern::common_name	CertificatePrincipalPattern::common_name
+components/certificate_matching/certificate_principal_pattern.h	43	CertificatePrincipalPattern::locality	CertificatePrincipalPattern::locality
+components/certificate_matching/certificate_principal_pattern.h	43	CertificatePrincipalPattern::organization	CertificatePrincipalPattern::organization
+components/certificate_matching/certificate_principal_pattern.h	43	CertificatePrincipalPattern::organization_unit	CertificatePrincipalPattern::organization_unit
+components/certificate_matching/certificate_principal_pattern.cc	74	(file)	get_optional_string_key
+components/certificate_matching/certificate_principal_pattern.cc	74	GetOptionalStringKey	get_optional_string_key
+components/certificate_matching/certificate_principal_pattern.cc	74	CertificatePrincipalPattern::CertificatePrincipalPattern	CertificatePrincipalPattern::new
+components/certificate_matching/certificate_principal_pattern.cc	74	CertificatePrincipalPattern::Empty	CertificatePrincipalPattern::empty
+components/certificate_matching/certificate_principal_pattern.cc	74	CertificatePrincipalPattern::Matches	CertificatePrincipalPattern::matches
+components/certificate_matching/certificate_principal_pattern.cc	74	CertificatePrincipalPattern::ParseFromOptionalDict	CertificatePrincipalPattern::parse_from_optional_dict
+components/page_info/core/features.h	26	(file)	LanguageTag
+components/page_info/core/features.cc	92	(file)	DEFAULT_LANGS, MERCHANT_TRUST_ENABLED_FOR_COUNTRY, MERCHANT_TRUST_ENABLED_FOR_LOCALE, feature constants
+components/page_info/core/features.cc	92	IsAboutThisSiteFeatureEnabled	is_about_this_site_feature_enabled
+components/page_info/core/features.cc	92	IsMerchantTrustWithoutSummaryEnabled	is_merchant_trust_without_summary_enabled
+components/page_info/core/features.cc	92	IsMerchantTrustFeatureEnabled	is_merchant_trust_feature_enabled

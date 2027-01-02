@@ -1,0 +1,21 @@
+[package]
+name = "components-compose-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/compose/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+
+[dev-dependencies]
+url-s2 = { path = "../url-s2" }

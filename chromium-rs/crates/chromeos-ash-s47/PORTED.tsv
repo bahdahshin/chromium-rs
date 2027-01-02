@@ -1,0 +1,175 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	(file)	ServerRequest and ServerRequestList: ServerRequest in enhanced_network_tts_impl.rs, VecDeque
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::EnhancedNetworkTtsImpl	EnhancedNetworkTtsImpl::new
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::EnhancedNetworkTtsImpl	builtin not Clone
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::operator=	builtin not Clone
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::~EnhancedNetworkTtsImpl	builtin Drop
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::GetInstance	EnhancedNetworkTtsImpl::with_instance
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::BindReceiverAndURLFactory	EnhancedNetworkTtsImpl::bind_receiver_and_url_factory
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::GetAudioData	EnhancedNetworkTtsImpl::get_audio_data
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::SetCharLimitPerRequestForTesting	EnhancedNetworkTtsImpl::set_char_limit_per_request_for_testing
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::ServerRequest::ServerRequest	builtin struct ServerRequest
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.h	59	EnhancedNetworkTtsImpl::ServerRequest::~ServerRequest	builtin Drop
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	(file)	TRAFFIC_ANNOTATION_ID; the annotation text is not ported
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::ServerRequest::ServerRequest	builtin struct ServerRequest
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::ServerRequest::~ServerRequest	builtin Drop
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::GetInstance	EnhancedNetworkTtsImpl::with_instance
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::EnhancedNetworkTtsImpl	EnhancedNetworkTtsImpl::new
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::~EnhancedNetworkTtsImpl	builtin Drop
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::BindReceiverAndURLFactory	EnhancedNetworkTtsImpl::bind_receiver_and_url_factory
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::GetAudioData	EnhancedNetworkTtsImpl::get_audio_data
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::SetCharLimitPerRequestForTesting	EnhancedNetworkTtsImpl::set_char_limit_per_request_for_testing
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::MakeRequestLoader	make_request_spec
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::ProcessNextServerRequest	process_next_server_request
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::OnServerResponseReceived	on_server_response_received
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::SendResponse	send_response
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::ResetServerRequestsAndObserver	reset_server_requests_and_observer
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_impl.cc	197	EnhancedNetworkTtsImpl::ResetAndSendErrorResponse	reset_and_send_error_response
+chromeos/ash/components/metrics_reporting/metric_report_queue.h	44	(file)	ReportingContext, EnableSetting, RateSetting: the parameters of the constructors; MetricReportQueue struct
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	(file)	not in this file: uma_histogram_exact_linear, set_timestamp and set_is_event_driven are the inline code that one_shot_collector.cc and periodic_collector.cc repeat, shared here as helpers
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::MetricReportQueue	MetricReportQueue::new
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::MetricReportQueue	MetricReportQueue::with_rate_control
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::Enqueue	MetricReportQueue::enqueue
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::Upload	MetricReportQueue::upload
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::GetDestination	MetricReportQueue::get_destination
+chromeos/ash/components/metrics_reporting/metric_report_queue.cc	62	MetricReportQueue::Flush	flush_inner
+chromeos/ash/components/metrics_reporting/one_shot_collector.h	55	(file)	NO_METRIC_DATA_METRICS_NAME; OneShotCollector struct
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	(file)	OneShotState struct, and the private functions collect_if_allowed and set_reporting_controller_cb
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::OneShotCollector	OneShotCollector::new
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::OneShotCollector	OneShotCollector::with_init_delay
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::Collect	OneShotCollector::collect
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::CanCollect	OneShotState::can_collect
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::OnMetricDataCollected	OneShotState::on_metric_data_collected
+chromeos/ash/components/metrics_reporting/one_shot_collector.cc	101	OneShotCollector::SetReportingControllerCb	set_reporting_controller_cb
+chromeos/ash/components/metrics_reporting/periodic_collector.h	57	(file)	NO_METRIC_DATA_METRICS_NAME; PeriodicCollector struct
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	(file)	PeriodicState struct, and the private functions start_periodic_collection, stop_periodic_collection and set_reporting_controller_cb
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::PeriodicCollector	PeriodicCollector::new
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::PeriodicCollector	PeriodicCollector::with_init_delay
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::OnMetricDataCollected	PeriodicState::on_metric_data_collected
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::CanCollect	PeriodicState::can_collect
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::StartPeriodicCollection	start_periodic_collection
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::StopPeriodicCollection	stop_periodic_collection
+chromeos/ash/components/metrics_reporting/periodic_collector.cc	112	PeriodicCollector::SetReportingControllerCb	set_reporting_controller_cb
+chromeos/ash/components/metrics_reporting/usage_telemetry_periodic_collector_base.h	38	(file)	UsageTelemetryPeriodicCollectorBase struct, and the UsageState struct of the rate timer
+chromeos/ash/components/metrics_reporting/usage_telemetry_periodic_collector_base.cc	46	(file)	UsageState struct
+chromeos/ash/components/metrics_reporting/usage_telemetry_periodic_collector_base.cc	46	UsageTelemetryPeriodicCollectorBase::UsageTelemetryPeriodicCollectorBase	UsageTelemetryPeriodicCollectorBase::new
+chromeos/ash/components/metrics_reporting/usage_telemetry_periodic_collector_base.cc	46	UsageTelemetryPeriodicCollectorBase::OnMetricDataCollected	UsageState::on_metric_data_collected
+chromeos/ash/components/metrics_reporting/usage_telemetry_periodic_collector_base.cc	46	UsageTelemetryPeriodicCollectorBase::CanCollect	UsageState::can_collect
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	(file)	RemoteDeviceLifeCycleImpl in remote_device_life_cycle_impl.rs; its delegate and messenger observer are separate Weak-holding objects
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::RemoteDeviceLifeCycleImpl	RemoteDeviceLifeCycleImpl::new
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::~RemoteDeviceLifeCycleImpl	builtin Drop
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::Start	RemoteDeviceLifeCycleImpl::start
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::GetRemoteDevice	RemoteDeviceLifeCycleImpl::get_remote_device
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::GetChannel	RemoteDeviceLifeCycleImpl::get_channel (returns owned Rc, not a pointer)
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::GetState	RemoteDeviceLifeCycleImpl::get_state
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::GetMessenger	RemoteDeviceLifeCycleImpl::get_messenger (returns owned Rc)
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::AddObserver	RemoteDeviceLifeCycleImpl::add_observer (holds Weak)
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::RemoveObserver	RemoteDeviceLifeCycleImpl::remove_observer
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::TransitionToState	Inner::transition_to_state
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::FindConnection	Inner::find_connection
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::CreateMessenger	Inner::create_messenger (posted on TaskQueue)
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::OnConnectionAttemptFailure	Inner::on_connection_attempt_failure
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::OnConnection	Inner::on_connection
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.h	65	RemoteDeviceLifeCycleImpl::OnDisconnected	Inner::on_disconnected
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	(file)	remote_device_life_cycle_impl.rs; the GetChannel/GetMessenger accessors are inherent methods, not RemoteDeviceLifeCycle trait methods, since the trait returns borrowed references
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::Start	RemoteDeviceLifeCycleImpl::start
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::GetRemoteDevice	RemoteDeviceLifeCycleImpl::get_remote_device
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::GetChannel	RemoteDeviceLifeCycleImpl::get_channel
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::GetState	RemoteDeviceLifeCycleImpl::get_state
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::GetMessenger	RemoteDeviceLifeCycleImpl::get_messenger
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::AddObserver	RemoteDeviceLifeCycleImpl::add_observer
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::RemoveObserver	RemoteDeviceLifeCycleImpl::remove_observer
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::TransitionToState	Inner::transition_to_state
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::FindConnection	Inner::find_connection
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::CreateMessenger	Inner::create_messenger
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::OnConnectionAttemptFailure	Inner::on_connection_attempt_failure
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::OnConnection	Inner::on_connection
+chromeos/ash/components/proximity_auth/remote_device_life_cycle_impl.cc	106	RemoteDeviceLifeCycleImpl::OnDisconnected	Inner::on_disconnected
+chromeos/ash/components/settings/cros_settings_waiter.h	23	(file)	CrosSettingsWaiter
+chromeos/ash/components/settings/cros_settings_waiter.cc	17	(file)	CrosSettings trait (observer source)
+chromeos/ash/components/settings/cros_settings_waiter.cc	17	CrosSettingsWaiter::CrosSettingsWaiter	CrosSettingsWaiter::new
+chromeos/ash/components/settings/cros_settings_waiter.cc	17	CrosSettingsWaiter::Wait	CrosSettingsWaiter::wait
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	(file)	ArcNotificationSurface
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetSize	ArcNotificationSurface::get_size
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetWindow	ArcNotificationSurface::get_window
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetContentWindow	ArcNotificationSurface::get_content_window
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetNotificationKey	ArcNotificationSurface::get_notification_key
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::Attach	ArcNotificationSurface::attach
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::Detach	ArcNotificationSurface::detach
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::IsAttached	ArcNotificationSurface::is_attached
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetAttachedHost	ArcNotificationSurface::get_attached_host
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::FocusSurfaceWindow	ArcNotificationSurface::focus_surface_window
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::SetAXTreeId	ArcNotificationSurface::set_ax_tree_id
+chromeos/ash/experiences/arc/message_center/arc_notification_surface.h	32	ArcNotificationSurface::GetAXTreeId	ArcNotificationSurface::get_ax_tree_id
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	(file)	(traits are functions of the module)
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RectDataView, gfx::Rect>::left	rect_left
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RectDataView, gfx::Rect>::top	rect_top
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RectDataView, gfx::Rect>::right	rect_right
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RectDataView, gfx::Rect>::bottom	rect_bottom
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RangeDataView, gfx::Range>::start	range_start
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.h	22	StructTraits<arc::mojom::RangeDataView, gfx::Range>::end	range_end
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.cc	20	(file)	read_rect, read_range (the Read functions of the module)
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.cc	20	StructTraits<arc::mojom::RectDataView, gfx::Rect>::Read	read_rect
+chromeos/ash/experiences/arc/mojom/arc_gfx_mojom_traits.cc	20	StructTraits<arc::mojom::RangeDataView, gfx::Range>::Read	read_range
+chromeos/ash/experiences/arc/net/browser_url_opener.h	15	(file)	BrowserUrlOpener trait
+chromeos/ash/experiences/arc/net/browser_url_opener.h	15	BrowserUrlOpener::OpenUrl	BrowserUrlOpener::open_url
+chromeos/ash/experiences/arc/net/browser_url_opener.cc	25	(file)	INSTANCE static (Weak)
+chromeos/ash/experiences/arc/net/browser_url_opener.cc	25	BrowserUrlOpener::Get	get
+chromeos/ash/experiences/arc/net/browser_url_opener.cc	25	BrowserUrlOpener::BrowserUrlOpener	register
+chromeos/ash/experiences/arc/net/browser_url_opener.cc	25	BrowserUrlOpener::~BrowserUrlOpener	builtin the Weak reference stops returning the opener when its owner is dropped
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.h	24	(file)	TachyonParsingService
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	(file)	Status (stream_body.proto) and ServiceTarget
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	ConvertStatusDataToMojom	convert_status_data_to_mojom
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	ConvertTranscriptPartToMojom	convert_transcript_part_to_mojom
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	ConvertDataToMojom	convert_data_to_mojom
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	TachyonParsingService::TachyonParsingService	TachyonParsingService::new
+chromeos/ash/services/boca/babelorca/cpp/tachyon_parsing_service.cc	110	TachyonParsingService::Parse	TachyonParsingService::parse_stream
+chromeos/ash/services/cellular_setup/esim_mojo_utils.h	14	(file)	(functions only)
+chromeos/ash/services/cellular_setup/esim_mojo_utils.cc	40	(file)	(functions only)
+chromeos/ash/services/cellular_setup/esim_mojo_utils.cc	40	InstallResultFromStatus	install_result_from_status
+chromeos/ash/services/cellular_setup/esim_mojo_utils.cc	40	ProfileStateToMojo	profile_state_to_mojo
+chromeos/ash/services/cellular_setup/esim_mojo_utils.cc	40	OperationResultFromStatus	operation_result_from_status
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	(file)	ResultCallback and ErrorCallback: type aliases in cryptauth_api_call_flow.rs
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::CryptAuthApiCallFlow	CryptAuthApiCallFlow::new
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::CryptAuthApiCallFlow	builtin not Clone
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::operator=	builtin not Clone
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::~CryptAuthApiCallFlow	builtin Drop
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::StartPostRequest	CryptAuthApiCallFlow::start_post_request
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::StartGetRequest	CryptAuthApiCallFlow::start_get_request
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::SetPartialNetworkTrafficAnnotation	CryptAuthApiCallFlow::set_partial_network_traffic_annotation
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::CreateApiCallUrl	CryptAuthApiCallDelegate::create_api_call_url
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::CreateApiCallBody	CryptAuthApiCallDelegate::create_api_call_body
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::CreateApiCallBodyContentType	CryptAuthApiCallDelegate::create_api_call_body_content_type
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::GetRequestTypeForBody	CryptAuthApiCallDelegate::get_request_type_for_body
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::ProcessApiCallSuccess	CryptAuthApiCallDelegate::process_api_call_success
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::ProcessApiCallFailure	CryptAuthApiCallDelegate::process_api_call_failure
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.h	69	CryptAuthApiCallFlow::GetNetworkTrafficAnnotationTag	CryptAuthApiCallDelegate::get_network_traffic_annotation_tag
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	(file)	kPost, kGet, kProtobufContentType, query parameter keys: constants in cryptauth_api_call_flow.rs; PA_LOG output not ported
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	GetErrorForHttpResponseCode	get_error_for_http_response_code
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::CryptAuthApiCallFlow	CryptAuthApiCallFlow::new
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::~CryptAuthApiCallFlow	builtin Drop
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::StartPostRequest	CryptAuthApiCallFlow::start_post_request
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::StartGetRequest	CryptAuthApiCallFlow::start_get_request
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::CreateApiCallUrl	CryptAuthApiCallDelegate::create_api_call_url
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::CreateApiCallBody	CryptAuthApiCallDelegate::create_api_call_body
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::CreateApiCallBodyContentType	CryptAuthApiCallDelegate::create_api_call_body_content_type
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::GetRequestTypeForBody	CryptAuthApiCallDelegate::get_request_type_for_body
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::ProcessApiCallSuccess	CryptAuthApiCallDelegate::process_api_call_success
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::ProcessApiCallFailure	CryptAuthApiCallDelegate::process_api_call_failure
+chromeos/ash/services/device_sync/cryptauth_api_call_flow.cc	120	CryptAuthApiCallFlow::GetNetworkTrafficAnnotationTag	CryptAuthApiCallDelegate::get_network_traffic_annotation_tag
+chromeos/ash/services/device_sync/proto/device_classifier_util.h	11	(file)	(functions only)
+chromeos/ash/services/device_sync/proto/device_classifier_util.cc	34	(file)	ClassifierEnvironment trait and OnceLock static
+chromeos/ash/services/device_sync/proto/device_classifier_util.cc	34	GetDeviceClassifier	get_device_classifier
+chromeos/ash/services/ime/decoder/system_engine.h	30	(file)	DecoderEntryPoints trait
+chromeos/ash/services/ime/decoder/system_engine.cc	38	(file)	DecoderEntryPoints trait
+chromeos/ash/services/ime/decoder/system_engine.cc	38	SystemEngine::SystemEngine	SystemEngine::new
+chromeos/ash/services/ime/decoder/system_engine.cc	38	SystemEngine::~SystemEngine	SystemEngine::drop
+chromeos/ash/services/ime/decoder/system_engine.cc	38	SystemEngine::BindConnectionFactory	SystemEngine::bind_connection_factory
+chromeos/ash/services/ime/decoder/system_engine.cc	38	SystemEngine::IsConnected	SystemEngine::is_connected
+chromeos/ash/services/ime/user_data/japanese_dictionary.h	11	(file)	the proto and mojom types and the namespace of the header: PosType, JpPosType, proto::, mojom:: in japanese_dictionary.rs
+chromeos/ash/services/ime/user_data/japanese_dictionary.h	11	MakeMojomJapaneseDictionary	make_mojom_japanese_dictionary
+chromeos/ash/services/ime/user_data/japanese_dictionary.h	11	MakeProtoJpDictEntry	make_proto_jp_dict_entry
+chromeos/ash/services/ime/user_data/japanese_dictionary.cc	140	(file)	kPosTypes: POS_TYPES; PosTypePair: tuple in POS_TYPES
+chromeos/ash/services/ime/user_data/japanese_dictionary.cc	140	MakeEntry	make_entry
+chromeos/ash/services/ime/user_data/japanese_dictionary.cc	140	MakeMojomJapaneseDictionary	make_mojom_japanese_dictionary
+chromeos/ash/services/ime/user_data/japanese_dictionary.cc	140	MakeProtoJpDictEntry	make_proto_jp_dict_entry

@@ -1,0 +1,97 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	(file)	RecentAppsUiState, UserState, Observer, RecentAppsInteractionHandlerBase, RecentAppsInteractionHandler
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::Observer::OnRecentAppsUiStateUpdated	Observer::on_recent_apps_ui_state_updated
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::ui_state	RecentAppsInteractionHandler::ui_state
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::user_states	RecentAppsInteractionHandler::user_states
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::set_user_states	RecentAppsInteractionHandler::set_user_states
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::SetConnectionStatusHandler	RecentAppsInteractionHandler::set_connection_status_handler
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::NotifyRecentAppClicked	RecentAppsInteractionHandler::notify_recent_app_clicked
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::NotifyRecentAppAddedOrUpdated	RecentAppsInteractionHandler::notify_recent_app_added_or_updated
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::FetchRecentAppMetadataList	RecentAppsInteractionHandler::fetch_recent_app_metadata_list
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::SetStreamableApps	RecentAppsInteractionHandler::set_streamable_apps
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::RemoveStreamableApp	RecentAppsInteractionHandler::remove_streamable_app
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.h	69	RecentAppsInteractionHandler::set_ui_state_for_testing	RecentAppsInteractionHandler::set_ui_state_for_testing
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	(file)	RecentAppsInteractionHandlerBase::new, RecentAppsInteractionHandler trait default methods
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	RecentAppsInteractionHandler::AddRecentAppClickObserver	RecentAppsInteractionHandler::add_recent_app_click_observer
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	RecentAppsInteractionHandler::RemoveRecentAppClickObserver	RecentAppsInteractionHandler::remove_recent_app_click_observer
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	RecentAppsInteractionHandler::AddObserver	RecentAppsInteractionHandler::add_observer
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	RecentAppsInteractionHandler::RemoveObserver	RecentAppsInteractionHandler::remove_observer
+chromeos/ash/components/phonehub/recent_apps_interaction_handler.cc	25	RecentAppsInteractionHandler::NotifyRecentAppsViewUiStateUpdated	RecentAppsInteractionHandler::notify_recent_apps_view_ui_state_updated
+chromeos/ash/components/settings/cros_settings_names.h	329	(file)	K_* constants of cros_settings_names (166 entries)
+chromeos/ash/components/settings/cros_settings_provider.h	32	(file)	CrosSettingsProvider, TrustedStatus, NotifyObserversCallback, CrosSettingsProviderBase
+chromeos/ash/components/settings/cros_settings_provider.h	32	CrosSettingsProvider::Get	CrosSettingsProvider::get
+chromeos/ash/components/settings/cros_settings_provider.h	32	CrosSettingsProvider::PrepareTrustedValues	CrosSettingsProvider::prepare_trusted_values
+chromeos/ash/components/settings/cros_settings_provider.h	32	CrosSettingsProvider::HandlesSetting	CrosSettingsProvider::handles_setting
+chromeos/ash/components/settings/cros_settings_provider.cc	18	(file)	NotifyObserversCallback, CrosSettingsProviderBase
+chromeos/ash/components/settings/cros_settings_provider.cc	18	CrosSettingsProvider::CrosSettingsProvider	CrosSettingsProviderBase::new
+chromeos/ash/components/settings/cros_settings_provider.cc	18	CrosSettingsProvider::NotifyObservers	CrosSettingsProviderBase::notify_observers
+chromeos/ash/components/settings/cros_settings_provider.cc	18	CrosSettingsProvider::SetNotifyObserversCallback	CrosSettingsProviderBase::set_notify_observers_callback
+chromeos/ash/components/settings/system_settings_provider.h	38	(file)	SystemSettingsProvider
+chromeos/ash/components/settings/system_settings_provider.cc	52	(file)	SystemSettingsProvider, SystemSettingsProvider::with_base
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::SystemSettingsProvider	SystemSettingsProvider::new
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::SystemSettingsProvider	SystemSettingsProvider::with_notify_callback
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::Init	SystemSettingsProvider::with_base
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::Get	SystemSettingsProvider::get
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::PrepareTrustedValues	SystemSettingsProvider::prepare_trusted_values
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::HandlesSetting	SystemSettingsProvider::handles_setting
+chromeos/ash/components/settings/system_settings_provider.cc	52	SystemSettingsProvider::TimezoneChanged	SystemSettingsProvider::timezone_changed
+chromeos/ash/components/settings/cros_settings.h	72	(file)	CrosSettings
+chromeos/ash/components/settings/cros_settings.h	72	CrosSettings::supervised_user_cros_settings_provider	CrosSettings::supervised_user_cros_settings_provider
+chromeos/ash/components/settings/cros_settings.cc	229	(file)	CrosSettings, INITIALIZED (thread_local), fire_observers
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::IsInitialized	CrosSettings::is_initialized
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::Get	missing CrosSettings::Get returns the process singleton; the owner keeps the instance (see lib.rs)
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::CrosSettings	CrosSettings::new
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::~CrosSettings	CrosSettings::drop
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::IsCrosSettings	CrosSettings::is_cros_settings
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetPref	CrosSettings::get_pref
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::PrepareTrustedValues	CrosSettings::prepare_trusted_values
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetBoolean	CrosSettings::get_boolean
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetInteger	CrosSettings::get_integer
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetDouble	CrosSettings::get_double
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetString	CrosSettings::get_string
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetList	CrosSettings::get_list
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetDictionary	CrosSettings::get_dictionary
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::IsUserAllowlisted	CrosSettings::is_user_allowlisted
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::FindEmailInList	CrosSettings::find_email_in_list_at_path
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::FindEmailInList	CrosSettings::find_email_in_list
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::SetSupervisedUserCrosSettingsProvider	CrosSettings::set_supervised_user_cros_settings_provider
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::AddSettingsProvider	CrosSettings::add_settings_provider
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::RemoveSettingsProvider	CrosSettings::remove_settings_provider
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::AddSettingsObserver	CrosSettings::add_settings_observer
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::GetProvider	CrosSettings::get_provider
+chromeos/ash/components/settings/cros_settings.cc	229	CrosSettings::FireObservers	fire_observers
+chromeos/ash/experiences/arc/arc_features.h	54	(file)	missing kGmsCoreLowMemoryKillerProtection is declared here and defined in no file of the tree
+chromeos/ash/experiences/arc/arc_features.cc	143	(file)	K_ARC_* features and FeatureParam statics
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.h	92	(file)	CryptAuthDeviceSyncResult, ResultCode, ResultType
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.h	92	CryptAuthDeviceSyncResult::result_code	CryptAuthDeviceSyncResult::result_code
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.h	92	CryptAuthDeviceSyncResult::client_directive	CryptAuthDeviceSyncResult::client_directive
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.h	92	CryptAuthDeviceSyncResult::did_device_registry_change	CryptAuthDeviceSyncResult::did_device_registry_change
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	(file)	ResultCode, ResultType, CryptAuthDeviceSyncResult
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::GetResultType	CryptAuthDeviceSyncResult::get_result_type_for_code
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::CryptAuthDeviceSyncResult	CryptAuthDeviceSyncResult::new
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::GetResultType	CryptAuthDeviceSyncResult::get_result_type
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::IsSuccess	CryptAuthDeviceSyncResult::is_success
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::operator==	builtin derive PartialEq
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	CryptAuthDeviceSyncResult::operator!=	builtin derive PartialEq
+chromeos/ash/services/device_sync/cryptauth_device_sync_result.cc	196	operator<<	ResultCode::fmt
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.h	49	(file)	CryptAuthEciesEncryptor, PayloadAndKey, EciesBackend, AttemptFinisher
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.h	49	CryptAuthEciesEncryptor::OnBatchEncryptionStarted	EciesBackend::on_batch_encryption_started
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.h	49	CryptAuthEciesEncryptor::OnBatchDecryptionStarted	EciesBackend::on_batch_decryption_started
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	(file)	forward_result_to_single_input_callback, CryptAuthEciesEncryptor::new, AttemptFinisher
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	ForwardResultToSingleInputCallback	forward_result_to_single_input_callback
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::PayloadAndKey::PayloadAndKey	PayloadAndKey::new
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::Encrypt	CryptAuthEciesEncryptor::encrypt
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::Decrypt	CryptAuthEciesEncryptor::decrypt
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::BatchEncrypt	CryptAuthEciesEncryptor::batch_encrypt
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::BatchDecrypt	CryptAuthEciesEncryptor::batch_decrypt
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::OnAttemptFinished	AttemptFinisher::on_attempt_finished
+chromeos/ash/services/device_sync/cryptauth_ecies_encryptor.cc	72	CryptAuthEciesEncryptor::ProcessInput	CryptAuthEciesEncryptor::process_input
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.h	72	(file)	CryptAuthEnrollmentResult, ResultCode
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.h	72	CryptAuthEnrollmentResult::result_code	CryptAuthEnrollmentResult::result_code
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.h	72	CryptAuthEnrollmentResult::client_directive	CryptAuthEnrollmentResult::client_directive
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	(file)	ResultCode, CryptAuthEnrollmentResult
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	CryptAuthEnrollmentResult::CryptAuthEnrollmentResult	CryptAuthEnrollmentResult::new
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	CryptAuthEnrollmentResult::IsSuccess	CryptAuthEnrollmentResult::is_success
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	CryptAuthEnrollmentResult::operator==	builtin derive PartialEq
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	CryptAuthEnrollmentResult::operator!=	builtin derive PartialEq
+chromeos/ash/services/device_sync/cryptauth_enrollment_result.cc	153	operator<<	ResultCode::fmt

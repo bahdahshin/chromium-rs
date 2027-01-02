@@ -1,0 +1,26 @@
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! `components/tracing/common/preset_tracing_config.h`: the default preset
+//! tracing config, a base64 protocol buffer. Only the non-Windows string is
+//! here. The C++ picks the Windows string with `BUILDFLAG(IS_WIN)`, and that
+//! branch is not ported.
+
+/// `tracing::kDefaultPresetTracingConfig` on systems other than Windows.
+pub const DEFAULT_PRESET_TRACING_CONFIG: &str = "mRLwQwqWEgoQQWx3YXlzT25TY2VuYXJpbxICGAESCSIHc3RhcnR1cBIPIg1pbmNvZ25pdG8tZW5kGhEiD2luY29nbml0by1zASZEMugOCgYIgIAEIAEKBQiAAiACAQf0jgEIIAESnAUKmQUKC3RyYWNrX2V2ZW50igeIBQoBKhINYWNjZXNzaWJpbGl0eRIEYmFzZRIJYmVuY2htYXJrEgVibGluaxIIYmxpbmtfZ2MSB2Jyb3dzZXISAmNjEghjaHJvbWVvcxIHY29udGVudBIGZGV2aWNlEgpkaXNrX2NhY2hlEgZkd3JpdGUSCmV4dGVuc2lvbnMSBmZsZWRnZRIFZm9udHMSA2dwdRIDaXBjEglJbmRleGVkREISDGludGVyYWN0aW9ucxIHbGF0ZW5jeRILbGF0ZW5jeUluZm8SB2xvYWRpbmcSBm1lbW9yeRIPbWVtb3J5X3ByZXNzdXJlEgVtb2pvbRIKbW9qb20uZmxvdxIKbmF2aWdhdGlvbhIHb21uaWJveBIJcGFzc3dvcmRzEh9wZXJmb3JtYW5jZV9tYW5hZ2VyLmNwdV9tZXRyaWNzEghyZW5kZXJlchINcmVuZGVyZXJfaG9zdBINU2VydmljZVdvcmtlchIIc2h1dGRvd24SA3NxbBIHc3QpzkAEc3luYxIIdG9wbGV2ZWwSDREKAC4FoAASIarwUmluZy5iYWNrZ3JvdW5kEgJ1aRICdjgSCXY4Lm1lbW9yeRIHdjgud2FzbRIDdml6EiBkaXNhYmxlZC1ieS1kZWZhdWx0LWNwdV9wcm9maWxlchIZTiIAGHBvd2VyEiJOGwA8c3lzdGVtX21ldHJpY3MSJ04kABh1c2VyX2FjIaMkX3NhbXBsZXMSGU4pACx2OC5nYxINc2FmZV9FRGxpbmdAAVDAhD0SIgogChxvcmcuY2hyb21pdW0uIQAAZQF5NGFkYXRhMhABEi8KLQopMiQAORwEX3NtNRUyHBABEhkKFwoVMjEANHRyaWdnZXJzEpcBCpQBMg8DFBACigeBAWERFApiYXNlLikVDBhjb25B1UguZnJhbWVzLmxpZmVjeWNsZRIeERoMd2ViXw0MLiAAABlOQQIYZ3JhcGgSFS4bABG5CHNAACUKECEKHwodMrUAKVQIcl9wMcUQHwodChs2IwA2pwEQ4gYK3wY6RgAgaGlzdG9ncmFtLaQgsgi8BgpDCj5CYddQLlJlc3BvbnNpdmVuZXNzLlVzZXJJeXowLk1heEV2ZW50RHVyYSHoYC5BbGxUeXBlcxDeAgoqCiZQYWdlTG9hZC4VNRB2ZVRpbUHAQElucHV0RGVsYXkzEG4KIQodBUl0LkxhdGVuY3kuT1MyLk1PVVNFX1dIRUVMEGQKIwofXiMAIFBSRVNTRUQQZFZIAAhLRVkdIwhPCkpS3AAYUGVyQW5pbQXIAEYh1gAuBW8IQ3JlBRMgVG9QcmVzZW50CQ4IaW1lAe1IEPoBCiYKIU9tbmlib3guQ2hhciEAJGRUb1JlcGFpbnQN0AQQ3AUoCEJyb6EiQC5UYWJzLlRvdGFsU3dpdGNoMUAMMxCwCQHEEShATWFpblRocmVhZHNDb25nZXMhZRgQBQo6CjVQMVsAUAFnAFQpVQhOYXaNvRxUb0ZpcnN0Q0mnCGZ1bAUnUBCcSgooCiRIYW5nV2F0Y2hlci5JcwlhWEh1bmcuQW55Q3JpdGljYWwQAQooCiNTwT4IdXAuDZEMTWVzcwV4BG9wBV8oSWRsZRCIJwotCicRKgUYCFdlYg16JHMuTm9uRW1wdHkFgSQzENCGAwo6CjZHQfIkaWNzLlNtb290aEVeNFBlcmNlbnREcm9wcGVkJYQEczMhZjxTZXF1ZW5jZXMQYgo4CjRFQXMsLlNjcm9sbEphbmsuRUcRMg1GPGFnZS5GaXhlZFdpbmRvdxBh9VwRU3RhYmlsaXR5LkNvdW50czIQAxgFChdOGQAEGBhaMgAoHxggChoKFkZlZWSBaAQuUgGdOHN0U291cmNlEAA6yAEKGj6zB0QuU25hcHNob3RzEgMY6AciHCpqQgBEIigKDVJlbmRlcmVyQ3Jhc2gqUqEAGAMYBSIvChQRKihGYWlsZWRMYXVuY1oxADgYGBkiLAoRQ2hpbGRQcm/h3WpfACwfGCBKmAFUaGlzIHOtRPBAIHJ1bnMgYXQgYWxsIHRpbWUgaW4gY2lyY3VsYXIgYnVmZmVyIG1vZGUsIGFuZCBjYXB0dXJlcyBhIHRyYWNlIHMtBVwgd2hlbiBhIHVzZXIgcmVwb3J0IGlzIGNhalhlZCwgZS5nLiB3aXRoIGBIZWxwID4gUgklJGFuIElzc3VlYC4=";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn config_is_base64() {
+        assert_eq!(2364, DEFAULT_PRESET_TRACING_CONFIG.len());
+        assert!(DEFAULT_PRESET_TRACING_CONFIG.starts_with("mRLwQwqWEgoQQWx3YXlzT25TY2VuYX"));
+        assert!(DEFAULT_PRESET_TRACING_CONFIG.ends_with("LiB3aXRoIGBIZWxwID4gUgklJGFuIElzc3VlYC4="));
+        assert!(DEFAULT_PRESET_TRACING_CONFIG
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'+' || b == b'/' || b == b'='));
+    }
+}

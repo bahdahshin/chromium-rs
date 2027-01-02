@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+components/mirroring/service/mirroring_features.h	39	(file)	mirroring_features: the CAST_STREAMING_* and CAST_MIRRORING_* features, CongestionSignal and the parameters
+components/mirroring/service/mirroring_features.cc	31	(file)	mirroring_features: the feature definitions and the parameter defaults
+components/mirroring/service/mirroring_logger.h	34	(file)	mirroring_logger: MirroringLogger, the SessionObserver trait and SessionError
+components/mirroring/service/mirroring_logger.cc	66	(file)	mirroring_logger: the log functions and their message formats
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::MirroringLogger	MirroringLogger::new
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::LogInfo	MirroringLogger::log_info
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::LogError	MirroringLogger::log_error and MirroringLogger::log_error_with_session_error
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::LogError	MirroringLogger::log_error and MirroringLogger::log_error_with_session_error
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::LogInfoInternal	MirroringLogger::deliver_internal
+components/mirroring/service/mirroring_logger.cc	66	MirroringLogger::LogErrorInternal	MirroringLogger::deliver_internal
+components/mirroring/service/text_document_content.h	33	(file)	text_document_content: TextDocumentContent
+components/mirroring/service/text_document_content.h	33	TextDocumentContent::frame_size	TextDocumentContent::frame_size
+components/mirroring/service/text_document_content.h	33	TextDocumentContent::toolbar_height	TextDocumentContent::toolbar_height
+components/mirroring/service/text_document_content.h	33	TextDocumentContent::document_height	TextDocumentContent::document_height
+components/mirroring/service/text_document_content.cc	274	(file)	text_document_content: LumaCanvas, LehmerRng, DrawGlyph and the layout constants
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::LumaCanvas	LumaCanvas::new
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::Fill	LumaCanvas::fill
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::Ink	LumaCanvas::ink
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::Stem	LumaCanvas::stem
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::Bar	LumaCanvas::bar
+components/mirroring/service/text_document_content.cc	274	LumaCanvas::Bowl	LumaCanvas::bowl
+components/mirroring/service/text_document_content.cc	274	LehmerRng::LehmerRng	LehmerRng::new
+components/mirroring/service/text_document_content.cc	274	LehmerRng::RandomInt	LehmerRng::random_int
+components/mirroring/service/text_document_content.cc	274	DrawGlyph	draw_glyph
+components/mirroring/service/text_document_content.cc	274	TextDocumentContent::TextDocumentContent	TextDocumentContent::new
+components/mirroring/service/text_document_content.cc	274	TextDocumentContent::GenerateDocument	TextDocumentContent::generate_document
+components/mirroring/service/text_document_content.cc	274	TextDocumentContent::Render	TextDocumentContent::render
+components/mirroring/service/text_document_content.cc	274	TextDocumentContent::RenderInto	TextDocumentContent::render_into
+components/sessions/core/command_storage_features.h	26	(file)	command_storage_features: ENCRYPT_SESSION_STORAGE, the stage parameter, internal and EncryptSessionStorageStage
+components/sessions/core/command_storage_features.cc	37	(file)	command_storage_features: the feature definition, the stage parameter and get_encrypt_session_storage_stage
+components/sessions/core/command_storage_features.cc	37	GetEncryptSessionStorageStage	get_encrypt_session_storage_stage
+components/sessions/core/serialized_user_agent_override.h	25	(file)	serialized_user_agent_override: SerializedUserAgentOverride (fields and derives)
+components/sessions/core/serialized_user_agent_override.h	25	SerializedUserAgentOverride::UserAgentOnly	SerializedUserAgentOverride::user_agent_only
+components/sessions/core/serialized_user_agent_override.cc	21	(file)	serialized_user_agent_override: the defaulted special members are builtin derives
+components/sessions/core/serialized_user_agent_override.cc	21	SerializedUserAgentOverride::EstimateMemoryUsage	SerializedUserAgentOverride::estimate_memory_usage
+components/sessions/core/session_command.h	68	(file)	session_command: SessionCommand, IdType, SizeType and MAX_CONTENT_SIZE; operator== is a derive of PartialEq
+components/sessions/core/session_command.h	68	SessionCommand::id	SessionCommand::id
+components/sessions/core/session_command.h	68	SessionCommand::contents	SessionCommand::contents
+components/sessions/core/session_command.h	68	SessionCommand::contents	SessionCommand::contents
+components/sessions/core/session_command.h	68	SessionCommand::GetContents	SessionCommand::get_contents_struct with PlainData; the byte view of any T is not available without unsafe
+components/sessions/core/session_command.cc	189	(file)	session_command: SessionCommand, IdType, SizeType, MAX_CONTENT_SIZE and the private encrypted size type
+components/sessions/core/session_command.cc	189	SessionCommand::SessionCommand	SessionCommand::new
+components/sessions/core/session_command.cc	189	SessionCommand::SessionCommand	SessionCommand::new
+components/sessions/core/session_command.cc	189	SessionCommand::Clone	SessionCommand::clone_command
+components/sessions/core/session_command.cc	189	SessionCommand::GetContents	SessionCommand::get_contents
+components/sessions/core/session_command.cc	189	SessionCommand::ContentsAsPickle	SessionCommand::contents_as_pickle
+components/sessions/core/session_command.cc	189	SessionCommand::Serialize	SessionCommand::serialize
+components/sessions/core/session_command.cc	189	SessionCommand::SerializeAsCleartext	SessionCommand::serialize_as_cleartext
+components/sessions/core/session_command.cc	189	SessionCommand::SerializeWithEncryption	SessionCommand::serialize_with_encryption
+components/sessions/core/session_command.cc	189	SessionCommand::GetSerializedSize	SessionCommand::get_serialized_size
+components/sessions/core/session_command.cc	189	SessionCommand::Deserialize	SessionCommand::deserialize
+components/sessions/core/session_command.cc	189	SessionCommand::DeserializeCleartext	SessionCommand::deserialize_cleartext
+components/sessions/core/session_command.cc	189	SessionCommand::DeserializeEncrypted	SessionCommand::deserialize_encrypted
+components/exo/security_delegate.h	49	(file)	security_delegate: SecurityDelegate, SetBoundsPolicy, SendDataCallback and FileInfo
+components/exo/security_delegate.h	49	SecurityDelegate::CanSelfActivate	SecurityDelegate::can_self_activate
+components/exo/security_delegate.h	49	SecurityDelegate::CanLockPointer	SecurityDelegate::can_lock_pointer
+components/exo/security_delegate.h	49	SecurityDelegate::CanSetBounds	SecurityDelegate::can_set_bounds
+components/exo/security_delegate.h	49	SecurityDelegate::CanAccessRemoteShell	SecurityDelegate::can_access_remote_shell
+components/exo/security_delegate.h	49	SecurityDelegate::CanSetRestoreInfo	SecurityDelegate::can_set_restore_info
+components/exo/security_delegate.h	49	SecurityDelegate::CanSetSystemModal	SecurityDelegate::can_set_system_modal
+components/exo/security_delegate.h	49	SecurityDelegate::CanAccessDesks	SecurityDelegate::can_access_desks
+components/exo/security_delegate.h	49	SecurityDelegate::GetFilenames	SecurityDelegate::get_filenames
+components/exo/security_delegate.h	49	SecurityDelegate::SendFileInfo	SecurityDelegate::send_file_info
+components/exo/security_delegate.h	49	SecurityDelegate::SendPickle	SecurityDelegate::send_pickle
+components/exo/surface_observer.h	38	(file)	surface_observer: SurfaceObserver and OverlayPriority
+components/exo/surface_observer.h	38	SurfaceObserver::OnSurfaceDestroying	SurfaceObserver::on_surface_destroying
+components/exo/surface_observer.h	38	SurfaceObserver::OnScaleFactorChanged	SurfaceObserver::on_scale_factor_changed
+components/exo/surface_observer.h	38	SurfaceObserver::OnWindowOcclusionChanged	SurfaceObserver::on_window_occlusion_changed
+components/exo/surface_observer.h	38	SurfaceObserver::OnFrameLockingChanged	SurfaceObserver::on_frame_locking_changed
+components/exo/surface_observer.h	38	SurfaceObserver::OnCommit	SurfaceObserver::on_commit
+components/exo/surface_observer.h	38	SurfaceObserver::OnDeskChanged	SurfaceObserver::on_desk_changed
+components/exo/surface_observer.h	38	SurfaceObserver::OnDisplayChanged	SurfaceObserver::on_display_changed
+components/exo/surface_observer.h	38	SurfaceObserver::ThrottleFrameRate	SurfaceObserver::throttle_frame_rate
+components/exo/surface_observer.h	38	SurfaceObserver::OnTooltipShown	SurfaceObserver::on_tooltip_shown
+components/exo/surface_observer.h	38	SurfaceObserver::OnTooltipHidden	SurfaceObserver::on_tooltip_hidden
+components/exo/surface_observer.h	38	SurfaceObserver::OnFullscreenStateChanged	SurfaceObserver::on_fullscreen_state_changed
+components/exo/surface_observer.h	38	SurfaceObserver::OnOverlayPriorityHintChanged	SurfaceObserver::on_overlay_priority_hint_changed
+components/exo/wayland/serial_tracker.h	49	(file)	serial_tracker: SerialTracker, EventType and the WlDisplay trait for wl_display_next_serial
+components/exo/wayland/serial_tracker.cc	91	(file)	serial_tracker: the SerialTracker functions and EventType::as_str
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::ToString	EventType::as_str
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::SerialTracker	SerialTracker::new
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::Shutdown	SerialTracker::shutdown
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::GetNextSerial	SerialTracker::get_next_serial
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::GetEventType	SerialTracker::get_event_type
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::MaybeNextKeySerial	SerialTracker::maybe_next_key_serial
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::ResetKeySerial	SerialTracker::reset_key_serial
+components/exo/wayland/serial_tracker.cc	91	SerialTracker::ToString	EventType::as_str
+components/exo/wayland/wayland_input_delegate.h	29	(file)	wayland_input_delegate: WaylandInputDelegate and its Observer trait
+components/exo/wayland/wayland_input_delegate.h	29	WaylandInputDelegate::Observer::OnDelegateDestroying	Observer::on_delegate_destroying
+components/exo/wayland/wayland_input_delegate.h	29	WaylandInputDelegate::Observer::OnSendTimestamp	Observer::on_send_timestamp
+components/exo/wayland/wayland_input_delegate.cc	20	(file)	wayland_input_delegate: the observer calls of WaylandInputDelegate
+components/exo/wayland/wayland_input_delegate.cc	20	WaylandInputDelegate::AddObserver	WaylandInputDelegate::add_observer
+components/exo/wayland/wayland_input_delegate.cc	20	WaylandInputDelegate::RemoveObserver	WaylandInputDelegate::remove_observer
+components/exo/wayland/wayland_input_delegate.cc	20	WaylandInputDelegate::SendTimestamp	WaylandInputDelegate::send_timestamp
+components/exo/wayland/wayland_input_delegate.cc	20	WaylandInputDelegate::~WaylandInputDelegate	WaylandInputDelegate::drop (Drop::drop)
+components/exo/wayland/zcr_remote_shell_event_mapping.h	94	(file)	zcr_remote_shell_event_mapping: WaylandRemoteOutputEventMapping and WaylandRemoteShellEventMapping
+components/drive/drive_api_util.h	49	(file)	drive_api_util: the MIME type constants
+components/drive/drive_api_util.cc	142	(file)	drive_api_util: the hosted document kinds and the unknown extension
+components/drive/drive_api_util.cc	142	MakeMd5HasherForDriveApi	make_md5_hasher_for_drive_api
+components/drive/drive_api_util.cc	142	EscapeQueryStringValue	escape_query_string_value
+components/drive/drive_api_util.cc	142	TranslateQuery	translate_query
+components/drive/drive_api_util.cc	142	CanonicalizeResourceId	canonicalize_resource_id
+components/drive/drive_api_util.cc	142	GetMd5Digest	get_md5_digest
+components/drive/drive_api_util.cc	142	IsKnownHostedDocumentMimeType	is_known_hosted_document_mime_type
+components/drive/drive_api_util.cc	142	HasHostedDocumentExtension	has_hosted_document_extension
+components/drive/drive_api_util.cc	142	IsEncryptedMimeType	is_encrypted_mime_type
+components/drive/event_logger.h	46	(file)	event_logger: DEFAULT_HISTORY_SIZE, Event and LogSeverity
+components/drive/event_logger.h	46	EventLogger::Log	EventLogger::log
+components/drive/event_logger.cc	35	(file)	event_logger: the Event constructor and the logger methods
+components/drive/event_logger.cc	35	EventLogger::Event::Event	Event::new
+components/drive/event_logger.cc	35	EventLogger::EventLogger	EventLogger::new
+components/drive/event_logger.cc	35	EventLogger::LogRawString	EventLogger::log_raw_string
+components/drive/event_logger.cc	35	EventLogger::SetHistorySize	EventLogger::set_history_size
+components/drive/event_logger.cc	35	EventLogger::GetHistory	EventLogger::get_history
+components/drive/file_system_core_util.h	39	(file)	file_system_core_util: the directory names and local IDs, Destroy trait
+components/drive/file_system_core_util.h	39	DestroyHelper::operator()	destroy_helper
+components/drive/file_system_core_util.cc	61	(file)	file_system_core_util: the gdoc reader and the path and changestamp helpers
+components/drive/file_system_core_util.cc	61	ReadStringFromGDocFile	read_string_from_gdoc_file
+components/drive/file_system_core_util.cc	61	GetDriveGrandRootPath	get_drive_grand_root_path
+components/drive/file_system_core_util.cc	61	ConvertChangestampToStartPageToken	convert_changestamp_to_start_page_token
+components/drive/file_system_core_util.cc	61	ReadUrlFromGDocFile	read_url_from_gdoc_file
+components/drive/file_system_core_util.cc	61	ReadResourceIdFromGDocFile	read_resource_id_from_gdoc_file

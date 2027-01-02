@@ -1,0 +1,21 @@
+[package]
+name = "chrome-browser-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/google and chrome/browser/local_discovery"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-policy-s1 = { path = "../components-policy-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-dns-14 = { path = "../net-dns-14" }
+net-dns-s3 = { path = "../net-dns-s3" }
+net-dns-s4 = { path = "../net-dns-s4" }

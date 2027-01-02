@@ -1,0 +1,169 @@
+# C++ file	lines	function	in Rust
+ui/display/mojom/display_constants_mojom_traits.h	60	(file)	the EnumTraits and StructTraits declarations; see the *_to_mojom, *_from_mojom and modeset functions of display_constants_mojom_traits.rs
+ui/display/mojom/display_constants_mojom_traits.h	60	StructTraits<display::mojom::ModesetFlagsDataView, display::ModesetFlags>::bitmask	modeset_flags_bitmask
+ui/display/mojom/display_constants_mojom_traits.cc	222	(file)	the trait implementations; see display_constants_mojom_traits.rs
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::ToMojom	display_connection_type_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: FromMojom	display_connection_type_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::ToMojom	hdcp_state_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::FromMojom	hdcp_state_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::ToMojom	content_protection_method_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: FromMojom	content_protection_method_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::ToMojom	panel_orientation_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: FromMojom	panel_orientation_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits::ToMojom	privacy_screen_state_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: FromMojom	privacy_screen_state_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: ToMojom	variable_refresh_rate_state_to_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	EnumTraits:: FromMojom	variable_refresh_rate_state_from_mojom
+ui/display/mojom/display_constants_mojom_traits.cc	222	StructTraits:: Read	modeset_flags_read
+ui/display/types/display_mode.h	48	(file)	the class DisplayMode in display_mode.rs, with the accessors as methods
+ui/display/types/display_mode.h	48	DisplayMode::size	DisplayMode::size
+ui/display/types/display_mode.h	48	DisplayMode::is_interlaced	DisplayMode::is_interlaced
+ui/display/types/display_mode.h	48	DisplayMode::refresh_rate	DisplayMode::refresh_rate
+ui/display/types/display_mode.h	48	DisplayMode::vsync_rate_min	DisplayMode::vsync_rate_min
+ui/display/types/display_mode.cc	62	(file)	DisplayMode in display_mode.rs
+ui/display/types/display_mode.cc	62	DisplayMode::DisplayMode	DisplayMode::new
+ui/display/types/display_mode.cc	62	DisplayMode::DisplayMode	DisplayMode::new_without_vsync_rate_min
+ui/display/types/display_mode.cc	62	DisplayMode::Clone	DisplayMode::clone_mode
+ui/display/types/display_mode.cc	62	DisplayMode::CopyWithSize	DisplayMode::copy_with_size
+ui/display/types/display_mode.cc	62	DisplayMode::operator<	DisplayMode::less_than
+ui/display/types/display_mode.cc	62	DisplayMode::operator>	DisplayMode::greater_than
+ui/display/types/display_mode.cc	62	DisplayMode::ToString	DisplayMode::fmt
+ui/display/types/display_mode.cc	62	DisplayMode::ToStringForTest	DisplayMode::to_string_for_test
+ui/display/types/display_mode.cc	62	PrintTo	print_to
+ui/views/accessibility/ax_attribute_changed_callbacks.h	87	(file)	the type aliases and AXAttributeChangedCallbacks in ax_attribute_changed_callbacks.rs
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	(file)	the methods of AXAttributeChangedCallbacks in ax_attribute_changed_callbacks.rs
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks:: AttributeCallbackMap::Add	AttributeCallbackMap::add
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AttributeCallbackMap::Notify	AttributeCallbackMap::notify
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddRoleChangedCallback	AXAttributeChangedCallbacks::add_role_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyRoleChanged	AXAttributeChangedCallbacks::notify_role_changed
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddStringAttributeChangedCallback	AXAttributeChangedCallbacks::add_string_attribute_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyStringAttributeChanged	AXAttributeChangedCallbacks::notify_string_attribute_changed
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddIntAttributeChangedCallback	AXAttributeChangedCallbacks::add_int_attribute_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyIntAttributeChanged	AXAttributeChangedCallbacks::notify_int_attribute_changed
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddBoolAttributeChangedCallback	AXAttributeChangedCallbacks::add_bool_attribute_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyBoolAttributeChanged	AXAttributeChangedCallbacks::notify_bool_attribute_changed
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddStateChangedCallback	AXAttributeChangedCallbacks::add_state_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyStateChanged	AXAttributeChangedCallbacks::notify_state_changed
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::AddIntListAttributeChangedCallback	AXAttributeChangedCallbacks::add_int_list_attribute_changed_callback
+ui/views/accessibility/ax_attribute_changed_callbacks.cc	97	AXAttributeChangedCallbacks::NotifyIntListAttributeChanged	AXAttributeChangedCallbacks::notify_int_list_attribute_changed
+ui/views/style/typography.h	80	(file)	the constants TextContext and TextStyle in typography.rs
+ui/base/ime/ash/extension_ime_util.h	66	(file)	the constants and the functions of extension_ime_util.rs
+ui/base/ime/ash/extension_ime_util.cc	132	(file)	the functions of extension_ime_util.rs
+ui/base/ime/ash/extension_ime_util.cc	132	GetInputMethodID	get_input_method_id
+ui/base/ime/ash/extension_ime_util.cc	132	GetComponentInputMethodID	get_component_input_method_id
+ui/base/ime/ash/extension_ime_util.cc	132	GetArcInputMethodID	get_arc_input_method_id
+ui/base/ime/ash/extension_ime_util.cc	132	GetExtensionIDFromInputMethodID	get_extension_id_from_input_method_id
+ui/base/ime/ash/extension_ime_util.cc	132	GetComponentIDByInputMethodID	get_component_id_by_input_method_id
+ui/base/ime/ash/extension_ime_util.cc	132	GetInputMethodIDByEngineID	get_input_method_id_by_engine_id
+ui/base/ime/ash/extension_ime_util.cc	132	IsExtensionIME	is_extension_ime
+ui/base/ime/ash/extension_ime_util.cc	132	IsComponentExtensionIME	is_component_extension_ime
+ui/base/ime/ash/extension_ime_util.cc	132	IsArcIME	is_arc_ime
+ui/base/ime/ash/extension_ime_util.cc	132	IsKeyboardLayoutExtension	is_keyboard_layout_extension
+ui/base/ime/ash/extension_ime_util.cc	132	IsCros1pKorean	is_cros_1p_korean
+ui/base/ime/ash/ime_keyboard.h	54	(file)	the trait ImeKeyboard and the trait ImeKeyboardObserver in ime_keyboard.rs
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::Observer::OnCapsLockChanged	on_caps_lock_changed
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::Observer::OnLayoutChanging	on_layout_changing
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::SetCurrentKeyboardLayoutByName	set_current_keyboard_layout_by_name
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::GetCurrentKeyboardLayoutName	get_current_keyboard_layout_name
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::SetAutoRepeatEnabled	set_auto_repeat_enabled
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::GetAutoRepeatEnabled	get_auto_repeat_enabled
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::SetAutoRepeatRate	set_auto_repeat_rate
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::SetSlowKeysEnabled	set_slow_keys_enabled
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::IsSlowKeysEnabled	is_slow_keys_enabled
+ui/base/ime/ash/ime_keyboard.h	54	ImeKeyboard::SetSlowKeysDelay	set_slow_keys_delay
+ui/base/ime/ash/ime_keyboard.cc	88	(file)	the default methods of the trait ImeKeyboard in ime_keyboard.rs
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::AddObserver	add_observer
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::RemoveObserver	remove_observer
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::SetCurrentKeyboardLayoutByNameImplBase	set_current_keyboard_layout_by_name_impl_base
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::SetCapsLockEnabled	set_caps_lock_enabled
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::IsCapsLockEnabled	is_caps_lock_enabled
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::IsISOLevel5ShiftAvailable	is_iso_level5_shift_available
+ui/base/ime/ash/ime_keyboard.cc	88	ImeKeyboard::IsAltGrAvailable	is_alt_gr_available
+ui/ozone/common/features.h	29	(file)	the features and the accessors in ozone_common_features.rs
+ui/ozone/common/features.cc	54	(file)	the features and the accessors in ozone_common_features.rs
+ui/ozone/common/features.cc	54	IsWaylandOverlayDelegationEnabled	is_wayland_overlay_delegation_enabled
+ui/ozone/common/features.cc	54	IsWaylandFractionalScaleV1Enabled	is_wayland_fractional_scale_v1_enabled
+ui/ozone/common/features.cc	54	IsWaylandWindowOcclusionEnabled	is_wayland_window_occlusion_enabled
+ui/ozone/common/features.cc	54	IsWaylandXdgToplevelDragEnabled	is_wayland_xdg_toplevel_drag_enabled
+ui/ozone/common/features.cc	54	IsPrettyPrintDrmModesetConfigLogsEnabled	is_pretty_print_drm_modeset_config_logs_enabled
+ui/ozone/common/features.cc	54	IsUseDynamicCursorSizeEnabled	is_use_dynamic_cursor_size_enabled
+ui/ozone/common/features.cc	54	IsDispatchPointerEventsOnFrameEventEnabled	is_dispatch_pointer_events_on_frame_event_enabled
+ui/ozone/common/features.cc	54	IsDispatchTouchEventsOnFrameEventEnabled	is_dispatch_touch_events_on_frame_event_enabled
+ui/ozone/common/features.cc	54	IsWaylandUnscaledTouchpadScrollingEnabled	is_wayland_unscaled_touchpad_scrolling_enabled
+ui/ozone/common/features.cc	54	GetWaylandUnscaledTouchpadScrollingNewFactor	get_wayland_unscaled_touchpad_scrolling_new_factor
+ui/ozone/common/features.cc	54	IsWaylandXkbComposeEnabled	is_wayland_xkb_compose_enabled
+ui/ozone/platform/drm/common/scoped_drm_types.h	81	(file)	the deleter structs, the ScopedPtr and the ScopedDrm*Ptr aliases in scoped_drm_types.rs
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	(file)	the Deleter::delete implementations in scoped_drm_types.rs, which call DrmFreeFunctions
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmResourcesDeleter::operator()	DrmResourcesDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmConnectorDeleter::operator()	DrmConnectorDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmCrtcDeleter::operator()	DrmCrtcDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmEncoderDeleter::operator()	DrmEncoderDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmObjectPropertiesDeleter::operator()	DrmObjectPropertiesDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmPlaneDeleter::operator()	DrmPlaneDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmPlaneResDeleter::operator()	DrmPlaneResDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmPropertyDeleter::operator()	DrmPropertyDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmAtomicReqDeleter::operator()	DrmAtomicReqDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmPropertyBlobDeleter::operator()	DrmPropertyBlobDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmFramebufferDeleter::operator()	DrmFramebufferDeleter::delete
+ui/ozone/platform/drm/common/scoped_drm_types.cc	44	DrmVersionDeleter::operator()	DrmVersionDeleter::delete
+ui/ozone/public/input_controller.h	134	(file)	the trait InputController in input_controller.rs
+ui/ozone/public/input_controller.h	134	InputController::HasMouse	has_mouse
+ui/ozone/public/input_controller.h	134	InputController::HasPointingStick	has_pointing_stick
+ui/ozone/public/input_controller.h	134	InputController::HasTouchpad	has_touchpad
+ui/ozone/public/input_controller.h	134	InputController::HasHapticTouchpad	has_haptic_touchpad
+ui/ozone/public/input_controller.h	134	InputController::IsCapsLockEnabled	is_caps_lock_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetCapsLockEnabled	set_caps_lock_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetNumLockEnabled	set_num_lock_enabled
+ui/ozone/public/input_controller.h	134	InputController::IsAutoRepeatEnabled	is_auto_repeat_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetAutoRepeatEnabled	set_auto_repeat_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetAutoRepeatRate	set_auto_repeat_rate
+ui/ozone/public/input_controller.h	134	InputController::GetAutoRepeatRate	get_auto_repeat_rate
+ui/ozone/public/input_controller.h	134	InputController::SetSlowKeysEnabled	set_slow_keys_enabled
+ui/ozone/public/input_controller.h	134	InputController::IsSlowKeysEnabled	is_slow_keys_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetSlowKeysDelay	set_slow_keys_delay
+ui/ozone/public/input_controller.h	134	InputController::SetCurrentLayoutByName	set_current_layout_by_name
+ui/ozone/public/input_controller.h	134	InputController::SetKeyboardKeyBitsMapping	set_keyboard_key_bits_mapping
+ui/ozone/public/input_controller.h	134	InputController::GetKeyboardKeyBits	get_keyboard_key_bits
+ui/ozone/public/input_controller.h	134	InputController::SetThreeFingerClick	set_three_finger_click
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadSensitivity	set_touchpad_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadScrollSensitivity	set_touchpad_scroll_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetTapToClick	set_tap_to_click
+ui/ozone/public/input_controller.h	134	InputController::SetTapDragging	set_tap_dragging
+ui/ozone/public/input_controller.h	134	InputController::SetNaturalScroll	set_natural_scroll
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadAcceleration	set_touchpad_acceleration
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadScrollAcceleration	set_touchpad_scroll_acceleration
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadHapticFeedback	set_touchpad_haptic_feedback
+ui/ozone/public/input_controller.h	134	InputController::SetTouchpadHapticClickSensitivity	set_touchpad_haptic_click_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetMouseSensitivity	set_mouse_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetMouseScrollSensitivity	set_mouse_scroll_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetPrimaryButtonRight	set_primary_button_right
+ui/ozone/public/input_controller.h	134	InputController::SetMouseReverseScroll	set_mouse_reverse_scroll
+ui/ozone/public/input_controller.h	134	InputController::SetMouseAcceleration	set_mouse_acceleration
+ui/ozone/public/input_controller.h	134	InputController::SetMouseScrollAcceleration	set_mouse_scroll_acceleration
+ui/ozone/public/input_controller.h	134	InputController::SuspendMouseAcceleration	suspend_mouse_acceleration
+ui/ozone/public/input_controller.h	134	InputController::EndMouseAccelerationSuspension	end_mouse_acceleration_suspension
+ui/ozone/public/input_controller.h	134	InputController::SetPointingStickSensitivity	set_pointing_stick_sensitivity
+ui/ozone/public/input_controller.h	134	InputController::SetPointingStickPrimaryButtonRight	set_pointing_stick_primary_button_right
+ui/ozone/public/input_controller.h	134	InputController::SetPointingStickAcceleration	set_pointing_stick_acceleration
+ui/ozone/public/input_controller.h	134	InputController::SetGamepadKeyBitsMapping	set_gamepad_key_bits_mapping
+ui/ozone/public/input_controller.h	134	InputController::GetGamepadKeyBits	get_gamepad_key_bits
+ui/ozone/public/input_controller.h	134	InputController::GetTouchDeviceStatus	get_touch_device_status
+ui/ozone/public/input_controller.h	134	InputController::GetTouchEventLog	get_touch_event_log
+ui/ozone/public/input_controller.h	134	InputController::SetTouchEventLoggingEnabled	set_touch_event_logging_enabled
+ui/ozone/public/input_controller.h	134	InputController::DescribeForLog	describe_for_log
+ui/ozone/public/input_controller.h	134	InputController::SetTapToClickPaused	set_tap_to_click_paused
+ui/ozone/public/input_controller.h	134	InputController::SetInternalTouchpadEnabled	set_internal_touchpad_enabled
+ui/ozone/public/input_controller.h	134	InputController::IsInternalTouchpadEnabled	is_internal_touchpad_enabled
+ui/ozone/public/input_controller.h	134	InputController::SetTouchscreensEnabled	set_touchscreens_enabled
+ui/ozone/public/input_controller.h	134	InputController::GetStylusSwitchState	get_stylus_switch_state
+ui/ozone/public/input_controller.h	134	InputController::PlayVibrationEffect	play_vibration_effect
+ui/ozone/public/input_controller.h	134	InputController::StopVibration	stop_vibration
+ui/ozone/public/input_controller.h	134	InputController::PlayHapticTouchpadEffect	play_haptic_touchpad_effect
+ui/ozone/public/input_controller.h	134	InputController::SetHapticTouchpadEffectForNextButtonRelease	set_haptic_touchpad_effect_for_next_button_release
+ui/ozone/public/input_controller.h	134	InputController::SetInternalKeyboardFilter	set_internal_keyboard_filter
+ui/ozone/public/input_controller.h	134	InputController::GetGesturePropertiesService	get_gesture_properties_service
+ui/ozone/public/input_controller.h	134	InputController::AreAnyKeysPressed	are_any_keys_pressed
+ui/ozone/public/input_controller.h	134	InputController::BlockModifiersOnDevices	block_modifiers_on_devices
+ui/ozone/public/input_controller.h	134	InputController::DisableInputDevices	disable_input_devices
+ui/ozone/public/input_controller.h	134	InputController::AreInputDevicesEnabled	are_input_devices_enabled
+ui/ozone/public/input_controller.h	134	InputController::DisableKeyboardImposterCheck	disable_keyboard_imposter_check

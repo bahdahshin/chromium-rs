@@ -1,0 +1,166 @@
+# C++ file	lines	function	in Rust
+ui/gfx/text_utils.h	40	(file)	CharType, CharTypes, StringWidth; constants as private consts
+ui/gfx/text_utils.cc	160	(file)	ACCELERATOR_CHAR and parenthesis consts; UTF16 iterator as a private helper
+ui/gfx/text_utils.cc	160	IsCombiningMark	is_combining_mark
+ui/gfx/text_utils.cc	160	IsSpace	is_space
+ui/gfx/text_utils.cc	160	RemoveAcceleratorChar	remove_accelerator_char
+ui/gfx/text_utils.cc	160	LocateAndRemoveAcceleratorChar	locate_and_remove_accelerator_char
+ui/gfx/text_utils.cc	160	RemoveAccelerator	remove_accelerator
+ui/gfx/text_utils.cc	160	FindValidBoundaryBefore	find_valid_boundary_before
+ui/gfx/text_utils.cc	160	FindValidBoundaryAfter	find_valid_boundary_after
+ui/gfx/text_utils.cc	160	MaybeFlipForRTL	maybe_flip_for_rtl
+ui/gfx/text_utils.cc	160	GetStringSize	get_string_size
+ui/gfx/text_utils.cc	160	AdjustVisualBorderForFont	adjust_visual_border_for_font
+ui/gfx/text_utils.cc	160	GetFontCapHeightCenterOffset	get_font_cap_height_center_offset
+ui/gfx/break_list.h	131	(file)	BreakList, Break alias
+ui/gfx/break_list.h	131	BreakList::breaks	BreakList::breaks
+ui/gfx/break_list.h	131	BreakList::max	BreakList::max
+ui/gfx/break_list.h	131	BreakList::Reset	BreakList::reset
+ui/gfx/break_list.h	131	BreakList::BreakList	BreakList::new
+ui/gfx/break_list.h	131	BreakList::BreakList	BreakList::with_value
+ui/gfx/break_list.h	131	BreakList::ClearAndSetInitialValue	BreakList::clear_and_set_initial_value
+ui/gfx/break_list.h	131	BreakList::ApplyValue	BreakList::apply_value
+ui/gfx/break_list.h	131	BreakList::SetMax	BreakList::set_max
+ui/gfx/break_list.h	131	BreakList::GetBreak	BreakList::get_break
+ui/gfx/break_list.h	131	BreakList::GetRange	BreakList::get_range
+ui/gfx/break_list.h	131	BreakList::EqualsValueForTesting	BreakList::equals_value_for_testing
+ui/gfx/break_list.h	131	BreakList::EqualsForTesting	BreakList::equals_for_testing
+ui/gfx/break_list.h	131	BreakList::CheckBreaks	BreakList::check_breaks
+ui/gfx/delegated_ink_point.h	44	(file)	DelegatedInkPoint struct; the mojo friend is not ported
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::DelegatedInkPoint	DelegatedInkPoint::new
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::point	DelegatedInkPoint::point
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::timestamp	DelegatedInkPoint::timestamp
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::paint_timestamp	DelegatedInkPoint::paint_timestamp
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::set_paint_timestamp	DelegatedInkPoint::set_paint_timestamp
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::pointer_id	DelegatedInkPoint::pointer_id
+ui/gfx/delegated_ink_point.h	44	DelegatedInkPoint::trace_id	DelegatedInkPoint::trace_id
+ui/gfx/delegated_ink_point.cc	25	(file)	DelegatedInkPoint methods
+ui/gfx/delegated_ink_point.cc	25	DelegatedInkPoint::MatchesDelegatedInkMetadata	DelegatedInkPoint::matches_delegated_ink_metadata
+ui/gfx/delegated_ink_point.cc	25	DelegatedInkPoint::ToString	DelegatedInkPoint::to_string_cc
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	(file)	read_step, step_to_mojom, read_linear_gradient, linear_gradient_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::StepDataView, gfx::LinearGradient::Step>::fraction	step_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::StepDataView, gfx::LinearGradient::Step>::alpha	step_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::StepDataView, gfx::LinearGradient::Step>::Read	read_step
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::LinearGradientDataView, gfx::LinearGradient>::angle	linear_gradient_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::LinearGradientDataView, gfx::LinearGradient>::step_count	linear_gradient_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.h	37	StructTraits<gfx::mojom::LinearGradientDataView, gfx::LinearGradient>::steps	linear_gradient_to_mojom
+ui/gfx/mojom/linear_gradient_mojom_traits.cc	17	(file)	read_linear_gradient
+ui/gfx/mojom/linear_gradient_mojom_traits.cc	17	StructTraits:: Read	read_linear_gradient
+ui/gfx/mojom/overlay_transform_mojom_traits.h	66	(file)	overlay_transform_to_mojom, overlay_transform_from_mojom
+ui/gfx/mojom/overlay_transform_mojom_traits.h	66	EnumTraits<gfx::mojom::OverlayTransform, gfx::OverlayTransform>::ToMojom	overlay_transform_to_mojom
+ui/gfx/mojom/overlay_transform_mojom_traits.h	66	EnumTraits<gfx::mojom::OverlayTransform, gfx::OverlayTransform>::FromMojom	overlay_transform_from_mojom
+ui/gfx/mojom/transform_mojom_traits.h	71	(file)	transform_is_null, transform_set_to_null, transform_matrix, transform_data, read_transform, read_transform_struct
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::IsNull	transform_is_null
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::SetToNull	transform_set_to_null
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::GetTag	missing needs the accessor of ui-gfx-s4 for the full_matrix_ flag: Transform::full_matrix is private there
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::axis_2d	missing needs the accessor of ui-gfx-s4 for axis_2d_: Transform::axis_2d is private there
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::matrix	transform_matrix
+ui/gfx/mojom/transform_mojom_traits.h	71	UnionTraits<gfx::mojom::TransformDataDataView, gfx::Transform>::Read	read_transform
+ui/gfx/mojom/transform_mojom_traits.h	71	StructTraits<gfx::mojom::TransformDataView, gfx::Transform>::data	transform_data
+ui/gfx/mojom/transform_mojom_traits.h	71	StructTraits<gfx::mojom::TransformDataView, gfx::Transform>::Read	read_transform_struct
+ui/events/back_gesture_event.h	22	(file)	BackGestureEventSwipeEdge, BackGestureEvent
+ui/events/back_gesture_event.h	22	BackGestureEvent::progress	BackGestureEvent::progress
+ui/events/back_gesture_event.h	22	BackGestureEvent::time	BackGestureEvent::time
+ui/events/back_gesture_event.cc	8	(file)	now_ticks helper
+ui/events/back_gesture_event.cc	8	BackGestureEvent::BackGestureEvent	BackGestureEvent::new
+ui/events/back_gesture_event.cc	8	BackGestureEvent::BackGestureEvent	BackGestureEvent::with_time
+ui/events/devices/device_hotplug_event_observer.h	32	(file)	DeviceHotplugEventObserver trait
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::~DeviceHotplugEventObserver	builtin Drop of the trait object
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnTouchscreenDevicesUpdated	DeviceHotplugEventObserver::on_touchscreen_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnKeyboardDevicesUpdated	DeviceHotplugEventObserver::on_keyboard_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnMouseDevicesUpdated	DeviceHotplugEventObserver::on_mouse_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnPointingStickDevicesUpdated	DeviceHotplugEventObserver::on_pointing_stick_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnTouchpadDevicesUpdated	DeviceHotplugEventObserver::on_touchpad_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnGraphicsTabletDevicesUpdated	DeviceHotplugEventObserver::on_graphics_tablet_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnUncategorizedDevicesUpdated	DeviceHotplugEventObserver::on_uncategorized_devices_updated
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnDeviceListsComplete	DeviceHotplugEventObserver::on_device_lists_complete
+ui/events/devices/device_hotplug_event_observer.h	32	DeviceHotplugEventObserver::OnStylusStateChanged	DeviceHotplugEventObserver::on_stylus_state_changed
+ui/events/devices/gamepad_device.h	25	(file)	Axis, GamepadDevice struct
+ui/events/devices/gamepad_device.cc	11	(file)	GamepadDevice::new
+ui/events/devices/gamepad_device.cc	11	GamepadDevice::GamepadDevice	GamepadDevice::new
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.h	24	(file)	FdWatchController, WaylandEventWatcherFdWatch (start_processing_events, stop_processing_events, the read handler), create_wayland_event_watcher; the run loop is the trait UiRunLoopFdWatch
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	(file)	as in the header; the fd watch runs on the UI run loop through UiRunLoopFdWatch
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::WaylandEventWatcherFdWatch	WaylandEventWatcherFdWatch::new
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::~WaylandEventWatcherFdWatch	WaylandEventWatcherFdWatch::drop
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::StartWatchingFD	FdWatchController::start_watching_fd
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::StopWatchingFD	FdWatchController::stop_watching_fd
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::OnFileCanReadWithoutBlocking	WaylandEventWatcherFdWatch::on_file_can_read_without_blocking
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcherFdWatch::OnFileCanWriteWithoutBlocking	WaylandEventWatcherFdWatch::on_file_can_write_without_blocking
+ui/events/platform/wayland/wayland_event_watcher_fdwatch.cc	42	WaylandEventWatcher::CreateWaylandEventWatcher	create_wayland_event_watcher
+ui/platform_window/extensions/wayland_extension.h	42	(file)	WaylandExtension, WaylandToplevelExtension traits
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::RoundTripQueue	WaylandExtension::round_trip_queue
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::HasInFlightRequestsForState	WaylandExtension::has_in_flight_requests_for_state
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::GetVizSequenceIdForAppliedState	WaylandExtension::get_viz_sequence_id_for_applied_state
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::GetVizSequenceIdForLatchedState	WaylandExtension::get_viz_sequence_id_for_latched_state
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::SetLatchImmediately	WaylandExtension::set_latch_immediately
+ui/platform_window/extensions/wayland_extension.h	42	WaylandExtension::ActivateWithinToplevel	WaylandExtension::activate_within_toplevel
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::StartWindowDraggingSessionIfNeeded	WaylandToplevelExtension::start_window_dragging_session_if_needed
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::SupportsPointerLock	WaylandToplevelExtension::supports_pointer_lock
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::LockPointer	WaylandToplevelExtension::lock_pointer
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::SetUseUnadjustedMovement	WaylandToplevelExtension::set_use_unadjusted_movement
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::SetAppmenu	WaylandToplevelExtension::set_appmenu
+ui/platform_window/extensions/wayland_extension.h	42	WaylandToplevelExtension::UnsetAppmenu	WaylandToplevelExtension::unset_appmenu
+ui/platform_window/extensions/wayland_extension.cc	29	(file)	static keys of the properties; PlatformWindowProperties (platform_window_properties) holds them as owned Weak handles
+ui/platform_window/extensions/wayland_extension.cc	29	WaylandExtension::SetWaylandExtension	set_wayland_extension
+ui/platform_window/extensions/wayland_extension.cc	29	GetWaylandExtension	get_wayland_extension
+ui/platform_window/extensions/wayland_extension.cc	29	WaylandToplevelExtension::SetWaylandToplevelExtension	set_wayland_toplevel_extension
+ui/platform_window/extensions/wayland_extension.cc	29	GetWaylandToplevelExtension	get_wayland_toplevel_extension
+ui/platform_window/extensions/workspace_extension.h	24	(file)	WorkspaceExtension, WorkspaceExtensionDelegate traits
+ui/platform_window/extensions/workspace_extension.h	24	WorkspaceExtension::GetWorkspace	WorkspaceExtension::get_workspace
+ui/platform_window/extensions/workspace_extension.h	24	WorkspaceExtension::SetVisibleOnAllWorkspaces	WorkspaceExtension::set_visible_on_all_workspaces
+ui/platform_window/extensions/workspace_extension.h	24	WorkspaceExtension::IsVisibleOnAllWorkspaces	WorkspaceExtension::is_visible_on_all_workspaces
+ui/platform_window/extensions/workspace_extension.h	24	WorkspaceExtension::SetWorkspaceExtensionDelegate	WorkspaceExtension::set_workspace_extension_delegate
+ui/platform_window/extensions/workspace_extension.cc	19	(file)	static key of the property; PlatformWindowProperties holds it as an owned Weak handle
+ui/platform_window/extensions/workspace_extension.cc	19	WorkspaceExtension::SetWorkspaceExtension	set_workspace_extension
+ui/platform_window/extensions/workspace_extension.cc	19	GetWorkspaceExtension	get_workspace_extension
+ui/platform_window/wm/wm_drop_handler.h	31	(file)	WmDropHandler trait
+ui/platform_window/wm/wm_drop_handler.h	31	WmDropHandler::OnDragEnter	WmDropHandler::on_drag_enter
+ui/platform_window/wm/wm_drop_handler.h	31	WmDropHandler::OnDragDataAvailable	WmDropHandler::on_drag_data_available
+ui/platform_window/wm/wm_drop_handler.h	31	WmDropHandler::OnDragMotion	WmDropHandler::on_drag_motion
+ui/platform_window/wm/wm_drop_handler.h	31	WmDropHandler::OnDragDrop	WmDropHandler::on_drag_drop
+ui/platform_window/wm/wm_drop_handler.h	31	WmDropHandler::OnDragLeave	WmDropHandler::on_drag_leave
+ui/platform_window/wm/wm_drop_handler.cc	14	(file)	static key of the property; the value is a boxed Weak of the handler with its ExchangeData type
+ui/platform_window/wm/wm_drop_handler.cc	14	SetWmDropHandler	set_wm_drop_handler
+ui/platform_window/wm/wm_drop_handler.cc	14	GetWmDropHandler	get_wm_drop_handler
+ui/platform_window/wm/wm_move_resize_handler.h	24	(file)	WmMoveResizeHandler trait
+ui/platform_window/wm/wm_move_resize_handler.h	24	WmMoveResizeHandler::DispatchHostWindowDragMovement	WmMoveResizeHandler::dispatch_host_window_drag_movement
+ui/platform_window/wm/wm_move_resize_handler.h	24	WmMoveResizeHandler::~WmMoveResizeHandler	builtin Drop of the trait object
+ui/platform_window/wm/wm_move_resize_handler.cc	17	(file)	static key of the property; PlatformWindowProperties holds it as an owned Weak handle
+ui/platform_window/wm/wm_move_resize_handler.cc	17	SetWmMoveResizeHandler	set_wm_move_resize_handler
+ui/platform_window/wm/wm_move_resize_handler.cc	17	GetWmMoveResizeHandler	get_wm_move_resize_handler
+components/image_fetcher/core/cache/image_metadata_store.h	31	(file)	ImageMetadataStore trait
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::Initialize	ImageMetadataStore::initialize
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::IsInitialized	ImageMetadataStore::is_initialized
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::LoadImageMetadata	ImageMetadataStore::load_image_metadata
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::SaveImageMetadata	ImageMetadataStore::save_image_metadata
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::DeleteImageMetadata	ImageMetadataStore::delete_image_metadata
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::UpdateImageMetadata	ImageMetadataStore::update_image_metadata
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::GetAllKeys	ImageMetadataStore::get_all_keys
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::GetEstimatedSize	ImageMetadataStore::get_estimated_size
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::EvictImageMetadata	ImageMetadataStore::evict_image_metadata_without_limit
+components/image_fetcher/core/cache/image_metadata_store.h	31	ImageMetadataStore::EvictImageMetadata	ImageMetadataStore::evict_image_metadata
+components/image_fetcher/core/cache/image_metadata_store_leveldb.h	85	(file)	ImageMetadataStoreLevelDB (with_provider, with_database, the store trait impl); the proto in cached_image_metadata_proto
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	(file)	constants as private consts; the store state in Inner, shared with weak callbacks
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ToDatabaseTime	to_database_time
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ToCacheOption	to_cache_option
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	SortByLastUsedTime	get_metadata_to_remove
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ReportMetadataReadResult	report_metadata_read_result
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::ImageMetadataStoreLevelDB	ImageMetadataStoreLevelDB::with_provider
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::ImageMetadataStoreLevelDB	ImageMetadataStoreLevelDB::with_database
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::Initialize	ImageMetadataStore::initialize (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::IsInitialized	ImageMetadataStore::is_initialized (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::LoadImageMetadata	ImageMetadataStore::load_image_metadata (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::SaveImageMetadata	ImageMetadataStore::save_image_metadata (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::DeleteImageMetadata	ImageMetadataStore::delete_image_metadata (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::UpdateImageMetadata	ImageMetadataStore::update_image_metadata (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::GetAllKeys	ImageMetadataStore::get_all_keys (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::GetEstimatedSize	ImageMetadataStore::get_estimated_size (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::EvictImageMetadata	ImageMetadataStore::evict_image_metadata (trait impl)
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::OnDatabaseInitialized	on_database_initialized
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::LoadImageMetadataImpl	load_image_metadata_impl
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::OnImageUpdated	on_image_updated
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::UpdateImageMetadataImpl	update_image_metadata_impl
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::GetAllKeysImpl	get_all_keys_impl
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::EvictImageMetadataImpl	evict_image_metadata_impl
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::GetMetadataToRemove	get_metadata_to_remove
+components/image_fetcher/core/cache/image_metadata_store_leveldb.cc	318	ImageMetadataStoreLevelDB::OnEvictImageMetadataDone	on_evict_image_metadata_done

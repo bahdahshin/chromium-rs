@@ -1,0 +1,199 @@
+# C++ file	lines	function	in Rust
+google_apis/youtube_music/youtube_music_api_response_types.h	306	(file)	builtin the structs, constants and JsonConvert trait of the module
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Image::width	Image::width
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Image::height	Image::height
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Image::url	Image::url
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Owner::title	Owner::title
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::name	Playlist::name
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::title	Playlist::title
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::description	Playlist::description
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::item_count	Playlist::item_count
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::images	Playlist::images
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::mutable_images	Playlist::mutable_images
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Playlist::owner	Playlist::owner
+google_apis/youtube_music/youtube_music_api_response_types.h	306	MusicRecommendation::playlist	MusicRecommendation::playlist
+google_apis/youtube_music/youtube_music_api_response_types.h	306	MusicSection::name	MusicSection::name
+google_apis/youtube_music/youtube_music_api_response_types.h	306	MusicSection::title	MusicSection::title
+google_apis/youtube_music/youtube_music_api_response_types.h	306	MusicSection::music_recommendations	MusicSection::music_recommendations
+google_apis/youtube_music/youtube_music_api_response_types.h	306	MusicSection::mutable_music_recommendations	MusicSection::mutable_music_recommendations
+google_apis/youtube_music/youtube_music_api_response_types.h	306	TopLevelMusicRecommendation::music_section	TopLevelMusicRecommendation::music_section
+google_apis/youtube_music/youtube_music_api_response_types.h	306	TopLevelMusicRecommendations::top_level_music_recommendations	TopLevelMusicRecommendations::top_level_music_recommendations
+google_apis/youtube_music/youtube_music_api_response_types.h	306	TopLevelMusicRecommendations::mutable_top_level_music_recommendations	TopLevelMusicRecommendations::mutable_top_level_music_recommendations
+google_apis/youtube_music/youtube_music_api_response_types.h	306	ArtistReference::artist	ArtistReference::artist
+google_apis/youtube_music/youtube_music_api_response_types.h	306	ArtistReference::title	ArtistReference::title
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::name	Track::name
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::title	Track::title
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::duration	Track::duration
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::explicit_type	Track::explicit_type
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::images	Track::images
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::mutable_images	Track::mutable_images
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::artist_references	Track::artist_references
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Track::mutable_artist_references	Track::mutable_artist_references
+google_apis/youtube_music/youtube_music_api_response_types.h	306	QueueItem::track	QueueItem::track
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Stream::playback_reporting_token	Stream::playback_reporting_token
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Stream::url	Stream::url
+google_apis/youtube_music/youtube_music_api_response_types.h	306	PlaybackManifest::streams	PlaybackManifest::streams
+google_apis/youtube_music/youtube_music_api_response_types.h	306	PlaybackManifest::mutable_streams	PlaybackManifest::mutable_streams
+google_apis/youtube_music/youtube_music_api_response_types.h	306	PlaybackContext::queue_item	PlaybackContext::queue_item
+google_apis/youtube_music/youtube_music_api_response_types.h	306	PlaybackContext::playback_manifest	PlaybackContext::playback_manifest
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Queue::name	Queue::name
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Queue::size	Queue::size
+google_apis/youtube_music/youtube_music_api_response_types.h	306	Queue::playback_context	Queue::playback_context
+google_apis/youtube_music/youtube_music_api_response_types.h	306	QueueContainer::queue	QueueContainer::queue
+google_apis/youtube_music/youtube_music_api_response_types.h	306	ReportPlaybackResult::playback_reporting_token	ReportPlaybackResult::playback_reporting_token
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	(file)	builtin the constants and the key names of the module
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ConvertToGurl	gurl_field
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Image::RegisterJSONConverter	Image::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Image::ToString	Image::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Owner::RegisterJSONConverter	Owner::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Owner::ToString	Owner::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Playlist::RegisterJSONConverter	Playlist::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Playlist::CreateFrom	Playlist::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Playlist::ToString	Playlist::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	MusicRecommendation::RegisterJSONConverter	MusicRecommendation::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	MusicRecommendation::ToString	MusicRecommendation::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	MusicSection::RegisterJSONConverter	MusicSection::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	MusicSection::CreateFrom	MusicSection::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	MusicSection::ToString	MusicSection::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendation::RegisterJSONConverter	TopLevelMusicRecommendation::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendation::CreateFrom	TopLevelMusicRecommendation::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendation::ToString	TopLevelMusicRecommendation::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendations::RegisterJSONConverter	TopLevelMusicRecommendations::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendations::CreateFrom	TopLevelMusicRecommendations::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	TopLevelMusicRecommendations::ToString	TopLevelMusicRecommendations::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ArtistReference::RegisterJSONConverter	ArtistReference::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ArtistReference::CreateFrom	ArtistReference::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ArtistReference::ToString	ArtistReference::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Track::RegisterJSONConverter	Track::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Track::CreateFrom	Track::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Track::ToString	Track::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueItem::RegisterJSONConverter	QueueItem::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueItem::CreateFrom	QueueItem::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueItem::ToString	QueueItem::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Stream::RegisterJSONConverter	Stream::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Stream::CreateFrom	Stream::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Stream::ToString	Stream::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackManifest::RegisterJSONConverter	PlaybackManifest::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackManifest::CreateFrom	PlaybackManifest::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackManifest::ToString	PlaybackManifest::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackContext::RegisterJSONConverter	PlaybackContext::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackContext::CreateFrom	PlaybackContext::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	PlaybackContext::ToString	PlaybackContext::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Queue::RegisterJSONConverter	Queue::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Queue::CreateFrom	Queue::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	Queue::ToString	Queue::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueContainer::RegisterJSONConverter	QueueContainer::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueContainer::CreateFrom	QueueContainer::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	QueueContainer::ToString	QueueContainer::fmt
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ReportPlaybackResult::RegisterJSONConverter	ReportPlaybackResult::convert_dict
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ReportPlaybackResult::CreateFrom	ReportPlaybackResult::create_from
+google_apis/youtube_music/youtube_music_api_response_types.cc	391	ReportPlaybackResult::ToString	ReportPlaybackResult::fmt
+google_apis/common/task_util.h	55	(file)	builtin the internal module of the composed callbacks
+google_apis/common/task_util.h	55	ComposedCallback<void(Args...)>::Run	create_composed_callback_once
+google_apis/common/task_util.h	55	CreateComposedCallback	create_composed_callback_once
+google_apis/common/task_util.h	55	CreateComposedCallback	create_composed_callback_repeating
+google_apis/common/task_util.h	55	CreateRelayCallback	create_relay_callback_once
+google_apis/common/task_util.h	55	CreateRelayCallback	create_relay_callback_repeating
+google_apis/common/task_util.cc	9	(file)	builtin nothing else in this file
+google_apis/common/task_util.cc	9	RunTaskWithTaskRunner	run_task_with_task_runner
+google_apis/gaia/oauth2_access_token_consumer.h	52	(file)	builtin the struct TokenResponse and the trait
+google_apis/gaia/oauth2_access_token_consumer.h	52	OAuth2AccessTokenConsumer::GetConsumerName	OAuth2AccessTokenConsumer::get_consumer_name
+google_apis/gaia/oauth2_access_token_consumer.cc	58	(file)	builtin the defaulted TokenResponse operations
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::TokenResponse	TokenResponse::new
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::Builder::WithAccessToken	TokenResponseBuilder::with_access_token
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::Builder::WithRefreshToken	TokenResponseBuilder::with_refresh_token
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::Builder::WithExpirationTime	TokenResponseBuilder::with_expiration_time
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::Builder::WithIdToken	TokenResponseBuilder::with_id_token
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::TokenResponse::Builder::build	TokenResponseBuilder::build
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::OnGetTokenSuccess	OAuth2AccessTokenConsumer::on_get_token_success
+google_apis/gaia/oauth2_access_token_consumer.cc	58	OAuth2AccessTokenConsumer::OnGetTokenFailure	OAuth2AccessTokenConsumer::on_get_token_failure
+google_apis/gcm/base/mcs_util.h	62	(file)	builtin the enums MCSProtoTag and MCSIqStanzaExtension as constants
+google_apis/gcm/base/mcs_util.cc	237	(file)	builtin the name table and constants of the module
+google_apis/gcm/base/mcs_util.cc	237	BuildLoginRequest	build_login_request
+google_apis/gcm/base/mcs_util.cc	237	BuildStreamAck	build_stream_ack
+google_apis/gcm/base/mcs_util.cc	237	BuildSelectiveAck	build_selective_ack
+google_apis/gcm/base/mcs_util.cc	237	BuildProtobufFromTag	build_protobuf_from_tag
+google_apis/gcm/base/mcs_util.cc	237	GetMCSProtoTag	get_mcs_proto_tag
+google_apis/gcm/base/mcs_util.cc	237	GetPersistentId	get_persistent_id
+google_apis/gcm/base/mcs_util.cc	237	SetPersistentId	set_persistent_id
+google_apis/gcm/base/mcs_util.cc	237	GetLastStreamIdReceived	get_last_stream_id_received
+google_apis/gcm/base/mcs_util.cc	237	SetLastStreamIdReceived	set_last_stream_id_received
+google_apis/gcm/base/mcs_util.cc	237	HasTTLExpired	has_ttl_expired
+google_apis/gcm/base/mcs_util.cc	237	GetTTL	get_ttl
+google_apis/gcm/base/mcs_util.cc	237	IsImmediateAckRequested	is_immediate_ack_requested
+google_apis/gcm/engine/gcm_store.h	84	(file)	builtin the types of the store and the trait GcmStore
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::Load	GcmStore::load
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::Close	GcmStore::close
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::Destroy	GcmStore::destroy
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::SetDeviceCredentials	GcmStore::set_device_credentials
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::AddRegistration	GcmStore::add_registration
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::RemoveRegistration	GcmStore::remove_registration
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::AddIncomingMessage	GcmStore::add_incoming_message
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::RemoveIncomingMessages	GcmStore::remove_incoming_messages
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::AddOutgoingMessage	GcmStore::add_outgoing_message
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::OverwriteOutgoingMessage	GcmStore::overwrite_outgoing_message
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::RemoveOutgoingMessage	GcmStore::remove_outgoing_message
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::RemoveOutgoingMessages	GcmStore::remove_outgoing_messages
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::SetLastCheckinInfo	GcmStore::set_last_checkin_info
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::SetGServicesSettings	GcmStore::set_gservices_settings
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::AddInstanceIDData	GcmStore::add_instance_id_data
+google_apis/gcm/engine/gcm_store.h	84	GCMStore::RemoveInstanceIDData	GcmStore::remove_instance_id_data
+google_apis/gcm/engine/gcm_store.cc	25	(file)	builtin the defaulted constructors
+google_apis/gcm/engine/gcm_store.cc	25	GCMStore::LoadResult::LoadResult	builtin Default for LoadResult
+google_apis/gcm/engine/gcm_store.cc	25	GCMStore::LoadResult::~LoadResult	builtin Drop
+google_apis/gcm/engine/gcm_store.cc	25	GCMStore::LoadResult::Reset	LoadResult::reset
+google_apis/gcm/engine/gcm_store.cc	25	GCMStore::GCMStore	builtin GcmStore has no state to set up
+google_apis/gcm/engine/gcm_store.cc	25	GCMStore::~GCMStore	builtin Drop
+crypto/nss_util_chromeos.cc	461	(file)	builtin the structs and the manager of the module
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::ChromeOSUserData	ChromeOsUserData::new
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::~ChromeOSUserData	ChromeOsTokenManager::destroy_user
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::GetPublicSlot	ChromeOsUserData::get_public_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::GetPrivateSlot	ChromeOsUserData::get_private_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::SetPrivateSlot	ChromeOsUserData::set_private_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::private_slot_initialization_started	field private_slot_initialization_started
+crypto/nss_util_chromeos.cc	461	ChromeOSUserData::set_private_slot_initialization_started	ChromeOsTokenManager::will_initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManagerDataForTesting::GetInstance	field test_system_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::TPMModuleAndSlot::TPMModuleAndSlot	builtin struct literal TpmModuleAndSlot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::Get	ChromeOsTokenManager::new
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::IsCreated	missing there is no global manager in Rust: the caller owns it
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::OpenPersistentNSSDBForPath	ChromeOsTokenManager::open_persistent_nssdb_for_path
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializeTPMTokenAndSystemSlot	ChromeOsTokenManager::initialize_tpm_token_and_system_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::FinishInitializingTPMTokenAndSystemSlot	ChromeOsTokenManager::finish_initializing_tpm_token_and_system_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializeTPMTokenInThreadPool	ChromeOsTokenManager::initialize_tpm_token_in_thread_pool
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::OnInitializedTPMTokenAndSystemSlot	ChromeOsTokenManager::on_initialized_tpm_token_and_system_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::IsTPMTokenEnabled	ChromeOsTokenManager::is_tpm_token_enabled
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializeNSSForChromeOSUser	ChromeOsTokenManager::initialize_nss_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializeNSSForChromeOSUserWithSlot	ChromeOsTokenManager::initialize_nss_for_chromeos_user_with_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::ShouldInitializeTPMForChromeOSUser	ChromeOsTokenManager::should_initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::WillInitializeTPMForChromeOSUser	ChromeOsTokenManager::will_initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializeTPMForChromeOSUser	ChromeOsTokenManager::initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::OnInitializedTPMForChromeOSUser	ChromeOsTokenManager::on_initialized_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::InitializePrivateSoftwareSlotForChromeOSUser	ChromeOsTokenManager::initialize_private_software_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::GetPublicSlotForChromeOSUser	ChromeOsTokenManager::get_public_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::GetPrivateSlotForChromeOSUser	ChromeOsTokenManager::get_private_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::CloseChromeOSUserForTesting	ChromeOsTokenManager::close_chromeos_user_for_testing
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::GetSystemNSSKeySlot	ChromeOsTokenManager::get_system_nss_key_slot
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::ResetSystemSlotForTesting	ChromeOsTokenManager::reset_system_slot_for_testing
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::ResetTokenManagerForTesting	ChromeOsTokenManager::reset_token_manager_for_testing
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::SetPrivateSoftwareSlotForChromeOSUserForTesting	ChromeOsTokenManager::set_private_software_slot_for_chromeos_user_for_testing
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::IsInitializationStarted	ChromeOsTokenManager::is_initialization_started
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::ChromeOSTokenManager	ChromeOsTokenManager::new
+crypto/nss_util_chromeos.cc	461	ChromeOSTokenManager::IsInitializationFinished	ChromeOsTokenManager::is_initialization_finished
+crypto/nss_util_chromeos.cc	461	GetSoftwareNSSDBPath	get_software_nss_db_path
+crypto/nss_util_chromeos.cc	461	GetSystemNSSKeySlot	ChromeOsTokenManager::get_system_nss_key_slot
+crypto/nss_util_chromeos.cc	461	PrepareSystemSlotForTesting	ChromeOsTokenManager::prepare_system_slot_for_testing
+crypto/nss_util_chromeos.cc	461	ResetSystemSlotForTesting	ChromeOsTokenManager::reset_system_slot_for_testing
+crypto/nss_util_chromeos.cc	461	ResetTokenManagerForTesting	ChromeOsTokenManager::reset_token_manager_for_testing
+crypto/nss_util_chromeos.cc	461	IsTPMTokenEnabled	ChromeOsTokenManager::is_tpm_token_enabled
+crypto/nss_util_chromeos.cc	461	InitializeTPMTokenAndSystemSlot	ChromeOsTokenManager::initialize_tpm_token_and_system_slot
+crypto/nss_util_chromeos.cc	461	FinishInitializingTPMTokenAndSystemSlot	ChromeOsTokenManager::finish_initializing_tpm_token_and_system_slot
+crypto/nss_util_chromeos.cc	461	InitializeNSSForChromeOSUser	ChromeOsTokenManager::initialize_nss_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	InitializeNSSForChromeOSUserWithSlot	ChromeOsTokenManager::initialize_nss_for_chromeos_user_with_slot
+crypto/nss_util_chromeos.cc	461	ShouldInitializeTPMForChromeOSUser	ChromeOsTokenManager::should_initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	WillInitializeTPMForChromeOSUser	ChromeOsTokenManager::will_initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	InitializeTPMForChromeOSUser	ChromeOsTokenManager::initialize_tpm_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	InitializePrivateSoftwareSlotForChromeOSUser	ChromeOsTokenManager::initialize_private_software_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	GetPublicSlotForChromeOSUser	ChromeOsTokenManager::get_public_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	GetPrivateSlotForChromeOSUser	ChromeOsTokenManager::get_private_slot_for_chromeos_user
+crypto/nss_util_chromeos.cc	461	CloseChromeOSUserForTesting	ChromeOsTokenManager::close_chromeos_user_for_testing
+crypto/nss_util_chromeos.cc	461	SetPrivateSoftwareSlotForChromeOSUserForTesting	ChromeOsTokenManager::set_private_software_slot_for_chromeos_user_for_testing

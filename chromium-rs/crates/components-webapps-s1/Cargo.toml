@@ -1,0 +1,41 @@
+[package]
+name = "components-webapps-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/webapps/isolated_web_apps/download"
+
+[lints]
+workspace = true
+
+[dependencies]
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-enterprise-s3 = { path = "../components-enterprise-s3" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+extensions-common-s1 = { path = "../extensions-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1" }

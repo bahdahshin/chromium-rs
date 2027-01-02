@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.h	216	(file)	BLUETOOTH_SDP_MAX_DEPTH, ATTR_ID_* and UUID_* constants; Bdaddr, BluetoothAddress, BluetoothSdpAttribute, BluetoothSdpRecord (mojom mirror)
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.h	216	TypeConverter<arc::mojom::BluetoothSdpAttributePtr, bluez::BluetoothServiceAttributeValueBlueZ>::Convert	sdp_attribute_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.h	216	TypeConverter<bluez::BluetoothServiceAttributeValueBlueZ, arc::mojom::BluetoothSdpAttributePtr>::Convert	bluez_attribute_from_sdp
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	(file)	constants SERVICE_CLASS_ID_LIST, PROTOCOL_DESC_LIST, BROWSE_GROUP_LIST, BT_PROFILE_DESC_LIST, SERVICE_NAME, ADDRESS_SIZE, INVALID_ADDRESS
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	address_from_string
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	address_to_string
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	address_from_bdaddr
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bdaddr_from_address
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	sdp_attribute_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	bluez_attribute_from_sdp
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	sdp_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	bluez_record_from_sdp
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	header_overlay_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	GetProfileVersionFromBlueZRecord	get_profile_version_from_bluez_record
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	MakeDescListForBlueZRecord	make_desc_list_for_bluez_record
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	mas_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	mns_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	pse_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	pce_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	ops_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	sap_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	dip_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	floss_record_from_bluez
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter:: Convert	bluez_record_from_header_overlay
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_mas
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_mns
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_pse
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_pce
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_ops
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_sap
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_dip
+chromeos/ash/experiences/arc/bluetooth/bluetooth_type_converters.cc	792	TypeConverter::Convert	bluez_record_from_floss
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	(file)	mojom module: VideoFrameStorageType, ConstantBitrate, VariableBitrate, Bitrate, VideoEncodeProfile, VideoEncodeAcceleratorConfig
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeProfileDataView, media::VideoEncodeAccelerator::SupportedProfile>::profile	supported_profile_profile
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeProfileDataView, media::VideoEncodeAccelerator::SupportedProfile>::max_resolution	supported_profile_max_resolution
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeProfileDataView, media::VideoEncodeAccelerator::SupportedProfile>::max_framerate_numerator	supported_profile_max_framerate_numerator
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeProfileDataView, media::VideoEncodeAccelerator::SupportedProfile>::max_framerate_denominator	supported_profile_max_framerate_denominator
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeProfileDataView, media::VideoEncodeAccelerator::SupportedProfile>::Read	read_supported_profile
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::input_format	config_input_format
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::input_visible_size	config_input_visible_size
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::output_profile	config_output_profile
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::initial_bitrate_deprecated	config_initial_bitrate_deprecated
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::initial_framerate	config_initial_framerate
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::has_initial_framerate_deprecated	config_has_initial_framerate_deprecated
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::gop_length	config_gop_length
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::has_gop_length	config_has_gop_length
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::h264_output_level	config_h264_output_level
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::has_h264_output_level	config_has_h264_output_level
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::storage_type	config_storage_type
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.h	122	StructTraits<arc::mojom::VideoEncodeAcceleratorConfigDataView, media::VideoEncodeAccelerator::Config>::bitrate	config_bitrate
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	(file)	mojom module (see the header)
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	EnumTraits:: ToMojom	storage_type_to_mojom
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	EnumTraits:: FromMojom	storage_type_from_mojom
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	StructTraits:: target	constant_bitrate_target
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	StructTraits:: target	variable_bitrate_target
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	StructTraits:: peak	variable_bitrate_peak
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	UnionTraits::GetTag	bitrate_get_tag
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	UnionTraits::constant	bitrate_constant
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	UnionTraits::variable	bitrate_variable
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	UnionTraits::Read	read_bitrate
+chromeos/ash/experiences/arc/mojom/video_encode_accelerator_mojom_traits.cc	141	StructTraits:: Read	read_video_encode_accelerator_config
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	(file)	OriginTrialsMap, SystemWebAppDelegateData, trait SystemWebAppDelegate
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetType	get_type
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetInternalName	get_internal_name
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetInstallUrl	get_install_url
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetWebAppInfo	get_web_app_info
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetEnabledOriginTrials	get_enabled_origin_trials
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::profile	profile
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	(file)	OriginTrialsMap
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	GetOrigin	get_origin
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::SystemWebAppDelegate	SystemWebAppDelegateData::new
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldForceReinstall	should_force_reinstall
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetAppIdsToUninstallAndReplace	get_app_ids_to_uninstall_and_replace
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetMinimumWindowSize	get_minimum_window_size
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldShowNewWindowMenuOption	should_show_new_window_menu_option
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetLaunchDirectory	get_launch_directory
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetAdditionalSearchTerms	get_additional_search_terms
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldShowInLauncher	should_show_in_launcher
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldShowInSearchAndShelf	should_show_in_search_and_shelf
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldCaptureNavigations	should_capture_navigations
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldAllowResize	should_allow_resize
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldAllowMaximize	should_allow_maximize
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldAllowFullscreen	should_allow_fullscreen
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldHaveTabStrip	should_have_tab_strip
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldHideNewTabButton	should_hide_new_tab_button
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldHaveExtensionsContainerInToolbar	should_have_extensions_container_in_toolbar
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldHaveReloadButtonInMinimalUi	should_have_reload_button_in_minimal_ui
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldAllowScriptsToCloseWindows	should_allow_scripts_to_close_windows
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldHandleFileOpenIntents	should_handle_file_open_intents
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetTimerInfo	get_timer_info
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::IsAppEnabled	is_app_enabled
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetDefaultBounds	get_default_bounds
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::GetAllowedTabMenuCommands	get_allowed_tab_menu_commands
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldShowTabContextMenuShortcut	should_show_tab_context_menu_shortcut
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldRestoreOverrideUrl	should_restore_override_url
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::IsUrlInSystemAppScope	is_url_in_system_app_scope
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::UseSystemThemeColor	use_system_theme_color
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.cc	111	SystemWebAppDelegate::ShouldPinTab	should_pin_tab
+chromeos/ash/services/bluetooth_config/adapter_state_controller.h	30	(file)	AdapterStateController, AdapterStateObserver
+chromeos/ash/services/bluetooth_config/adapter_state_controller.h	30	AdapterStateController::Observer::OnAdapterStateChanged	AdapterStateObserver::on_adapter_state_changed
+chromeos/ash/services/bluetooth_config/adapter_state_controller.h	30	AdapterStateController::GetAdapterState	AdapterStateController::get_adapter_state
+chromeos/ash/services/bluetooth_config/adapter_state_controller.h	30	AdapterStateController::SetBluetoothEnabledState	AdapterStateController::set_bluetooth_enabled_state
+chromeos/ash/services/bluetooth_config/adapter_state_controller.cc	15	(file)	no code outside functions
+chromeos/ash/services/bluetooth_config/adapter_state_controller.cc	15	AdapterStateController::AddObserver	AdapterStateController::add_observer
+chromeos/ash/services/bluetooth_config/adapter_state_controller.cc	15	AdapterStateController::RemoveObserver	AdapterStateController::remove_observer
+chromeos/ash/services/bluetooth_config/adapter_state_controller.cc	15	AdapterStateController::NotifyAdapterStateChanged	AdapterStateController::notify_adapter_state_changed
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	(file)	DeviceNameManager, DeviceNameObserver, DEVICE_ID_TO_NICKNAME_MAP_PREF_NAME, DEVICE_ID_TO_NICKNAME_MAP_PREF_NAME_LEGACY
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	DeviceNameManager::Observer::OnDeviceNicknameChanged	DeviceNameObserver::on_device_nickname_changed
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	DeviceNameManager::GetDeviceNickname	DeviceNameManager::get_device_nickname
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	DeviceNameManager::SetDeviceNickname	DeviceNameManager::set_device_nickname
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	DeviceNameManager::RemoveDeviceNickname	DeviceNameManager::remove_device_nickname
+chromeos/ash/services/bluetooth_config/device_name_manager.h	35	DeviceNameManager::SetPrefs	DeviceNameManager::set_prefs
+chromeos/ash/services/bluetooth_config/device_name_manager.cc	21	(file)	DEVICE_ID_TO_NICKNAME_MAP_PREF_NAME, DEVICE_ID_TO_NICKNAME_MAP_PREF_NAME_LEGACY
+chromeos/ash/services/bluetooth_config/device_name_manager.cc	21	DeviceNameManager::AddObserver	DeviceNameManager::add_observer
+chromeos/ash/services/bluetooth_config/device_name_manager.cc	21	DeviceNameManager::RemoveObserver	DeviceNameManager::remove_observer
+chromeos/ash/services/bluetooth_config/device_name_manager.cc	21	DeviceNameManager::NotifyDeviceNicknameChanged	DeviceNameManager::notify_device_nickname_changed
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.h	35	(file)	DeviceImageInfo
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.h	35	DeviceImageInfo::default_image	DeviceImageInfo::default_image
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.h	35	DeviceImageInfo::left_bud_image	DeviceImageInfo::left_bud_image
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.h	35	DeviceImageInfo::right_bud_image	DeviceImageInfo::right_bud_image
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.h	35	DeviceImageInfo::case_image	DeviceImageInfo::case_image
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.cc	52	(file)	DEFAULT_IMAGE_KEY, LEFT_BUD_IMAGE_KEY, RIGHT_BUD_IMAGE_KEY, CASE_IMAGE_KEY
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.cc	52	DeviceImageInfo::DeviceImageInfo	DeviceImageInfo::new (the default is Default)
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.cc	52	DeviceImageInfo::FromDictionaryValue	DeviceImageInfo::from_dictionary_value
+chromeos/ash/services/bluetooth_config/public/cpp/device_image_info.cc	52	DeviceImageInfo::ToDictionaryValue	DeviceImageInfo::to_dictionary_value
+chromeos/ash/services/device_sync/network_request_error.h	19	(file)	NetworkRequestError
+chromeos/ash/services/device_sync/network_request_error.cc	32	(file)	no code outside functions
+chromeos/ash/services/device_sync/network_request_error.cc	32	operator<<	builtin Display::fmt for NetworkRequestError
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::~SystemWebAppDelegate	builtin Drop (no C++ body in this slice; the trait has no destructor)
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::GetWindowForLaunch	get_window_for_launch (required trait method; defined in chrome/browser/ui/ash/system_web_apps, outside the slice)
+chromeos/ash/experiences/system_web_apps/types/system_web_app_delegate.h	97	SystemWebAppDelegate::LaunchAndNavigateSystemWebApp	launch_and_navigate_system_web_app (required trait method; defined in chrome/browser/ui/ash/system_web_apps, outside the slice)

@@ -77,7 +77,7 @@ def main():
         edges[unit], header_edges[unit] = set(), set()
         for path in files:
             text = open(os.path.join(src, path), errors="replace").read()
-            found = {stem(i) for i in INCLUDE.findall(text) if kind(i) == "code"}
+            found = {stem(i) for i in INCLUDE.findall(text) if kind(i) in ("code", "blink")}
             edges[unit] |= (found & units.keys()) - {unit}
             if path.endswith(".h"):
                 header_edges[unit] |= (found & units.keys()) - {unit}
@@ -196,8 +196,9 @@ def main():
     for number in sequence:
         total, _, members = slices[number]
         files = [path for unit in members for path in units[unit]]
-        tests = sorted({unit + "_unittest.cc" for unit in members
-                        if os.path.exists(os.path.join(src, unit + "_unittest.cc"))})
+        # Blink calls its unit tests foo_test.cc.
+        tests = sorted({unit + end for unit in members for end in ("_unittest.cc", "_test.cc")
+                        if os.path.exists(os.path.join(src, unit + end))})
         print(label[number], total, " ".join(sorted(label[n] for n in needs[number])) or "-",
               " ".join(files), " ".join(tests) or "-", sep="\t")
 

@@ -1,0 +1,38 @@
+[package]
+name = "components-lookalikes-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/lookalikes/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-download-s2 = { path = "../components-download-s2" }
+components-endpoint-fetcher-s1 = { path = "../components-endpoint-fetcher-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-signin-s9 = { path = "../components-signin-s9" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-variations-s2 = { path = "../components-variations-s2" }

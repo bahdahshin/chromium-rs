@@ -39,6 +39,14 @@ run cargo clippy -q --offline -p "$crate" --all-targets -- -D warnings
 run cargo test -q --offline -p "$crate"
 forbid "unfinished code" '\b(todo|unimplemented)!|\bTODO\b|\bFIXME\b'
 forbid "ignored or relaxed checks" '#\[ignore|allow\((unsafe|dead_code|unused|clippy::all|warnings)'
+# A file that no `mod` names is not built, so nothing above has checked it.
+built=$(cat "$CARGO_TARGET_DIR"/debug/deps/*.d 2>/dev/null | tr -s ' :' '\n' | grep '\.rs$' | sort -u)
+while read -r file; do
+  if ! grep -qxF -e "$file" -e "$PWD/$file" <<< "$built"; then
+    echo "FAILED: not compiled, because no mod names it: $file"
+    failed=1
+  fi
+done < <(find "$crate" -name '*.rs')
 if sed -n '/^\[.*dependencies\]/,/^$/p' "$crate/Cargo.toml" | grep '=' | grep -v 'path = "\.\./'; then
   echo "FAILED: outside dependency"
   failed=1

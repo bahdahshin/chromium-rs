@@ -1,0 +1,74 @@
+# C++ file	lines	function	in Rust
+components/user_education/common/feature_promo/feature_promo_result.h	74	(file)	Failure and FeaturePromoResult types; Failure::MAX_VALUE
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::FeaturePromoResult	builtin Default
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::FeaturePromoResult	builtin From<Failure>
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::is_permanently_blocked	is_permanently_blocked
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::is_blocked_this_instance	is_blocked_this_instance
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::operator!	is_failure
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::operator==	FeaturePromoResult::eq
+components/user_education/common/feature_promo/feature_promo_result.h	74	FeaturePromoResult::failure	failure
+components/user_education/common/feature_promo/feature_promo_result.h	74	operator==	Failure::eq
+components/user_education/common/feature_promo/feature_promo_result.h	74	operator!=	Failure::ne
+components/user_education/common/feature_promo/feature_promo_result.cc	54	(file)	GetFailureName table, in FeaturePromoResult::get_failure_name
+components/user_education/common/feature_promo/feature_promo_result.cc	54	FeaturePromoResult::operator=	builtin Copy
+components/user_education/common/feature_promo/feature_promo_result.cc	54	FeaturePromoResult::Success	success
+components/user_education/common/feature_promo/feature_promo_result.cc	54	FeaturePromoResult::GetFailureName	get_failure_name
+components/user_education/common/feature_promo/feature_promo_result.cc	54	operator<<	Failure::fmt
+components/user_education/common/feature_promo/feature_promo_result.cc	54	operator<<	FeaturePromoResult::fmt
+components/user_education/common/user_education_data.h	110	(file)	FeaturePromoClosedReason, KeyedFeaturePromoData, FeaturePromoData, UserEducationSessionData, FeaturePromoPolicyData, NewBadgeData, ProductMessagingData, NtpPromoData and their map types
+components/user_education/common/user_education_data.cc	95	(file)	Default impls of FeaturePromoData and UserEducationSessionData; other defaults derived
+components/user_education/common/user_education_data.cc	95	operator<<	FeaturePromoClosedReason::fmt
+components/user_education/common/user_education_features.h	44	(file)	constants and Feature declarations, testing::TimeoutOverrides, testing::TimeoutOverrideHandle
+components/user_education/common/user_education_features.cc	110	(file)	default durations and counts, thread-local timeout overrides
+components/user_education/common/user_education_features.cc	110	IsRateLimitingDisabled	is_rate_limiting_disabled
+components/user_education/common/user_education_features.cc	110	GetMinimumValidSessionLength	get_minimum_valid_session_length
+components/user_education/common/user_education_features.cc	110	GetIdleTimeBetweenSessions	get_idle_time_between_sessions
+components/user_education/common/user_education_features.cc	110	GetSessionStartGracePeriod	get_session_start_grace_period
+components/user_education/common/user_education_features.cc	110	GetLowPriorityCooldown	get_low_priority_cooldown
+components/user_education/common/user_education_features.cc	110	GetNewProfileGracePeriod	get_new_profile_grace_period
+components/user_education/common/user_education_features.cc	110	GetSnoozeDuration	get_snooze_duration
+components/user_education/common/user_education_features.cc	110	GetAbortCooldown	get_abort_cooldown
+components/user_education/common/user_education_features.cc	110	GetMaxSnoozeCount	get_max_snooze_count
+components/user_education/common/user_education_features.cc	110	GetMaxPromoShowCount	get_max_promo_show_count
+components/user_education/common/user_education_features.cc	110	GetNewBadgeShowCount	get_new_badge_show_count
+components/user_education/common/user_education_features.cc	110	GetNewBadgeFeatureUsedCount	get_new_badge_feature_used_count
+components/user_education/common/user_education_features.cc	110	GetNewBadgeDisplayWindow	get_new_badge_display_window
+components/user_education/common/user_education_features.cc	110	GetHighPriorityTimeout	get_high_priority_timeout
+components/user_education/common/user_education_features.cc	110	GetMediumPriorityTimeout	get_medium_priority_timeout
+components/user_education/common/user_education_features.cc	110	GetLowPriorityTimeout	get_low_priority_timeout
+components/user_education/common/user_education_features.cc	110	GetIdleTimeBeforeHeavyweightPromo	get_idle_time_before_heavyweight_promo
+components/user_education/common/user_education_features.cc	110	GetPromoControllerPollingInterval	get_promo_controller_polling_interval
+components/user_education/common/user_education_features.cc	110	SetTimeoutOverridesForTest	testing::set_timeout_overrides_for_test
+components/user_education/product_messaging/product_messaging_types.h	79	(file)	ProductMessageType, ProductMessageKey, ProductMessageStatus, their sets, callback type, declare_product_message_key! macro, internal::ProductMessageUniqueId
+components/user_education/product_messaging/product_messaging_types.h	79	ProductMessageKey::ProductMessageKey	ProductMessageKey::new
+components/user_education/product_messaging/product_messaging_types.h	79	ProductMessageKey::id	id
+components/user_education/product_messaging/product_messaging_types.h	79	ProductMessageKey::type	message_type
+components/user_education/product_messaging/product_messaging_types.cc	39	(file)	Display and Ord impls of ProductMessageKey; internal::PRODUCT_MESSAGE_UNIQUE_ID_SUFFIX
+components/user_education/product_messaging/product_messaging_types.cc	39	ProductMessageKey::operator<	ProductMessageKey::cmp
+components/user_education/product_messaging/product_messaging_types.cc	39	ProductMessageKey::GetName	get_name
+components/user_education/product_messaging/product_messaging_types.cc	39	ProductMessageKey::ToString	ProductMessageKey::fmt
+components/ttc/app/public/tool_types.h	86	(file)	ToolDefinition, Behavior, Verbalization, ToolRequest, ToolError, VisualContent, ToolResponse, PendingToolCall
+components/ttc/app/public/tool_types.h	86	ToolResponse::visual_content	visual_content
+components/ttc/app/public/tool_types.cc	75	(file)	types with derived Clone; factories and CHECKs in ToolResponse
+components/ttc/app/public/tool_types.cc	75	ToolDefinition::ToolDefinition	ToolDefinition::new
+components/ttc/app/public/tool_types.cc	75	ToolDefinition::Clone	builtin Clone
+components/ttc/app/public/tool_types.cc	75	ToolRequest::Clone	builtin Clone
+components/ttc/app/public/tool_types.cc	75	PendingToolCall::PendingToolCall	PendingToolCall::new
+components/ttc/app/public/tool_types.cc	75	ToolResponse::ToolResponse	ToolResponse::new
+components/ttc/app/public/tool_types.cc	75	ToolResponse::Success	success
+components/ttc/app/public/tool_types.cc	75	ToolResponse::Success	success_with_visual_content
+components/ttc/app/public/tool_types.cc	75	ToolResponse::Error	error_with_code
+components/ttc/app/public/tool_types.cc	75	ToolResponse::Error	error_with_message
+components/ttc/app/public/tool_types.cc	75	ToolResponse::Ok	ok
+components/ttc/app/public/tool_types.cc	75	ToolResponse::GetResult	get_result
+components/ttc/app/public/tool_types.cc	75	ToolResponse::TakeResult	take_result
+components/ttc/app/public/tool_types.cc	75	ToolResponse::error	error
+components/device_signals/core/common/signals_constants.h	56	(file)	names and errors modules, one constant for each string
+components/device_signals/core/common/signals_constants.cc	53	(file)	names and errors modules, one constant for each string
+components/device_signals/core/common/common_types.h	72	(file)	PresenceValue, SettingValue, Agents, ExecutableMetadata, FileSystemItem, GetFileSystemInfoOptions, CrowdStrikeSignals, GetCertificateOptions
+components/device_signals/core/common/common_types.cc	67	(file)	derived Default and Clone; operator== impls written by hand
+components/device_signals/core/common/common_types.cc	67	IsMatchingCert	is_matching_cert
+components/device_signals/core/common/common_types.cc	67	ExecutableMetadata::operator==	ExecutableMetadata::eq
+components/device_signals/core/common/common_types.cc	67	GetCertificateOptions::operator==	GetCertificateOptions::eq
+components/device_signals/core/common/common_types.cc	67	CrowdStrikeSignals::IsEmpty	is_empty
+components/device_signals/core/common/common_types.cc	67	CrowdStrikeSignals::ToValue	to_value

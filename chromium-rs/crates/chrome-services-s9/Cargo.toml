@@ -1,0 +1,28 @@
+[package]
+name = "chrome-services-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/speech/soda"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-services-s1 = { path = "../components-services-s1" }
+components-variations-s1 = { path = "../components-variations-s1" }
+sql-s1 = { path = "../sql-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1" }

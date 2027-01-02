@@ -1,0 +1,46 @@
+[package]
+name = "components-services-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/services/app_service/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s40 = { path = "../chrome-browser-s40" }
+chromium-base = { path = "../chromium-base" }
+components-bookmarks-s2 = { path = "../components-bookmarks-s2" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-device-event-log-s1 = { path = "../components-device-event-log-s1" }
+components-enterprise-s3 = { path = "../components-enterprise-s3" }
+components-history-s2 = { path = "../components-history-s2" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-reporting-s2 = { path = "../components-reporting-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+components-services-s2 = { path = "../components-services-s2" }
+components-services-s4 = { path = "../components-services-s4" }
+components-skills-s1 = { path = "../components-skills-s1" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-user-education-s2 = { path = "../components-user-education-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+extensions-browser-s3 = { path = "../extensions-browser-s3" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-device-s6 = { path = "../services-device-s6" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

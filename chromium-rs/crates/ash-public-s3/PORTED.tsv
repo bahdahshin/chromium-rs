@@ -1,0 +1,254 @@
+# C++ file	lines	function	in Rust
+ash/public/cpp/image_downloader.h	35	(file)	types: DownloadCallback; trait ImageDownloader with its singleton functions
+ash/public/cpp/image_downloader.h	35	ImageDownloader::Download	download
+ash/public/cpp/image_downloader.h	35	ImageDownloader::Download	download_with_headers
+ash/public/cpp/image_downloader.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/image_downloader.cc	18	ImageDownloader::Get	get
+ash/public/cpp/image_downloader.cc	18	ImageDownloader::ImageDownloader	register
+ash/public/cpp/image_downloader.cc	18	ImageDownloader::~ImageDownloader	unregister
+ash/public/cpp/ambient/ambient_client.h	45	(file)	types: GetAccessTokenCallback; trait AmbientClient
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::IsAmbientModeAllowed	is_ambient_mode_allowed
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::SetAmbientModeAllowedForTesting	set_ambient_mode_allowed_for_testing
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::RequestAccessToken	request_access_token
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::DownloadImage	download_image
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::GetURLLoaderFactory	get_url_loader_factory
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::GetSigninURLLoaderFactory	get_signin_url_loader_factory
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::RequestWakeLockProvider	request_wake_lock_provider
+ash/public/cpp/ambient/ambient_client.h	45	AmbientClient::ShouldUseProdServer	should_use_prod_server
+ash/public/cpp/ambient/ambient_client.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/ambient/ambient_client.cc	18	AmbientClient::Get	get
+ash/public/cpp/ambient/ambient_client.cc	18	AmbientClient::AmbientClient	register
+ash/public/cpp/ambient/ambient_client.cc	18	AmbientClient::~AmbientClient	unregister
+ash/public/cpp/app_menu_constants.h	53	(file)	CommandId and its constants; APP_CONTEXT_MENU_ICON_SIZE
+ash/public/cpp/child_accounts/parent_access_controller.h	32	(file)	types: SupervisedAction, ParentCodeValidationResult; trait ParentAccessController
+ash/public/cpp/child_accounts/parent_access_controller.h	32	ParentAccessController::ShowWidget	show_widget
+ash/public/cpp/child_accounts/parent_access_controller.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/child_accounts/parent_access_controller.cc	18	ParentAccessController::ParentAccessController	register
+ash/public/cpp/child_accounts/parent_access_controller.cc	18	ParentAccessController::~ParentAccessController	unregister
+ash/public/cpp/child_accounts/parent_access_controller.cc	18	ParentAccessController::Get	get
+ash/public/cpp/clipboard_history_controller.h	64	(file)	types: MenuSourceType and callbacks; traits ClipboardHistoryObserver and ClipboardHistoryController
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::Observer::OnClipboardHistoryMenuShown	ClipboardHistoryObserver::on_clipboard_history_menu_shown
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::Observer::OnClipboardHistoryPasted	ClipboardHistoryObserver::on_clipboard_history_pasted
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::Observer::OnClipboardHistoryItemsUpdated	ClipboardHistoryObserver::on_clipboard_history_items_updated
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::AddObserver	ClipboardHistoryController::add_observer
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::RemoveObserver	ClipboardHistoryController::remove_observer
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::HasAvailableHistoryItems	ClipboardHistoryController::has_available_history_items
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::ShowMenu	ClipboardHistoryController::show_menu
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::ShowMenu	ClipboardHistoryController::show_menu_with_callback
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::ShowMenu	ClipboardHistoryController::show_menu_with_can_paste
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::OnScreenshotNotificationCreated	ClipboardHistoryController::on_screenshot_notification_created
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::CreateScopedPause	ClipboardHistoryController::create_scoped_pause
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::GetHistoryValues	ClipboardHistoryController::get_history_values
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::GetHistoryItemIds	ClipboardHistoryController::get_history_item_ids
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::PasteClipboardItemById	ClipboardHistoryController::paste_clipboard_item_by_id
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::PasteClipboardItemById	ClipboardHistoryController::paste_clipboard_item_by_id_with_can_paste
+ash/public/cpp/clipboard_history_controller.h	64	ClipboardHistoryController::DeleteClipboardItemById	ClipboardHistoryController::delete_clipboard_item_by_id
+ash/public/cpp/clipboard_history_controller.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/clipboard_history_controller.cc	18	ClipboardHistoryController::ClipboardHistoryController	register
+ash/public/cpp/clipboard_history_controller.cc	18	ClipboardHistoryController::~ClipboardHistoryController	unregister
+ash/public/cpp/clipboard_history_controller.cc	18	ClipboardHistoryController::Get	get
+ash/public/cpp/default_user_image.h	38	(file)	structs DeprecatedSourceInfo and DefaultUserImage
+ash/public/cpp/default_user_image.cc	26	(file)	no code outside functions
+ash/public/cpp/default_user_image.cc	26	DeprecatedSourceInfo::DeprecatedSourceInfo	new
+ash/public/cpp/default_user_image.cc	26	DefaultUserImage::DefaultUserImage	new
+ash/public/cpp/fwupd_download_client.h	22	(file)	trait FwupdDownloadClient
+ash/public/cpp/fwupd_download_client.h	22	FwupdDownloadClient::GetURLLoaderFactory	get_url_loader_factory
+ash/public/cpp/fwupd_download_client.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/fwupd_download_client.cc	18	FwupdDownloadClient::Get	get
+ash/public/cpp/fwupd_download_client.cc	18	FwupdDownloadClient::FwupdDownloadClient	register
+ash/public/cpp/fwupd_download_client.cc	18	FwupdDownloadClient::~FwupdDownloadClient	unregister
+ash/public/cpp/graduation/graduation_manager.h	39	(file)	traits GraduationManagerObserver and GraduationManager
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManagerObserver::OnGraduationAppUpdate	GraduationManagerObserver::on_graduation_app_update
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::GetLanguageCode	GraduationManager::get_language_code
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::GetStoragePartition	GraduationManager::get_storage_partition
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::AddObserver	GraduationManager::add_observer
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::RemoveObserver	GraduationManager::remove_observer
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::SetClocksForTesting	GraduationManager::set_clocks_for_testing
+ash/public/cpp/graduation/graduation_manager.h	39	GraduationManager::ResumeTimerForTesting	GraduationManager::resume_timer_for_testing
+ash/public/cpp/graduation/graduation_manager.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/graduation/graduation_manager.cc	18	GraduationManager::Get	get
+ash/public/cpp/graduation/graduation_manager.cc	18	GraduationManager::GraduationManager	register
+ash/public/cpp/graduation/graduation_manager.cc	18	GraduationManager::~GraduationManager	unregister
+ash/public/cpp/holding_space/holding_space_constants.h	71	(file)	constants, HoldingSpaceCommandId, view IDs, MAX_FILE_AGE and MIME_TYPE_IMAGE
+ash/public/cpp/holding_space/holding_space_file.h	46	(file)	enum FileSystemType and struct HoldingSpaceFile
+ash/public/cpp/holding_space/holding_space_file.cc	18	(file)	no code outside functions
+ash/public/cpp/holding_space/holding_space_file.cc	18	HoldingSpaceFile::HoldingSpaceFile	new
+ash/public/cpp/holding_space/holding_space_prefs.h	45	(file)	functions declared here are in holding_space_prefs.rs
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	(file)	the preference names are constants
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	RegisterProfilePrefs	register_profile_prefs
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	ResetProfilePrefsForTesting	reset_profile_prefs_for_testing
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	AddPreviewsEnabledChangedCallback	add_previews_enabled_changed_callback
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	AddSuggestionsExpandedChangedCallback	add_suggestions_expanded_changed_callback
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	AddTimeOfFirstAddChangedCallback	add_time_of_first_add_changed_callback
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	AddTimeOfFirstPinChangedCallback	add_time_of_first_pin_changed_callback
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	IsPreviewsEnabled	is_previews_enabled
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	SetPreviewsEnabled	set_previews_enabled
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	IsSuggestionsExpanded	is_suggestions_expanded
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	SetSuggestionsExpanded	set_suggestions_expanded
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	GetTimeOfFirstAdd	get_time_of_first_add
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	MarkTimeOfFirstAdd	mark_time_of_first_add
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	GetTimeOfFirstAvailability	get_time_of_first_availability
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	MarkTimeOfFirstAvailability	mark_time_of_first_availability
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	GetTimeOfFirstEntry	get_time_of_first_entry
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	MarkTimeOfFirstEntry	mark_time_of_first_entry
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	GetTimeOfFirstPin	get_time_of_first_pin
+ash/public/cpp/holding_space/holding_space_prefs.cc	114	MarkTimeOfFirstPin	mark_time_of_first_pin
+ash/public/cpp/holding_space/holding_space_progress.h	36	(file)	struct HoldingSpaceProgress; its tests are in holding_space_progress.rs
+ash/public/cpp/holding_space/holding_space_progress.cc	110	(file)	helper CalculateComplete
+ash/public/cpp/holding_space/holding_space_progress.cc	110	CalculateComplete	calculate_complete
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::HoldingSpaceProgress	builtin Default for HoldingSpaceProgress
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::HoldingSpaceProgress	new
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::HoldingSpaceProgress	with_complete
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::HoldingSpaceProgress	with_hidden
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::operator+=	builtin AddAssign
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::operator+	builtin Add
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::GetValue	get_value
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::IsComplete	is_complete
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::IsIndeterminate	is_indeterminate
+ash/public/cpp/holding_space/holding_space_progress.cc	110	HoldingSpaceProgress::IsHidden	is_hidden
+ash/public/cpp/lobster/lobster_enums.h	54	(file)	enums LobsterMode, LobsterConsentStatus, LobsterStatus, LobsterEnterprisePolicyValue, LobsterSystemCheck, LobsterErrorCode
+ash/public/cpp/lobster/lobster_feedback_preview.h	23	(file)	struct LobsterFeedbackPreview and the response and callback types
+ash/public/cpp/lobster/lobster_feedback_preview.cc	13	(file)	no code outside functions
+ash/public/cpp/lobster/lobster_feedback_preview.cc	13	LobsterFeedbackPreview::LobsterFeedbackPreview	builtin Default for LobsterFeedbackPreview
+ash/public/cpp/lobster/lobster_feedback_preview.cc	13	LobsterFeedbackPreview::LobsterFeedbackPreview	new
+ash/public/cpp/lobster/lobster_image_candidate.h	26	(file)	struct LobsterImageCandidate
+ash/public/cpp/lobster/lobster_image_candidate.cc	20	(file)	no code outside functions
+ash/public/cpp/lobster/lobster_image_candidate.cc	20	LobsterImageCandidate::LobsterImageCandidate	new
+ash/public/cpp/lobster/lobster_metrics_state_enums.h	52	(file)	enum LobsterMetricState
+ash/public/cpp/locale_update_controller.h	43	(file)	struct LocaleInfo, enum LocaleNotificationResult, traits LocaleChangeObserver and LocaleUpdateController
+ash/public/cpp/locale_update_controller.h	43	LocaleChangeObserver::OnLocaleChanged	LocaleChangeObserver::on_locale_changed
+ash/public/cpp/locale_update_controller.h	43	LocaleUpdateController::OnLocaleChanged	LocaleUpdateController::on_locale_changed
+ash/public/cpp/locale_update_controller.h	43	LocaleUpdateController::ConfirmLocaleChange	LocaleUpdateController::confirm_locale_change
+ash/public/cpp/locale_update_controller.h	43	LocaleUpdateController::AddObserver	LocaleUpdateController::add_observer
+ash/public/cpp/locale_update_controller.h	43	LocaleUpdateController::RemoveObserver	LocaleUpdateController::remove_observer
+ash/public/cpp/locale_update_controller.cc	25	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/locale_update_controller.cc	25	LocaleInfo::LocaleInfo	new
+ash/public/cpp/locale_update_controller.cc	25	LocaleUpdateController::Get	get
+ash/public/cpp/locale_update_controller.cc	25	LocaleUpdateController::LocaleUpdateController	register
+ash/public/cpp/locale_update_controller.cc	25	LocaleUpdateController::~LocaleUpdateController	unregister
+ash/public/cpp/login/local_authentication_request_controller.h	22	(file)	type LocalAuthenticationCallback; trait LocalAuthenticationRequestController
+ash/public/cpp/login/local_authentication_request_controller.h	22	LocalAuthenticationRequestController::ShowWidget	show_widget
+ash/public/cpp/login/local_authentication_request_controller.h	22	LocalAuthenticationRequestController::IsDialogVisible	is_dialog_visible
+ash/public/cpp/login/local_authentication_request_controller.h	22	LocalAuthenticationRequestController::IsPinSupported	is_pin_supported
+ash/public/cpp/login/local_authentication_request_controller.cc	19	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/login/local_authentication_request_controller.cc	19	LocalAuthenticationRequestController::LocalAuthenticationRequestController	register
+ash/public/cpp/login/local_authentication_request_controller.cc	19	LocalAuthenticationRequestController::~LocalAuthenticationRequestController	unregister
+ash/public/cpp/login/local_authentication_request_controller.cc	19	LocalAuthenticationRequestController::Get	get
+ash/public/cpp/login_screen_model.h	86	(file)	enum AuthenticationStage and trait LoginScreenModel; operator<< has no definition in this slice
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetUserList	LoginScreenModel::set_user_list
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetAuthFactorsForUser	LoginScreenModel::set_auth_factors_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetPinEnabledForUser	LoginScreenModel::set_pin_enabled_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetChallengeResponseAuthEnabledForUser	LoginScreenModel::set_challenge_response_auth_enabled_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::UpdateWarningMessage	LoginScreenModel::update_warning_message
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetFingerprintState	LoginScreenModel::set_fingerprint_state
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::NotifyFingerprintAuthResult	LoginScreenModel::notify_fingerprint_auth_result
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::ResetFingerprintUIState	LoginScreenModel::reset_fingerprint_ui_state
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetSmartLockState	LoginScreenModel::set_smart_lock_state
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::NotifySmartLockAuthResult	LoginScreenModel::notify_smart_lock_auth_result
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::EnableAuthForUser	LoginScreenModel::enable_auth_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::DisableAuthForUser	LoginScreenModel::disable_auth_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::AuthenticationStageChange	LoginScreenModel::authentication_stage_change
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetTpmLockedState	LoginScreenModel::set_tpm_locked_state
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetTapToUnlockEnabledForUser	LoginScreenModel::set_tap_to_unlock_enabled_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::ForceOnlineSignInForUser	LoginScreenModel::force_online_sign_in_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetAvatarForUser	LoginScreenModel::set_avatar_for_user
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetSystemInfo	LoginScreenModel::set_system_info
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetPublicSessionDisplayName	LoginScreenModel::set_public_session_display_name
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetPublicSessionLocales	LoginScreenModel::set_public_session_locales
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetPublicSessionKeyboardLayouts	LoginScreenModel::set_public_session_keyboard_layouts
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::SetPublicSessionShowFullManagementDisclosure	LoginScreenModel::set_public_session_show_full_management_disclosure
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::NotifyOobeDialogState	LoginScreenModel::notify_oobe_dialog_state
+ash/public/cpp/login_screen_model.h	86	LoginScreenModel::NotifyFocusPod	LoginScreenModel::notify_focus_pod
+ash/public/cpp/login_screen_model.cc	4	(file)	the destructor is defaulted
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	(file)	traits ArcNotificationsHostInitializerObserver and ArcNotificationsHostInitializer
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	ArcNotificationsHostInitializer::Observer::OnArcNotificationManagerInitialized	ArcNotificationsHostInitializerObserver::on_arc_notification_manager_initialized
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	ArcNotificationsHostInitializer::SetArcNotificationManager	ArcNotificationsHostInitializer::set_arc_notification_manager
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	ArcNotificationsHostInitializer::GetArcNotificationManager	ArcNotificationsHostInitializer::get_arc_notification_manager
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	ArcNotificationsHostInitializer::AddObserver	ArcNotificationsHostInitializer::add_observer
+ash/public/cpp/message_center/arc_notifications_host_initializer.h	25	ArcNotificationsHostInitializer::RemoveObserver	ArcNotificationsHostInitializer::remove_observer
+ash/public/cpp/message_center/arc_notifications_host_initializer.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/message_center/arc_notifications_host_initializer.cc	18	ArcNotificationsHostInitializer::Get	get
+ash/public/cpp/message_center/arc_notifications_host_initializer.cc	18	ArcNotificationsHostInitializer::ArcNotificationsHostInitializer	register
+ash/public/cpp/message_center/arc_notifications_host_initializer.cc	18	ArcNotificationsHostInitializer::~ArcNotificationsHostInitializer	unregister
+ash/public/cpp/message_center_ash.h	30	(file)	trait MessageCenterAsh and MessageCenterAshObserver
+ash/public/cpp/message_center_ash.h	30	MessageCenterAsh::Observer::OnQuietModeChanged	MessageCenterAshObserver::on_quiet_mode_changed
+ash/public/cpp/message_center_ash.h	30	MessageCenterAsh::SetQuietMode	MessageCenterAsh::set_quiet_mode
+ash/public/cpp/message_center_ash.h	30	MessageCenterAsh::IsQuietMode	MessageCenterAsh::is_quiet_mode
+ash/public/cpp/message_center_ash.cc	29	(file)	the instance slot is in message_center_ash.rs
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::MessageCenterAsh	register
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::~MessageCenterAsh	unregister
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::Get	get
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::SetForTesting	set_for_testing
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::AddObserver	MessageCenterAsh::add_observer
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh::RemoveObserver	MessageCenterAsh::remove_observer
+ash/public/cpp/message_center_ash.cc	29	MessageCenterAsh ::NotifyOnQuietModeChanged	MessageCenterAsh::notify_on_quiet_mode_changed
+ash/public/cpp/projector/projector_controller.h	28	(file)	trait ProjectorController and NewScreencastPrecondition with its enums
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::StartProjectorSession	ProjectorController::start_projector_session
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::SetClient	ProjectorController::set_client
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::OnSpeechRecognitionAvailabilityChanged	ProjectorController::on_speech_recognition_availability_changed
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::OnTranscription	ProjectorController::on_transcription
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::OnTranscriptionError	ProjectorController::on_transcription_error
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::OnSpeechRecognitionStopped	ProjectorController::on_speech_recognition_stopped
+ash/public/cpp/projector/projector_controller.h	28	ProjectorController::GetNewScreencastPrecondition	ProjectorController::get_new_screencast_precondition
+ash/public/cpp/projector/projector_controller.cc	25	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/projector/projector_controller.cc	25	ProjectorController::ProjectorController	register
+ash/public/cpp/projector/projector_controller.cc	25	ProjectorController::~ProjectorController	unregister
+ash/public/cpp/projector/projector_controller.cc	25	ProjectorController::Get	get
+ash/public/cpp/projector/projector_controller.cc	25	ProjectorController::AreExtendedProjectorFeaturesDisabled	are_extended_projector_features_disabled
+ash/public/cpp/projector/projector_session.h	25	(file)	trait ProjectorSession and ProjectorSessionObserver
+ash/public/cpp/projector/projector_session.h	25	ProjectorSessionObserver::OnProjectorSessionActiveStateChanged	ProjectorSessionObserver::on_projector_session_active_state_changed
+ash/public/cpp/projector/projector_session.h	25	ProjectorSession::is_active	ProjectorSession::is_active
+ash/public/cpp/projector/projector_session.h	25	ProjectorSession::AddObserver	ProjectorSession::add_observer
+ash/public/cpp/projector/projector_session.h	25	ProjectorSession::RemoveObserver	ProjectorSession::remove_observer
+ash/public/cpp/projector/projector_session.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/projector/projector_session.cc	18	ProjectorSession::ProjectorSession	register
+ash/public/cpp/projector/projector_session.cc	18	ProjectorSession::~ProjectorSession	unregister
+ash/public/cpp/projector/projector_session.cc	18	ProjectorSession::Get	get
+ash/public/cpp/projector/speech_recognition_availability.h	26	(file)	enums and struct SpeechRecognitionAvailability
+ash/public/cpp/projector/speech_recognition_availability.cc	11	(file)	no code outside functions
+ash/public/cpp/projector/speech_recognition_availability.cc	11	SpeechRecognitionAvailability::IsAvailable	is_available
+ash/public/cpp/saved_desk_delegate.h	51	(file)	trait SavedDeskDelegate with associated types for the types of other slices
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::GetAppLaunchDataForSavedDesk	SavedDeskDelegate::get_app_launch_data_for_saved_desk
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::GetDeskModel	SavedDeskDelegate::get_desk_model
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::GetAdminTemplateService	SavedDeskDelegate::get_admin_template_service
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::IsWindowPersistable	SavedDeskDelegate::is_window_persistable
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::MaybeRetrieveIconForSpecialIdentifier	SavedDeskDelegate::maybe_retrieve_icon_for_special_identifier
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::GetIconForAppId	SavedDeskDelegate::get_icon_for_app_id
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::LaunchAppsFromSavedDesk	SavedDeskDelegate::launch_apps_from_saved_desk
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::IsWindowSupportedForSavedDesk	SavedDeskDelegate::is_window_supported_for_saved_desk
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::GetAppShortName	SavedDeskDelegate::get_app_short_name
+ash/public/cpp/saved_desk_delegate.h	51	SavedDeskDelegate::IsAppAvailable	SavedDeskDelegate::is_app_available
+ash/public/cpp/schedule_enums.h	24	(file)	enums ScheduleType and ScheduleCheckpoint
+ash/public/cpp/schedule_enums.cc	27	(file)	no code outside functions
+ash/public/cpp/schedule_enums.cc	27	operator<<	builtin Display for ScheduleCheckpoint
+ash/public/cpp/system/toast_manager.h	27	(file)	trait ToastManager
+ash/public/cpp/system/toast_manager.h	27	ToastManager::Show	ToastManager::show
+ash/public/cpp/system/toast_manager.h	27	ToastManager::Cancel	ToastManager::cancel
+ash/public/cpp/system/toast_manager.h	27	ToastManager::RequestFocusOnActiveToastButton	ToastManager::request_focus_on_active_toast_button
+ash/public/cpp/system/toast_manager.h	27	ToastManager::IsToastShown	ToastManager::is_toast_shown
+ash/public/cpp/system/toast_manager.h	27	ToastManager::IsToastButtonFocused	ToastManager::is_toast_button_focused
+ash/public/cpp/system/toast_manager.h	27	ToastManager::CreateScopedPause	ToastManager::create_scoped_pause
+ash/public/cpp/system/toast_manager.h	27	ToastManager::Pause	ToastManager::pause
+ash/public/cpp/system/toast_manager.h	27	ToastManager::Resume	ToastManager::resume
+ash/public/cpp/system/toast_manager.cc	18	(file)	the singleton slot is the interface_singleton macro in lib.rs
+ash/public/cpp/system/toast_manager.cc	18	ToastManager::Get	get
+ash/public/cpp/system/toast_manager.cc	18	ToastManager::ToastManager	register
+ash/public/cpp/system/toast_manager.cc	18	ToastManager::~ToastManager	unregister
+ash/public/cpp/system_tray.h	50	(file)	trait SystemTray with associated types for the types of other slices
+ash/public/cpp/system_tray.h	50	SystemTray::SetClient	SystemTray::set_client
+ash/public/cpp/system_tray.h	50	SystemTray::SetPrimaryTrayEnabled	SystemTray::set_primary_tray_enabled
+ash/public/cpp/system_tray.h	50	SystemTray::SetPrimaryTrayVisible	SystemTray::set_primary_tray_visible
+ash/public/cpp/system_tray.h	50	SystemTray::SetUse24HourClock	SystemTray::set_use_24_hour_clock
+ash/public/cpp/system_tray.h	50	SystemTray::SetDeviceEnterpriseInfo	SystemTray::set_device_enterprise_info
+ash/public/cpp/system_tray.h	50	SystemTray::SetEnterpriseAccountDomainInfo	SystemTray::set_enterprise_account_domain_info
+ash/public/cpp/system_tray.h	50	SystemTray::SetLocaleList	SystemTray::set_locale_list
+ash/public/cpp/system_tray.h	50	SystemTray::ShowUpdateIcon	SystemTray::show_update_icon
+ash/public/cpp/system_tray.h	50	SystemTray::SetRelaunchNotificationState	SystemTray::set_relaunch_notification_state
+ash/public/cpp/system_tray.h	50	SystemTray::ResetUpdateState	SystemTray::reset_update_state
+ash/public/cpp/system_tray.h	50	SystemTray::SetUpdateDeferred	SystemTray::set_update_deferred
+ash/public/cpp/system_tray.h	50	SystemTray::SetUpdateOverCellularAvailableIconVisible	SystemTray::set_update_over_cellular_available_icon_visible
+ash/public/cpp/system_tray.h	50	SystemTray::SetShowEolNotice	SystemTray::set_show_eol_notice
+ash/public/cpp/system_tray.h	50	SystemTray::SetShowExtendedUpdatesNotice	SystemTray::set_show_extended_updates_notice
+ash/public/cpp/system_tray.h	50	SystemTray::ShowVolumeSliderBubble	SystemTray::show_volume_slider_bubble
+ash/public/cpp/system_tray.h	50	SystemTray::ShowNetworkDetailedViewBubble	SystemTray::show_network_detailed_view_bubble
+ash/public/cpp/system_tray.h	50	SystemTray::SetPhoneHubManager	SystemTray::set_phone_hub_manager

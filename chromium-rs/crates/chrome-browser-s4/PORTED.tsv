@@ -1,0 +1,185 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/login/screens/network_error.h	45	(file)	network_error::ErrorReason, network_error::UiState, network_error::ErrorState
+chrome/browser/ash/login/screens/network_error.cc	85	(file)	network_error (the reason strings, as match arms)
+chrome/browser/ash/login/screens/network_error.cc	85	NetworkError::ErrorReasonString	ErrorReason::error_reason_string
+chrome/browser/ash/login/screens/network_error.cc	85	operator<<	builtin Display for UiState
+chrome/browser/ash/login/screens/network_error.cc	85	operator<<	builtin Display for ErrorState
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.h	38	(file)	rollback_onc_util (module; the functions are rows below)
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	(file)	rollback_onc_util (module; the helpers of the anonymous namespace are private functions)
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetWiFi	onc_get_wifi
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetWiFi	onc_get_wifi_mut
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEthernet	onc_get_ethernet
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEap	onc_get_eap
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEap	onc_get_eap_mut
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	ManagedOncCreatePasswordDict	managed_onc_create_password_dict
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	GetStringValue	get_string_value
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	GetBoolValue	get_bool_value
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	ManagedOncCollapseToActive	managed_onc_collapse_to_active
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	ManagedOncCollapseToUiData	managed_onc_collapse_to_ui_data
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	ManagedOncSetEapPassword	managed_onc_set_eap_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	ManagedOncWiFiSetPskPassword	managed_onc_wifi_set_psk_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsWiFi	onc_is_wifi
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsEthernet	onc_is_ethernet
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsSourceDevicePolicy	onc_is_source_device_policy
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsSourceDevice	onc_is_source_device
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncHasNoSecurity	onc_has_no_security
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsEap	onc_is_eap
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncHasEapConfiguration	onc_has_eap_configuration
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncIsEapWithoutClientCertificate	onc_is_eap_without_client_certificate
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapIdentity	onc_get_eap_identity
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapInner	onc_get_eap_inner
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapOuter	onc_get_eap_outer
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapSaveCredentials	onc_get_eap_save_credentials
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapPassword	onc_get_eap_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapClientCertType	onc_get_eap_client_cert_type
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncGetEapClientCertPKCS11Id	onc_get_eap_client_cert_pkcs11_id
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncEapRequiresClientCertificate	onc_eap_requires_client_certificate
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncSetEapPassword	onc_set_eap_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncWiFiGetSecurity	onc_wifi_get_security
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncWiFiGetPassword	onc_wifi_get_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncWiFiIsPsk	onc_wifi_is_psk
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncWiFiSetPskPassword	onc_wifi_set_psk_password
+chrome/browser/ash/net/rollback_network_config/rollback_onc_util.cc	253	OncEthernetGetAuthentication	onc_ethernet_get_authentication
+chrome/browser/ash/ownership/ownership_histograms.h	80	(file)	ownership_histograms::OwnerKeyEvent, ownership_histograms::OwnerKeyUmaEvent, OWNER_KEY_HISTOGRAM_NAME, OWNER_KEY_UMA_EVENT_MAX_VALUE
+chrome/browser/ash/ownership/ownership_histograms.cc	115	(file)	ownership_histograms (the histogram name and the event values)
+chrome/browser/ash/ownership/ownership_histograms.cc	115	ConvertToUmaEvent	ownership_histograms::convert_to_uma_event
+chrome/browser/ash/ownership/ownership_histograms.cc	115	RecordOwnerKeyEvent	ownership_histograms::record_owner_key_event
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	(file)	platform_keys_service (callback types, PlatformKeysServiceObserver, PlatformKeysService, PlatformKeysServiceImplDelegate and PlatformKeysServiceImpl)
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceObserver::OnPlatformKeysServiceShutDown	PlatformKeysServiceObserver::on_platform_keys_service_shut_down
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::AddObserver	PlatformKeysService::add_observer
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::RemoveObserver	PlatformKeysService::remove_observer
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GenerateSymKey	PlatformKeysService::generate_sym_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GenerateRSAKey	PlatformKeysService::generate_rsa_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GenerateECKey	PlatformKeysService::generate_ec_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::DecryptAES	PlatformKeysService::decrypt_aes
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::EncryptAES	PlatformKeysService::encrypt_aes
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::DeriveSymKey	PlatformKeysService::derive_sym_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SignRsaPkcs1	PlatformKeysService::sign_rsa_pkcs1
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SignRSAPKCS1Raw	PlatformKeysService::sign_rsa_pkcs1_raw
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SignEcdsa	PlatformKeysService::sign_ecdsa
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SignWithSymKey	PlatformKeysService::sign_with_sym_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SelectClientCertificates	PlatformKeysService::select_client_certificates
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GetCertificates	PlatformKeysService::get_certificates
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GetAllKeys	PlatformKeysService::get_all_keys
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::ImportCertificate	PlatformKeysService::import_certificate
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::RemoveCertificate	PlatformKeysService::remove_certificate
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::RemoveKey	PlatformKeysService::remove_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::RemoveSymKey	PlatformKeysService::remove_sym_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GetTokens	PlatformKeysService::get_tokens
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GetKeyLocations	PlatformKeysService::get_key_locations
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SetAttributeForKey	PlatformKeysService::set_attribute_for_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::GetAttributeForKey	PlatformKeysService::get_attribute_for_key
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::IsKeyOnToken	PlatformKeysService::is_key_on_token
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SetMapToSoftokenAttrsForTesting	PlatformKeysService::set_map_to_softoken_attrs_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysService::SetAllowAlternativeParamsForTesting	PlatformKeysService::set_allow_alternative_params_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImplDelegate::GetNSSCertDatabase	PlatformKeysServiceImplDelegate::get_nss_cert_database
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImplDelegate::CreateClientCertStore	PlatformKeysServiceImplDelegate::create_client_cert_store
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	(file)	platform_keys_service (the functions of this file are rows below)
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImplDelegate::~PlatformKeysServiceImplDelegate	builtin Drop of PlatformKeysServiceImplDelegateBase, which runs shut_down
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImplDelegate::SetOnShutdownCallback	PlatformKeysServiceImplDelegateBase::set_on_shutdown_callback
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImplDelegate::IsShutDown	PlatformKeysServiceImplDelegateBase::is_shut_down
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImplDelegate::ShutDown	PlatformKeysServiceImplDelegateBase::shut_down
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImpl::PlatformKeysServiceImpl	PlatformKeysServiceImpl::new
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImpl::~PlatformKeysServiceImpl	builtin Drop: the delegate field is dropped first, and its shutdown callback notifies the observers
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImpl::AddObserver	PlatformKeysServiceImpl::add_observer
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImpl::RemoveObserver	PlatformKeysServiceImpl::remove_observer
+chrome/browser/ash/platform_keys/platform_keys_service.cc	58	PlatformKeysServiceImpl::OnDelegateShutDown	on_delegate_shut_down
+chrome/browser/ash/policy/remote_commands/crd/public/crd_session_result_codes.h	51	(file)	crd_session_result_codes::ExtendedStartCrdSessionResultCode, crd_session_result_codes::MAX_VALUE
+chrome/browser/ash/policy/remote_commands/crd/public/crd_session_result_codes.cc	131	(file)	crd_session_result_codes (the two conversion functions)
+chrome/browser/ash/policy/remote_commands/crd/public/crd_session_result_codes.cc	131	ToExtendedStartCrdSessionResultCode	crd_session_result_codes::to_extended_start_crd_session_result_code
+chrome/browser/ash/policy/remote_commands/crd/public/crd_session_result_codes.cc	131	ToStartCrdSessionResultCode	crd_session_result_codes::to_start_crd_session_result_code
+chrome/browser/browser_process.h	196	(file)	browser_process (BrowserProcess trait, and g_browser_process with set_g_browser_process)
+chrome/browser/browser_process.h	196	BrowserProcess::GetUnownedUserDataHost	BrowserProcess::get_unowned_user_data_host
+chrome/browser/browser_process.h	196	BrowserProcess::GetUnownedUserDataHost	BrowserProcess::get_unowned_user_data_host
+chrome/browser/browser_process.h	196	BrowserProcess::EndSession	BrowserProcess::end_session
+chrome/browser/browser_process.h	196	BrowserProcess::GetMetricsServicesManager	BrowserProcess::get_metrics_services_manager
+chrome/browser/browser_process.h	196	BrowserProcess::GetOriginTrialsSettingsStorage	BrowserProcess::get_origin_trials_settings_storage
+chrome/browser/browser_process.h	196	BrowserProcess::metrics_service	BrowserProcess::metrics_service
+chrome/browser/browser_process.h	196	BrowserProcess::profile_manager	BrowserProcess::profile_manager
+chrome/browser/browser_process.h	196	BrowserProcess::local_state	BrowserProcess::local_state
+chrome/browser/browser_process.h	196	BrowserProcess::shared_url_loader_factory	BrowserProcess::shared_url_loader_factory
+chrome/browser/browser_process.h	196	BrowserProcess::active_primary_accounts_metrics_recorder	BrowserProcess::active_primary_accounts_metrics_recorder
+chrome/browser/browser_process.h	196	BrowserProcess::variations_service	BrowserProcess::variations_service
+chrome/browser/browser_process.h	196	BrowserProcess::platform_part	BrowserProcess::platform_part
+chrome/browser/browser_process.h	196	BrowserProcess::notification_ui_manager	BrowserProcess::notification_ui_manager
+chrome/browser/browser_process.h	196	BrowserProcess::notification_platform_bridge	BrowserProcess::notification_platform_bridge
+chrome/browser/browser_process.h	196	BrowserProcess::system_network_context_manager	BrowserProcess::system_network_context_manager
+chrome/browser/browser_process.h	196	BrowserProcess::network_quality_tracker	BrowserProcess::network_quality_tracker
+chrome/browser/browser_process.h	196	BrowserProcess::browser_policy_connector	BrowserProcess::browser_policy_connector
+chrome/browser/browser_process.h	196	BrowserProcess::policy_service	BrowserProcess::policy_service
+chrome/browser/browser_process.h	196	BrowserProcess::icon_manager	BrowserProcess::icon_manager
+chrome/browser/browser_process.h	196	BrowserProcess::gpu_mode_manager	BrowserProcess::gpu_mode_manager
+chrome/browser/browser_process.h	196	BrowserProcess::CreateDevToolsProtocolHandler	BrowserProcess::create_dev_tools_protocol_handler
+chrome/browser/browser_process.h	196	BrowserProcess::CreateDevToolsAutoOpener	BrowserProcess::create_dev_tools_auto_opener
+chrome/browser/browser_process.h	196	BrowserProcess::IsShuttingDown	BrowserProcess::is_shutting_down
+chrome/browser/browser_process.h	196	BrowserProcess::print_job_manager	BrowserProcess::print_job_manager
+chrome/browser/browser_process.h	196	BrowserProcess::print_preview_dialog_controller	BrowserProcess::print_preview_dialog_controller
+chrome/browser/browser_process.h	196	BrowserProcess::background_printing_manager	BrowserProcess::background_printing_manager
+chrome/browser/browser_process.h	196	BrowserProcess::device_parental_controls	BrowserProcess::device_parental_controls
+chrome/browser/browser_process.h	196	BrowserProcess::intranet_redirect_detector	BrowserProcess::intranet_redirect_detector
+chrome/browser/browser_process.h	196	BrowserProcess::GetApplicationLocale	BrowserProcess::get_application_locale
+chrome/browser/browser_process.h	196	BrowserProcess::SetApplicationLocale	BrowserProcess::set_application_locale
+chrome/browser/browser_process.h	196	BrowserProcess::download_status_updater	BrowserProcess::download_status_updater
+chrome/browser/browser_process.h	196	BrowserProcess::download_request_limiter	BrowserProcess::download_request_limiter
+chrome/browser/browser_process.h	196	BrowserProcess::background_mode_manager	BrowserProcess::background_mode_manager
+chrome/browser/browser_process.h	196	BrowserProcess::set_background_mode_manager_for_test	BrowserProcess::set_background_mode_manager_for_test
+chrome/browser/browser_process.h	196	BrowserProcess::status_tray	BrowserProcess::status_tray
+chrome/browser/browser_process.h	196	BrowserProcess::safe_browsing_service	BrowserProcess::safe_browsing_service
+chrome/browser/browser_process.h	196	BrowserProcess::subresource_filter_ruleset_service	BrowserProcess::subresource_filter_ruleset_service
+chrome/browser/browser_process.h	196	BrowserProcess::startup_data	BrowserProcess::startup_data
+chrome/browser/browser_process.h	196	BrowserProcess::StartAutoupdateTimer	BrowserProcess::start_autoupdate_timer
+chrome/browser/browser_process.h	196	BrowserProcess::activity_reporter	BrowserProcess::activity_reporter
+chrome/browser/browser_process.h	196	BrowserProcess::component_updater	BrowserProcess::component_updater
+chrome/browser/browser_process.h	196	BrowserProcess::media_file_system_registry	BrowserProcess::media_file_system_registry
+chrome/browser/browser_process.h	196	BrowserProcess::webrtc_log_uploader	BrowserProcess::webrtc_log_uploader
+chrome/browser/browser_process.h	196	BrowserProcess::network_time_tracker	BrowserProcess::network_time_tracker
+chrome/browser/browser_process.h	196	BrowserProcess::gcm_driver	BrowserProcess::gcm_driver
+chrome/browser/browser_process.h	196	BrowserProcess::GetTabManager	BrowserProcess::get_tab_manager
+chrome/browser/browser_process.h	196	BrowserProcess::resource_coordinator_parts	BrowserProcess::resource_coordinator_parts
+chrome/browser/browser_process.h	196	BrowserProcess::serial_policy_allowed_ports	BrowserProcess::serial_policy_allowed_ports
+chrome/browser/browser_process.h	196	BrowserProcess::hid_system_tray_icon	BrowserProcess::hid_system_tray_icon
+chrome/browser/browser_process.h	196	BrowserProcess::set_hid_system_tray_icon_for_test	BrowserProcess::set_hid_system_tray_icon_for_test
+chrome/browser/browser_process.h	196	BrowserProcess::usb_system_tray_icon	BrowserProcess::usb_system_tray_icon
+chrome/browser/browser_process.h	196	BrowserProcess::set_usb_system_tray_icon_for_test	BrowserProcess::set_usb_system_tray_icon_for_test
+chrome/browser/browser_process.h	196	BrowserProcess::speech_recognition_small_expert_model_installer	BrowserProcess::speech_recognition_small_expert_model_installer
+chrome/browser/browser_process.h	196	BrowserProcess::os_crypt_async	BrowserProcess::os_crypt_async
+chrome/browser/browser_process.h	196	BrowserProcess::set_additional_os_crypt_async_provider_for_test	BrowserProcess::set_additional_os_crypt_async_provider_for_test
+chrome/browser/browser_process.h	196	BrowserProcess::GetBuildState	BrowserProcess::get_build_state
+chrome/browser/browser_process.h	196	BrowserProcess::GetFeatures	BrowserProcess::get_features
+chrome/browser/browser_process.cc	4	(file)	browser_process::g_browser_process and set_g_browser_process (thread-local); the constructors and destructor are builtin
+chrome/browser/browsing_data/chrome_browsing_data_remover_constants.h	90	(file)	chrome_browsing_data_remover_constants (the data and origin type constants; DATA_TYPE_WEB_APP_DATA is Android only and left out)
+chrome/browser/context_hub/features.h	33	(file)	context_hub_features (the feature and parameter constants)
+chrome/browser/context_hub/features.cc	93	(file)	context_hub_features (the feature and parameter constants)
+chrome/browser/devtools/devtools_dispatch_http_request_params.h	29	(file)	DevToolsDispatchHttpRequestParams (struct and its type aliases)
+chrome/browser/devtools/devtools_dispatch_http_request_params.cc	60	(file)	builtin Default, Clone, PartialEq for DevToolsDispatchHttpRequestParams
+chrome/browser/devtools/devtools_dispatch_http_request_params.cc	60	DevToolsDispatchHttpRequestParams::FromDict	DevToolsDispatchHttpRequestParams::from_dict
+chrome/browser/extensions/api/image_writer_private/error_constants.h	39	(file)	image_writer_error_constants (the public constants)
+chrome/browser/extensions/api/image_writer_private/error_constants.cc	37	(file)	image_writer_error_constants (the public constants)
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	RunCallBackIfCallableElseRunCleanUp	run_callback_if_callable_else_run_clean_up
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SetMapToSoftokenAttrsForTesting	PlatformKeysServiceImpl::set_map_to_softoken_attrs_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::IsSetMapToSoftokenAttrsForTesting	PlatformKeysServiceImpl::is_set_map_to_softoken_attrs_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SetAllowAlternativeParamsForTesting	PlatformKeysServiceImpl::set_allow_alternative_params_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetAllowAlternativeParamsForTesting	PlatformKeysServiceImpl::get_allow_alternative_params_for_testing
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GenerateSymKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GenerateRSAKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GenerateECKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::EncryptAES	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::DecryptAES	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::DeriveSymKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SignRsaPkcs1	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SignRSAPKCS1Raw	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SignEcdsa	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SignWithSymKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SelectClientCertificates	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetCertificates	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetAllKeys	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::ImportCertificate	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::RemoveCertificate	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::RemoveKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::RemoveSymKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetTokens	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetKeyLocations	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::SetAttributeForKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::GetAttributeForKey	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::IsKeyOnToken	missing defined in platform_keys_service_nss.cc, which is in no slice
+chrome/browser/ash/platform_keys/platform_keys_service.h	306	PlatformKeysServiceImpl::EncryptDecryptAES	missing defined in platform_keys_service_nss.cc, which is in no slice

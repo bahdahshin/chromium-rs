@@ -1,0 +1,33 @@
+[package]
+name = "chrome-browser-s37"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/readaloud"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s18 = { path = "../chrome-browser-s18" }
+chrome-browser-s40 = { path = "../chrome-browser-s40" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+third-party-api = { path = "../third-party-api" }
+components-on-device-translation-s1 = { path = "../components-on-device-translation-s1" }
+components-page-load-metrics-s1 = { path = "../components-page-load-metrics-s1" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

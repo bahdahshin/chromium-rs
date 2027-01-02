@@ -1,0 +1,20 @@
+[package]
+name = "content-public-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/browser and content/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+services-network-s1 = { path = "../services-network-s1" }

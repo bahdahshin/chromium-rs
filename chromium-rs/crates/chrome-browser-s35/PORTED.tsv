@@ -1,0 +1,181 @@
+# C++ file	lines	function	in Rust
+chrome/browser/context_hub/topics/topics_feedback_exporter.h	63	(file)	builtin mojom types and the export structs in the mojom module
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	(file)	builtin the constants, and the bundle and preview builders
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	MinimizeAndLinkVisits	minimize_and_link_visits
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	ComputeStats	compute_stats
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	DeviceToString	device_to_string
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	RatingToString	rating_to_string
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	DefectToString	defect_to_string
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	TimesToList	times_to_list
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	StatsToDict	stats_to_dict
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	JourneyToDict	journey_to_dict
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	DuplicateTopicToDict	duplicate_topic_to_dict
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	FeedbackToDict	feedback_to_dict
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	ClampTopicsFeedbackWindowDays	clamp_topics_feedback_window_days
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	FormatTopicsFeedbackTime	format_topics_feedback_time
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	BuildTopicsFeedbackExportPreview	build_topics_feedback_export_preview
+chrome/browser/context_hub/topics/topics_feedback_exporter.cc	443	BuildTopicsFeedbackBundle	build_topics_feedback_bundle
+chrome/browser/device_identity/chromeos/token_encryptor.h	38	(file)	builtin traits TokenEncryptor and SysInfo
+chrome/browser/device_identity/chromeos/token_encryptor.h	38	TokenEncryptor::EncryptWithSystemSalt	TokenEncryptor::encrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.h	38	TokenEncryptor::DecryptWithSystemSalt	TokenEncryptor::decrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.h	38	TokenEncryptor::WeakEncryptWithSystemSalt	TokenEncryptor::weak_encrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.h	38	TokenEncryptor::WeakDecryptWithSystemSalt	TokenEncryptor::weak_decrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	(file)	builtin constants of the key derivation
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::CryptohomeTokenEncryptor	CryptohomeTokenEncryptor::new
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::~CryptohomeTokenEncryptor	builtin Drop
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::EncryptWithSystemSalt	CryptohomeTokenEncryptor::encrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::DecryptWithSystemSalt	CryptohomeTokenEncryptor::decrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::WeakEncryptWithSystemSalt	CryptohomeTokenEncryptor::weak_encrypt_with_system_salt
+chrome/browser/device_identity/chromeos/token_encryptor.cc	84	CryptohomeTokenEncryptor::WeakDecryptWithSystemSalt	CryptohomeTokenEncryptor::weak_decrypt_with_system_salt
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.h	57	(file)	builtin ClientConfig ordering and SdkClient traits
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.h	57	ContentAnalysisSdkManager::WrappedClient::client	WrappedClient::client
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.h	57	ContentAnalysisSdkManager::HasClientForTesting	ContentAnalysisSdkManager::has_client_for_testing
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	(file)	builtin the testing manager is a thread_local
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::WrappedClient::WrappedClient	WrappedClient::new
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::Get	get
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::SetManagerForTesting	set_manager_for_testing
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::GetClient	ContentAnalysisSdkManager::get_client
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::ResetClient	ContentAnalysisSdkManager::reset_client
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::ResetAllClients	ContentAnalysisSdkManager::reset_all_clients
+chrome/browser/enterprise/connectors/analysis/content_analysis_sdk_manager.cc	54	ContentAnalysisSdkManager::CreateClient	SdkClientFactory::create_client
+chrome/browser/enterprise/reporting/browser_launch/scoped_initial_command_line.h	16	(file)	builtin ScopedInitialCommandLine struct
+chrome/browser/enterprise/reporting/browser_launch/scoped_initial_command_line.cc	20	(file)	builtin a process-wide Mutex holds the override
+chrome/browser/enterprise/reporting/browser_launch/scoped_initial_command_line.cc	20	ScopedInitialCommandLine::ScopedInitialCommandLine	ScopedInitialCommandLine::new
+chrome/browser/enterprise/reporting/browser_launch/scoped_initial_command_line.cc	20	ScopedInitialCommandLine::~ScopedInitialCommandLine	builtin Drop for ScopedInitialCommandLine
+chrome/browser/enterprise/reporting/browser_launch/scoped_initial_command_line.cc	20	GetInitialBrowserCommandLine	get_initial_browser_command_line
+chrome/browser/extensions/api/identity/extension_token_key.h	21	(file)	builtin ExtensionTokenKey struct
+chrome/browser/extensions/api/identity/extension_token_key.cc	16	(file)	builtin nothing; the static_assert is not ported
+chrome/browser/extensions/api/identity/extension_token_key.cc	16	ExtensionTokenKey::ExtensionTokenKey	ExtensionTokenKey::new
+chrome/browser/extensions/api/identity/extension_token_key.cc	16	ExtensionTokenKey::operator<	ExtensionTokenKey::less_than
+chrome/browser/extensions/api/identity/identity_mint_queue.h	48	(file)	builtin MintType enum and the IdentityMintRequest trait
+chrome/browser/extensions/api/identity/identity_mint_queue.h	48	IdentityMintRequestQueue::Request::StartMintToken	IdentityMintRequest::start_mint_token
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	(file)	builtin the static_assert is a build check
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::~IdentityMintRequestQueue	builtin Drop: asserts that every queue is empty
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::GetRequestTrack	missing tracing track of TRACE_EVENT only
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::RequestStart	IdentityMintRequestQueue::request_start
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::RequestComplete	IdentityMintRequestQueue::request_complete
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::RequestCancel	IdentityMintRequestQueue::request_cancel
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::empty	IdentityMintRequestQueue::empty
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::GetRequestQueueMap	IdentityMintRequestQueue::queue_map_mut
+chrome/browser/extensions/api/identity/identity_mint_queue.cc	80	IdentityMintRequestQueue::RunRequest	IdentityMintRequestQueue::run_request
+chrome/browser/extensions/api/messaging/native_message_echo_host.h	34	(file)	builtin HOST_NAME and ORIGINS constants, and the struct
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	(file)	builtin the constants are in the header
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::Create	NativeMessageEchoHost::create
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::Start	NativeMessageHost::start
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::OnMessage	NativeMessageHost::on_message
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::task_runner	NativeMessageHost::task_runner
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::ProcessEcho	NativeMessageEchoHost::process_echo
+chrome/browser/extensions/api/messaging/native_message_echo_host.cc	48	NativeMessageEchoHost::SendInvalidResponse	NativeMessageEchoHost::send_invalid_response
+chrome/browser/extensions/extension_view.h	36	(file)	builtin trait ExtensionView with associated types
+chrome/browser/extensions/extension_view.h	36	ExtensionView::GetNativeView	ExtensionView::get_native_view
+chrome/browser/extensions/extension_view.h	36	ExtensionView::ResizeDueToAutoResize	ExtensionView::resize_due_to_auto_resize
+chrome/browser/extensions/extension_view.h	36	ExtensionView::RenderFrameCreated	ExtensionView::render_frame_created
+chrome/browser/extensions/extension_view.h	36	ExtensionView::HandleKeyboardEvent	ExtensionView::handle_keyboard_event
+chrome/browser/extensions/extension_view.h	36	ExtensionView::OnLoaded	ExtensionView::on_loaded
+chrome/browser/glic/common/observable_value.h	208	(file)	builtin ObservableValue, ObservableValueView and ObservedValue types
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::get	ObservableValueView::get
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::value	ObservableValueView::value
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::operator*	ObservableValueView::get
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::operator->	ObservableValueView::get
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::operator==	builtin PartialEq impls
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::operator==	builtin PartialEq impls
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserver	ObservableValueView::add_observer
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::AddObserverAndNotify	ObservableValueView::add_observer_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::HasObservers	ObservableValueView::has_observers
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::ObservableValueView	builtin views are made by ObservableValue::view
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::ObservableValueView	builtin views are made by ObservableValue::view
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::ObservedValue	ObservedValue::new
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::ObservedValue	ObservedValue::new
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::get	ObservedValue::get
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::value	ObservedValue::value
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::operator*	ObservedValue::get
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::operator->	ObservedValue::get
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::operator==	builtin PartialEq impls
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::operator==	builtin PartialEq impls
+chrome/browser/glic/common/observable_value.h	208	ObservedValue::operator==	builtin PartialEq impls
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::Observe	ObservableValueView::observe
+chrome/browser/glic/common/observable_value.h	208	ObservableValueView::ObserveAndNotify	ObservableValueView::observe_and_notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValue::ObservableValue	ObservableValue::new
+chrome/browser/glic/common/observable_value.h	208	ObservableValue::ObservableValue	ObservableValue::new
+chrome/browser/glic/common/observable_value.h	208	ObservableValue::Set	ObservableValue::set
+chrome/browser/glic/common/observable_value.h	208	ObservableValue::Notify	ObservableValue::notify
+chrome/browser/glic/common/observable_value.h	208	ObservableValue::view	ObservableValue::view
+chrome/browser/glic/glic_tab_restore_data.h	34	(file)	builtin GlicRestoredState, InstanceInfo and GlicTabRestoreData structs
+chrome/browser/glic/glic_tab_restore_data.h	34	GlicTabRestoreData::state	GlicTabRestoreData::state
+chrome/browser/glic/glic_tab_restore_data.cc	13	(file)	builtin defaults; the user-data key is the TypeId
+chrome/browser/glic/glic_tab_restore_data.cc	13	GlicTabRestoreData::GlicTabRestoreData	GlicTabRestoreData::new
+chrome/browser/glic/media/glic_media_page_cache.h	34	(file)	builtin GlicMediaPageCache and Entry types
+chrome/browser/glic/media/glic_media_page_cache.h	34	GlicMediaPageCache::Entry::cache	Entry::cache_id
+chrome/browser/glic/media/glic_media_page_cache.h	34	GlicMediaPageCache::front	GlicMediaPageCache::front
+chrome/browser/glic/media/glic_media_page_cache.h	34	GlicMediaPageCache::head	GlicMediaPageCache::head
+chrome/browser/glic/media/glic_media_page_cache.h	34	GlicMediaPageCache::end	GlicMediaPageCache::end
+chrome/browser/glic/media/glic_media_page_cache.h	34	GlicMediaPageCache::cache_for_testing	GlicMediaPageCache::cache_for_testing
+chrome/browser/glic/media/glic_media_page_cache.cc	41	(file)	builtin module items
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::Entry::~Entry	builtin Drop for Entry
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::Entry::OnCached	Entry::on_cached
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::Entry::OnUncached	Entry::on_uncached
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::~GlicMediaPageCache	builtin Drop for GlicMediaPageCache
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::PlaceAtFront	GlicMediaPageCache::place_at_front
+chrome/browser/glic/media/glic_media_page_cache.cc	41	GlicMediaPageCache::RemoveFromCache	GlicMediaPageCache::remove_from_cache
+chrome/browser/lifetime/termination_notification.h	9	(file)	builtin nothing; the declarations are module items
+chrome/browser/lifetime/termination_notification.cc	25	(file)	builtin nothing; the statics are thread_local
+chrome/browser/lifetime/termination_notification.cc	25	GetAppTerminatingCallbackList	APP_TERMINATING_CALLBACKS
+chrome/browser/lifetime/termination_notification.cc	25	AddAppTerminatingCallback	add_app_terminating_callback
+chrome/browser/lifetime/termination_notification.cc	25	NotifyAppTerminating	notify_app_terminating
+chrome/browser/media/media_engagement_preloaded_list.h	46	(file)	builtin DafsaResult enum and the class
+chrome/browser/media/media_engagement_preloaded_list.cc	112	(file)	builtin PreloadedData message, written here: not in chromium-proto
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::GetInstance	get_instance
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::ParseFromFile	parse_from_file
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::MediaEngagementPreloadedList	MediaEngagementPreloadedList::new
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::~MediaEngagementPreloadedList	builtin Drop; the sequence check is not ported
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::loaded	MediaEngagementPreloadedList::loaded
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::empty	MediaEngagementPreloadedList::empty
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::GetWeakPtr	MediaEngagementPreloadedList::get_weak_ptr
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::LoadFromFile	MediaEngagementPreloadedList::load_from_file
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::LoadFromData	MediaEngagementPreloadedList::load_from_data
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::CheckOriginIsPresent	MediaEngagementPreloadedList::check_origin_is_present
+chrome/browser/media/media_engagement_preloaded_list.cc	112	MediaEngagementPreloadedList::CheckStringIsPresent	MediaEngagementPreloadedList::check_string_is_present
+chrome/browser/media/mirroring_service_host.h	51	(file)	builtin traits MirroringServiceHost and MirroringServiceHostFactory
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHost::Start	MirroringServiceHost::start
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHost::GetTabSourceId	MirroringServiceHost::get_tab_source_id
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHost::GetMirroringStats	MirroringServiceHost::get_mirroring_stats
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHost::Pause	MirroringServiceHost::pause
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHost::Resume	MirroringServiceHost::resume
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHostFactory::GetForTab	MirroringServiceHostFactory::get_for_tab
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHostFactory::GetForDesktop	MirroringServiceHostFactory::get_for_desktop
+chrome/browser/media/mirroring_service_host.h	51	MirroringServiceHostFactory::GetForOffscreenTab	MirroringServiceHostFactory::get_for_offscreen_tab
+chrome/browser/media/mirroring_service_host.cc	13	(file)	builtin constructors of the interfaces
+chrome/browser/media/mirroring_service_host.cc	13	MirroringServiceHost::GetWeakPtr	get_weak_ptr
+chrome/browser/media/mirroring_service_host.cc	13	MirroringServiceHost::~MirroringServiceHost	builtin Drop; the UI thread check is not ported
+chrome/browser/media/webrtc/webrtc_log_buffer.h	26	(file)	WEBRTC_LOG_SIZE with the Linux value
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	(file)	builtin the sequence check is not ported
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	WebRtcLogBuffer::WebRtcLogBuffer	WebRtcLogBuffer::new
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	WebRtcLogBuffer::~WebRtcLogBuffer	builtin Drop; its check is inside DCHECK_IS_ON
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	WebRtcLogBuffer::Log	WebRtcLogBuffer::log
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	WebRtcLogBuffer::Read	WebRtcLogBuffer::read
+chrome/browser/media/webrtc/webrtc_log_buffer.cc	31	WebRtcLogBuffer::SetComplete	WebRtcLogBuffer::set_complete
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	(file)	builtin trait TabStatsObserver with default methods
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnWindowAdded	TabStatsObserver::on_window_added
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnWindowRemoved	TabStatsObserver::on_window_removed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabAdded	TabStatsObserver::on_tab_added
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabRemoved	TabStatsObserver::on_tab_removed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabReplaced	TabStatsObserver::on_tab_replaced
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnPrimaryMainFrameNavigationCommitted	TabStatsObserver::on_primary_main_frame_navigation_committed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabInteraction	TabStatsObserver::on_tab_interaction
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabIsAudibleChanged	TabStatsObserver::on_tab_is_audible_changed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabVisibilityChanged	TabStatsObserver::on_tab_visibility_changed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnTabDiscarded	TabStatsObserver::on_tab_discarded
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnMediaEffectivelyFullscreenChanged	TabStatsObserver::on_media_effectively_fullscreen_changed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnMediaDestroyed	TabStatsObserver::on_media_destroyed
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnVideoStartedPlaying	TabStatsObserver::on_video_started_playing
+chrome/browser/metrics/tab_stats/tab_stats_observer.h	31	TabStatsObserver::OnVideoStoppedPlaying	TabStatsObserver::on_video_stopped_playing

@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+components/reporting/util/status_macros.h	57	(file)	constants and types
+components/reporting/util/status_macros.h	57	ShouldReturnStatus	should_return_status
+components/reporting/util/status_macros.h	57	StatusOKHelper::IsOK	is_ok_status
+components/reporting/util/status_macros.h	57	StatusOKHelper<StatusOr<T>>::IsOK	is_ok_status
+components/reporting/util/status_macros.h	57	StatusOKHelper<Status>::IsOK	is_ok_status
+components/reporting/util/status_macros.h	57	IsOK	is_ok
+components/reporting/util/status_macros.cc	37	(file)	constants and types
+components/reporting/util/status_macros.cc	37	ShouldReturnStatus	should_return_status
+components/reporting/util/status_macros.cc	37	ShouldReturnStatus	should_return_status
+components/reporting/util/status_macros.cc	37	ShouldReturnStatus	should_return_status
+components/reporting/util/status_macros.cc	37	ShouldReturnStatus	should_return_status
+components/reporting/storage/storage_uploader_interface.h	46	(file)	constants and types
+components/reporting/storage/storage_uploader_interface.h	46	UploaderInterface::ProcessRecord	process_record
+components/reporting/storage/storage_uploader_interface.h	46	UploaderInterface::ProcessGap	process_gap
+components/reporting/storage/storage_uploader_interface.h	46	UploaderInterface::Completed	completed
+components/reporting/storage/storage_uploader_interface.cc	17	(file)	constants and types
+components/reporting/storage/storage_uploader_interface.cc	17	UploaderInterface::ReasonToString	reason_to_string
+components/reporting/client/report_queue.h	51	(file)	constants and types
+components/reporting/client/report_queue.h	51	ReportQueue::Flush	flush
+components/reporting/client/report_queue.h	51	ReportQueue::PrepareToAttachActualQueue	prepare_to_attach_actual_queue
+components/reporting/client/report_queue.h	51	ReportQueue::GetDestination	get_destination
+components/reporting/client/report_queue.h	51	ReportQueue::AddProducedRecord	add_produced_record
+components/reporting/client/report_queue.cc	86	(file)	constants and types
+components/reporting/client/report_queue.cc	86	ValueToJson	value_to_json
+components/reporting/client/report_queue.cc	86	ProtoToString	proto_to_string
+components/reporting/client/report_queue.cc	86	EnqueueResponded	enqueue_responded
+components/reporting/client/report_queue.cc	86	ReportQueue::Enqueue	enqueue_string
+components/reporting/client/report_queue.cc	86	ReportQueue::Enqueue	enqueue_dict
+components/reporting/client/report_queue.cc	86	ReportQueue::Enqueue	enqueue_proto
+components/reporting/health/health_module_delegate.h	32	(file)	constants and types
+components/reporting/health/health_module_delegate.h	32	HealthModuleDelegate::DoInit	do_init
+components/reporting/health/health_module_delegate.h	32	HealthModuleDelegate::DoGetERPHealthData	do_get_erp_health_data
+components/reporting/health/health_module_delegate.h	32	HealthModuleDelegate::DoPostHealthRecord	do_post_health_record
+components/reporting/health/health_module_delegate.cc	37	(file)	constants and types
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::HealthModuleDelegate	new
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::~HealthModuleDelegate	builtin Drop
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::Init	init
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::IsInitialized	is_initialized
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::GetERPHealthData	get_erp_health_data
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::PostHealthRecord	post_health_record
+components/reporting/health/health_module_delegate.cc	37	HealthModuleDelegate::GetWeakPtr	get_weak_ptr
+components/reporting/storage/storage_module_interface.h	29	(file)	constants and types
+components/reporting/storage/storage_module_interface.h	29	StorageModuleInterface::AddRecord	add_record
+components/reporting/storage/storage_module_interface.h	29	StorageModuleInterface::Flush	flush
+components/reporting/storage/storage_module_interface.cc	5	(file)	constants and types
+components/reporting/util/disconnectable_client.h	50	(file)	constants and types
+components/reporting/util/disconnectable_client.h	50	DisconnectableClient::Delegate::DoCall	do_call
+components/reporting/util/disconnectable_client.h	50	DisconnectableClient::Delegate::Respond	respond
+components/reporting/util/disconnectable_client.cc	127	(file)	constants and types
+components/reporting/util/disconnectable_client.cc	127	max_delegate_jobs_running	max_delegate_jobs_running
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::DisconnectableClient	DisconnectableClient::new
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::~DisconnectableClient	drop
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::ReportingDelegateJobsLimitFeature	reporting_delegate_jobs_limit_feature
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::MaxDelegatesRunningParamName	max_delegates_running_param_name
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::MaybeMakeCall	DisconnectableClient::maybe_make_call
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::MakeCall	make_call
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::CallResponded	call_responded
+components/reporting/util/disconnectable_client.cc	127	DisconnectableClient::SetAvailability	DisconnectableClient::set_availability
+components/reporting/util/file.h	31	(file)	constants and types
+components/reporting/util/file.cc	157	(file)	constants and types
+components/reporting/util/file.cc	157	DeleteFileWarnIfFailed	delete_file_warn_if_failed
+components/reporting/util/file.cc	157	DeleteFilesWarnIfFailed	delete_files_warn_if_failed
+components/reporting/util/file.cc	157	DeleteFilesWarnIfFailed	delete_files_warn_if_failed
+components/reporting/util/file.cc	157	MaybeReadFile	maybe_read_file
+components/reporting/util/file.cc	157	AppendLine	append_line
+components/reporting/util/file.cc	157	RemoveAndTruncateLine	remove_and_truncate_line
+components/reporting/util/file.cc	157	MaybeWriteFile	maybe_write_file
+components/page_content_annotations/core/page_embeddings_common.h	22	(file)	constants and types
+components/page_content_annotations/core/page_embeddings_common.cc	9	(file)	constants and types
+components/page_content_annotations/core/page_embeddings_common.cc	9	PassageEmbedding::PassageEmbedding	PassageEmbedding::new
+components/page_content_annotations/core/page_stability_event.h	64	(file)	constants and types
+components/page_content_annotations/core/web_state_wrapper.h	24	(file)	constants and types
+components/page_content_annotations/core/web_state_wrapper.cc	12	(file)	constants and types
+components/page_content_annotations/core/web_state_wrapper.cc	12	WebStateWrapper::WebStateWrapper	WebStateWrapper::new
+components/feature_engagement/internal/single_invalid_configuration.h	44	(file)	constants and types
+components/feature_engagement/internal/single_invalid_configuration.cc	56	(file)	constants and types
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::SingleInvalidConfiguration	SingleInvalidConfiguration::new
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::HasFeatureConfig	has_feature_config
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetFeatureConfig	get_feature_config
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetFeatureConfigByName	get_feature_config_by_name
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetRegisteredFeatureConfigs	get_registered_feature_configs
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetRegisteredFeatures	get_registered_features
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetGroupConfig	get_group_config
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetGroupConfigByName	get_group_config_by_name
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetRegisteredGroupConfigs	get_registered_group_configs
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetRegisteredGroups	get_registered_groups
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::UpdateConfig	update_config
+components/feature_engagement/internal/single_invalid_configuration.cc	56	SingleInvalidConfiguration::GetRegisteredAllowedEventPrefixes	get_registered_allowed_event_prefixes
+components/feature_engagement/public/stats.h	31	(file)	constants and types
+components/feature_engagement/public/stats.cc	8	(file)	constants and types
+components/feature_engagement/public/stats.cc	8	RecordConfigParsingEvent	record_config_parsing_event
+components/private_ai/crypto/crypter.h	24	(file)	constants and types
+components/private_ai/crypto/crypter.cc	88	(file)	constants and types
+components/private_ai/crypto/crypter.cc	88	Materialize	materialize
+components/private_ai/crypto/crypter.cc	88	ConstructNonce	construct_nonce
+components/private_ai/crypto/crypter.cc	88	Crypter::Crypter	Crypter::new
+components/private_ai/crypto/crypter.cc	88	Crypter::Encrypt	Crypter::encrypt
+components/private_ai/crypto/crypter.cc	88	Crypter::Decrypt	Crypter::decrypt
+components/private_ai/status_code.h	33	(file)	constants and types
+components/breadcrumbs/core/breadcrumb_persistent_storage_util.h	11	(file)	constants and types
+components/breadcrumbs/core/breadcrumb_persistent_storage_util.cc	20	(file)	constants and types
+components/breadcrumbs/core/breadcrumb_persistent_storage_util.cc	20	GetBreadcrumbPersistentStorageFilePath	get_breadcrumb_persistent_storage_file_path
+components/breadcrumbs/core/breadcrumb_persistent_storage_util.cc	20	DeleteBreadcrumbFiles	delete_breadcrumb_files
+components/breadcrumbs/core/breadcrumbs_status.h	19	(file)	constants and types
+components/breadcrumbs/core/breadcrumbs_status.cc	104	(file)	constants and types
+components/breadcrumbs/core/breadcrumbs_status.cc	104	GetRandomIsEnabled	get_random_is_enabled
+components/breadcrumbs/core/breadcrumbs_status.cc	104	HasRecentBreadcrumbsPrefs	has_recent_breadcrumbs_prefs
+components/breadcrumbs/core/breadcrumbs_status.cc	104	IsEnabled	is_enabled
+components/breadcrumbs/core/breadcrumbs_status.cc	104	IsEnabled	is_enabled_impl
+components/breadcrumbs/core/breadcrumbs_status.cc	104	MaybeEnableBasedOnChannel	maybe_enable_based_on_channel
+components/breadcrumbs/core/breadcrumbs_status.cc	104	RegisterPrefs	register_prefs
+components/breadcrumbs/core/breadcrumbs_status.cc	104	ScopedEnableBreadcrumbsForTesting::ScopedEnableBreadcrumbsForTesting	ScopedEnableBreadcrumbsForTesting::new
+components/breadcrumbs/core/breadcrumbs_status.cc	104	ScopedEnableBreadcrumbsForTesting::~ScopedEnableBreadcrumbsForTesting	drop
+components/unexportable_keys/unexportable_key_loader.h	56	(file)	constants and types
+components/unexportable_keys/unexportable_key_loader.cc	98	(file)	constants and types
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::CreateFromWrappedKey	UnexportableKeyLoader::create_from_wrapped_key
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::CreateWithNewKey	UnexportableKeyLoader::create_with_new_key
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::~UnexportableKeyLoader	Inner::drop
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::InvokeCallbackAfterKeyLoaded	invoke_callback_after_key_loaded
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::GetKeyIdOrError	get_key_id_or_error
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::GetStateForTesting	get_state_for_testing
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::LoadFromWrappedKey	load_from_wrapped_key
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::GenerateNewKey	generate_new_key
+components/unexportable_keys/unexportable_key_loader.cc	98	UnexportableKeyLoader::OnKeyLoaded	on_key_loaded
+components/language_detection/content/browser/content_language_detection_driver.h	40	(file)	constants and types
+components/language_detection/content/browser/content_language_detection_driver.cc	39	(file)	constants and types
+components/language_detection/content/browser/content_language_detection_driver.cc	39	ContentLanguageDetectionDriver::ContentLanguageDetectionDriver	ContentLanguageDetectionDriver::new
+components/language_detection/content/browser/content_language_detection_driver.cc	39	ContentLanguageDetectionDriver::AddReceiver	add_receiver
+components/language_detection/content/browser/content_language_detection_driver.cc	39	ContentLanguageDetectionDriver::GetLanguageDetectionModel	get_language_detection_model
+components/language_detection/content/browser/content_language_detection_driver.cc	39	ContentLanguageDetectionDriver::GetLanguageDetectionModelStatus	get_language_detection_model_status
+components/language_detection/core/quantization_utils.h	22	(file)	constants and types
+components/language_detection/core/quantization_utils.h	22	QuantizedToFloatWithQuantParams	quantized_to_float_with_quant_params
+components/language_detection/core/quantization_utils.cc	57	(file)	constants and types
+components/language_detection/core/quantization_utils.cc	57	Nudge	nudge
+components/language_detection/core/quantization_utils.cc	57	GetQuantizationParams	get_quantization_params
+components/language_detection/core/quantization_utils.cc	57	FloatToQuantized	float_to_quantized
+components/language_detection/core/quantization_utils.cc	57	QuantizedToFloat	quantized_to_float

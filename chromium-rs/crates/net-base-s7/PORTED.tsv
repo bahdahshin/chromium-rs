@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+net/base/connection_migration_information.h	32	(file)	connection_migration_information
+net/base/connection_migration_information.cc	29	(file)	connection_migration_information
+net/base/connection_migration_information.cc	29	ConnectionMigrationInformation::NetworkEventCount::NetworkEventCount	NetworkEventCount::new
+net/base/connection_migration_information.cc	29	ConnectionMigrationInformation::NetworkEventCount::operator-	builtin operator- for NetworkEventCount
+net/base/connection_migration_information.cc	29	ConnectionMigrationInformation::ConnectionMigrationInformation	ConnectionMigrationInformation::new
+net/base/connection_migration_information.cc	29	ConnectionMigrationInformation::operator-	builtin operator- for ConnectionMigrationInformation
+net/socket/stream_socket_close_reason.h	22	(file)	stream_socket_close_reason
+net/socket/stream_socket_close_reason.cc	31	(file)	stream_socket_close_reason
+net/socket/stream_socket_close_reason.cc	31	StreamSocketCloseReasonToString	stream_socket_close_reason_to_string
+net/socket/udp_socket_global_limits.h	25	(file)	udp_socket_global_limits
+net/socket/udp_socket_global_limits.h	25	OwnedUDPSocketCount::empty	OwnedUDPSocketCount::empty
+net/socket/udp_socket_global_limits.cc	57	(file)	udp_socket_global_limits
+net/socket/udp_socket_global_limits.cc	57	GlobalUDPSocketCounts::Get	GLOBAL_UDP_SOCKET_COUNT
+net/socket/udp_socket_global_limits.cc	57	GlobalUDPSocketCounts::TryAcquireSocket	try_acquire_socket
+net/socket/udp_socket_global_limits.cc	57	GlobalUDPSocketCounts::ReleaseSocket	release_socket
+net/socket/udp_socket_global_limits.cc	57	GlobalUDPSocketCounts::GetCountForTesting	get_global_udp_socket_count_for_testing
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::OwnedUDPSocketCount	builtin Default
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::OwnedUDPSocketCount	builtin Default
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::operator=	builtin assignment drops the old value
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::~OwnedUDPSocketCount	builtin Drop
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::Reset	OwnedUDPSocketCount::reset
+net/socket/udp_socket_global_limits.cc	57	OwnedUDPSocketCount::OwnedUDPSocketCount	builtin move
+net/socket/udp_socket_global_limits.cc	57	TryAcquireGlobalUDPSocketCount	try_acquire_global_udp_socket_count
+net/socket/udp_socket_global_limits.cc	57	GetGlobalUDPSocketCountForTesting	get_global_udp_socket_count_for_testing
+net/url_request/clear_site_data.h	21	(file)	clear_site_data
+net/url_request/clear_site_data.cc	18	(file)	clear_site_data
+net/url_request/clear_site_data.cc	18	ClearSiteDataHeaderContents	clear_site_data_header_contents
+net/server/http_server_request_info.h	25	(file)	http_server_request_info
+net/server/http_server_request_info.cc	32	(file)	http_server_request_info
+net/server/http_server_request_info.cc	32	HttpServerRequestInfo::GetHeaderValue	HttpServerRequestInfo::get_header_value
+net/server/http_server_request_info.cc	32	HttpServerRequestInfo::HasHeaderValue	HttpServerRequestInfo::has_header_value
+net/base/net_errors_posix.cc	118	(file)	net_errors_posix
+net/base/net_errors_posix.cc	118	MapSystemError	map_system_error
+net/base/pickle.h	71	(file)	pickle
+net/base/pickle.h	71	WriteToPickle	write_to_pickle (and the macro write_to_pickle!)
+net/base/pickle.h	71	ReadValueFromPickle	read_value_from_pickle
+net/base/pickle.h	71	ReadValuesFromPickle	read_values_from_pickle
+net/base/pickle.h	71	ReadPickleInto	read_pickle_into
+net/base/pickle.h	71	CallWithPickleIterator	call_with_pickle_iterator
+net/base/scheduler/net_task_priority.h	28	(file)	net_task_priority
+net/base/scheduler/net_task_priority.cc	64	(file)	net_task_priority
+net/base/scheduler/net_task_priority.cc	64	ToProtoPriority	to_proto_priority
+net/base/scheduler/net_task_priority.cc	64	TaskPriorityToProto	task_priority_to_proto
+net/base/scheduler/net_task_priority.cc	64	ToThreadType	to_thread_type
+net/base/scheduler/net_task_priority.cc	64	TaskPriorityToThreadType	task_priority_to_thread_type
+net/base/scheduler/net_task_priority.cc	64	CreateNetTaskPrioritySettings	create_net_task_priority_settings
+net/base/scheduler/net_task_queues.h	63	(file)	net_task_queues
+net/base/scheduler/net_task_queues.h	63	NetTaskQueues::GetDefaultTaskRunner	NetTaskQueues::default_task_runner
+net/base/scheduler/net_task_queues.h	63	NetTaskQueues::GetDefaultTaskQueue	NetTaskQueues::default_task_queue
+net/base/scheduler/net_task_queues.h	63	NetTaskQueues::GetTaskRunner	NetTaskQueues::task_runner
+net/base/scheduler/net_task_queues.h	63	NetTaskQueues::GetTaskQueue	NetTaskQueues::task_queue
+net/base/scheduler/net_task_queues.cc	161	(file)	net_task_queues
+net/base/scheduler/net_task_queues.cc	161	GetTaskQueueName	get_task_queue_name
+net/base/scheduler/net_task_queues.cc	161	PriorityToString	priority_to_string
+net/base/scheduler/net_task_queues.cc	161	NetworkTaskObserver::NetworkTaskObserver	builtin struct literal in NetTaskQueues::new
+net/base/scheduler/net_task_queues.cc	161	NetworkTaskObserver::WillProcessTask	NetworkTaskObserver::will_process_task
+net/base/scheduler/net_task_queues.cc	161	NetworkTaskObserver::DidProcessTask	NetworkTaskObserver::did_process_task
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::NetTaskQueues	NetTaskQueues::new
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::~NetTaskQueues	builtin Drop
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::CreateTaskQueues	NetTaskQueues::new
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::CreateNetworkTaskRunners	NetTaskQueues::new
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::SetOnTaskCompletedHandler	NetTaskQueues::set_on_task_completed_handler
+net/base/scheduler/net_task_queues.cc	161	NetTaskQueues::OnWillProcessTask	Inner::on_will_process_task
+net/base/sockaddr_storage.h	26	(file)	sockaddr_storage
+net/base/sockaddr_storage.h	26	SockaddrStorage::addr	SockaddrStorage::addr (and addr_mut)
+net/base/sockaddr_storage.cc	33	(file)	sockaddr_storage
+net/base/sockaddr_storage.cc	33	copy_from	SockaddrStorage::copy_from
+net/base/sockaddr_storage.cc	33	SockaddrStorage::SockaddrStorage	SockaddrStorage::new
+net/base/sockaddr_storage.cc	33	SockaddrStorage::operator=	builtin Clone
+net/base/url_unescape_iterator.h	104	(file)	url_unescape_iterator
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::UrlUnescapeIterator	UrlUnescapeIterator::new
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::operator==	builtin PartialEq (current and replacement byte)
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::operator++	UrlUnescapeIterator::increment and post_increment
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::operator*	UrlUnescapeIterator::value
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::DecodeNext	UrlUnescapeIterator::decode_next
+net/base/url_unescape_iterator.h	104	UrlUnescapeIterator::DecodeAt	UrlUnescapeIterator::decode_at
+net/base/url_unescape_iterator.h	104	MakeUrlUnescapeRange	make_url_unescape_range
+net/base/url_unescape_iterator.cc	96	(file)	url_unescape_iterator
+net/base/url_unescape_iterator.cc	96	ContainsCharactersChangedByUnescaping	contains_characters_changed_by_unescaping
+net/base/url_unescape_iterator.cc	96	UrlUnescapeIterator::IncrementReplacementChar	UrlUnescapeIterator::increment_replacement_char
+net/base/url_unescape_iterator.cc	96	UrlUnescapeIterator::DecodePercent	UrlUnescapeIterator::decode_percent
+net/base/url_unescape_iterator.cc	96	UrlUnescapeIterator::CheckNonAscii	UrlUnescapeIterator::check_non_ascii
+net/base/url_unescape_iterator.cc	96	UrlUnescapeIterator::EmitReplacementCharacter	UrlUnescapeIterator::emit_replacement_character
+net/base/url_unescape_iterator.cc	96	EqualsAfterUrlDecoding	equals_after_url_decoding
+net/base/url_search_params_view.h	38	(file)	url_search_params_view
+net/base/url_search_params_view.cc	106	(file)	url_search_params_view
+net/base/url_search_params_view.cc	106	Unescape	unescape
+net/base/url_search_params_view.cc	106	EscapeRangeAndAppendToString	escape_range_and_append_to_string
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::UrlSearchParamsView	UrlSearchParamsView::new
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::Sort	UrlSearchParamsView::sort
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::DeleteAllWithNames	UrlSearchParamsView::delete_all_with_names
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::DeleteAllExceptWithNames	UrlSearchParamsView::delete_all_except_with_names
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::SerializeAsUtf8	UrlSearchParamsView::serialize_as_utf8
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::GetDecodedParamsForTesting	UrlSearchParamsView::get_decoded_params_for_testing
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::KeyValue::operator==	builtin PartialEq for KeyValue
+net/base/url_search_params_view.cc	106	UrlSearchParamsView::EstimateSerializedOutputSize	UrlSearchParamsView::estimate_serialized_output_size
+net/extras/shared_dictionary/shared_dictionary_info.h	75	(file)	shared_dictionary_info
+net/extras/shared_dictionary/shared_dictionary_info.h	75	SharedDictionaryInfo::url	SharedDictionaryInfo::url
+net/extras/shared_dictionary/shared_dictionary_info.cc	41	(file)	shared_dictionary_info
+net/extras/shared_dictionary/shared_dictionary_info.cc	41	SharedDictionaryInfo::SharedDictionaryInfo	SharedDictionaryInfo::new
+net/extras/shared_dictionary/shared_dictionary_info.cc	41	SharedDictionaryInfo::GetExpirationTime	SharedDictionaryInfo::get_expiration_time
+net/reporting/reporting_policy.h	30	(file)	reporting_policy
+net/reporting/reporting_policy.cc	30	(file)	reporting_policy
+net/reporting/reporting_policy.cc	30	ReportingPolicy::Create	ReportingPolicy::create
+net/reporting/reporting_policy.cc	30	ReportingPolicy::UsePolicyForTesting	ReportingPolicy::use_policy_for_testing
+net/reporting/reporting_policy.cc	30	ReportingPolicy::ReportingPolicy	builtin Default
+net/ntlm/ntlm_constants.h	122	(file)	ntlm_constants
+net/ntlm/ntlm_constants.h	122	SecurityBuffer::SecurityBuffer	SecurityBuffer::new
+net/ntlm/ntlm_constants.h	122	NtlmFeatures::NtlmFeatures	NtlmFeatures::new
+net/ntlm/ntlm_constants.h	122	operator|	builtin BitOr for NegotiateFlags
+net/ntlm/ntlm_constants.h	122	operator&	builtin BitAnd for NegotiateFlags
+net/ntlm/ntlm_constants.h	122	AvPair::AvPair	AvPair::new
+net/ntlm/ntlm_constants.cc	15	(file)	ntlm_constants
+net/ntlm/ntlm_constants.cc	15	AvPair::AvPair	AvPair::from_buffer
+net/proxy_resolution/polling_proxy_config_service.h	38	(file)	polling_proxy_config_service
+net/proxy_resolution/polling_proxy_config_service.cc	145	(file)	polling_proxy_config_service
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::Core	PollingProxyConfigService::new
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::Orphan	field orphaned
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::GetLatestProxyConfig	missing copy into the caller's config needs Clone on ProxyConfig and ProxyConfigWithAnnotation in net-proxy-resolution-s1
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::AddObserver	PollingProxyConfigService::add_observer
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::RemoveObserver	PollingProxyConfigService::remove_observer
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::OnLazyPoll	PollingProxyConfigService::on_lazy_poll
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::CheckForChangesNow	check_for_changes_now
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::PollAsync	check_for_changes_now (the task closure, run by the PollTaskRunner)
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::GetConfigCompleted	get_config_completed
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::Core::LazyInitializeOriginLoop	missing no origin task runner in this crate: the PollTaskRunner runs the poll and calls the reply
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::AddObserver	PollingProxyConfigService::add_observer
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::RemoveObserver	PollingProxyConfigService::remove_observer
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::GetLatestProxyConfig	missing copy into the caller's config needs Clone on ProxyConfig and ProxyConfigWithAnnotation in net-proxy-resolution-s1
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::OnLazyPoll	PollingProxyConfigService::on_lazy_poll
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::UsesPolling	PollingProxyConfigService::uses_polling
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::PollingProxyConfigService	PollingProxyConfigService::new
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::~PollingProxyConfigService	builtin Drop
+net/proxy_resolution/polling_proxy_config_service.cc	145	PollingProxyConfigService::CheckForChangesNow	PollingProxyConfigService::check_for_changes_now

@@ -1,0 +1,162 @@
+# C++ file	lines	function	in Rust
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.h	35	(file)	ExtensionTelemetryFileProcessor::MAX_MANIFEST_FILE_SIZE_BYTES
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	(file)	constants, histogram names, FileEnumerator, record_* functions
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	GetFileTypePriority	file_type_priority
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	SortAndExtractPaths	sort_and_extract_paths
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	HashExtensionFile	hash_extension_file
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordLargestFileSizeObserved	record_largest_file_size_observed
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordNumFilesFound	record_num_files_found
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordNumFilesOverProcessingLimit	record_num_files_over_processing_limit
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordNumFilesOverSizeLimit	record_num_files_over_size_limit
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordNumFilesProcessed	record_num_files_processed
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordProcessedFileSize	record_processed_file_size
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	RecordValidExtension	record_valid_extension
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::ExtensionTelemetryFileProcessor	ExtensionTelemetryFileProcessor::new
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::ProcessExtension	ExtensionTelemetryFileProcessor::process_extension
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::RetrieveFilePaths	ExtensionTelemetryFileProcessor::retrieve_file_paths
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::ComputeHashes	ExtensionTelemetryFileProcessor::compute_hashes
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::SetMaxFilesToProcessForTest	ExtensionTelemetryFileProcessor::set_max_files_to_process_for_test
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::SetMaxFileSizeBytesForTest	ExtensionTelemetryFileProcessor::set_max_file_size_bytes_for_test
+chrome/browser/safe_browsing/extension_telemetry/extension_telemetry_file_processor.cc	210	ExtensionTelemetryFileProcessor::SetMaxFilesToReadForTest	ExtensionTelemetryFileProcessor::set_max_files_to_read_for_test
+chrome/browser/selection/page_context.h	67	(file)	PageContext, PageContextWithSelection, PageContext::EncodedScreenshot, PageContext::PdfDocumentData
+chrome/browser/selection/page_context.cc	58	(file)	PageContext, PageContextWithSelection
+chrome/browser/selection/page_context.cc	58	PageContext::PageContext	builtin Default
+chrome/browser/selection/page_context.cc	58	PageContext::operator=	builtin Clone
+chrome/browser/selection/page_context.cc	58	PageContextWithSelection::PageContextWithSelection	PageContextWithSelection::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.h	56	(file)	SmartCardReaderTrackerImpl, State, ReaderStateFlags, ReaderStateIn, ReaderStateOut, ListReadersResult, StatusChangeResult, ContextResult, CreateContextResult, SmartCardContext, SmartCardContextFactory
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	(file)	SmartCardReaderTrackerImpl, State, ReaderStateFlags, ReaderStateIn, ReaderStateOut, ListReadersResult, StatusChangeResult, ContextResult, CreateContextResult, SmartCardContext, SmartCardContextFactory
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	CopyIfChanged	copy_if_changed
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	ToUnorderedSet	Core::remove_absent_readers_from_tracker
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	GetReadersFromResult	WaitReadersList::on_list_readers_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::State	builtin the states hold a Weak<Core>
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::ToString	State::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::Enter	State::enter
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::Start	State::start
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::State::Stop	State::stop
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Uninitialized::Uninitialized	builtin Uninitialized { core } built by Core and change_state
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::Tracking	Tracking::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::ToString	Tracking::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::Enter	Tracking::enter
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::Start	Tracking::start
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::Stop	Tracking::stop
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::CancelGetStatusChange	Tracking::cancel_get_status_change
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::OnGetStatusChangeDone	Tracking::on_get_status_change_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::OnCancelDone	Tracking::on_cancel_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Tracking::TrackChangesOrGiveUp	Tracking::track_changes_or_give_up
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitInitialReaderStatus::WaitInitialReaderStatus	WaitInitialReaderStatus::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitInitialReaderStatus::ToString	WaitInitialReaderStatus::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitInitialReaderStatus::Enter	WaitInitialReaderStatus::enter
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitInitialReaderStatus::OnGetStatusChangeDone	WaitInitialReaderStatus::on_get_status_change_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::WaitReadersList	WaitReadersList::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::WaitReadersList	WaitReadersList::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::ToString	WaitReadersList::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::Enter	WaitReadersList::enter
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::OnListReadersDone	WaitReadersList::on_list_readers_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList:: RemoveAbsentReadersFromTracker	Core::remove_absent_readers_from_tracker
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitReadersList::IdentifyNewReaders	Core::identify_new_readers
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitContext::ToString	WaitContext::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitContext::WaitContext	WaitContext::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitContext::Enter	WaitContext::enter
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::WaitContext::OnEstablishContextDone	WaitContext::on_establish_context_done
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Uninitialized::ToString	Uninitialized::name_for_test
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Uninitialized::Start	Uninitialized::start
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::SmartCardReaderTrackerImpl	SmartCardReaderTrackerImpl::new
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Start	SmartCardReaderTrackerImpl::start
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::Stop	SmartCardReaderTrackerImpl::stop
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::ChangeState	change_state
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::CanTrack	Core::can_track
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::AddReader	Core::add_reader
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::AddOrUpdateReader	Core::add_or_update_reader
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::RemoveReader	Core::remove_reader
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::GetReadersFromCache	Core::get_readers_from_cache
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::UpdateCache	Core::update_cache
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::FulfillRequests	Core::fulfill_requests
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::FailRequests	Core::fail_requests
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::ReaderInfoFromMojoStateOut	reader_info_from_state_out
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::CopyStateFlagsIfChanged	copy_state_flags_if_changed
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::UpdateInfoIfChanged	update_info_if_changed
+chrome/browser/smart_card/smart_card_reader_tracker_impl.cc	441	SmartCardReaderTrackerImpl::CurrentStateFlagsFromInfo	current_state_flags_from_info
+chrome/browser/ttc/app/playback_status_reporter.h	47	(file)	PlaybackStatusReporter
+chrome/browser/ttc/app/playback_status_reporter.h	47	PlaybackStatusReporter::generation_id	PlaybackStatusReporter::generation_id
+chrome/browser/ttc/app/playback_status_reporter.h	47	PlaybackStatusReporter::is_playback_completed	PlaybackStatusReporter::is_playback_completed
+chrome/browser/ttc/app/playback_status_reporter.cc	75	(file)	PlaybackStatusReporter
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::PlaybackStatusReporter	PlaybackStatusReporter::new
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::CompleteIfNeeded	PlaybackStatusReporter::complete_if_needed
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnPlaybackQueueCleared	PlaybackStatusReporter::on_playback_queue_cleared
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnPlaybackProgress	PlaybackStatusReporter::on_playback_progress
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnGenerationCompleted	PlaybackStatusReporter::on_generation_completed
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnInterrupted	PlaybackStatusReporter::on_interrupted
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnPlaybackError	PlaybackStatusReporter::on_playback_error
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::OnReportTimerFired	on_report_timer_fired
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::CompletePlayback	complete_playback
+chrome/browser/ttc/app/playback_status_reporter.cc	75	PlaybackStatusReporter::SendReport	send_report
+chrome/browser/ui/ash/login/login_screen_extension_ui/create_options.h	23	(file)	CreateOptions
+chrome/browser/ui/ash/login/login_screen_extension_ui/create_options.cc	15	(file)	CreateOptions
+chrome/browser/ui/ash/login/login_screen_extension_ui/create_options.cc	15	CreateOptions::CreateOptions	CreateOptions::new
+chrome/browser/ui/color/tab_group_color_ids.h	76	(file)	tab_group_color_ids constants
+chrome/browser/ui/lens/lens_keyed_service.h	20	(file)	LensKeyedService
+chrome/browser/ui/lens/lens_keyed_service.cc	18	(file)	LensKeyedService
+chrome/browser/ui/lens/lens_keyed_service.cc	18	LensKeyedService::IncrementActionChipShownCount	LensKeyedService::increment_action_chip_shown_count
+chrome/browser/ui/lens/lens_keyed_service.cc	18	LensKeyedService::GetActionChipShownCount	LensKeyedService::get_action_chip_shown_count
+chrome/browser/ui/lens/lens_keyed_service.cc	18	LensKeyedService::SetActionChipShownCount	LensKeyedService::set_action_chip_shown_count
+chrome/browser/ui/lens/lens_keyed_service.cc	18	LensKeyedService::GetActionChipLastShownTime	LensKeyedService::get_action_chip_last_shown_time
+chrome/browser/ui/lens/lens_keyed_service.cc	18	LensKeyedService::ResetActionChipLastShownTime	LensKeyedService::reset_action_chip_last_shown_time
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	(file)	Observer, SafetyHubServiceImpl, SafetyHubService, SafetyHubServiceWeak
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::Observer::OnResultAvailable	Observer::on_result_available
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::GetRepeatedUpdateInterval	SafetyHubServiceImpl::get_repeated_update_interval
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::GetBackgroundTask	SafetyHubServiceImpl::get_background_task
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::UpdateOnUIThread	SafetyHubServiceImpl::update_on_ui_thread
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::GetAsWeakRef	SafetyHubService::get_as_weak_ref
+chrome/browser/ui/safety_hub/safety_hub_service.h	53	SafetyHubService::InitializeLatestResultImpl	SafetyHubServiceImpl::initialize_latest_result_impl
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	(file)	SafetyHubService, SERVICES registry, update_async_internal, deliver_update, on_update_finished
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::Shutdown	SafetyHubService::shutdown
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::StopTimer	SafetyHubService::stop_timer
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::StartRepeatedUpdates	SafetyHubService::start_repeated_updates
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::UpdateAsync	SafetyHubService::update_async
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::UpdateAsyncInternal	update_async_internal
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::OnUpdateFinished	on_update_finished
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::AddObserver	SafetyHubService::add_observer
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::RemoveObserver	SafetyHubService::remove_observer
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::NotifyObservers	SafetyHubService::notify_observers
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::IsUpdateRunning	SafetyHubService::is_update_running
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::GetCachedResult	SafetyHubService::get_cached_result
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::InitializeLatestResult	SafetyHubService::initialize_latest_result
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::IsTimerRunningForTesting	SafetyHubService::is_timer_running_for_testing
+chrome/browser/ui/safety_hub/safety_hub_service.cc	73	SafetyHubService::SetLatestResult	SafetyHubService::set_latest_result
+chrome/browser/ui/startup/focus/selector.h	23	(file)	Selector
+chrome/browser/ui/startup/focus/selector.cc	46	(file)	Selector
+chrome/browser/ui/startup/focus/selector.cc	46	Selector::Selector	Selector::new
+chrome/browser/ui/startup/focus/selector.cc	46	Selector::IsValid	Selector::is_valid
+chrome/browser/ui/startup/focus/selector.cc	46	Selector::ToString	Display::fmt
+chrome/browser/ui/startup/focus/selector.cc	46	ParseSelectors	parse_selectors
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	(file)	SafeChain, SafeConstChain, SafeWeakChain, SafeRcChain, SafeWeak, safe_invoke, safe_invoke_const, safe_invoke_weak, safe_invoke_rc
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	InvokeCallable	SafeChain::then
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	ToRawPointer	safe_invoke_weak
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::SafeChain	safe_invoke
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::Then	SafeChain::then
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::Then	SafeChain::then_chain
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeChain::get	SafeChain::get
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	SafeInvoke	safe_invoke
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	OverloadCast::operator()	builtin no overloads in Rust, closures name the method
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	OverloadCast::operator()	SafeChain::then
+chrome/browser/ui/views/frame/safe_invoke/safe_invoke.h	175	ConstOverloadCast::operator()	builtin no overloads in Rust, closures name the method
+chrome/browser/ui/webui/feature_showcase/feature_showcase_handler.h	25	(file)	FeatureShowcaseHandler
+chrome/browser/ui/webui/feature_showcase/feature_showcase_handler.cc	21	(file)	FeatureShowcaseHandler
+chrome/browser/ui/webui/feature_showcase/feature_showcase_handler.cc	21	FeatureShowcaseHandler::FeatureShowcaseHandler	FeatureShowcaseHandler::new
+chrome/browser/ui/webui/feature_showcase/feature_showcase_handler.cc	21	FeatureShowcaseHandler::FinishFeatureShowcase	FeatureShowcaseHandler::finish_feature_showcase
+chrome/browser/ui/webui/feature_showcase/feature_showcase_handler.cc	21	FeatureShowcaseHandler::NextStepShown	FeatureShowcaseHandler::next_step_shown
+chrome/browser/ui/webui/signin/signin_url_utils.h	21	(file)	ProfileCustomizationStyle
+chrome/browser/ui/webui/signin/signin_url_utils.cc	35	(file)	ProfileCustomizationStyle
+chrome/browser/ui/webui/signin/signin_url_utils.cc	35	GetProfileCustomizationStyle	get_profile_customization_style
+chrome/browser/ui/webui/signin/signin_url_utils.cc	35	IsProfileCreationStyle	is_profile_creation_style
+chrome/browser/ui/webui/signin/signin_url_utils.cc	35	AppendProfileCustomizationQueryParams	append_profile_customization_query_params
+chrome/browser/ui/webui/tab_search/search_handler.h	22	(file)	SearchHandler
+chrome/browser/ui/webui/tab_search/search_handler.cc	42	(file)	mojom::TokenRange
+chrome/browser/ui/webui/tab_search/search_handler.cc	42	SearchHandler::SearchHandler	SearchHandler::new
+chrome/browser/ui/webui/tab_search/search_handler.cc	42	SearchHandler::GetRangesIgnoringCaseAndAccents	mojom::SearchHandler::get_ranges_ignoring_case_and_accents
+chrome/browser/web_applications/scheduler/launch_or_reparent_result.h	15	(file)	LaunchOrReparentResult
+chrome/browser/web_applications/scheduler/launch_or_reparent_result.cc	18	(file)	LaunchOrReparentResult
+chrome/browser/web_applications/scheduler/launch_or_reparent_result.cc	18	operator<<	builtin Display::fmt
+chrome/browser/web_applications/scheduler/rewrite_diy_icons_result.h	16	(file)	RewriteIconResult
+chrome/browser/web_applications/scheduler/rewrite_diy_icons_result.cc	16	(file)	RewriteIconResult
+chrome/browser/web_applications/scheduler/rewrite_diy_icons_result.cc	16	operator<<	builtin Display::fmt

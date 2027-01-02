@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+components/download/database/download_namespace.h	13	(file)	DownloadNamespace
+components/download/database/download_namespace.cc	21	(file)	DownloadNamespace
+components/download/database/download_namespace.cc	21	DownloadNamespaceToString	download_namespace_to_string
+components/download/database/download_namespace.cc	21	DownloadNamespaceFromString	download_namespace_from_string
+components/download/internal/background_service/scheduler/device_status.h	46	(file)	BatteryStatus, NetworkStatus, DeviceStatus, Criteria
+components/download/internal/background_service/scheduler/device_status.cc	66	(file)	DeviceStatus::BATTERY_PERCENTAGE_ALWAYS_START
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::Result::Result	builtin Default
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::Result::MeetsRequirements	DeviceStatusResult::meets_requirements
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::DeviceStatus	builtin Default
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::DeviceStatus	DeviceStatus::new
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::DeviceStatus	DeviceStatus::with_battery_percentage
+components/download/internal/background_service/scheduler/device_status.cc	66	DeviceStatus::MeetsCondition	DeviceStatus::meets_condition
+components/download/internal/background_service/scheduler/device_status.cc	66	Criteria::Criteria	Criteria::new
+components/download/internal/background_service/scheduler/device_status.cc	66	Criteria::Criteria	Criteria::with_requirements
+components/download/internal/background_service/startup_status.h	19	(file)	StartupStatus
+components/download/internal/background_service/startup_status.cc	23	(file)	StartupStatus
+components/download/internal/background_service/startup_status.cc	23	StartupStatus::Reset	StartupStatus::reset
+components/download/internal/background_service/startup_status.cc	23	StartupStatus::Complete	StartupStatus::complete
+components/download/internal/background_service/startup_status.cc	23	StartupStatus::Ok	StartupStatus::ok
+components/download/internal/background_service/startup_status.cc	23	StartupStatus::Failed	StartupStatus::failed
+components/download/network/network_status_listener.h	33	(file)	NetworkStatusListener, NetworkStatusListenerBase
+components/download/network/network_status_listener.h	33	NetworkStatusListener::Observer::OnNetworkStatusReady	Observer::on_network_status_ready
+components/download/network/network_status_listener.h	33	NetworkStatusListener::Observer::OnNetworkChanged	Observer::on_network_changed
+components/download/network/network_status_listener.h	33	NetworkStatusListener::Start	NetworkStatusListener::start
+components/download/network/network_status_listener.h	33	NetworkStatusListener::Stop	NetworkStatusListener::stop
+components/download/network/network_status_listener.h	33	NetworkStatusListener::GetConnectionType	NetworkStatusListener::get_connection_type
+components/download/network/network_status_listener.cc	15	(file)	NetworkStatusListenerBase
+components/download/network/network_status_listener.cc	15	NetworkStatusListener::Start	NetworkStatusListenerBase::start
+components/download/network/network_status_listener.cc	15	NetworkStatusListener::Stop	NetworkStatusListenerBase::stop
+components/download/network/network_status_listener.cc	15	NetworkStatusListener::GetConnectionType	NetworkStatusListenerBase::get_connection_type
+components/download/public/background_service/download_metadata.h	46	(file)	CompletionInfo, DownloadMetaData
+components/download/public/background_service/download_metadata.cc	38	(file)	are_response_headers_equal
+components/download/public/background_service/download_metadata.cc	38	AreResponseHeadersEqual	are_response_headers_equal
+components/download/public/background_service/download_metadata.cc	38	CompletionInfo::CompletionInfo	CompletionInfo::new
+components/download/public/background_service/download_metadata.cc	38	CompletionInfo::CompletionInfo	CompletionInfo::with_path
+components/download/public/background_service/download_metadata.cc	38	CompletionInfo::operator==	CompletionInfo::eq
+components/download/public/background_service/download_metadata.cc	38	DownloadMetaData::DownloadMetaData	builtin Default
+components/download/public/common/download_save_info.h	37	(file)	DownloadSaveInfo
+components/download/public/common/download_save_info.cc	14	(file)	DownloadSaveInfo::LENGTH_FULL_CONTENT
+components/download/public/common/download_save_info.cc	14	DownloadSaveInfo::GetStartingFileWriteOffset	DownloadSaveInfo::get_starting_file_write_offset
+components/download/public/common/download_save_info.cc	14	DownloadSaveInfo::IsArbitraryRangeRequest	DownloadSaveInfo::is_arbitrary_range_request
+components/download/public/common/download_task_runner.h	30	(file)	get_download_task_runner, set_io_task_runner, get_io_task_runner, ScopedIOTaskRunnerForTesting, set_download_db_task_runner_for_testing, get_download_db_task_runner_for_testing
+components/download/public/common/rate_estimator.h	30	(file)	RateEstimator
+components/language_detection/core/background_file.h	44	(file)	ReplacedCallback, FileOpener, BackgroundFile, WeakBackgroundFile
+components/language_detection/core/background_file.h	44	BackgroundFile::GetFile	BackgroundFile::get_file
+components/language_detection/core/background_file.h	44	BackgroundFile::TaskRunnerBoundFile::GetFile	field file
+components/language_detection/core/background_file.cc	59	(file)	TaskRunnerBoundFile (private) and the rows above; swap_file is a free function
+components/language_detection/core/background_file.cc	59	BackgroundFile::TaskRunnerBoundFile::TaskRunnerBoundFile	TaskRunnerBoundFile::new
+components/language_detection/core/background_file.cc	59	BackgroundFile::TaskRunnerBoundFile::~TaskRunnerBoundFile	TaskRunnerBoundFile::drop
+components/language_detection/core/background_file.cc	59	BackgroundFile::TaskRunnerBoundFile::Invalidate	TaskRunnerBoundFile::invalidate
+components/language_detection/core/background_file.cc	59	BackgroundFile::TaskRunnerBoundFile::operator=	builtin assignment, which drops the old TaskRunnerBoundFile
+components/language_detection/core/background_file.cc	59	BackgroundFile::BackgroundFile	BackgroundFile::new
+components/language_detection/core/background_file.cc	59	BackgroundFile::~BackgroundFile	builtin Drop (the last handle drops the file)
+components/language_detection/core/background_file.cc	59	BackgroundFile::InvalidateFile	BackgroundFile::invalidate_file
+components/language_detection/core/background_file.cc	59	BackgroundFile::TaskRunnerBoundFile::Create	TaskRunnerBoundFile::create
+components/language_detection/core/background_file.cc	59	BackgroundFile::ReplaceFile	BackgroundFile::replace_file
+components/language_detection/core/background_file.cc	59	BackgroundFile::SwapFile	swap_file
+components/language_detection/core/browser/language_detection_model_provider.h	37	(file)	MAX_PENDING_REQUESTS_ALLOWED, GetModelCallback, LanguageDetectionModelProvider
+components/language_detection/core/browser/language_detection_model_provider.h	37	LanguageDetectionModelProvider::HasModelEverBeenSet	LanguageDetectionModelProvider::has_model_ever_been_set
+components/language_detection/core/browser/language_detection_model_provider.cc	99	(file)	WAS_LOADED_HISTOGRAM, and the helpers of the anonymous namespace (rows above)
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LoadModelFile	load_model_file
+components/language_detection/core/browser/language_detection_model_provider.cc	99	PostGetModelCallback	post_get_model_callback
+components/language_detection/core/browser/language_detection_model_provider.cc	99	ScopedModelLoadingResultRecorder::~ScopedModelLoadingResultRecorder	model_file_replaced_callback (records the result at its end)
+components/language_detection/core/browser/language_detection_model_provider.cc	99	ScopedModelLoadingResultRecorder::set_was_loaded	model_file_replaced_callback (was_loaded = is_valid)
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::LanguageDetectionModelProvider	LanguageDetectionModelProvider::new
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::UnloadModelFile	LanguageDetectionModelProvider::unload_model_file
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::OnModelFileChangedInternal	on_model_file_changed_internal
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::ReplaceModelFile	LanguageDetectionModelProvider::replace_model_file
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::ModelFileReplacedCallback	model_file_replaced_callback
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::GetLanguageDetectionModelFile	LanguageDetectionModelProvider::get_language_detection_model_file
+components/language_detection/core/browser/language_detection_model_provider.cc	99	LanguageDetectionModelProvider::HasValidModelFile	LanguageDetectionModelProvider::has_valid_model_file
+components/pwg_encoder/bitmap_image.h	24	(file)	BitmapImage
+components/pwg_encoder/bitmap_image.h	24	BitmapImage::channels	BitmapImage::channels
+components/pwg_encoder/bitmap_image.h	24	BitmapImage::size	BitmapImage::size
+components/pwg_encoder/bitmap_image.cc	17	(file)	BitmapImage
+components/pwg_encoder/bitmap_image.cc	17	BitmapImage::BitmapImage	BitmapImage::new
+components/pwg_encoder/bitmap_image.cc	17	BitmapImage::pixels	BitmapImage::pixels
+components/pwg_encoder/bitmap_image.cc	17	BitmapImage::GetRow	BitmapImage::get_row
+components/pwg_encoder/pwg_encoder.h	37	(file)	ColorSpace, PwgHeaderInfo
+components/pwg_encoder/pwg_encoder.h	37	PwgHeaderInfo::PwgHeaderInfo	builtin Default
+components/pwg_encoder/pwg_encoder.cc	161	(file)	PWG_KEYWORD
+components/pwg_encoder/pwg_encoder.cc	161	EncodePixelToRGB	encode_pixel_to_rgb
+components/pwg_encoder/pwg_encoder.cc	161	EncodePixelToMonochrome	encode_pixel_to_monochrome
+components/pwg_encoder/pwg_encoder.cc	161	EncodePageHeader	encode_page_header
+components/pwg_encoder/pwg_encoder.cc	161	EncodeRow	encode_row
+components/pwg_encoder/pwg_encoder.cc	161	PwgEncoder::EncodePageFromBGRAColorspace	PwgEncoder::encode_page_from_bgra_colorspace
+components/pwg_encoder/pwg_encoder.cc	161	PwgEncoder::GetDocumentHeader	PwgEncoder::get_document_header
+components/image_fetcher/core/cache/image_store_types.h	31	(file)	InitializationStatus, CacheOption, ImageDataCallback
+components/image_fetcher/core/image_fetcher_metrics_reporter.h	69	(file)	ImageFetcherCacheResult, ImageFetcherEvent, ImageFetcherMetricsReporter
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	(file)	CACHED_IMAGE_FETCHER_INTERNAL_UMA_CLIENT_NAME
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	GetTimeHistogram	record_client_time
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	AppendSuffix	append_suffix
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportEvent	ImageFetcherMetricsReporter::report_event
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportCacheResult	ImageFetcherMetricsReporter::report_cache_result
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportImageLoadFromCacheTime	ImageFetcherMetricsReporter::report_image_load_from_cache_time
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportImageLoadFromCacheTimeJava	ImageFetcherMetricsReporter::report_image_load_from_cache_time_java
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportTotalFetchFromNativeTimeJava	ImageFetcherMetricsReporter::report_total_fetch_from_native_time_java
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportImageLoadFromNetworkTime	ImageFetcherMetricsReporter::report_image_load_from_network_time
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportImageLoadFromNetworkAfterCacheHit	ImageFetcherMetricsReporter::report_image_load_from_network_after_cache_hit
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportTimeSinceLastCacheLRUEviction	ImageFetcherMetricsReporter::report_time_since_last_cache_lru_eviction
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportLoadImageMetadata	ImageFetcherMetricsReporter::report_load_image_metadata
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportRequestStatusCode	ImageFetcherMetricsReporter::report_request_status_code
+components/image_fetcher/core/image_fetcher_metrics_reporter.cc	140	ImageFetcherMetricsReporter::ReportCacheStatus	ImageFetcherMetricsReporter::report_cache_status
+components/security_state/core/security_state.h	95	(file)	SecurityLevel, ContentStatus, MaliciousContentStatus, SafetyTipStatus, SafetyTipInfo, VisibleSecurityState, DISPLAYED_INSECURE_CONTENT_LEVEL, DISPLAYED_INSECURE_CONTENT_WARNING_LEVEL, RAN_INSECURE_CONTENT_LEVEL
+components/security_state/core/security_state.cc	163	(file)	the helpers of the anonymous namespace (rows above)
+components/security_state/core/security_state.cc	163	GetHistogramSuffixForSecurityLevel	histogram_suffix_for_security_level
+components/security_state/core/security_state.cc	163	GetHistogramSuffixForSafetyTipStatus	histogram_suffix_for_safety_tip_status
+components/security_state/core/security_state.cc	163	GetSecurityLevel	get_security_level
+components/security_state/core/security_state.cc	163	HasMajorCertificateError	has_major_certificate_error
+components/security_state/core/security_state.cc	163	VisibleSecurityState::VisibleSecurityState	builtin Default
+components/security_state/core/security_state.cc	163	IsSchemeCryptographic	is_scheme_cryptographic
+components/security_state/core/security_state.cc	163	IsOriginLocalhostOrFile	is_origin_localhost_or_file
+components/security_state/core/security_state.cc	163	IsSslCertificateValid	is_ssl_certificate_valid
+components/security_state/core/security_state.cc	163	GetSecurityLevelHistogramName	get_security_level_histogram_name
+components/security_state/core/security_state.cc	163	GetSafetyTipHistogramName	get_safety_tip_histogram_name
+components/security_state/core/security_state.cc	163	IsSHA1InChain	is_sha1_in_chain
+components/exo/wayland/wayland_positioner.h	41	(file)	WaylandPositioner, WaylandPositionerResult, Direction
+components/exo/wayland/wayland_positioner.h	41	WaylandPositioner::SetSize	WaylandPositioner::set_size
+components/exo/wayland/wayland_positioner.h	41	WaylandPositioner::SetAnchorRect	WaylandPositioner::set_anchor_rect
+components/exo/wayland/wayland_positioner.h	41	WaylandPositioner::SetAdjustment	WaylandPositioner::set_adjustment
+components/exo/wayland/wayland_positioner.h	41	WaylandPositioner::SetOffset	WaylandPositioner::set_offset
+components/exo/wayland/wayland_positioner.cc	277	(file)	XDG_POSITIONER_ANCHOR_NONE
+components/exo/wayland/wayland_positioner.cc	277	DecomposeAnchor	decompose_anchor
+components/exo/wayland/wayland_positioner.cc	277	DecomposeGravity	decompose_gravity
+components/exo/wayland/wayland_positioner.cc	277	Flip	flip
+components/exo/wayland/wayland_positioner.cc	277	ConstraintAdjustment::allows_all	ConstraintAdjustment::allows_all
+components/exo/wayland/wayland_positioner.cc	277	MaskToConstraintAdjustment	mask_to_constraint_adjustment
+components/exo/wayland/wayland_positioner.cc	277	Range1D::GetTranspose	Range1D::get_transpose
+components/exo/wayland/wayland_positioner.cc	277	Range1D::center	Range1D::center
+components/exo/wayland/wayland_positioner.cc	277	Calculate	calculate
+components/exo/wayland/wayland_positioner.cc	277	DetermineBestConstraintAdjustment	determine_best_constraint_adjustment
+components/exo/wayland/wayland_positioner.cc	277	WaylandPositioner::SetAnchor	WaylandPositioner::set_anchor
+components/exo/wayland/wayland_positioner.cc	277	WaylandPositioner::SetGravity	WaylandPositioner::set_gravity
+components/exo/wayland/wayland_positioner.cc	277	WaylandPositioner::CalculateBounds	WaylandPositioner::calculate_bounds

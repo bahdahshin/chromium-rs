@@ -1,0 +1,35 @@
+[package]
+name = "net-proxy-resolution-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/proxy_resolution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s7 = { path = "../net-base-s7" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-network-error-logging-s1 = { path = "../net-network-error-logging-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-http-s8 = { path = "../net-http-s8" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }

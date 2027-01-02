@@ -1,0 +1,156 @@
+# C++ file	lines	function	in Rust
+google_apis/gaia/oauth2_access_token_fetcher.h	34	(file)	fetcher: trait OAuth2AccessTokenFetcher and struct Latencies
+google_apis/gaia/oauth2_access_token_fetcher.h	34	OAuth2AccessTokenFetcher::Start	OAuth2AccessTokenFetcher::start
+google_apis/gaia/oauth2_access_token_fetcher.h	34	OAuth2AccessTokenFetcher::CancelRequest	OAuth2AccessTokenFetcher::cancel_request
+google_apis/gaia/oauth2_access_token_fetcher.h	34	OAuth2AccessTokenFetcher::GetLatencies	OAuth2AccessTokenFetcher::get_latencies
+google_apis/gaia/oauth2_access_token_fetcher.cc	13	(file)	fetcher: FetcherBase; no constants
+google_apis/gaia/oauth2_access_token_fetcher.cc	13	OAuth2AccessTokenFetcher::OAuth2AccessTokenFetcher	builtin constructor; FetcherBase::new holds the consumer
+google_apis/gaia/oauth2_access_token_fetcher.cc	13	OAuth2AccessTokenFetcher::~OAuth2AccessTokenFetcher	builtin no destructor logic in the trait
+google_apis/gaia/oauth2_access_token_fetcher.cc	13	OAuth2AccessTokenFetcher::FireOnGetTokenSuccess	FetcherBase::fire_on_get_token_success
+google_apis/gaia/oauth2_access_token_fetcher.cc	13	OAuth2AccessTokenFetcher::FireOnGetTokenFailure	FetcherBase::fire_on_get_token_failure
+google_apis/gaia/oauth2_access_token_manager.h	213	(file)	oauth2_access_token_manager: ScopeSet, TokenCache, RequestParameters and the traits of the header
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Delegate::CreateAccessTokenFetcher	Delegate::create_access_token_fetcher
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Delegate::HasRefreshToken	Delegate::has_refresh_token
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Delegate::OnAccessTokenInvalidated	Delegate::on_access_token_invalidated
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Delegate::OnAccessTokenFetched	Delegate::on_access_token_fetched
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Request::GetAccountId	AccessTokenRequest::get_account_id
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Consumer::id	AccessTokenConsumer::id
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Consumer::OnGetTokenSuccess	AccessTokenConsumer::on_get_token_success
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::Consumer::OnGetTokenFailure	AccessTokenConsumer::on_get_token_failure
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::RequestImpl::AsWeakPtr	RequestImpl::as_weak
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::DiagnosticsObserver::OnAccessTokenRequested	DiagnosticsObserver::on_access_token_requested
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::DiagnosticsObserver::OnFetchAccessTokenComplete	DiagnosticsObserver::on_fetch_access_token_complete
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::DiagnosticsObserver::OnAccessTokenRemoved	DiagnosticsObserver::on_access_token_removed
+google_apis/gaia/oauth2_access_token_manager.h	213	OAuth2AccessTokenManager::token_cache	OAuth2AccessTokenManager::token_cache
+google_apis/gaia/oauth2_access_token_manager.cc	645	(file)	oauth2_access_token_manager: the fetch (Fetcher) and the constant DEFAULT_MAX_FETCH_RETRY_NUM
+google_apis/gaia/oauth2_access_token_manager.cc	645	RecordOAuth2TokenFetchResult	record_oauth2_token_fetch_result
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Delegate::GetURLLoaderFactory	Delegate::get_url_loader_factory
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Delegate::HandleAccessTokenFetch	Delegate::handle_access_token_fetch
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Request::Request	builtin constructor of the trait
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Request::~Request	builtin no destructor logic in the trait
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Consumer::Consumer	builtin constructor; the consumer keeps its own id
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Consumer::~Consumer	builtin no destructor logic in the trait
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestImpl::RequestImpl	RequestImpl::new
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestImpl::~RequestImpl	builtin drop of the shared RequestData
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestImpl::GetAccountId	AccessTokenRequest::get_account_id
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestImpl::GetConsumerId	RequestImpl::get_consumer_id
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestImpl::InformConsumer	RequestImpl::inform_consumer
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestParameters::RequestParameters	RequestParameters::new
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestParameters::~RequestParameters	builtin drop of the fields
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RequestParameters::operator<	builtin derived PartialOrd, same order
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::waiting_requests	field waiting_requests
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::CreateAndStart	Fetcher::create_and_start
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::Fetcher	builtin struct literal in Fetcher::create_and_start
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::~Fetcher	Fetcher::drop
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::Start	Fetcher::start
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::OnGetTokenSuccess	Fetcher::on_get_token_success
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::OnGetTokenFailure	Fetcher::on_get_token_failure
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::RecordAttemptLatency	Fetcher::record_attempt_latency
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::RecordCumulativeLatencies	Fetcher::record_cumulative_latencies
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::GetConsumerName	FetcherConsumer::get_consumer_name
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::ComputeExponentialBackOffMilliseconds	Fetcher::compute_exponential_back_off_milliseconds
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::RetryIfPossible	Fetcher::retry_if_possible
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::InformFetchCompleted	Fetcher::inform_fetch_completed
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::TakeWaitingRequests	Fetcher::take_waiting_requests
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::AddWaitingRequest	Fetcher::add_waiting_request
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::Fetcher::GetWaitingRequestCount	Fetcher::waiting_request_count
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::OAuth2AccessTokenManager	OAuth2AccessTokenManager::new
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::~OAuth2AccessTokenManager	ManagerInner::drop
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::GetDelegate	OAuth2AccessTokenManager::get_delegate
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::GetDelegate	OAuth2AccessTokenManager::get_delegate
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::AddDiagnosticsObserver	OAuth2AccessTokenManager::add_diagnostics_observer
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RemoveDiagnosticsObserver	OAuth2AccessTokenManager::remove_diagnostics_observer
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::StartRequest	OAuth2AccessTokenManager::start_request
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::StartRequestForClient	OAuth2AccessTokenManager::start_request_for_client
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::StartRequestWithContext	OAuth2AccessTokenManager::start_request_with_context
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::FetchOAuth2Token	OAuth2AccessTokenManager::fetch_oauth2_token
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::GetCachedTokenResponse	OAuth2AccessTokenManager::get_cached_token_response
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::ClearCacheForAccount	OAuth2AccessTokenManager::clear_cache_for_account
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::CancelAllRequests	ManagerInner::cancel_all_requests
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::CancelRequestsForAccount	OAuth2AccessTokenManager::cancel_requests_for_account
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::CancelRequestIfMatch	ManagerInner::cancel_request_if_match
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::InvalidateAccessToken	OAuth2AccessTokenManager::invalidate_access_token
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::InvalidateAccessTokenImpl	OAuth2AccessTokenManager::invalidate_access_token_impl
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager:: set_max_authorization_token_fetch_retries_for_testing	OAuth2AccessTokenManager::set_max_authorization_token_fetch_retries_for_testing
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::GetNumPendingRequestsForTesting	OAuth2AccessTokenManager::get_num_pending_requests_for_testing
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::GetDiagnosticsObserversForTesting	OAuth2AccessTokenManager::get_diagnostics_observers_for_testing
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::CreateAccessTokenFetcher	Fetcher::start
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::StartRequestForClientWithContext	ManagerInner::start_request_for_client_with_context
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::InformConsumerWithCachedTokenResponse	ManagerInner::inform_consumer_with_cached_token_response
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::RemoveCachedTokenResponse	ManagerInner::remove_cached_token_response
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::OnFetchComplete	ManagerInner::on_fetch_complete
+google_apis/gaia/oauth2_access_token_manager.cc	645	OAuth2AccessTokenManager::ProcessOnFetchComplete	ManagerInner::process_on_fetch_complete
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.h	29	(file)	fetcher_immediate_error: struct OAuth2AccessTokenFetcherImmediateError
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	(file)	fetcher_immediate_error: no constants
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError::OAuth2AccessTokenFetcherImmediateError	OAuth2AccessTokenFetcherImmediateError::new
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError:: ~OAuth2AccessTokenFetcherImmediateError	OAuth2AccessTokenFetcherImmediateError::drop
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError::CancelRequest	OAuth2AccessTokenFetcherImmediateError::cancel_request
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError::GetLatencies	OAuth2AccessTokenFetcherImmediateError::get_latencies
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError::Start	OAuth2AccessTokenFetcherImmediateError::start
+google_apis/gaia/oauth2_access_token_fetcher_immediate_error.cc	33	OAuth2AccessTokenFetcherImmediateError::Fail	OAuth2AccessTokenFetcherImmediateError::fail
+google_apis/classroom/classroom_api_material_response_types.h	34	(file)	classroom_api_material_response_types: enum MaterialType and struct Material
+google_apis/classroom/classroom_api_material_response_types.h	34	Material::title	Material::title
+google_apis/classroom/classroom_api_material_response_types.h	34	Material::type	Material::material_type
+google_apis/classroom/classroom_api_material_response_types.cc	64	(file)	classroom_api_material_response_types: JSON key constants
+google_apis/classroom/classroom_api_material_response_types.cc	64	Material::ConvertMaterial	Material::convert_material
+device/vr/public/cpp/xr_frame_sink_client.h	36	(file)	xr_frame_sink_client: DomOverlaySetup, trait XrFrameSinkClient, type XrFrameSinkClientFactory
+device/vr/public/cpp/xr_frame_sink_client.h	36	XrFrameSinkClient::InitializeRootCompositorFrameSink	XrFrameSinkClient::initialize_root_compositor_frame_sink
+device/vr/public/cpp/xr_frame_sink_client.h	36	XrFrameSinkClient::SurfaceDestroyed	XrFrameSinkClient::surface_destroyed
+device/vr/public/cpp/xr_frame_sink_client.h	36	XrFrameSinkClient::GetDOMSurface	XrFrameSinkClient::get_dom_surface
+device/vr/public/cpp/xr_frame_sink_client.h	36	XrFrameSinkClient::FrameSinkId	XrFrameSinkClient::frame_sink_id
+device/vr/public/cpp/xr_frame_sink_client.cc	5	(file)	xr_frame_sink_client: constructors and destructor only
+device/vr/public/cpp/vr_device_provider.h	32	(file)	vr_device_provider: traits VrDeviceProviderClient and VrDeviceProvider
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProviderClient::AddRuntime	VrDeviceProviderClient::add_runtime
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProviderClient::RemoveRuntime	VrDeviceProviderClient::remove_runtime
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProviderClient::OnProviderInitialized	VrDeviceProviderClient::on_provider_initialized
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProviderClient::GetXrFrameSinkClientFactory	VrDeviceProviderClient::get_xr_frame_sink_client_factory
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProvider::Initialize	VrDeviceProvider::initialize
+device/vr/public/cpp/vr_device_provider.h	32	VRDeviceProvider::Initialized	VrDeviceProvider::initialized
+device/vr/public/cpp/vr_device_provider.cc	7	(file)	vr_device_provider: constructors and destructors only
+device/vr/public/mojom/vr_service_mojom_traits.h	120	(file)	vr_service_mojom_traits: trait VrId, RgbTupleF32, Pose, PoseDataView
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::PlaneIdDataView, device::PlaneId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::PlaneIdDataView, device::PlaneId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::MeshIdDataView, device::MeshId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::MeshIdDataView, device::MeshId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::AnchorIdDataView, device::AnchorId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::AnchorIdDataView, device::AnchorId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::XrVisibilityMaskIdDataView, device::XrVisibilityMaskId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::XrVisibilityMaskIdDataView, device::XrVisibilityMaskId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::HitTestSubscriptionIdDataView, device::HitTestSubscriptionId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::HitTestSubscriptionIdDataView, device::HitTestSubscriptionId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::LayerIdDataView, device::LayerId>::id_value	IdTraits::id_value
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::LayerIdDataView, device::LayerId>::Read	IdTraits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::RgbTupleF32DataView, device::RgbTupleF32>::red	RgbTupleF32Traits::red
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::RgbTupleF32DataView, device::RgbTupleF32>::green	RgbTupleF32Traits::green
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::RgbTupleF32DataView, device::RgbTupleF32>::blue	RgbTupleF32Traits::blue
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::RgbTupleF32DataView, device::RgbTupleF32>::Read	RgbTupleF32Traits::read
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::PoseDataView, device::Pose>::position	PoseTraits::position
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::PoseDataView, device::Pose>::orientation	PoseTraits::orientation
+device/vr/public/mojom/vr_service_mojom_traits.h	120	StructTraits<device::mojom::PoseDataView, device::Pose>::Read	PoseTraits::read
+device/vr/util/sample_queue.h	24	(file)	sample_queue: struct SampleQueue
+device/vr/util/sample_queue.h	24	SampleQueue::GetSum	SampleQueue::get_sum
+device/vr/util/sample_queue.h	24	SampleQueue::GetCount	SampleQueue::get_count
+device/vr/util/sample_queue.h	24	SampleQueue::GetWindowSize	SampleQueue::get_window_size
+device/vr/util/sample_queue.cc	21	(file)	sample_queue: constructor and destructor only
+device/vr/util/sample_queue.cc	21	SampleQueue::SampleQueue	SampleQueue::new
+device/vr/util/sample_queue.cc	21	SampleQueue::AddSample	SampleQueue::add_sample
+device/vr/util/sliding_average.h	36	(file)	sliding_average: structs SlidingAverage and SlidingTimeDeltaAverage
+device/vr/util/sliding_average.h	36	SlidingAverage::GetAverage	SlidingAverage::get_average
+device/vr/util/sliding_average.h	36	SlidingAverage::GetCount	SlidingAverage::get_count
+device/vr/util/sliding_average.h	36	SlidingTimeDeltaAverage::GetAverage	SlidingTimeDeltaAverage::get_average
+device/vr/util/sliding_average.h	36	SlidingTimeDeltaAverage::GetCount	SlidingTimeDeltaAverage::get_count
+device/vr/util/sliding_average.cc	24	(file)	sliding_average: constructors and destructors only
+device/vr/util/sliding_average.cc	24	SlidingAverage::SlidingAverage	SlidingAverage::new
+device/vr/util/sliding_average.cc	24	SlidingAverage::AddSample	SlidingAverage::add_sample
+device/vr/util/sliding_average.cc	24	SlidingAverage::GetAverageOrDefault	SlidingAverage::get_average_or_default
+device/vr/util/sliding_average.cc	24	SlidingTimeDeltaAverage::SlidingTimeDeltaAverage	SlidingTimeDeltaAverage::new
+device/vr/util/sliding_average.cc	24	SlidingTimeDeltaAverage::AddSample	SlidingTimeDeltaAverage::add_sample
+device/vr/util/sliding_average.cc	24	SlidingTimeDeltaAverage::GetAverageOrDefault	SlidingTimeDeltaAverage::get_average_or_default
+device/bluetooth/chromeos/bluetooth_connection_logger.h	20	(file)	bluetooth_connection_logger: struct BluetoothConnectionLogger
+device/bluetooth/chromeos/bluetooth_connection_logger.cc	41	(file)	bluetooth_connection_logger: kBaseHistogramName and the thread-local instance
+device/bluetooth/chromeos/bluetooth_connection_logger.cc	41	BluetoothConnectionLogger::RecordDeviceConnected	BluetoothConnectionLogger::record_device_connected
+device/bluetooth/chromeos/bluetooth_connection_logger.cc	41	BluetoothConnectionLogger::Shutdown	BluetoothConnectionLogger::shutdown
+device/bluetooth/chromeos/bluetooth_connection_logger.cc	41	BluetoothConnectionLogger::RecordDeviceConnectedMetric	BluetoothConnectionLogger::record_device_connected_metric
+device/gamepad/gamepad_blocklist.h	9	(file)	gamepad_blocklist: the declaration of gamepad_is_excluded
+device/gamepad/gamepad_blocklist.cc	73	(file)	gamepad_blocklist: the vendor and device tables
+device/gamepad/gamepad_blocklist.cc	73	GamepadIsExcluded	gamepad_is_excluded

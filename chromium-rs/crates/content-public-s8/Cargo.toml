@@ -1,0 +1,34 @@
+[package]
+name = "content-public-s8"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s4 = { path = "../content-public-s4" }
+content-public-s6 = { path = "../content-public-s6" }
+content-public-s7 = { path = "../content-public-s7" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s7 = { path = "../net-base-s7" }
+net-device-bound-sessions-s1 = { path = "../net-device-bound-sessions-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+sandbox-linux-s3 = { path = "../sandbox-linux-s3" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+
+[dev-dependencies]
+http-util = { path = "../http-util" }

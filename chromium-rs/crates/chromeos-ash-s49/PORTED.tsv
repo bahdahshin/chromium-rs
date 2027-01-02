@@ -1,0 +1,121 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.h	21	(file)	missing not ported yet
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.h	21	StructTraits<arc::mojom::ArcBitmapDataView, SkBitmap>::pixel_data	missing not ported yet
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.h	21	StructTraits<arc::mojom::ArcBitmapDataView, SkBitmap>::width	missing not ported yet
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.h	21	StructTraits<arc::mojom::ArcBitmapDataView, SkBitmap>::height	missing not ported yet
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.cc	22	(file)	missing not ported yet
+chromeos/ash/experiences/arc/bitmap/bitmap_mojom_traits.cc	22	StructTraits::Read	missing not ported yet
+chromeos/ash/experiences/arc/session/serial_number_util.h	16	(file)	(module) serial_number_util
+chromeos/ash/experiences/arc/session/serial_number_util.cc	81	(file)	ARC_SALT_FILE_SIZE
+chromeos/ash/experiences/arc/session/serial_number_util.cc	81	IsValidHexSalt	decode_valid_hex_salt
+chromeos/ash/experiences/arc/session/serial_number_util.cc	81	GenerateFakeSerialNumber	generate_fake_serial_number
+chromeos/ash/experiences/arc/session/serial_number_util.cc	81	GetOrCreateSerialNumber	get_or_create_serial_number
+chromeos/ash/experiences/arc/session/serial_number_util.cc	81	ReadSaltOnDisk	read_salt_on_disk
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.h	31	(file)	missing not ported yet
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.cc	55	(file)	missing not ported yet
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.cc	55	DiscoveredDevicesProviderImpl::DiscoveredDevicesProviderImpl	missing not ported yet
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.cc	55	DiscoveredDevicesProviderImpl::GetDiscoveredDevices	missing not ported yet
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.cc	55	DiscoveredDevicesProviderImpl::OnUnpairedDevicesListChanged	missing not ported yet
+chromeos/ash/services/bluetooth_config/discovered_devices_provider_impl.cc	55	DiscoveredDevicesProviderImpl::SortDiscoveredDevicesAndNotify	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.h	38	(file)	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.h	38	CryptAuthDeviceRegistryImpl::Factory::CreateInstance	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	(file)	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::Factory::Create	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::Factory::SetFactoryForTesting	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::RegisterPrefs	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::CryptAuthDeviceRegistryImpl	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::OnDeviceRegistryUpdated	missing not ported yet
+chromeos/ash/services/device_sync/cryptauth_device_registry_impl.cc	61	CryptAuthDeviceRegistryImpl::AsDictionary	missing not ported yet
+content/browser/bluetooth/bluetooth_util.h	14	(file)	missing not ported yet
+content/browser/bluetooth/bluetooth_util.cc	46	(file)	missing not ported yet
+content/browser/bluetooth/bluetooth_util.cc	46	AreScanFiltersSame	missing not ported yet
+content/browser/bluetooth/bluetooth_util.cc	46	MatchesBluetoothDataFilter	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.h	25	(file)	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.cc	28	(file)	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.cc	28	SharedCorsOriginAccessList::Create	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.cc	28	SharedCorsOriginAccessListImpl::SharedCorsOriginAccessListImpl	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.cc	28	SharedCorsOriginAccessListImpl::SetForOrigin	missing not ported yet
+content/browser/loader/shared_cors_origin_access_list_impl.cc	28	SharedCorsOriginAccessListImpl::GetOriginAccessList	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.h	33	(file)	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.cc	46	(file)	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.cc	46	ProxyLookupClientImpl::ProxyLookupClientImpl	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.cc	46	ProxyLookupClientImpl::CreateAndStart	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.cc	46	ProxyLookupClientImpl::OnProxyLookupComplete	missing not ported yet
+content/browser/preloading/proxy_lookup_client_impl.cc	46	ProxyLookupClientImpl::OnDisconnect	missing not ported yet
+content/browser/renderer_host/global_routing_id.cc	38	(file)	missing WriteIntoTrace is left out (tracing output); the other two functions are ported
+content/browser/renderer_host/global_routing_id.cc	38	GlobalRenderFrameHostId::WriteIntoTrace	missing Perfetto trace output, left out as tracing
+content/browser/renderer_host/global_routing_id.cc	38	GlobalRenderFrameHostToken::ToPickle	global_routing_id::GlobalRenderFrameHostTokenPickle::to_pickle
+content/browser/renderer_host/global_routing_id.cc	38	GlobalRenderFrameHostToken::FromPickle	global_routing_id::GlobalRenderFrameHostTokenPickle::from_pickle
+content/browser/webui/web_ui_message_handler.cc	40	(file)	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::AllowJavascriptForTesting	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::AllowJavascript	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::DisallowJavascript	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::IsJavascriptAllowed	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::ResolveJavascriptCallback	missing not ported yet
+content/browser/webui/web_ui_message_handler.cc	40	WebUIMessageHandler::RejectJavascriptCallback	missing not ported yet
+content/renderer/skia_graphics_pressure_listener.h	16	(file)	missing not ported yet
+content/renderer/skia_graphics_pressure_listener.cc	29	(file)	missing not ported yet
+content/renderer/skia_graphics_pressure_listener.cc	29	SkiaGraphicsPressureListener::SkiaGraphicsPressureListener	missing not ported yet
+content/renderer/skia_graphics_pressure_listener.cc	29	SkiaGraphicsPressureListener::OnUpdateMemoryLimit	missing not ported yet
+content/renderer/skia_graphics_pressure_listener.cc	29	SkiaGraphicsPressureListener::OnReleaseMemory	missing not ported yet
+cc/base/list_container.h	295	(file)	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ListContainer	missing not ported yet
+cc/base/list_container.h	295	ListContainer::~ListContainer	missing not ported yet
+cc/base/list_container.h	295	ListContainer::RemoveLast	missing not ported yet
+cc/base/list_container.h	295	ListContainer::EraseAndInvalidateAllPointers	missing not ported yet
+cc/base/list_container.h	295	ListContainer::crbegin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::crend	missing not ported yet
+cc/base/list_container.h	295	ListContainer::rbegin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::rend	missing not ported yet
+cc/base/list_container.h	295	ListContainer::rbegin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::rend	missing not ported yet
+cc/base/list_container.h	295	ListContainer::cbegin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::cend	missing not ported yet
+cc/base/list_container.h	295	ListContainer::begin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::end	missing not ported yet
+cc/base/list_container.h	295	ListContainer::begin	missing not ported yet
+cc/base/list_container.h	295	ListContainer::end	missing not ported yet
+cc/base/list_container.h	295	ListContainer::front	missing not ported yet
+cc/base/list_container.h	295	ListContainer::back	missing not ported yet
+cc/base/list_container.h	295	ListContainer::front	missing not ported yet
+cc/base/list_container.h	295	ListContainer::back	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ElementAt	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ElementAt	missing not ported yet
+cc/base/list_container.h	295	ListContainer::AllocateAndConstruct	missing not ported yet
+cc/base/list_container.h	295	ListContainer::AllocateAndCopyFrom	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReplaceExistingElement	missing not ported yet
+cc/base/list_container.h	295	ListContainer::InsertBeforeAndInvalidateAllPointers	missing not ported yet
+cc/base/list_container.h	295	ListContainer::InsertAfterAndInvalidateAllPointers	missing not ported yet
+cc/base/list_container.h	295	ListContainer::operator=	missing not ported yet
+cc/base/list_container.h	295	ListContainer::swap	missing not ported yet
+cc/base/list_container.h	295	ListContainer::size	missing not ported yet
+cc/base/list_container.h	295	ListContainer::empty	missing not ported yet
+cc/base/list_container.h	295	ListContainer::GetCapacityInBytes	missing not ported yet
+cc/base/list_container.h	295	ListContainer::clear	missing not ported yet
+cc/base/list_container.h	295	ListContainer::AvailableSizeWithoutAnotherAllocationForTesting	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::Iterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::operator->	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::operator*	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::Iterator::Iterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::ConstIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::ConstIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::operator->	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::operator*	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstIterator::ConstIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::ReverseIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::operator->	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::operator*	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ReverseIterator::ReverseIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::ConstReverseIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::ConstReverseIterator	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::operator->	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::operator*	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::operator++	missing not ported yet
+cc/base/list_container.h	295	ListContainer::ConstReverseIterator::ConstReverseIterator	missing not ported yet

@@ -1,0 +1,42 @@
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! `kDefaultPresetTracingConfig` of `components/tracing/common/preset_tracing_config.h`,
+//! the branch for systems other than Windows. The string is base64 text.
+
+pub const DEFAULT_PRESET_TRACING_CONFIG: &str = concat!(
+    "mRLwQwqWEgoQQWx3YXlzT25TY2VuYXJpbxICGAESCSIHc3RhcnR1cBIPIg1pbmNvZ25pdG8t",
+    "ZW5kGhEiD2luY29nbml0by1zASZEMugOCgYIgIAEIAEKBQiAAiACAQf0jgEIIAESnAUKmQUK",
+    "C3RyYWNrX2V2ZW50igeIBQoBKhINYWNjZXNzaWJpbGl0eRIEYmFzZRIJYmVuY2htYXJrEgVi",
+    "bGluaxIIYmxpbmtfZ2MSB2Jyb3dzZXISAmNjEghjaHJvbWVvcxIHY29udGVudBIGZGV2aWNl",
+    "EgpkaXNrX2NhY2hlEgZkd3JpdGUSCmV4dGVuc2lvbnMSBmZsZWRnZRIFZm9udHMSA2dwdRID",
+    "aXBjEglJbmRleGVkREISDGludGVyYWN0aW9ucxIHbGF0ZW5jeRILbGF0ZW5jeUluZm8SB2xv",
+    "YWRpbmcSBm1lbW9yeRIPbWVtb3J5X3ByZXNzdXJlEgVtb2pvbRIKbW9qb20uZmxvdxIKbmF2",
+    "aWdhdGlvbhIHb21uaWJveBIJcGFzc3dvcmRzEh9wZXJmb3JtYW5jZV9tYW5hZ2VyLmNwdV9t",
+    "ZXRyaWNzEghyZW5kZXJlchINcmVuZGVyZXJfaG9zdBINU2VydmljZVdvcmtlchIIc2h1dGRv",
+    "d24SA3NxbBIHc3QpzkAEc3luYxIIdG9wbGV2ZWwSDREKAC4FoAASIarwUmluZy5iYWNrZ3Jv",
+    "dW5kEgJ1aRICdjgSCXY4Lm1lbW9yeRIHdjgud2FzbRIDdml6EiBkaXNhYmxlZC1ieS1kZWZh",
+    "dWx0LWNwdV9wcm9maWxlchIZTiIAGHBvd2VyEiJOGwA8c3lzdGVtX21ldHJpY3MSJ04kABh1",
+    "c2VyX2FjIaMkX3NhbXBsZXMSGU4pACx2OC5nYxINc2FmZV9FRGxpbmdAAVDAhD0SIgogChxv",
+    "cmcuY2hyb21pdW0uIQAAZQF5NGFkYXRhMhABEi8KLQopMiQAORwEX3NtNRUyHBABEhkKFwoV",
+    "MjEANHRyaWdnZXJzEpcBCpQBMg8DFBACigeBAWERFApiYXNlLikVDBhjb25B1UguZnJhbWVz",
+    "LmxpZmVjeWNsZRIeERoMd2ViXw0MLiAAABlOQQIYZ3JhcGgSFS4bABG5CHNAACUKECEKHwod",
+    "MrUAKVQIcl9wMcUQHwodChs2IwA2pwEQ4gYK3wY6RgAgaGlzdG9ncmFtLaQgsgi8BgpDCj5C",
+    "YddQLlJlc3BvbnNpdmVuZXNzLlVzZXJJeXowLk1heEV2ZW50RHVyYSHoYC5BbGxUeXBlcxDe",
+    "AgoqCiZQYWdlTG9hZC4VNRB2ZVRpbUHAQElucHV0RGVsYXkzEG4KIQodBUl0LkxhdGVuY3ku",
+    "T1MyLk1PVVNFX1dIRUVMEGQKIwofXiMAIFBSRVNTRUQQZFZIAAhLRVkdIwhPCkpS3AAYUGVy",
+    "QW5pbQXIAEYh1gAuBW8IQ3JlBRMgVG9QcmVzZW50CQ4IaW1lAe1IEPoBCiYKIU9tbmlib3gu",
+    "Q2hhciEAJGRUb1JlcGFpbnQN0AQQ3AUoCEJyb6EiQC5UYWJzLlRvdGFsU3dpdGNoMUAMMxCw",
+    "CQHEEShATWFpblRocmVhZHNDb25nZXMhZRgQBQo6CjVQMVsAUAFnAFQpVQhOYXaNvRxUb0Zp",
+    "cnN0Q0mnCGZ1bAUnUBCcSgooCiRIYW5nV2F0Y2hlci5JcwlhWEh1bmcuQW55Q3JpdGljYWwQ",
+    "AQooCiNTwT4IdXAuDZEMTWVzcwV4BG9wBV8oSWRsZRCIJwotCicRKgUYCFdlYg16JHMuTm9u",
+    "RW1wdHkFgSQzENCGAwo6CjZHQfIkaWNzLlNtb290aEVeNFBlcmNlbnREcm9wcGVkJYQEczMh",
+    "ZjxTZXF1ZW5jZXMQYgo4CjRFQXMsLlNjcm9sbEphbmsuRUcRMg1GPGFnZS5GaXhlZFdpbmRv",
+    "dxBh9VwRU3RhYmlsaXR5LkNvdW50czIQAxgFChdOGQAEGBhaMgAoHxggChoKFkZlZWSBaAQu",
+    "UgGdOHN0U291cmNlEAA6yAEKGj6zB0QuU25hcHNob3RzEgMY6AciHCpqQgBEIigKDVJlbmRl",
+    "cmVyQ3Jhc2gqUqEAGAMYBSIvChQRKihGYWlsZWRMYXVuY1oxADgYGBkiLAoRQ2hpbGRQcm/h",
+    "3WpfACwfGCBKmAFUaGlzIHOtRPBAIHJ1bnMgYXQgYWxsIHRpbWUgaW4gY2lyY3VsYXIgYnVm",
+    "ZmVyIG1vZGUsIGFuZCBjYXB0dXJlcyBhIHRyYWNlIHMtBVwgd2hlbiBhIHVzZXIgcmVwb3J0",
+    "IGlzIGNhalhlZCwgZS5nLiB3aXRoIGBIZWxwID4gUgklJGFuIElzc3VlYC4=",
+);

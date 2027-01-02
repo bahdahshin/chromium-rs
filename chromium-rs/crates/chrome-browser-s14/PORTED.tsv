@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/policy/status_collector/activity_storage.h	53	(file)	ActivityStorage, Activities, ActivitiesById, LocalTimeZone
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	(file)	make_activity_period_pref_key, parse_activity_period_pref_key, ActivityStorage
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::ActivityStorage	ActivityStorage::new
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::GetBeginningOfDay	ActivityStorage::get_beginning_of_day
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::PruneActivityPeriods	ActivityStorage::prune_activity_periods
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::TrimActivityPeriods	ActivityStorage::trim_activity_periods
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::RemoveOverlappingActivityPeriods	ActivityStorage::remove_overlapping_activity_periods
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::GetActivityPeriodsWithNoId	ActivityStorage::get_activity_periods_with_no_id
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::GetActivityPeriods	ActivityStorage::get_activity_periods
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::AddActivityPeriod	ActivityStorage::add_activity_period
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::SetActivityPeriods	ActivityStorage::set_activity_periods
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::LocalTimeToUtcDayStart	ActivityStorage::local_time_to_utc_day_start
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::MakeActivityPeriodPrefKey	make_activity_period_pref_key
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::ParseActivityPeriodPrefKey	parse_activity_period_pref_key
+chrome/browser/ash/policy/status_collector/activity_storage.cc	222	ActivityStorage::ForEachActivityPeriodFromPref	ActivityStorage::for_each_activity_period_from_pref
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.h	34	(file)	MonotoneCubicSpline (struct, copy and destructor as derive Clone and Drop)
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	(file)	TOL
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	IsIncreasing	is_increasing
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	IsDataValid	is_data_valid
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	ComputeTangents	compute_tangents
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::FromString	MonotoneCubicSpline::from_string
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::CreateMonotoneCubicSpline	MonotoneCubicSpline::create_monotone_cubic_spline
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::operator==	PartialEq::eq
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::Interpolate	MonotoneCubicSpline::interpolate
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::GetControlPointsX	MonotoneCubicSpline::get_control_points_x
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::GetControlPointsY	MonotoneCubicSpline::get_control_points_y
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::ToString	Display::fmt
+chrome/browser/ash/power/auto_screen_brightness/monotone_cubic_spline.cc	174	MonotoneCubicSpline::MonotoneCubicSpline	MonotoneCubicSpline::new
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.h	39	(file)	SmartDimWorkerBase, SmartDimWorker (trait)
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.h	39	SmartDimWorker::GetPreprocessorConfig	SmartDimWorker::get_preprocessor_config
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.h	39	SmartDimWorker::GetExecutor	SmartDimWorker::get_executor
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	(file)	SmartDimWorkerBase
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	SmartDimWorker::SmartDimWorker	SmartDimWorkerBase::default
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	SmartDimWorker::dim_threshold	SmartDimWorkerBase::dim_threshold
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	SmartDimWorker::expected_feature_size	SmartDimWorkerBase::expected_feature_size
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	SmartDimWorker::Reset	SmartDimWorkerBase::reset
+chrome/browser/ash/power/ml/smart_dim/smart_dim_worker.cc	30	SmartDimWorker::OnConnectionError	SmartDimWorkerBase::on_connection_error
+chrome/browser/ash/power/ml/user_activity_ukm_logger_helpers.h	51	(file)	bucketize, Bucket
+chrome/browser/ash/power/ml/user_activity_ukm_logger_helpers.h	51	Bucketize	bucketize
+chrome/browser/ash/power/ml/user_activity_ukm_logger_helpers.cc	67	(file)	bucketize_user_activity_event_features, bucketize_user_activity_event_data
+chrome/browser/ash/power/ml/user_activity_ukm_logger_helpers.cc	67	UserActivityUkmLoggerBucketizer::BucketizeUserActivityEventFeatures	bucketize_user_activity_event_features
+chrome/browser/ash/power/ml/user_activity_ukm_logger_helpers.cc	67	UserActivityUkmLoggerBucketizer::BucketizeUserActivityEventData	bucketize_user_activity_event_data
+chrome/browser/ash/secure_channel/nearby_connection_broker.h	52	(file)	NearbyConnectionBroker, NearbyConnectionBrokerImpl
+chrome/browser/ash/secure_channel/nearby_connection_broker.h	52	NearbyConnectionBroker::bluetooth_public_address	NearbyConnectionBroker::bluetooth_public_address
+chrome/browser/ash/secure_channel/nearby_connection_broker.h	52	NearbyConnectionBroker::OnMojoDisconnection	NearbyConnectionBrokerImpl::on_mojo_disconnection
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	(file)	NearbyConnectionBroker
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	NearbyConnectionBroker::NearbyConnectionBroker	NearbyConnectionBroker::new
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	NearbyConnectionBroker::InvokeDisconnectedCallback	NearbyConnectionBroker::invoke_disconnected_callback
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	NearbyConnectionBroker::NotifyConnected	NearbyConnectionBroker::notify_connected
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	NearbyConnectionBroker::NotifyMessageReceived	NearbyConnectionBroker::notify_message_received
+chrome/browser/ash/secure_channel/nearby_connection_broker.cc	61	NearbyConnectionBroker::NotifyConnectionStateChanged	NearbyConnectionBroker::notify_connection_state_changed
+chrome/browser/ash/smb_client/smb_file_system_id.h	16	(file)	create_file_system_id, create_file_system_id_for_user, get_share_path_from_file_system_id, is_kerberos_chromad_file_system_id, get_user_from_file_system_id
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	(file)	DELIMITER, KERBEROS_SYMBOL, USER_PREFIX, RANDOM_ID_BYTES, split_using_substr_trimmed, trim_ascii_whitespace_bytes
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	GetComponents	get_components
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	GenerateRandomId	generate_random_id
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	CreateFileSystemId	create_file_system_id
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	CreateFileSystemIdForUser	create_file_system_id_for_user
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	GetSharePathFromFileSystemId	get_share_path_from_file_system_id
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	IsKerberosChromadFileSystemId	is_kerberos_chromad_file_system_id
+chrome/browser/ash/smb_client/smb_file_system_id.cc	71	GetUserFromFileSystemId	get_user_from_file_system_id
+chrome/browser/ash/video_conference/video_conference_manager_client_common.h	28	(file)	VideoConferencePermissions, VideoConferenceWebAppState, VideoConferenceMediaType
+chrome/browser/ash/video_conference/video_conference_manager_client_common.cc	13	(file)	IDS_TO_SKIP_FOR_VIDEO_CONFERENCE
+chrome/browser/ash/video_conference/video_conference_manager_client_common.cc	13	ShouldSkipIdForVideoConference	should_skip_id_for_video_conference
+chrome/browser/bad_message.h	31	(file)	BadMessageReason, BAD_MESSAGE_MAX
+chrome/browser/bad_message.cc	22	(file)	BAD_MESSAGE_TERMINATED_HISTOGRAM, BadMessageHost
+chrome/browser/bad_message.cc	22	LogBadMessage	log_bad_message (the LOG line is not ported)
+chrome/browser/bad_message.cc	22	ReceivedBadMessage	received_bad_message (the trace event is not ported)
+chrome/browser/chromeos/extensions/login_screen/login/errors.h	24	(file)	login_api_errors (the message constants)
+chrome/browser/chromeos/extensions/login_screen/login/errors.cc	29	(file)	login_api_errors (the message constants)
+chrome/browser/context_hub/memory_bank/memory_bank_entry.h	35	(file)	MemoryBankEntry, MemoryBankType
+chrome/browser/context_hub/memory_bank/memory_bank_entry.cc	23	(file)	MemoryBankEntry
+chrome/browser/context_hub/memory_bank/memory_bank_entry.cc	23	MemoryBankEntry::MemoryBankEntry	MemoryBankEntry::new (and Default)
+chrome/browser/context_hub/record_replay/recording_artifacts.h	98	(file)	RecordedAction, RecordedTranscript, RecordingArtifacts, CompiledSkillParameter, CompiledSkillFollowupQuestion, GeneratedSkill, MAX_RECORDED_URL_BYTES, MAX_RECORDED_TEXT_BYTES, MAX_RECORDED_ACTIONS, MAX_RECORDED_TRANSCRIPTS
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	(file)	sanitize_recorded_url, sanitize_recorded_text, should_strip_recorded_code_point
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	ShouldStripRecordedCodePoint	should_strip_recorded_code_point
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	SanitizeRecordedUrl	sanitize_recorded_url
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	SanitizeRecordedText	sanitize_recorded_text
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	RecordedAction::RecordedAction	RecordedAction::new
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	RecordedTranscript::RecordedTranscript	RecordedTranscript::new
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	CompiledSkillParameter::CompiledSkillParameter	CompiledSkillParameter::new
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	CompiledSkillFollowupQuestion::CompiledSkillFollowupQuestion	CompiledSkillFollowupQuestion::new
+chrome/browser/context_hub/record_replay/recording_artifacts.cc	163	GeneratedSkill::GeneratedSkill	GeneratedSkill::new
+chrome/browser/context_hub/topics/topic_feedback_conversions.h	13	(file)	topic_feedback_to_dict, topic_feedback_from_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	(file)	topic_feedback_to_dict, topic_feedback_from_dict and the helpers below
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	TimesToList	times_to_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	TimesFromList	times_from_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	SnapshotToDict	snapshot_to_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	SnapshotFromDict	snapshot_from_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	DefectsToList	defects_to_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	DefectsFromList	defects_from_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	QueryFeedbacksToList	query_feedbacks_to_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	QueryFeedbacksFromList	query_feedbacks_from_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	DuplicateToDict	duplicate_to_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	DuplicateFromDict	duplicate_from_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	RatingFromInt	rating_from_int
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	CollectionFeedbacksToList	collection_feedbacks_to_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	CollectionFeedbacksFromList	collection_feedbacks_from_list
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	TopicFeedbackToDict	topic_feedback_to_dict
+chrome/browser/context_hub/topics/topic_feedback_conversions.cc	258	TopicFeedbackFromDict	topic_feedback_from_dict
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	(file)	ContextualTasksPanelHost (trait), ContextualTasksPanelHostObserver, SurfaceState, StateChangeReason, AnimationStyle
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::Observer::OnSurfaceStateChanged	ContextualTasksPanelHostObserver::on_surface_state_changed
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::AddObserver	ContextualTasksPanelHost::add_observer
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::RemoveObserver	ContextualTasksPanelHost::remove_observer
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::Show	ContextualTasksPanelHost::show
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::Close	ContextualTasksPanelHost::close
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::IsPanelInitialized	ContextualTasksPanelHost::is_panel_initialized
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::IsPanelOpenForContextualTask	ContextualTasksPanelHost::is_panel_open_for_contextual_task
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::IsPanelSuppressed	ContextualTasksPanelHost::is_panel_suppressed
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::SetPanelSuppressedForTesting	ContextualTasksPanelHost::set_panel_suppressed_for_testing
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::GetWebContents	ContextualTasksPanelHost::get_web_contents
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::GetToolbarWebContents	ContextualTasksPanelHost::get_toolbar_web_contents
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::SetWebContents	ContextualTasksPanelHost::set_web_contents
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::AnnounceAlert	ContextualTasksPanelHost::announce_alert
+chrome/browser/contextual_tasks/site_exclusion_detail.h	14	(file)	SiteExclusionDetail
+chrome/browser/contextual_tasks/site_exclusion_detail.cc	25	(file)	SiteExclusionDetail
+chrome/browser/contextual_tasks/site_exclusion_detail.cc	25	SiteExclusionDetail::RecordActiveTabMetrics	SiteExclusionDetail::record_active_tab_metrics
+chrome/browser/contextual_tasks/site_exclusion_detail.cc	25	SiteExclusionDetail::RecordAllTabsMetrics	SiteExclusionDetail::record_all_tabs_metrics
+chrome/browser/defaults.h	15	(file)	CHROMEOS, LINUX, BrowserDefaults, bookmarks_enabled, set_bookmarks_enabled
+chrome/browser/defaults.cc	30	(file)	CHROMEOS, LINUX, bookmarks_enabled, set_bookmarks_enabled
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::SetErrorPageVisible	ContextualTasksPanelHost::set_error_page_visible
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::IsErrorPageVisible	ContextualTasksPanelHost::is_error_page_visible
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::GetContentViewportSize	ContextualTasksPanelHost::get_content_viewport_size
+chrome/browser/contextual_tasks/contextual_tasks_panel_host.h	54	ContextualTasksPanelHost::Create	ContextualTasksPanelHost::create

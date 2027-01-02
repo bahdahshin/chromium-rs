@@ -1,0 +1,18 @@
+[package]
+name = "third-party-blink-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's third_party/blink/renderer/core/editing/commands"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+net-http-s10 = { path = "../net-http-s10" }
+third-party-blink-s2 = { path = "../third-party-blink-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

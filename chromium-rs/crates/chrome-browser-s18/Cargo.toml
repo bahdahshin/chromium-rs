@@ -1,0 +1,30 @@
+[package]
+name = "chrome-browser-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/pwc"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s8 = { path = "../chrome-browser-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-critical-actions-s1 = { path = "../components-critical-actions-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s2 = { path = "../content-public-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+media-base-s1 = { path = "../media-base-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

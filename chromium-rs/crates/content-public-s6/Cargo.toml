@@ -1,0 +1,20 @@
+[package]
+name = "content-public-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+content-browser-s1 = { path = "../content-browser-s1" }
+content-public-s4 = { path = "../content-public-s4" }
+crypto-s1 = { path = "../crypto-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

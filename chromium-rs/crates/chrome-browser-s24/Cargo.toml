@@ -1,0 +1,26 @@
+[package]
+name = "chrome-browser-s24"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ash/printing/history"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s15 = { path = "../chrome-browser-s15" }
+chrome-browser-s23 = { path = "../chrome-browser-s23" }
+chrome-browser-s8 = { path = "../chrome-browser-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-compose-s1 = { path = "../components-compose-s1" }
+components-enterprise-s2 = { path = "../components-enterprise-s2" }
+components-history-s1 = { path = "../components-history-s1" }
+components-on-device-translation-s1 = { path = "../components-on-device-translation-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }
+url-s2 = { path = "../url-s2" }

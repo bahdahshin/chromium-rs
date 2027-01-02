@@ -1,0 +1,149 @@
+# C++ file	lines	function	in Rust
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	(file)	VideoCodecInfoDataView and CdmCapabilityDataView in mojom, VideoCodecInfoStructTraits, CdmCapabilityStructTraits, CdmCapabilityQueryStatusEnumTraits
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::VideoCodecInfoDataView, media::VideoCodecInfo>::supported_profiles	VideoCodecInfoStructTraits::supported_profiles
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::VideoCodecInfoDataView, media::VideoCodecInfo>::supports_clear_lead	VideoCodecInfoStructTraits::supports_clear_lead
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::CdmCapabilityDataView, media::CdmCapability>::audio_codecs	CdmCapabilityStructTraits::audio_codecs
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::CdmCapabilityDataView, media::CdmCapability>::video_codecs	CdmCapabilityStructTraits::video_codecs
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::CdmCapabilityDataView, media::CdmCapability>::encryption_schemes	CdmCapabilityStructTraits::encryption_schemes
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::CdmCapabilityDataView, media::CdmCapability>::session_types	CdmCapabilityStructTraits::session_types
+media/mojo/mojom/cdm_capability_mojom_traits.h	59	StructTraits<media::mojom::CdmCapabilityDataView, media::CdmCapability>::version	CdmCapabilityStructTraits::version
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	(file)	mojom::CdmCapabilityDataView reader types, CdmCapabilityQueryStatusEnumTraits
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	AreUnique	are_unique
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	StructTraits:: Read	VideoCodecInfoStructTraits::read
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	StructTraits:: Read	CdmCapabilityStructTraits::read
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	EnumTraits::ToMojom	CdmCapabilityQueryStatusEnumTraits::to_mojom
+media/mojo/mojom/cdm_capability_mojom_traits.cc	147	EnumTraits:: FromMojom	CdmCapabilityQueryStatusEnumTraits::from_mojom
+media/mojo/mojom/cdm_key_information_mojom_traits.h	33	(file)	CdmKeyInformationStructTraits and CdmKeyInformationDataView in mojom
+media/mojo/mojom/cdm_key_information_mojom_traits.h	33	StructTraits<media::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::key_id	CdmKeyInformationStructTraits::key_id
+media/mojo/mojom/cdm_key_information_mojom_traits.h	33	StructTraits<media::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::status	CdmKeyInformationStructTraits::status
+media/mojo/mojom/cdm_key_information_mojom_traits.h	33	StructTraits<media::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::system_code	CdmKeyInformationStructTraits::system_code
+media/mojo/mojom/cdm_key_information_mojom_traits.cc	63	(file)	CdmKeyStatusEnumTraits, chromium-mojom CdmKeyStatus
+media/mojo/mojom/cdm_key_information_mojom_traits.cc	63	EnumTraits::ToMojom	CdmKeyStatusEnumTraits::to_mojom
+media/mojo/mojom/cdm_key_information_mojom_traits.cc	63	EnumTraits::FromMojom	CdmKeyStatusEnumTraits::from_mojom
+media/mojo/mojom/cdm_key_information_mojom_traits.cc	63	StructTraits<media::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>:: Read	CdmKeyInformationStructTraits::read
+media/mojo/mojom/key_system_capability_mojom_traits.h	42	(file)	KeySystemCapabilityDataView in mojom, KeySystemCapabilityStructTraits
+media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::sw_secure_capability	KeySystemCapabilityStructTraits::sw_secure_capability
+media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::hw_secure_capability	KeySystemCapabilityStructTraits::hw_secure_capability
+media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::sw_secure_capability_query_status	KeySystemCapabilityStructTraits::sw_secure_capability_query_status
+media/mojo/mojom/key_system_capability_mojom_traits.h	42	StructTraits<media::mojom::KeySystemCapabilityDataView, media::KeySystemCapability>::hw_secure_capability_query_status	KeySystemCapabilityStructTraits::hw_secure_capability_query_status
+media/mojo/mojom/key_system_capability_mojom_traits.cc	58	(file)	KeySystemCapabilityStructTraits::read and read_side
+media/mojo/mojom/key_system_capability_mojom_traits.cc	58	StructTraits:: Read	KeySystemCapabilityStructTraits::read
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	(file)	AutoPipInfoDataView in mojom, AutoPipInfoStructTraits
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::auto_pip_reason	AutoPipInfoStructTraits::auto_pip_reason
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::has_audio_focus	AutoPipInfoStructTraits::has_audio_focus
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::is_playing	AutoPipInfoStructTraits::is_playing
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::was_recently_audible	AutoPipInfoStructTraits::was_recently_audible
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::has_safe_url	AutoPipInfoStructTraits::has_safe_url
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::meets_media_engagement_conditions	AutoPipInfoStructTraits::meets_media_engagement_conditions
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h	50	StructTraits<media::mojom::AutoPipInfoDataView, media::PictureInPictureEventsInfo::AutoPipInfo>::blocked_due_to_content_setting	AutoPipInfoStructTraits::blocked_due_to_content_setting
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.cc	58	(file)	AutoPipReasonEnumTraits, AutoPipInfoStructTraits
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.cc	58	EnumTraits:: ToMojom	AutoPipReasonEnumTraits::to_mojom
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.cc	58	EnumTraits:: FromMojom	AutoPipReasonEnumTraits::from_mojom
+media/mojo/mojom/picture_in_picture_events_info_mojom_traits.cc	58	StructTraits:: Read	AutoPipInfoStructTraits::read
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	(file)	PipelineStatisticsDataView, AudioPipelineInfoDataView and VideoPipelineInfoDataView in mojom, and their StructTraits
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::audio_bytes_decoded	PipelineStatisticsStructTraits::audio_bytes_decoded
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::video_bytes_decoded	PipelineStatisticsStructTraits::video_bytes_decoded
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::video_frames_decoded	PipelineStatisticsStructTraits::video_frames_decoded
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::video_frames_dropped	PipelineStatisticsStructTraits::video_frames_dropped
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::audio_memory_usage	PipelineStatisticsStructTraits::audio_memory_usage
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::video_memory_usage	PipelineStatisticsStructTraits::video_memory_usage
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::PipelineStatisticsDataView, media::PipelineStatistics>::Read	PipelineStatisticsStructTraits::read
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::AudioPipelineInfoDataView, media::AudioPipelineInfo>::decoder_type	AudioPipelineInfoStructTraits::decoder_type
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::AudioPipelineInfoDataView, media::AudioPipelineInfo>::is_platform_decoder	AudioPipelineInfoStructTraits::is_platform_decoder
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::AudioPipelineInfoDataView, media::AudioPipelineInfo>::has_decrypting_demuxer_stream	AudioPipelineInfoStructTraits::has_decrypting_demuxer_stream
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::AudioPipelineInfoDataView, media::AudioPipelineInfo>::encryption_type	AudioPipelineInfoStructTraits::encryption_type
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::AudioPipelineInfoDataView, media::AudioPipelineInfo>::Read	AudioPipelineInfoStructTraits::read
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::VideoPipelineInfoDataView, media::VideoPipelineInfo>::decoder_type	VideoPipelineInfoStructTraits::decoder_type
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::VideoPipelineInfoDataView, media::VideoPipelineInfo>::is_platform_decoder	VideoPipelineInfoStructTraits::is_platform_decoder
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::VideoPipelineInfoDataView, media::VideoPipelineInfo>::has_decrypting_demuxer_stream	VideoPipelineInfoStructTraits::has_decrypting_demuxer_stream
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::VideoPipelineInfoDataView, media::VideoPipelineInfo>::encryption_type	VideoPipelineInfoStructTraits::encryption_type
+media/mojo/mojom/pipeline_status_mojom_traits.h	93	StructTraits<media::mojom::VideoPipelineInfoDataView, media::VideoPipelineInfo>::Read	VideoPipelineInfoStructTraits::read
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	(file)	HypothesisPartsDataView, MediaTimestampRangeDataView, TimingInformationDataView, SpeechRecognitionResultDataView in mojom, and their StructTraits
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::HypothesisPartsDataView, media::HypothesisParts>::text	HypothesisPartsStructTraits::text
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::HypothesisPartsDataView, media::HypothesisParts>::hypothesis_part_offset	HypothesisPartsStructTraits::hypothesis_part_offset
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::MediaTimestampRangeDataView, media::MediaTimestampRange>::start	MediaTimestampRangeStructTraits::start
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::MediaTimestampRangeDataView, media::MediaTimestampRange>::end	MediaTimestampRangeStructTraits::end
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::TimingInformationDataView, media::TimingInformation>::audio_start_time	TimingInformationStructTraits::audio_start_time
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::TimingInformationDataView, media::TimingInformation>::audio_end_time	TimingInformationStructTraits::audio_end_time
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::TimingInformationDataView, media::TimingInformation>::hypothesis_parts	TimingInformationStructTraits::hypothesis_parts
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::TimingInformationDataView, media::TimingInformation>::originating_media_timestamps	TimingInformationStructTraits::originating_media_timestamps
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::SpeechRecognitionResultDataView, media::SpeechRecognitionResult>::transcription	SpeechRecognitionResultStructTraits::transcription
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::SpeechRecognitionResultDataView, media::SpeechRecognitionResult>::is_final	SpeechRecognitionResultStructTraits::is_final
+media/mojo/mojom/speech_recognition_result_mojom_traits.h	77	StructTraits<media::mojom::SpeechRecognitionResultDataView, media::SpeechRecognitionResult>::timing_information	SpeechRecognitionResultStructTraits::timing_information
+media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	(file)	ZERO_TIME as kZeroTime, the four StructTraits Read functions
+media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits::Read	HypothesisPartsStructTraits::read
+media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	MediaTimestampRangeStructTraits::read
+media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	TimingInformationStructTraits::read
+media/mojo/mojom/speech_recognition_result_mojom_traits.cc	85	StructTraits:: Read	SpeechRecognitionResultStructTraits::read
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	(file)	DeferredDestroy trait, DeferredDestroyUniqueReceiverSet, and its private Deleter type
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroy::OnDestroyPending	DeferredDestroy::on_destroy_pending
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::Deleter	builtin Deleter is a struct literal in new, with a weak pointer to the set
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Deleter::operator()	Deleter::delete
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::DeferredDestroyUniqueReceiverSet	DeferredDestroyUniqueReceiverSet::new
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::Add	DeferredDestroyUniqueReceiverSet::add
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::CloseAllReceivers	DeferredDestroyUniqueReceiverSet::close_all_receivers
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::empty	DeferredDestroyUniqueReceiverSet::is_empty
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::size	DeferredDestroyUniqueReceiverSet::len
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::unbound_size	DeferredDestroyUniqueReceiverSet::unbound_size
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::OnReceiverRemoved	on_receiver_removed
+media/mojo/services/deferred_destroy_unique_receiver_set.h	80	DeferredDestroyUniqueReceiverSet::OnDestroyable	on_destroyable
+media/mojo/services/mojo_audio_encoder_service.h	40	(file)	MojoAudioEncoderService, EncoderConversions trait
+media/mojo/services/mojo_audio_encoder_service.cc	72	(file)	EncoderConversions trait for the mojom conversions, MojoAudioEncoderService
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::MojoAudioEncoderService	MojoAudioEncoderService::new
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::Initialize	MojoAudioEncoderService::initialize
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::Encode	MojoAudioEncoderService::encode
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::Flush	MojoAudioEncoderService::flush
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::OnDone	MojoAudioEncoderService::on_done
+media/mojo/services/mojo_audio_encoder_service.cc	72	MojoAudioEncoderService::OnOutput	MojoAudioEncoderService::on_output
+media/audio/audio_logging.h	34	(file)	AudioComponent, the AudioLog trait, and the AudioLogFactory trait
+media/audio/audio_logging.h	34	AudioLog::OnCreated	AudioLog::on_created
+media/audio/audio_logging.h	34	AudioLog::OnStarted	AudioLog::on_started
+media/audio/audio_logging.h	34	AudioLog::OnStopped	AudioLog::on_stopped
+media/audio/audio_logging.h	34	AudioLog::OnClosed	AudioLog::on_closed
+media/audio/audio_logging.h	34	AudioLog::OnError	AudioLog::on_error
+media/audio/audio_logging.h	34	AudioLog::OnSetVolume	AudioLog::on_set_volume
+media/audio/audio_logging.h	34	AudioLog::OnProcessingStateChanged	AudioLog::on_processing_state_changed
+media/audio/audio_logging.h	34	AudioLog::OnLogMessage	AudioLog::on_log_message
+media/audio/audio_logging.h	34	AudioLogFactory::CreateAudioLog	AudioLogFactory::create_audio_log
+media/audio/audio_trace_utils.h	26	(file)	GlobalFlow and GlobalTerminatingFlow stand for perfetto::Flow and TerminatingFlow; Sha256 trait
+media/audio/audio_trace_utils.h	26	GetAudioTraceFlowId	get_audio_trace_flow_id
+media/audio/audio_trace_utils.h	26	AudioBufferFlow	audio_buffer_flow
+media/audio/audio_trace_utils.h	26	AudioBufferTerminatingFlow	audio_buffer_terminating_flow
+media/audio/audio_trace_utils.cc	12	(file)	dump name and hash helpers, which use the Sha256 trait
+media/audio/audio_trace_utils.cc	12	GetAudioSharedMemoryTraceId	get_audio_shared_memory_trace_id
+media/audio/clockless_audio_sink.h	46	(file)	ClocklessAudioSink, with RenderInput and RenderOutput shared with the rendering thread
+media/audio/clockless_audio_sink.h	46	ClocklessAudioSink::render_time	ClocklessAudioSink::render_time
+media/audio/clockless_audio_sink.cc	146	(file)	ClocklessAudioSink; the thread class ClocklessAudioSinkThread is the free function run and the state of the sink
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::ClocklessAudioSinkThread	builtin the state is built in ClocklessAudioSink::initialize (RenderInput, RenderOutput)
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::Start	ClocklessAudioSink::play
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::~ClocklessAudioSinkThread	builtin the callback is an Arc, which the thread drops with its state
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::Stop	ClocklessAudioSink::pause
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::GetAudioHash	ClocklessAudioSink::get_audio_hash_for_testing
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSinkThread::Run	run
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::ClocklessAudioSink	ClocklessAudioSink::default
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::ClocklessAudioSink	ClocklessAudioSink::new
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Initialize	ClocklessAudioSink::initialize
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Start	ClocklessAudioSink::start
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Stop	ClocklessAudioSink::stop
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Flush	ClocklessAudioSink::flush
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Play	ClocklessAudioSink::play
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::Pause	ClocklessAudioSink::pause
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::SetVolume	ClocklessAudioSink::set_volume
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::GetOutputDeviceInfo	ClocklessAudioSink::output_device_info
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::GetOutputDeviceInfoAsync	ClocklessAudioSink::get_output_device_info_async
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::IsOptimizedForHardwareParameters	ClocklessAudioSink::is_optimized_for_hardware_parameters
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::PrefersStreamChannelLayout	ClocklessAudioSink::prefers_stream_channel_layout
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::CurrentThreadIsRenderingThread	ClocklessAudioSink::current_thread_is_rendering_thread
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::StartAudioHashForTesting	ClocklessAudioSink::start_audio_hash_for_testing
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::GetAudioHashForTesting	ClocklessAudioSink::get_audio_hash_for_testing
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::SetIsOptimizedForHardwareParametersForTesting	ClocklessAudioSink::set_is_optimized_for_hardware_parameters_for_testing
+media/audio/clockless_audio_sink.cc	146	ClocklessAudioSink::SetPrefersStreamChannelLayoutForTesting	ClocklessAudioSink::set_prefers_stream_channel_layout_for_testing
+media/midi/ump_message_util.h	41	(file)	MidiMessage
+media/midi/ump_message_util.h	41	MidiMessage::GetData	MidiMessage::get_data
+media/midi/ump_message_util.cc	376	(file)	UMP_MSG_TYPE_UTILITY (private constant), and the other UMP message type constants
+media/midi/ump_message_util.cc	376	GetUmpMessageType	get_ump_message_type
+media/midi/ump_message_util.cc	376	GetUmpGroup	get_ump_group
+media/midi/ump_message_util.cc	376	GetUmpLengthInWords	get_ump_length_in_words
+media/midi/ump_message_util.cc	376	ParseMidiMessages	parse_midi_messages
+media/midi/ump_message_util.cc	376	DispatchMidiFromUmpWords	dispatch_midi_from_ump_words
+media/midi/ump_message_util.cc	376	TranslateMidiToUmpWords	translate_midi_to_ump_words

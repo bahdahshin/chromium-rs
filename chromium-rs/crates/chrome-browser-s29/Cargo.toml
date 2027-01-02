@@ -1,0 +1,25 @@
+[package]
+name = "chrome-browser-s29"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ui/webui/launchpad"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-browser-s25 = { path = "../chrome-browser-s25" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chrome-browser-s8 = { path = "../chrome-browser-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-sync-s1 = { path = "../components-sync-s1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+third-party-blink-s6 = { path = "../third-party-blink-s6" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

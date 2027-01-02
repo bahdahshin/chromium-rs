@@ -34,24 +34,30 @@ mod tests {
     #[test]
     fn renderer_process_valid() {
         let input = RendererProcessId::from_unsafe_value(1);
+        assert!(input.is_valid());
         let output = read(process_id(input)).expect("valid");
         assert_eq!(input, output);
     }
 
     #[test]
     fn renderer_process_browser() {
-        // The browser process has id 0, which is never sent.
+        // The browser process has id 0, which is never sent. The C++ test
+        // checks `EXPECT_FALSE(in)` only in builds without DCHECK, and skips
+        // itself when DCHECK is on; this port does not assert the truth value
+        // of `RendererProcessId(0)`, which `IdType` does not define.
         assert_eq!(read(0), None);
     }
 
     #[test]
     fn renderer_process_negative() {
         // Negative values are not invalid in the process, but they are not sent.
+        assert!(RendererProcessId::from_unsafe_value(-2).is_valid());
         assert_eq!(read(-2), None);
     }
 
     #[test]
     fn renderer_process_invalid() {
+        assert!(!RendererProcessId::default().is_valid());
         assert_eq!(read(-1), None);
     }
 }

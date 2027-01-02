@@ -1,0 +1,194 @@
+# C++ file	lines	function	in Rust
+components/reporting/resources/resource_manager.h	55	(file)	ResourceManager, ScopedReservation
+components/reporting/resources/resource_manager.cc	131	(file)	spawn_sequence
+components/reporting/resources/resource_manager.cc	131	ResourceManager::ResourceManager	ResourceManager::new
+components/reporting/resources/resource_manager.cc	131	ResourceManager::Reserve	ResourceManager::reserve
+components/reporting/resources/resource_manager.cc	131	ResourceManager::Discard	ResourceManager::discard
+components/reporting/resources/resource_manager.cc	131	ResourceManager::GetTotal	ResourceManager::get_total
+components/reporting/resources/resource_manager.cc	131	ResourceManager::GetUsed	ResourceManager::get_used
+components/reporting/resources/resource_manager.cc	131	ResourceManager::Test_SetTotal	ResourceManager::test_set_total
+components/reporting/resources/resource_manager.cc	131	ResourceManager::RegisterCallback	ResourceManager::register_callback
+components/reporting/resources/resource_manager.cc	131	ResourceManager::FlushCallbacks	ResourceManager::flush_callbacks
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::ScopedReservation	builtin Default
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::ScopedReservation	ScopedReservation::new
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::ScopedReservation	ScopedReservation::new_on_same_resource
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::reserved	ScopedReservation::reserved
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::Reduce	ScopedReservation::reduce
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::HandOver	ScopedReservation::hand_over
+components/reporting/resources/resource_manager.cc	131	ScopedReservation::~ScopedReservation	ScopedReservation::drop
+components/reporting/storage/storage_configuration.h	130	(file)	StorageOptions, QueueOptions, QueuesOptionsList
+components/reporting/storage/storage_configuration.h	130	StorageOptions::set_directory	StorageOptions::set_directory
+components/reporting/storage/storage_configuration.h	130	StorageOptions::set_signature_verification_public_key	StorageOptions::set_signature_verification_public_key
+components/reporting/storage/storage_configuration.h	130	StorageOptions::set_max_record_size	StorageOptions::set_max_record_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::set_max_total_files_size	StorageOptions::set_max_total_files_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::set_max_total_memory_size	StorageOptions::set_max_total_memory_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::directory	StorageOptions::directory
+components/reporting/storage/storage_configuration.h	130	StorageOptions::signature_verification_public_key	StorageOptions::signature_verification_public_key
+components/reporting/storage/storage_configuration.h	130	StorageOptions::max_record_size	StorageOptions::max_record_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::max_total_files_size	StorageOptions::max_total_files_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::max_total_memory_size	StorageOptions::max_total_memory_size
+components/reporting/storage/storage_configuration.h	130	StorageOptions::disk_space_resource	StorageOptions::disk_space_resource
+components/reporting/storage/storage_configuration.h	130	StorageOptions::memory_resource	StorageOptions::memory_resource
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_subdirectory	QueueOptions::set_subdirectory
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_file_prefix	QueueOptions::set_file_prefix
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_upload_period	QueueOptions::set_upload_period
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_upload_retry_delay	QueueOptions::set_upload_retry_delay
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_max_single_file_size	QueueOptions::set_max_single_file_size
+components/reporting/storage/storage_configuration.h	130	QueueOptions::set_can_shed_records	QueueOptions::set_can_shed_records
+components/reporting/storage/storage_configuration.h	130	QueueOptions::directory	QueueOptions::directory
+components/reporting/storage/storage_configuration.h	130	QueueOptions::file_prefix	QueueOptions::file_prefix
+components/reporting/storage/storage_configuration.h	130	QueueOptions::max_record_size	QueueOptions::max_record_size
+components/reporting/storage/storage_configuration.h	130	QueueOptions::max_total_files_size	QueueOptions::max_total_files_size
+components/reporting/storage/storage_configuration.h	130	QueueOptions::max_total_memory_size	QueueOptions::max_total_memory_size
+components/reporting/storage/storage_configuration.h	130	QueueOptions::max_single_file_size	QueueOptions::max_single_file_size
+components/reporting/storage/storage_configuration.h	130	QueueOptions::upload_period	QueueOptions::upload_period
+components/reporting/storage/storage_configuration.h	130	QueueOptions::upload_retry_delay	QueueOptions::upload_retry_delay
+components/reporting/storage/storage_configuration.h	130	QueueOptions::can_shed_records	QueueOptions::can_shed_records
+components/reporting/storage/storage_configuration.h	130	QueueOptions::disk_space_resource	QueueOptions::disk_space_resource
+components/reporting/storage/storage_configuration.h	130	QueueOptions::memory_resource	QueueOptions::memory_resource
+components/reporting/storage/storage_configuration.cc	90	(file)	queue constants in produce_queues_options
+components/reporting/storage/storage_configuration.cc	90	StorageOptions::StorageOptions	StorageOptions::new
+components/reporting/storage/storage_configuration.cc	90	StorageOptions::ProduceQueuesOptions	StorageOptions::produce_queues_options
+components/reporting/storage/storage_configuration.cc	90	QueueOptions::QueueOptions	QueueOptions::new
+components/reporting/util/status.h	78	(file)	error
+components/reporting/util/status.h	78	Status::ok	Status::ok
+components/reporting/util/status.h	78	Status::error_code	Status::error_code
+components/reporting/util/status.h	78	Status::code	Status::code
+components/reporting/util/status.h	78	Status::error_message	Status::error_message
+components/reporting/util/status.h	78	Status::message	Status::message
+components/reporting/util/status.h	78	Scoped::Scoped	Scoped::new
+components/reporting/util/status.h	78	Scoped::Scoped	builtin move constructor
+components/reporting/util/status.h	78	Scoped::operator=	builtin move assignment
+components/reporting/util/status.h	78	Scoped::~Scoped	Scoped::drop
+components/reporting/util/status.cc	96	(file)	Status
+components/reporting/util/status.cc	96	CodeEnumToString	error::code_enum_to_string
+components/reporting/util/status.cc	96	Status::StatusOK	Status::status_ok
+components/reporting/util/status.cc	96	Status::Status	builtin Default
+components/reporting/util/status.cc	96	Status::Status	Status::new
+components/reporting/util/status.cc	96	Status::ToString	Status::fmt
+components/reporting/util/status.cc	96	Status::SaveTo	Status::save_to
+components/reporting/util/status.cc	96	Status::RestoreFrom	Status::restore_from
+components/reporting/util/status.cc	96	operator<<	builtin Display
+components/tabs/public/tab_context_menu_command.h	40	(file)	TabContextMenuCommand
+components/tabs/public/supports_handles.h	152	(file)	HandleFactory, SupportsHandles, Handle, define_handle_factory
+components/tabs/public/supports_handles.h	152	SupportsHandlesBase::handle_value	SupportsHandles::handle_value
+components/tabs/public/supports_handles.h	152	HandleFactory::sequence	HandleFactory::check_called_on_valid_sequence
+components/tabs/public/supports_handles.h	152	HandleFactory::OnHandleFreed	HandleFactory::with_handle_freed_hook
+components/tabs/public/supports_handles.h	152	SupportsHandles::SupportsHandles	SupportsHandles::new_object
+components/tabs/public/supports_handles.h	152	SupportsHandles<Factory>::Handle::Handle	Handle::new
+components/tabs/public/supports_handles.h	152	SupportsHandles<Factory>::Handle::raw_value	Handle::raw_value
+components/tabs/public/supports_handles.h	152	SupportsHandles<Factory>::Handle::Null	Handle::null
+components/tabs/public/supports_handles.h	152	SupportsHandles<Factory>::Handle::AbslHashValue	builtin Hash
+components/tabs/public/supports_handles.h	152	SupportsHandles::GetHandle	SupportsHandles::get_handle
+components/tabs/public/supports_handles.h	152	SupportsHandles::Handle::Get	Handle::get
+components/origin_matcher/origin_matcher_internal.h	69	(file)	OriginMatcherRuleType, OriginMatcherRule, MatchAllOriginsRule, SubdomainMatchingRule
+components/origin_matcher/origin_matcher_internal.h	69	OriginMatcherRule::type	OriginMatcherRule::rule_type
+components/origin_matcher/origin_matcher_internal.h	69	OriginMatcherRule::Clone	OriginMatcherRule::clone_rule
+components/origin_matcher/origin_matcher_internal.h	69	OriginMatcherRule::CompareSameType	OriginMatcherRule::compare_same_type
+components/origin_matcher/origin_matcher_internal.h	69	SubdomainMatchingRule::scheme	SubdomainMatchingRule::scheme
+components/origin_matcher/origin_matcher_internal.h	69	SubdomainMatchingRule::optional_host	SubdomainMatchingRule::optional_host
+components/origin_matcher/origin_matcher_internal.h	69	SubdomainMatchingRule::optional_port	SubdomainMatchingRule::optional_port
+components/origin_matcher/origin_matcher_internal.cc	125	(file)	host_wildcard_sanity_check
+components/origin_matcher/origin_matcher_internal.cc	125	HostWildcardSanityCheck	host_wildcard_sanity_check
+components/origin_matcher/origin_matcher_internal.cc	125	OriginMatcherRule::OriginMatcherRule	builtin no base constructor: rule_type() of each rule
+components/origin_matcher/origin_matcher_internal.cc	125	OriginMatcherRule::operator==	builtin PartialEq for dyn OriginMatcherRule
+components/origin_matcher/origin_matcher_internal.cc	125	OriginMatcherRule::operator<=>	builtin Ord for dyn OriginMatcherRule
+components/origin_matcher/origin_matcher_internal.cc	125	MatchAllOriginsRule::MatchAllOriginsRule	MatchAllOriginsRule::new
+components/origin_matcher/origin_matcher_internal.cc	125	MatchAllOriginsRule::Clone	MatchAllOriginsRule::clone_rule
+components/origin_matcher/origin_matcher_internal.cc	125	MatchAllOriginsRule::Evaluate	MatchAllOriginsRule::evaluate
+components/origin_matcher/origin_matcher_internal.cc	125	MatchAllOriginsRule::ToString	MatchAllOriginsRule::to_string
+components/origin_matcher/origin_matcher_internal.cc	125	MatchAllOriginsRule::CompareSameType	MatchAllOriginsRule::compare_same_type
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::SubdomainMatchingRule	SubdomainMatchingRule::new
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::IsValidScheme	SubdomainMatchingRule::is_valid_scheme
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::CanSchemeHaveHost	SubdomainMatchingRule::can_scheme_have_host
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::IsValidSchemeAndHost	SubdomainMatchingRule::is_valid_scheme_and_host
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::Clone	SubdomainMatchingRule::clone_rule
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::Evaluate	SubdomainMatchingRule::evaluate
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::ToString	SubdomainMatchingRule::to_string
+components/origin_matcher/origin_matcher_internal.cc	125	SubdomainMatchingRule::CompareSameType	SubdomainMatchingRule::compare_same_type
+components/value_store/value_store_change.h	25	(file)	ValueStoreChange
+components/value_store/value_store_change.cc	31	(file)	ValueStoreChange
+components/value_store/value_store_change.cc	31	ValueStoreChange::ToValue	ValueStoreChange::to_value
+components/value_store/value_store_change.cc	31	ValueStoreChange::ValueStoreChange	ValueStoreChange::new
+components/value_store/value_store.h	105	(file)	StatusCode, BackingStoreRestoreStatus, Status, ReadResult, WriteResult, write_options, ValueStore
+components/value_store/value_store.h	105	ValueStore::Status::ok	Status::ok
+components/value_store/value_store.h	105	ValueStore::Status::IsCorrupted	Status::is_corrupted
+components/value_store/value_store.h	105	ValueStore::ReadResult::settings	ReadResult::settings
+components/value_store/value_store.h	105	ValueStore::ReadResult::PassSettings	ReadResult::pass_settings
+components/value_store/value_store.h	105	ValueStore::ReadResult::PassStatus	ReadResult::pass_status
+components/value_store/value_store.h	105	ValueStore::ReadResult::status	ReadResult::status
+components/value_store/value_store.h	105	ValueStore::WriteResult::changes	WriteResult::changes
+components/value_store/value_store.h	105	ValueStore::WriteResult::PassChanges	WriteResult::pass_changes
+components/value_store/value_store.h	105	ValueStore::WriteResult::status	WriteResult::status
+components/value_store/value_store.h	105	ValueStore::GetBytesInUse	ValueStore::get_bytes_in_use_key
+components/value_store/value_store.h	105	ValueStore::GetBytesInUse	ValueStore::get_bytes_in_use_keys
+components/value_store/value_store.h	105	ValueStore::GetBytesInUse	ValueStore::get_bytes_in_use_all
+components/value_store/value_store.h	105	ValueStore::GetKeys	ValueStore::get_keys
+components/value_store/value_store.h	105	ValueStore::Get	ValueStore::get
+components/value_store/value_store.h	105	ValueStore::Get	ValueStore::get_multiple
+components/value_store/value_store.h	105	ValueStore::Get	ValueStore::get_all
+components/value_store/value_store.h	105	ValueStore::Set	ValueStore::set
+components/value_store/value_store.h	105	ValueStore::Set	ValueStore::set_multiple
+components/value_store/value_store.h	105	ValueStore::Remove	ValueStore::remove
+components/value_store/value_store.h	105	ValueStore::Remove	ValueStore::remove_multiple
+components/value_store/value_store.h	105	ValueStore::Clear	ValueStore::clear
+components/value_store/value_store.cc	40	(file)	Status::new, Status::with_restore_status, ReadResult::new, ReadResult::from_status, WriteResult::new, WriteResult::from_status
+components/value_store/value_store.cc	40	ValueStore::Status::Status	builtin Default
+components/value_store/value_store.cc	40	ValueStore::Status::Status	Status::new
+components/value_store/value_store.cc	40	ValueStore::Status::Merge	Status::merge
+components/value_store/value_store.cc	40	ValueStore::ReadResult::ReadResult	ReadResult::new
+components/value_store/value_store.cc	40	ValueStore::ReadResult::ReadResult	ReadResult::from_status
+components/value_store/value_store.cc	40	ValueStore::WriteResult::WriteResult	WriteResult::new
+components/value_store/value_store.cc	40	ValueStore::WriteResult::WriteResult	WriteResult::from_status
+components/shared_highlighting/core/common/fragment_directives_constants.h	19	(file)	ANCHOR_DELIMITER, FRAGMENTS_URL_DELIMITER, TEXT_DIRECTIVE_PARAMETER_NAME, SELECTOR_JOIN_DELIMETER, FRAGMENT_*_KEY, FRAGMENT_*_COLOR_ARGB
+components/shared_highlighting/core/common/fragment_directives_constants.cc	17	(file)	ANCHOR_DELIMITER, FRAGMENTS_URL_DELIMITER, TEXT_DIRECTIVE_PARAMETER_NAME, SELECTOR_JOIN_DELIMETER, FRAGMENT_*_KEY, FRAGMENT_*_COLOR_ARGB
+components/shared_highlighting/core/common/text_fragment.h	40	(file)	TextFragment, EscapedStringFormat
+components/shared_highlighting/core/common/text_fragment.h	40	TextFragment::text_start	TextFragment::text_start
+components/shared_highlighting/core/common/text_fragment.h	40	TextFragment::text_end	TextFragment::text_end
+components/shared_highlighting/core/common/text_fragment.h	40	TextFragment::prefix	TextFragment::prefix
+components/shared_highlighting/core/common/text_fragment.h	40	TextFragment::suffix	TextFragment::suffix
+components/shared_highlighting/core/common/text_fragment.cc	126	(file)	escape, unescape, find_subslice, rfind_subslice, find_string, value_or_default
+components/shared_highlighting/core/common/text_fragment.cc	126	Escape	escape
+components/shared_highlighting/core/common/text_fragment.cc	126	Unescape	unescape
+components/shared_highlighting/core/common/text_fragment.cc	126	HasValue	has_value
+components/shared_highlighting/core/common/text_fragment.cc	126	ValueOrDefault	value_or_default
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::TextFragment	TextFragment::new
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::TextFragment	TextFragment::with_parts
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::FromEscapedString	TextFragment::from_escaped_string
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::FromValue	TextFragment::from_value
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::ToEscapedString	TextFragment::to_escaped_string
+components/shared_highlighting/core/common/text_fragment.cc	126	TextFragment::ToValue	TextFragment::to_value
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	(file)	AtMostOnceEnumUmaDeferrer, UmaEnumeration, LinearHistogram, get_histogram_enumeration, uma_histogram_enumeration
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	GetHistogramEnumeration	get_histogram_enumeration
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	UmaHistogramEnumeration	uma_histogram_enumeration
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::recorded_or_deferred	AtMostOnceEnumUmaDeferrer::recorded_or_deferred
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::AtMostOnceEnumUmaDeferrer	AtMostOnceEnumUmaDeferrer::new
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::DisableDeferAndFlush	AtMostOnceEnumUmaDeferrer::disable_defer_and_flush
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::GetRecordedValues	AtMostOnceEnumUmaDeferrer::get_recorded_values
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::RecordOrDefer	AtMostOnceEnumUmaDeferrer::record_or_defer
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h	99	AtMostOnceEnumUmaDeferrer::IsRecordedOrDeferred	AtMostOnceEnumUmaDeferrer::is_recorded_or_deferred
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.cc	10	(file)	LinearHistogram
+components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.cc	10	GetHistogramExactLinear	LinearHistogram::get_histogram_exact_linear
+components/page_load_metrics/common/page_load_metrics_util.h	13	(file)	TimerType
+components/page_load_metrics/common/page_load_metrics_util.cc	31	(file)	BASE_BUFFER_TIMER_DELAY_MILLIS, EXTRA_BUFFER_TIMER_DELAY_MILLIS
+components/page_load_metrics/common/page_load_metrics_util.cc	31	OptionalMin	optional_min
+components/page_load_metrics/common/page_load_metrics_util.cc	31	GetBufferTimerDelayMillis	get_buffer_timer_delay_millis
+components/page_load_metrics/google/browser/gws_session_state.h	27	(file)	GWSSessionState, SupportsUserData
+components/page_load_metrics/google/browser/gws_session_state.h	27	GWSSessionState::IsSignedIn	GWSSessionState::is_signed_in
+components/page_load_metrics/google/browser/gws_session_state.h	27	GWSSessionState::IsPrewarmed	GWSSessionState::is_prewarmed
+components/page_load_metrics/google/browser/gws_session_state.cc	45	(file)	GWSSessionState
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::GetOrCreateForBrowserContext	GWSSessionState::get_or_create_for_browser_context
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::GWSSessionState	GWSSessionState::new
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::~GWSSessionState	GWSSessionState::drop
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::SetSignedIn	GWSSessionState::set_signed_in
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::SetPrewarmed	GWSSessionState::set_prewarmed
+components/page_load_metrics/google/browser/gws_session_state.cc	45	GWSSessionState::IncreasePageLoadCount	GWSSessionState::increase_page_load_count
+components/tabs/impl/supports_handles.cc	43	(file)	HandleFactory, SupportsHandlesBase
+components/tabs/impl/supports_handles.cc	43	SupportsHandlesBase::SupportsHandlesBase	SupportsHandles::new_object
+components/tabs/impl/supports_handles.cc	43	SupportsHandlesBase::~SupportsHandlesBase	builtin Drop of SupportsHandles
+components/tabs/impl/supports_handles.cc	43	SupportsHandlesBase::LookupHandle	Handle::get
+components/tabs/impl/supports_handles.cc	43	HandleFactory::HandleFactory	HandleFactory::new
+components/tabs/impl/supports_handles.cc	43	HandleFactory::~HandleFactory	builtin Drop of HandleFactory
+components/tabs/impl/supports_handles.cc	43	HandleFactory::AssignHandleValue	HandleFactory::assign_handle_value
+components/tabs/impl/supports_handles.cc	43	HandleFactory::FreeHandleValue	HandleFactory::free_handle_value
+components/tabs/impl/supports_handles.cc	43	HandleFactory::LookupObject	HandleFactory::lookup_object

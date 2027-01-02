@@ -1,0 +1,46 @@
+[package]
+name = "components-browser-apis-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/browser_apis/bookmarks"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-bookmarks-s1 = { path = "../components-bookmarks-s1" }
+components-bookmarks-s2 = { path = "../components-bookmarks-s2" }
+components-download-s2 = { path = "../components-download-s2" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-mirroring-s1 = { path = "../components-mirroring-s1" }
+components-offline-pages-s1 = { path = "../components-offline-pages-s1" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-payments-s1 = { path = "../components-payments-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-send-tab-to-self-s1 = { path = "../components-send-tab-to-self-s1" }
+components-viz-s3 = { path = "../components-viz-s3" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+google-apis-gaia-s2 = { path = "../google-apis-gaia-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+third-party-api = { path = "../third-party-api" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,165 @@
+# C++ file	lines	function	in Rust
+components/offline_pages/core/background/offliner.h	56	(file)	trait Offliner, RequestStatus and the callback aliases in offliner
+components/offline_pages/core/background/offliner.h	56	Offliner::LoadAndSave	Offliner::load_and_save
+components/offline_pages/core/background/offliner.h	56	Offliner::Cancel	Offliner::cancel
+components/offline_pages/core/background/offliner.h	56	Offliner::TerminateLoadIfInProgress	Offliner::terminate_load_if_in_progress
+components/offline_pages/core/background/offliner.h	56	Offliner::HandleTimeout	Offliner::handle_timeout
+components/offline_pages/core/background/offliner.cc	59	(file)	the enum values of RequestStatus, in offliner
+components/offline_pages/core/background/offliner.cc	59	Offliner::RequestStatusToString	request_status_to_string
+components/offline_pages/core/background/offliner_policy.h	78	(file)	constants and the OfflinerPolicy type, in offliner_policy
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::OfflinerPolicy	builtin Default
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::OfflinerPolicy	OfflinerPolicy::new
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::ShouldPreferUntriedRequests	OfflinerPolicy::should_prefer_untried_requests
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::ShouldPreferEarlierRequests	OfflinerPolicy::should_prefer_earlier_requests
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::RetryCountIsMoreImportantThanRecency	OfflinerPolicy::retry_count_is_more_important_than_recency
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetMaxStartedTries	OfflinerPolicy::get_max_started_tries
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetMaxCompletedTries	OfflinerPolicy::get_max_completed_tries
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::PowerRequired	OfflinerPolicy::power_required
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::UnmeteredNetworkRequired	OfflinerPolicy::unmetered_network_required
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::BatteryPercentageRequired	OfflinerPolicy::battery_percentage_required
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetProcessingTimeBudgetWhenBackgroundScheduledInSeconds	OfflinerPolicy::get_processing_time_budget_when_background_scheduled_in_seconds
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetProcessingTimeBudgetForImmediateLoadInSeconds	OfflinerPolicy::get_processing_time_budget_for_immediate_load_in_seconds
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetSinglePageTimeLimitWhenBackgroundScheduledInSeconds	OfflinerPolicy::get_single_page_time_limit_when_background_scheduled_in_seconds
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetSinglePageTimeLimitForImmediateLoadInSeconds	OfflinerPolicy::get_single_page_time_limit_for_immediate_load_in_seconds
+components/offline_pages/core/background/offliner_policy.h	78	OfflinerPolicy::GetRequestExpirationTimeInSeconds	OfflinerPolicy::get_request_expiration_time_in_seconds
+components/offline_pages/core/client_id.h	17	(file)	the ClientId struct, in client_id
+components/offline_pages/core/client_id.cc	24	(file)	the defaulted constructor, in client_id
+components/offline_pages/core/client_id.cc	24	ClientId::ClientId	ClientId::new
+components/offline_pages/core/client_id.cc	24	ClientId::operator<	builtin PartialOrd
+components/offline_pages/core/client_id.cc	24	ClientId::ToString	ClientId::fmt
+components/offline_pages/core/client_id.cc	24	operator<<	builtin Display
+components/offline_pages/core/offline_clock.h	12	(file)	declarations of the clock functions, in offline_clock
+components/offline_pages/core/offline_clock.cc	25	(file)	the per-thread custom clock, in offline_clock
+components/offline_pages/core/offline_clock.cc	25	OfflineClock	offline_clock
+components/offline_pages/core/offline_clock.cc	25	SetOfflineClockForTesting	set_offline_clock_for_testing
+components/offline_pages/core/offline_clock.cc	25	OfflineTimeNow	offline_time_now
+components/offline_pages/core/offline_page_feature.h	15	(file)	feature declarations, in offline_page_feature (the others are not defined in the tree)
+components/offline_pages/core/offline_page_feature.cc	26	(file)	the feature and the option constant, in offline_page_feature
+components/offline_pages/core/offline_page_feature.cc	26	ShouldUseTestingSnapshotDelay	should_use_testing_snapshot_delay
+components/offline_pages/core/offline_page_feature.cc	26	ShouldOfflinePagesInDownloadHomeOpenInCct	should_offline_pages_in_download_home_open_in_cct
+components/offline_pages/core/offline_page_feature.cc	26	IsOnTheFlyMhtmlHashComputationEnabled	is_on_the_fly_mhtml_hash_computation_enabled
+components/offline_pages/core/offline_page_item.h	60	(file)	the Flags enum and the OfflinePageItem struct, in offline_page_item
+components/offline_pages/core/offline_page_item.h	60	OfflinePageItem::GetOriginalUrl	OfflinePageItem::get_original_url
+components/offline_pages/core/offline_page_item.cc	47	(file)	the defaulted special members, derived in offline_page_item
+components/offline_pages/core/offline_page_item.cc	47	OfflinePageItem::OfflinePageItem	OfflinePageItem::new
+components/offline_pages/core/offline_page_item.cc	47	OfflinePageItem::OfflinePageItem	OfflinePageItem::with_creation_time
+components/offline_pages/core/offline_page_item.cc	47	OfflinePageItem::operator==	OfflinePageItem::eq
+components/offline_pages/core/offline_page_item.cc	47	OfflinePageItem::operator<	OfflinePageItem::partial_cmp
+components/offline_pages/core/offline_store_utils.h	18	(file)	the store_utils namespace, in offline_store_utils
+components/offline_pages/core/offline_store_utils.cc	26	(file)	the store_utils functions, in offline_store_utils
+components/offline_pages/core/offline_store_utils.cc	26	ToDatabaseTime	to_database_time
+components/offline_pages/core/offline_store_utils.cc	26	FromDatabaseTime	from_database_time
+components/offline_pages/core/offline_store_utils.cc	26	ToDatabaseFilePath	to_database_file_path
+components/offline_pages/core/offline_store_utils.cc	26	FromDatabaseFilePath	from_database_file_path
+components/offline_pages/core/offline_store_utils.cc	26	GenerateOfflineId	generate_offline_id
+components/offline_pages/core/offline_page_visuals.h	29	(file)	the OfflinePageVisuals struct, in offline_page_visuals
+components/offline_pages/core/offline_page_visuals.cc	26	(file)	the defaulted special members, derived in offline_page_visuals
+components/offline_pages/core/offline_page_visuals.cc	26	OfflinePageVisuals::OfflinePageVisuals	OfflinePageVisuals::new
+components/offline_pages/core/offline_page_visuals.cc	26	OfflinePageVisuals::operator<	OfflinePageVisuals::partial_cmp
+components/offline_pages/core/offline_page_types.h	73	(file)	enums, VisualsAvailability and the callback aliases, in offline_page_types
+components/offline_pages/core/offline_store_types.h	51	(file)	enums, MultipleItemStatuses and StoreUpdateResult, in offline_store_types
+components/offline_pages/core/offline_store_types.h	51	StoreUpdateResult::StoreUpdateResult	StoreUpdateResult::new
+components/offline_pages/core/request_header/offline_page_header.h	49	(file)	the header constants and the Reason enum, in offline_page_header
+components/offline_pages/core/request_header/offline_page_header.cc	164	(file)	the header constants, in offline_page_header
+components/offline_pages/core/request_header/offline_page_header.cc	164	ParseOfflineHeaderValue	parse_offline_header_value
+components/offline_pages/core/request_header/offline_page_header.cc	164	ReasonToString	reason_to_string
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::OfflinePageHeader	builtin Default
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::OfflinePageHeader	OfflinePageHeader::new
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::GetCompleteHeaderString	OfflinePageHeader::get_complete_header_string
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::GetHeaderKeyString	OfflinePageHeader::get_header_key_string
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::GetHeaderValueString	OfflinePageHeader::get_header_value_string
+components/offline_pages/core/request_header/offline_page_header.cc	164	OfflinePageHeader::Clear	OfflinePageHeader::clear
+components/favicon/core/favicon_types.h	81	(file)	the favicon types, in favicon_types
+components/favicon/core/favicon_types.h	81	SetFaviconsResult::did_change_database	SetFaviconsResult::did_change_database
+components/favicon/core/favicon_types.cc	24	(file)	only defaulted special members, derived in favicon_types
+components/sync_preferences/syncable_prefs_database.h	80	(file)	the pref enums and SyncablePrefMetadata, in syncable_prefs_database
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::SyncablePrefMetadata	SyncablePrefMetadata::new
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::syncable_pref_id	SyncablePrefMetadata::syncable_pref_id
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::data_type	SyncablePrefMetadata::data_type
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::pref_sensitivity	SyncablePrefMetadata::pref_sensitivity
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::is_history_opt_in_required	SyncablePrefMetadata::is_history_opt_in_required
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefMetadata::merge_behavior	SyncablePrefMetadata::merge_behavior
+components/sync_preferences/syncable_prefs_database.h	80	SyncablePrefsDatabase::GetSyncablePrefMetadata	SyncablePrefsDatabase::get_syncable_pref_metadata
+components/sync_preferences/syncable_prefs_database.cc	25	(file)	the SyncablePrefsDatabase trait, in syncable_prefs_database
+components/sync_preferences/syncable_prefs_database.cc	25	SyncablePrefMetadata::write_behavior	SyncablePrefMetadata::write_behavior
+components/sync_preferences/syncable_prefs_database.cc	25	SyncablePrefsDatabase::IsPreferenceSyncable	SyncablePrefsDatabase::is_preference_syncable
+components/sync_preferences/syncable_prefs_database.cc	25	SyncablePrefsDatabase::IsPreferenceMergeable	SyncablePrefsDatabase::is_preference_mergeable
+components/sync_preferences/syncable_prefs_database.cc	25	SyncablePrefsDatabase::IsPreferenceAlwaysSyncing	SyncablePrefsDatabase::is_preference_always_syncing
+components/memory_system/allocation_trace_recorder_statistics_reporter.h	29	(file)	the reporter type, in allocation_trace_recorder_statistics_reporter
+components/memory_system/allocation_trace_recorder_statistics_reporter.cc	79	(file)	the log line and the Core type, in allocation_trace_recorder_statistics_reporter
+components/memory_system/allocation_trace_recorder_statistics_reporter.cc	79	AllocationTraceRecorderStatisticsReporter::Core::Core	Core::new
+components/memory_system/allocation_trace_recorder_statistics_reporter.cc	79	AllocationTraceRecorderStatisticsReporter::Core::LogRecorderStatistics	Core::log_recorder_statistics
+components/memory_system/allocation_trace_recorder_statistics_reporter.cc	79	AllocationTraceRecorderStatisticsReporter:: AllocationTraceRecorderStatisticsReporter	AllocationTraceRecorderStatisticsReporter::new
+components/keyed_service/core/refcounted_keyed_service.h	34	(file)	the RefcountedKeyedService trait and base state, in refcounted_keyed_service
+components/keyed_service/core/refcounted_keyed_service.h	34	RefcountedKeyedService::ShutdownOnUIThread	RefcountedKeyedService::shutdown_on_ui_thread
+components/keyed_service/core/refcounted_keyed_service.cc	18	(file)	the destruction, in refcounted_keyed_service
+components/keyed_service/core/refcounted_keyed_service.cc	18	RefcountedKeyedServiceTraits::Destruct	destruct
+components/keyed_service/core/refcounted_keyed_service.cc	18	RefcountedKeyedService::RefcountedKeyedService	RefcountedKeyedServiceBase::new
+components/keyed_service/core/refcounted_keyed_service.cc	18	RefcountedKeyedService::RefcountedKeyedService	RefcountedKeyedServiceBase::with_task_runner
+components/keyed_service/core/simple_key_map.h	29	(file)	the SimpleKeyMap type, in simple_key_map
+components/keyed_service/core/simple_key_map.cc	29	(file)	the map functions, in simple_key_map
+components/keyed_service/core/simple_key_map.cc	29	SimpleKeyMap::GetInstance	SimpleKeyMap::with_instance
+components/keyed_service/core/simple_key_map.cc	29	SimpleKeyMap::Associate	SimpleKeyMap::associate
+components/keyed_service/core/simple_key_map.cc	29	SimpleKeyMap::GetForBrowserContext	SimpleKeyMap::get_for_browser_context
+components/keyed_service/core/simple_key_map.cc	29	SimpleKeyMap::Dissociate	SimpleKeyMap::dissociate
+components/storage_monitor/mtab_watcher_linux.h	33	(file)	the MtabWatcherLinux type and the traits, in mtab_watcher_linux
+components/storage_monitor/mtab_watcher_linux.cc	78	(file)	the known file systems, in mtab_watcher_linux
+components/storage_monitor/mtab_watcher_linux.cc	78	MtabWatcherLinux::MtabWatcherLinux	MtabWatcherLinux::new
+components/storage_monitor/mtab_watcher_linux.cc	78	MtabWatcherLinux::~MtabWatcherLinux	builtin Drop
+components/storage_monitor/mtab_watcher_linux.cc	78	MtabWatcherLinux::ReadMtab	Inner::read_mtab
+components/storage_monitor/mtab_watcher_linux.cc	78	MtabWatcherLinux::OnFilePathChanged	Inner::on_file_path_changed
+components/renderer_context_menu/context_menu_delegate.h	33	(file)	the ContextMenuDelegate trait, in context_menu_delegate
+components/renderer_context_menu/context_menu_delegate.h	33	ContextMenuDelegate::BuildMenu	ContextMenuDelegate::build_menu
+components/renderer_context_menu/context_menu_delegate.h	33	ContextMenuDelegate::BuildMenuAsync	ContextMenuDelegate::build_menu_async
+components/renderer_context_menu/context_menu_delegate.h	33	ContextMenuDelegate::ShowMenu	ContextMenuDelegate::show_menu
+components/renderer_context_menu/context_menu_delegate.cc	45	(file)	the user data key and the base state, in context_menu_delegate
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegateUserData::ContextMenuDelegateUserData	ContextMenuDelegateUserData::new
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegateUserData::~ContextMenuDelegateUserData	ContextMenuDelegateUserData::drop
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegateUserData::menu_delegate	ContextMenuDelegateUserData::menu_delegate
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegateUserData::ClearDelegate	ContextMenuDelegateUserData::clear_delegate
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegate::ContextMenuDelegate	ContextMenuDelegateBase::attach
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegate::~ContextMenuDelegate	ContextMenuDelegateBase::drop
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegate::ClearWebContents	ContextMenuDelegateBase::clear_web_contents
+components/renderer_context_menu/context_menu_delegate.cc	45	ContextMenuDelegate::FromWebContents	from_web_contents
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	(file)	the RenderViewContextMenuProxy trait, in render_view_context_menu_proxy
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddMenuItem	RenderViewContextMenuProxy::add_menu_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddMenuItemWithIcon	RenderViewContextMenuProxy::add_menu_item_with_icon
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddCheckItem	RenderViewContextMenuProxy::add_check_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddSeparator	RenderViewContextMenuProxy::add_separator
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddSubMenu	RenderViewContextMenuProxy::add_sub_menu
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddSubMenuWithStringIdAndIcon	RenderViewContextMenuProxy::add_sub_menu_with_string_id_and_icon
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::UpdateMenuItem	RenderViewContextMenuProxy::update_menu_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::UpdateMenuIcon	RenderViewContextMenuProxy::update_menu_icon
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::RemoveMenuItem	RenderViewContextMenuProxy::remove_menu_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::RemoveAdjacentSeparators	RenderViewContextMenuProxy::remove_adjacent_separators
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::RemoveSeparatorBeforeMenuItem	RenderViewContextMenuProxy::remove_separator_before_menu_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddSpellCheckServiceItem	RenderViewContextMenuProxy::add_spell_check_service_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::AddAccessibilityLabelsServiceItem	RenderViewContextMenuProxy::add_accessibility_labels_service_item
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::GetRenderFrameHost	RenderViewContextMenuProxy::get_render_frame_host
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::GetWebContents	RenderViewContextMenuProxy::get_web_contents
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::GetBrowserContext	RenderViewContextMenuProxy::get_browser_context
+components/renderer_context_menu/render_view_context_menu_proxy.h	43	RenderViewContextMenuProxy::CanSendEditCommandToSourceFrame	RenderViewContextMenuProxy::can_send_edit_command_to_source_frame
+components/system_cpu/core_times.h	42	(file)	the CoreTimes type, in core_times
+components/system_cpu/core_times.h	42	CoreTimes::user	CoreTimes::user
+components/system_cpu/core_times.h	42	CoreTimes::nice	CoreTimes::nice
+components/system_cpu/core_times.h	42	CoreTimes::system	CoreTimes::system
+components/system_cpu/core_times.h	42	CoreTimes::idle	CoreTimes::idle
+components/system_cpu/core_times.h	42	CoreTimes::iowait	CoreTimes::iowait
+components/system_cpu/core_times.h	42	CoreTimes::irq	CoreTimes::irq
+components/system_cpu/core_times.h	42	CoreTimes::softirq	CoreTimes::softirq
+components/system_cpu/core_times.h	42	CoreTimes::steal	CoreTimes::steal
+components/system_cpu/core_times.h	42	CoreTimes::guest	CoreTimes::guest
+components/system_cpu/core_times.h	42	CoreTimes::guest_nice	CoreTimes::guest_nice
+components/system_cpu/core_times.cc	96	(file)	the setters and the utilization, in core_times
+components/system_cpu/core_times.cc	96	CoreTimes::CoreTimes	CoreTimes::new_for_test
+components/system_cpu/core_times.cc	96	CoreTimes::set_user	CoreTimes::set_user
+components/system_cpu/core_times.cc	96	CoreTimes::set_nice	CoreTimes::set_nice
+components/system_cpu/core_times.cc	96	CoreTimes::set_system	CoreTimes::set_system
+components/system_cpu/core_times.cc	96	CoreTimes::set_idle	CoreTimes::set_idle
+components/system_cpu/core_times.cc	96	CoreTimes::set_iowait	CoreTimes::set_iowait
+components/system_cpu/core_times.cc	96	CoreTimes::set_irq	CoreTimes::set_irq
+components/system_cpu/core_times.cc	96	CoreTimes::set_softirq	CoreTimes::set_softirq
+components/system_cpu/core_times.cc	96	CoreTimes::set_steal	CoreTimes::set_steal
+components/system_cpu/core_times.cc	96	CoreTimes::set_guest	CoreTimes::set_guest
+components/system_cpu/core_times.cc	96	CoreTimes::set_guest_nice	CoreTimes::set_guest_nice
+components/system_cpu/core_times.cc	96	CoreTimes::TimeUtilization	CoreTimes::time_utilization

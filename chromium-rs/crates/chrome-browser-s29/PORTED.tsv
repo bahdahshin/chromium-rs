@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.h	17	(file)	module launchpad_deadline_formatter.rs: EnUsDeadlineLocale and the trait DeadlineLocale
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	(file)	module launchpad_deadline_formatter.rs: the functions below
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	GetLocalCalendarDaysDiff	get_local_calendar_days_diff_ymd
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	GetLocalCalendarDaysDiff	get_local_calendar_days_diff_time
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	FormatFutureDayDeadline	format_future_day_deadline
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	FormatDateDeadline	format_date_deadline
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	FormatTimedDeadline	format_timed_deadline
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	GetNextDateDeadlineUpdateTime	get_next_date_deadline_update_time
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	GetNextTimedDeadlineUpdateTime	get_next_timed_deadline_update_time
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	FormatTaskDeadline	format_task_deadline
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	GetNextDeadlineLabelUpdateTime	get_next_deadline_label_update_time
+chrome/browser/ui/webui/launchpad/launchpad_deadline_formatter.cc	195	PopulateDeadlineLabels	populate_deadline_labels
+chrome/browser/ui/webui/top_chrome/preload_context.h	25	(file)	module preload_context.rs: PreloadContext struct and its Store enum
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	(file)	module preload_context.rs: the struct and its accessors
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::From	from_browser
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::From	from_profile
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::GetBrowser	get_browser
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::GetBrowser	get_browser_mut
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::GetProfile	get_profile
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::GetProfile	get_profile_mut
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::IsBrowser	is_browser
+chrome/browser/ui/webui/top_chrome/preload_context.cc	37	PreloadContext::IsProfile	is_profile
+chrome/browser/upgrade_detector/get_installed_version.h	20	(file)	module get_installed_version.rs: traits BaseVersion and ProductVersionOutput
+chrome/browser/upgrade_detector/get_installed_version.cc	15	(file)	module get_installed_version.rs: get_installed_version and its helpers
+chrome/browser/upgrade_detector/get_installed_version.cc	15	InstalledAndCriticalVersion::InstalledAndCriticalVersion	new
+chrome/browser/upgrade_detector/get_installed_version.cc	15	InstalledAndCriticalVersion::InstalledAndCriticalVersion	new_with_critical_version
+chrome/browser/upgrade_detector/get_installed_version.cc	15	InstalledAndCriticalVersion::InstalledAndCriticalVersion	builtin
+chrome/browser/usb/usb_blocklist.h	33	(file)	module usb_blocklist.rs: UsbBlocklist struct, Entry and STATIC_ENTRIES
+chrome/browser/usb/usb_blocklist.h	33	UsbBlocklist::GetDynamicEntryCountForTest	get_dynamic_entry_count_for_test
+chrome/browser/usb/usb_blocklist.cc	139	(file)	module usb_blocklist.rs: the functions below
+chrome/browser/usb/usb_blocklist.cc	139	IsHexComponent	is_hex_component
+chrome/browser/usb/usb_blocklist.cc	139	CompareEntry	compare_entry
+chrome/browser/usb/usb_blocklist.cc	139	EntryMatches	entry_matches
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::Get	with_singleton
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::IsExcluded	is_excluded
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::IsExcluded	is_excluded_device
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::ResetToDefaultValuesForTest	reset_to_default_values_for_test
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::UsbBlocklist	new
+chrome/browser/usb/usb_blocklist.cc	139	UsbBlocklist::PopulateWithServerProvidedValues	populate_with_server_provided_values
+chrome/browser/user_education/tutorial_identifiers.h	33	(file)	module tutorial_identifiers.rs: the constants, with the k prefix removed
+chrome/browser/vr/elements/draw_phase.h	14	(file)	module draw_phase.rs: DrawPhase enum and NUM_DRAW_PHASES
+chrome/browser/vr/elements/draw_phase.cc	18	(file)	module draw_phase.rs: draw_phase_to_string
+chrome/browser/vr/elements/draw_phase.cc	18	DrawPhaseToString	draw_phase_to_string
+chrome/browser/vr/elements/ui_element_type.h	17	(file)	module ui_element_type.rs: UiElementType enum and NUM_UI_ELEMENT_TYPES
+chrome/browser/vr/elements/ui_element_type.cc	15	(file)	module ui_element_type.rs: ui_element_type_to_string
+chrome/browser/vr/elements/ui_element_type.cc	15	UiElementTypeToString	ui_element_type_to_string
+chrome/browser/vr/frame_lifecycle.h	20	(file)	module frame_lifecycle.rs: UpdatePhase enum and its constants
+chrome/browser/vr/frame_lifecycle.cc	12	(file)	module frame_lifecycle.rs: FrameLifecycle struct
+chrome/browser/vr/frame_lifecycle.cc	12	FrameLifecycle::phase	phase
+chrome/browser/vr/frame_lifecycle.cc	12	FrameLifecycle::set_phase	set_phase
+chrome/browser/vr/model/capturing_state_model.h	32	(file)	module capturing_state_model.rs: CapturingStateModel struct
+chrome/browser/vr/model/capturing_state_model.h	32	CapturingStateModel::IsAtleastOnePermissionGrantedOrInUse	is_atleast_one_permission_granted_or_in_use
+chrome/browser/vr/model/capturing_state_model.h	32	CapturingStateModel::NewlyUpdatedPermissions	newly_updated_permissions
+chrome/browser/web_applications/commands/computed_app_size.h	24	(file)	module computed_app_size.rs: ComputedAppSizeWithOrigin struct
+chrome/browser/web_applications/commands/computed_app_size.cc	30	(file)	module computed_app_size.rs: ComputedAppSizeWithOrigin struct and getters
+chrome/browser/web_applications/commands/computed_app_size.cc	30	ComputedAppSizeWithOrigin::ComputedAppSizeWithOrigin	builtin
+chrome/browser/web_applications/commands/computed_app_size.cc	30	ComputedAppSizeWithOrigin::ComputedAppSizeWithOrigin	new
+chrome/browser/web_applications/commands/computed_app_size.cc	30	ComputedAppSizeWithOrigin::app_size_in_bytes	app_size_in_bytes
+chrome/browser/web_applications/commands/computed_app_size.cc	30	ComputedAppSizeWithOrigin::data_size_in_bytes	data_size_in_bytes
+chrome/browser/web_applications/commands/computed_app_size.cc	30	ComputedAppSizeWithOrigin::origin	origin
+chrome/browser/web_applications/commands/fetch_manifest_and_update_result.h	30	(file)	module fetch_manifest_and_update_result.rs: FetchManifestAndUpdateResult enum and completion info
+chrome/browser/web_applications/commands/fetch_manifest_and_update_result.cc	31	(file)	module fetch_manifest_and_update_result.rs: name and Display
+chrome/browser/web_applications/commands/fetch_manifest_and_update_result.cc	31	operator<<	fmt
+chrome/browser/web_applications/jobs/migration_target_install_job_result.h	20	(file)	module migration_target_install_job_result.rs: MigrationTargetInstallJobResult enum
+chrome/browser/web_applications/jobs/migration_target_install_job_result.cc	32	(file)	module migration_target_install_job_result.rs: name and Display
+chrome/browser/web_applications/jobs/migration_target_install_job_result.cc	32	operator<<	fmt
+chrome/browser/web_applications/locks/partitioned_lock_id.h	20	(file)	module partitioned_lock_id.rs: PartitionedLockId struct
+chrome/browser/web_applications/locks/partitioned_lock_id.h	20	PartitionedLockId::AbslHashValue	builtin
+chrome/browser/web_applications/locks/partitioned_lock_id.cc	15	(file)	module partitioned_lock_id.rs: Display
+chrome/browser/web_applications/locks/partitioned_lock_id.cc	15	operator<<	fmt
+chrome/browser/web_applications/locks/partitioned_lock.h	34	(file)	module partitioned_lock.rs: PartitionedLock struct
+chrome/browser/web_applications/locks/partitioned_lock.h	34	PartitionedLock::is_locked	is_locked
+chrome/browser/web_applications/locks/partitioned_lock.h	34	PartitionedLock::lock_id	lock_id
+chrome/browser/web_applications/locks/partitioned_lock.h	34	PartitionedLock::request_location	request_location
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	(file)	module partitioned_lock.rs: PartitionedLock constructor, Drop and Display
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	PartitionedLock::~PartitionedLock	builtin
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	PartitionedLock::PartitionedLock	new
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	PartitionedLock::PartitionedLock	builtin
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	PartitionedLock::operator=	move_assign
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	PartitionedLock::Release	release
+chrome/browser/web_applications/locks/partitioned_lock.cc	42	operator<<	fmt
+chrome/browser/web_applications/locks/partitioned_lock_holder.h	23	(file)	module partitioned_lock_holder.rs: PartitionedLockHolder struct and HolderState
+chrome/browser/web_applications/locks/partitioned_lock_holder.cc	18	(file)	module partitioned_lock_holder.rs: PartitionedLockHolder methods
+chrome/browser/web_applications/locks/partitioned_lock_holder.cc	18	PartitionedLockHolder::AsWeakPtr	as_weak_ptr
+chrome/browser/web_applications/locks/partitioned_lock_holder.cc	18	PartitionedLockHolder::Release	release
+chrome/browser/web_applications/locks/partitioned_lock_holder.cc	18	PartitionedLockHolder::is_locked	is_locked
+chrome/browser/web_applications/locks/partitioned_lock_manager.h	109	(file)	module partitioned_lock_manager.rs: PartitionedLockManager struct, Lock and LockRequest
+chrome/browser/web_applications/locks/partitioned_lock_manager.h	109	PartitionedLockManager::Lock::CanBeAcquired	can_be_acquired
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	(file)	module partitioned_lock_manager.rs: the functions below
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	CallIfHolderIsAlive	call_if_holder_is_alive
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	IncrementLocation	increment_location
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	DecrementMaybeDeleteLocation	decrement_maybe_delete_location
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::PartitionedLockRequest::PartitionedLockRequest	new
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::LockRequest::LockRequest	new
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::LockRequest::LockRequest	default
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::PartitionedLockManager	new
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::LocksHeldForTesting	locks_held_for_testing
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::RequestsWaitingForTesting	requests_waiting_for_testing
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::AcquireLocks	acquire_locks
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::UpgradeToExclusive	upgrade_to_exclusive
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::TestLock	test_lock
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::GetHeldAndQueuedLockLocations	get_held_and_queued_lock_locations
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::GetUnacquirableLocks	get_unacquirable_locks
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::ToDebugValue	to_debug_value
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::AcquireNextLockOrPostCompletion	acquire_next_lock_or_post_completion
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::LockReleased	lock_released
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	PartitionedLockManager::GetQueuedRequests	get_queued_requests
+chrome/browser/web_applications/locks/partitioned_lock_manager.cc	301	operator<	builtin
+chrome/browser/web_applications/model/app_installed_by.h	35	(file)	module app_installed_by.rs: InstalledBy stand-in and AppInstalledBy struct
+chrome/browser/web_applications/model/app_installed_by.h	35	AppInstalledBy::install_api_call_time	install_api_call_time
+chrome/browser/web_applications/model/app_installed_by.h	35	AppInstalledBy::requesting_url	requesting_url
+chrome/browser/web_applications/model/app_installed_by.cc	49	(file)	module app_installed_by.rs: the functions below
+chrome/browser/web_applications/model/app_installed_by.cc	49	AppInstalledBy::AppInstalledBy	new
+chrome/browser/web_applications/model/app_installed_by.cc	49	AppInstalledBy::Parse	parse
+chrome/browser/web_applications/model/app_installed_by.cc	49	AppInstalledBy::ToProto	to_proto
+chrome/browser/web_applications/model/app_installed_by.cc	49	AppInstalledBy::InstalledByToDebugValue	installed_by_to_debug_value
+chrome/browser/web_applications/model/localized_text.h	42	(file)	module localized_text.rs: LocalizedText struct
+chrome/browser/web_applications/model/localized_text.h	42	LocalizedText::operator=	builtin
+chrome/browser/web_applications/model/localized_text.h	42	LocalizedText::operator==	builtin
+chrome/browser/web_applications/model/localized_text.h	42	LocalizedText::value	value
+chrome/browser/web_applications/model/localized_text.h	42	LocalizedText::lang	lang
+chrome/browser/web_applications/model/localized_text.h	42	LocalizedText::dir	dir
+chrome/browser/web_applications/model/localized_text.cc	38	(file)	module localized_text.rs: the functions below
+chrome/browser/web_applications/model/localized_text.cc	38	LocalizedText::LocalizedText	new
+chrome/browser/web_applications/model/localized_text.cc	38	LocalizedText::empty	empty
+chrome/browser/web_applications/model/localized_text.cc	38	LocalizedText::AsDebugValue	as_debug_value
+chrome/browser/web_applications/policy/web_app_policy_constants.h	25	(file)	module web_app_policy_constants.rs: the constants
+chrome/browser/web_applications/policy/web_app_policy_constants.cc	23	(file)	module web_app_policy_constants.rs: the constants
+chrome/browser/web_applications/scheduler/apply_pending_manifest_update_result.h	22	(file)	module apply_pending_manifest_update_result.rs: ApplyPendingManifestUpdateResult enum
+chrome/browser/web_applications/scheduler/apply_pending_manifest_update_result.cc	26	(file)	module apply_pending_manifest_update_result.rs: name and Display
+chrome/browser/web_applications/scheduler/apply_pending_manifest_update_result.cc	26	operator<<	fmt
+chrome/browser/web_applications/scheduler/web_app_install_from_migrate_from_field_result.h	23	(file)	module web_app_install_from_migrate_from_field_result.rs: enum
+chrome/browser/web_applications/scheduler/web_app_install_from_migrate_from_field_result.cc	28	(file)	module web_app_install_from_migrate_from_field_result.rs: name and Display
+chrome/browser/web_applications/scheduler/web_app_install_from_migrate_from_field_result.cc	28	operator<<	fmt
+chrome/browser/web_applications/web_app_chromeos_data.h	17	(file)	module web_app_chromeos_data.rs: WebAppChromeOsData struct
+chrome/browser/web_applications/web_app_chromeos_data.cc	13	(file)	module web_app_chromeos_data.rs: Default
+chrome/browser/web_applications/web_app_chromeos_data.cc	13	WebAppChromeOsData::AsDebugValue	as_debug_value

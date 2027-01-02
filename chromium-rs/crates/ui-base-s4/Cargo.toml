@@ -1,0 +1,25 @@
+[package]
+name = "ui-base-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/base/clipboard"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+extensions-common-s3 = { path = "../extensions-common-s3" }
+gpu-command-buffer-s14 = { path = "../gpu-command-buffer-s14" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-display-s1 = { path = "../ui-display-s1" }
+ui-events-s1 = { path = "../ui-events-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s7 = { path = "../ui-gfx-s7" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }

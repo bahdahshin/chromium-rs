@@ -1,0 +1,78 @@
+# C++ file	lines	function	in Rust
+content/browser/bad_message.h	451	(file)	BadMessageReason and the constants of the header
+content/browser/bad_message.cc	62	(file)	the anonymous namespace and the functions below
+content/browser/bad_message.cc	62	LogBadMessage	log_bad_message (records the histogram only; the trace event, LOG(ERROR) and crash key are not ported)
+content/browser/bad_message.cc	62	ReceivedBadMessageOnUIThread	received_bad_message_on_ui_thread
+content/browser/bad_message.cc	62	ReceivedBadMessage	received_bad_message_host (no crash dump is generated; see lib.rs)
+content/browser/bad_message.cc	62	ReceivedBadMessage	received_bad_message_with_raw_id
+content/browser/bad_message.cc	62	ReceivedBadMessage	received_bad_message_with_id (no crash dump is generated; see lib.rs)
+content/browser/bad_message.cc	62	GetRequestedSiteInfoKey	get_requested_site_info_key (the crash key is allocated through the CrashKeys trait; crash keys are not ported)
+content/browser/bluetooth/bluetooth_metrics.h	128	(file)	UmaConnectGattOutcome, CacheQueryOutcome, the other enums and their MAX_VALUE constants
+content/browser/bluetooth/bluetooth_metrics.h	128	RecordGetCharacteristicsOutcome	missing declared only, no definition in the tree
+content/browser/bluetooth/bluetooth_metrics.h	128	RecordGetCharacteristicsOutcome	missing declared only, no definition in the tree
+content/browser/bluetooth/bluetooth_metrics.h	128	RecordGetDescriptorsOutcome	missing declared only, no definition in the tree
+content/browser/bluetooth/bluetooth_metrics.cc	146	(file)	the anonymous namespace and the functions below
+content/browser/bluetooth/bluetooth_metrics.cc	146	HashUUID	hash_uuid
+content/browser/bluetooth/bluetooth_metrics.cc	146	HashUUID	hash_uuid_optional
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordRequestDeviceOptions	record_request_device_options
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordConnectGATTOutcome	record_connect_gatt_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordConnectGATTOutcome	record_connect_gatt_outcome_for_cache_query
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordGetPrimaryServicesServices	record_get_primary_services_services
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordGetCharacteristicsCharacteristic	record_get_characteristics_characteristic
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordGATTOperationOutcome	record_gatt_operation_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	TranslateCacheQueryOutcomeToGATTOperationOutcome	translate_cache_query_outcome_to_gatt_operation_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordCharacteristicReadValueOutcome	record_characteristic_read_value_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordCharacteristicReadValueOutcome	record_characteristic_read_value_outcome_for_cache_query
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordCharacteristicWriteValueOutcome	record_characteristic_write_value_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordCharacteristicWriteValueOutcome	record_characteristic_write_value_outcome_for_cache_query
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordStartNotificationsOutcome	record_start_notifications_outcome
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordStartNotificationsOutcome	record_start_notifications_outcome_for_cache_query
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordRSSISignalStrength	record_rssi_signal_strength
+content/browser/bluetooth/bluetooth_metrics.cc	146	RecordRSSISignalStrengthLevel	record_rssi_signal_strength_level
+content/browser/cache_storage/cache_storage_scheduler_types.h	34	(file)	ServiceWorkerCache types: the scheduler id, client, mode, op and priority enums
+content/browser/cache_storage/cache_storage_histogram_utils.h	50	(file)	ErrorStorageType and CacheStorageSchedulerUma
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	(file)	the anonymous helpers and the functions below
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	MakeErrorStorage	make_error_storage
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	UMAToName	uma_to_name
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	ClientToName	client_to_name
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	ShouldRecordOpUMA	should_record_op_uma
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	OpToName	op_to_name
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	GetClientHistogramName	get_client_histogram_name
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	RecordCacheStorageSchedulerUMA	record_cache_storage_scheduler_uma_count
+content/browser/cache_storage/cache_storage_histogram_utils.cc	96	RecordCacheStorageSchedulerUMA	record_cache_storage_scheduler_uma_time
+content/browser/cache_storage/cache_storage_trace_utils.h	37	(file)	the CacheStorageTracedValue helpers of the header, in cache_storage_trace_utils
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	(file)	the functions below
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	MojoEnumToString	mojo_enum_to_string
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_error
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_request
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_request_list
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_response
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_response_list
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_query_options
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_multi_query_options
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_batch_operation
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_batch_operation_list
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_string_list
+content/browser/cache_storage/cache_storage_trace_utils.cc	124	CacheStorageTracedValue	cache_storage_traced_value_cache_entries
+content/browser/cross_origin_storage/cross_origin_storage_types.h	82	(file)	CrossOriginStorageHash, CrossOriginStorageAccessSpec, CrossOriginStorageStatus and cos_constants
+content/browser/cross_origin_storage/cross_origin_storage_types.h	82	CrossOriginStorageHash::algorithm	CrossOriginStorageHash::algorithm
+content/browser/cross_origin_storage/cross_origin_storage_types.h	82	CrossOriginStorageHash::value	CrossOriginStorageHash::value
+content/browser/cross_origin_storage/cross_origin_storage_types.h	82	CrossOriginStorageAccessSpec::any_origin	CrossOriginStorageAccessSpec::any_origin
+content/browser/cross_origin_storage/cross_origin_storage_types.h	82	CrossOriginStorageAccessSpec::allowed_origins	CrossOriginStorageAccessSpec::allowed_origins
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	(file)	the anonymous helpers and the functions below
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	IsLowercaseHexOfLength	is_lowercase_hex_of_length
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageHash::Create	CrossOriginStorageHash::create
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageHash::CrossOriginStorageHash	CrossOriginStorageHash::new
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageHash::MatchesDigest	CrossOriginStorageHash::matches_digest
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageAccessSpec::AnyOrigin	CrossOriginStorageAccessSpec::new_any_origin
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageAccessSpec::AllowedOrigins	CrossOriginStorageAccessSpec::new_allowed_origins
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	CrossOriginStorageAccessSpec::FromMojo	CrossOriginStorageAccessSpec::from_mojo
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	ParseCrossOriginStorageAllowOriginValue	parse_cross_origin_storage_allow_origin_value
+content/browser/cross_origin_storage/cross_origin_storage_types.cc	148	ParseCrossOriginStorageAllowOrigin	parse_cross_origin_storage_allow_origin
+content/browser/preloading/prerender/prerender_final_status.h	87	(file)	PrerenderFinalStatus
+content/browser/preloading/prerender/prerender_final_status.cc	16	(file)	the functions below
+content/browser/preloading/prerender/prerender_final_status.cc	16	ToPreloadingFailureReason	to_preloading_failure_reason
+content/browser/service_worker/service_worker_consts.h	71	(file)	ServiceWorkerConsts
+gin/gin_features.h	68	(file)	V8 feature names and FeatureParam constants, the Feature and FeatureParam types
+gin/gin_features.h	68	kV8MemoryReducerStartDelay	missing declared only, no definition in the tree
+gin/gin_features.cc	78	(file)	the features, with their default states and parameters

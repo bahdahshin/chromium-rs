@@ -1,0 +1,22 @@
+[package]
+name = "google-apis-gaia-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's google_apis/gaia"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+google-apis-youtube-music-s1 = { path = "../google-apis-youtube-music-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }

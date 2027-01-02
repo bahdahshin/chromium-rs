@@ -1,0 +1,200 @@
+# C++ file	lines	function	in Rust
+ash/webui/common/backend/webui_syslog_emitter.h	21	(file)	WebUiSyslogEmitterInterface
+ash/webui/common/backend/webui_syslog_emitter.cc	18	(file)	SyslogTarget
+ash/webui/common/backend/webui_syslog_emitter.cc	18	WebUiSyslogEmitter::BindInterface	WebUiSyslogEmitter::bind_interface
+ash/webui/common/backend/webui_syslog_emitter.cc	18	WebUiSyslogEmitter::EmitSyslog	WebUiSyslogEmitter::emit_syslog
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.h	31	(file)	InputDataEventWatcher
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.h	31	InputDataEventWatcher::ProcessEvent	process_event
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.h	31	InputDataEventWatcher::DoOnFileCanWriteWithoutBlocking	on_file_can_write_without_blocking
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	(file)	InputDataEventWatcher
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::InputDataEventWatcher	new
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::InputDataEventWatcher	new_with_fd
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::~InputDataEventWatcher	builtin Drop
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::Start	start
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::Stop	stop
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::OnFileCanReadWithoutBlocking	on_file_can_read_without_blocking
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::OnFileCanWriteWithoutBlocking	on_file_can_write_without_blocking
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::DoStart	start
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::DoStop	stop
+ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.cc	76	InputDataEventWatcher::DoOnFileCanReadWithoutBlocking	on_file_can_read_without_blocking
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.h	37	(file)	KeyboardInputDispatcher
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.h	37	KeyboardInputDataEventWatcher::Dispatcher::SendInputKeyEvent	send_input_key_event
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.cc	49	(file)	KeyboardEventProcessor
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.cc	49	KeyboardInputDataEventWatcher::KeyboardInputDataEventWatcher	KeyboardEventProcessor::new
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.cc	49	KeyboardInputDataEventWatcher::KeyboardInputDataEventWatcher	KeyboardEventProcessor::new
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.cc	49	KeyboardInputDataEventWatcher::ConvertKeyEvent	convert_key_event
+ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.cc	49	KeyboardInputDataEventWatcher::ProcessEvent	process_event
+ash/webui/diagnostics_ui/backend/input/event_watcher_factory.h	35	(file)	EventWatcherFactory
+ash/webui/diagnostics_ui/backend/input/event_watcher_factory.h	35	EventWatcherFactory::MakeKeyboardEventWatcher	make_keyboard_event_watcher
+ash/webui/diagnostics_ui/backend/input/event_watcher_factory.h	35	EventWatcherFactory::MakeWatcher	make_keyboard_event_watcher
+ash/webui/diagnostics_ui/backend/input/event_watcher_factory.cc	16	(file)	EventWatcherFactoryImpl
+ash/webui/diagnostics_ui/backend/input/event_watcher_factory.cc	16	EventWatcherFactoryImpl::MakeKeyboardEventWatcher	make_keyboard_event_watcher
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.h	11	(file)	ShortDateAndTimeFormatter
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	(file)	format_connectivity_problems
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	FormatTime	format_time
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	ProblemTypeToString	problem_type_label
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	AppendConnectionInfoLines	append_connection_info_lines
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	FormatConnectionError	format_connection_error
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	FormatProxyConnectionError	format_proxy_connection_error
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	FormatNoValidProxyError	format_no_valid_proxy_error
+ash/webui/diagnostics_ui/backend/system/connectivity_problem_formatter.cc	111	FormatConnectivityProblems	format_connectivity_problems
+ash/webui/eche_app_ui/apps_access_setup_operation.h	45	(file)	AppsAccessSetupOperation
+ash/webui/eche_app_ui/apps_access_setup_operation.h	45	AppsAccessSetupOperation::Delegate::OnAppsStatusChange	on_apps_status_change
+ash/webui/eche_app_ui/apps_access_setup_operation.cc	36	(file)	AppsAccessSetupOperation
+ash/webui/eche_app_ui/apps_access_setup_operation.cc	36	AppsAccessSetupOperation::IsFinalStatus	is_final_status
+ash/webui/eche_app_ui/apps_access_setup_operation.cc	36	AppsAccessSetupOperation::AppsAccessSetupOperation	AppsAccessSetupOperation::new
+ash/webui/eche_app_ui/apps_access_setup_operation.cc	36	AppsAccessSetupOperation::~AppsAccessSetupOperation	builtin Drop
+ash/webui/eche_app_ui/apps_access_setup_operation.cc	36	AppsAccessSetupOperation::NotifyAppsStatusChanged	notify_apps_status_changed
+ash/webui/files_internals/files_internals_ui_delegate.h	32	(file)	FilesInternalsUIDelegate
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetDebugJSON	get_debug_json
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetDownloadsFSURLs	get_downloads_fs_urls
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetFileTasks	get_file_tasks
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetSmbfsEnableVerboseLogging	get_smbfs_enable_verbose_logging
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::SetSmbfsEnableVerboseLogging	set_smbfs_enable_verbose_logging
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetOfficeFileHandlers	get_office_file_handlers
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::ClearOfficeFileHandlers	clear_office_file_handlers
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForDrive	get_move_confirmation_shown_for_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForOneDrive	get_move_confirmation_shown_for_one_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForLocalToDrive	get_move_confirmation_shown_for_local_to_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForLocalToOneDrive	get_move_confirmation_shown_for_local_to_one_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForCloudToDrive	get_move_confirmation_shown_for_cloud_to_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetMoveConfirmationShownForCloudToOneDrive	get_move_confirmation_shown_for_cloud_to_one_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetAlwaysMoveOfficeFilesToDrive	get_always_move_office_files_to_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::SetAlwaysMoveOfficeFilesToDrive	set_always_move_office_files_to_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::GetAlwaysMoveOfficeFilesToOneDrive	get_always_move_office_files_to_one_drive
+ash/webui/files_internals/files_internals_ui_delegate.h	32	FilesInternalsUIDelegate::SetAlwaysMoveOfficeFilesToOneDrive	set_always_move_office_files_to_one_drive
+ash/webui/graduation/graduation_state_tracker.h	24	(file)	FlowState
+ash/webui/graduation/graduation_state_tracker.h	24	GraduationStateTracker::set_flow_state	GraduationStateTracker::set_flow_state
+ash/webui/graduation/graduation_state_tracker.cc	9	(file)	FLOW_STATE_HISTOGRAM_NAME
+ash/webui/graduation/graduation_state_tracker.cc	9	GraduationStateTracker::~GraduationStateTracker	GraduationStateTracker::drop
+ash/webui/help_app_ui/help_app_prefs.h	19	(file)	help_app_prefs constants
+ash/webui/help_app_ui/help_app_prefs.cc	12	(file)	help_app_prefs constants
+ash/webui/help_app_ui/help_app_prefs.cc	12	RegisterProfilePrefs	register_profile_prefs
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	(file)	OsFeedbackDelegate
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::GetLastActivePageUrl	get_last_active_page_url
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::GetSignedInUserEmail	get_signed_in_user_email
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::IsWifiDebugLogsAllowed	is_wifi_debug_logs_allowed
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::GetScreenshotPng	get_screenshot_png
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::SendReport	send_report
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::OpenDiagnosticsApp	open_diagnostics_app
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::OpenExploreApp	open_explore_app
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::OpenMetricsDialog	open_metrics_dialog
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::OpenSystemInfoDialog	open_system_info_dialog
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::OpenAutofillMetadataDialog	open_autofill_metadata_dialog
+ash/webui/os_feedback_ui/backend/os_feedback_delegate.h	31	OsFeedbackDelegate::IsChildAccount	is_child_account
+ash/webui/os_feedback_ui/backend/feedback_service_provider.h	53	(file)	FeedbackServiceProviderInterface
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	(file)	FeedbackServiceProvider
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	EmitTimeOnEachPageMetrics	emit_time_on_each_page_metrics
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	IsInternalAccount	is_internal_account
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::FeedbackServiceProvider	FeedbackServiceProvider::new
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::~FeedbackServiceProvider	builtin Drop
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::GetFeedbackContext	FeedbackServiceProvider::get_feedback_context
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::GetScreenshotPng	FeedbackServiceProvider::get_screenshot_png
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::SendReport	FeedbackServiceProvider::send_report
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::OpenDiagnosticsApp	FeedbackServiceProvider::open_diagnostics_app
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::OpenExploreApp	FeedbackServiceProvider::open_explore_app
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::OpenMetricsDialog	FeedbackServiceProvider::open_metrics_dialog
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::OpenSystemInfoDialog	FeedbackServiceProvider::open_system_info_dialog
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::OpenAutofillDialog	FeedbackServiceProvider::open_autofill_dialog
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::RecordPostSubmitAction	FeedbackServiceProvider::record_post_submit_action
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::RecordPreSubmitAction	FeedbackServiceProvider::record_pre_submit_action
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::RecordExitPath	FeedbackServiceProvider::record_exit_path
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::RecordHelpContentOutcome	FeedbackServiceProvider::record_help_content_outcome
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::RecordHelpContentSearchResultCount	FeedbackServiceProvider::record_help_content_search_result_count
+ash/webui/os_feedback_ui/backend/feedback_service_provider.cc	134	FeedbackServiceProvider::BindInterface	FeedbackServiceProvider::bind_interface
+ash/quick_insert/quick_insert_web_paste_target.h	19	(file)	QuickInsertWebPasteTarget
+ash/quick_insert/quick_insert_web_paste_target.cc	14	(file)	QuickInsertWebPasteTarget
+ash/quick_insert/quick_insert_web_paste_target.cc	14	QuickInsertWebPasteTarget::QuickInsertWebPasteTarget	QuickInsertWebPasteTarget::new
+ash/clipboard/views/clipboard_history_view_constants.h	34	(file)	CONTENTS_VERTICAL_INSET
+ash/wallpaper/wallpaper_utils/wallpaper_customization_id.h	12	(file)	CustomizationIdCallback
+ash/wallpaper/wallpaper_utils/wallpaper_customization_id.cc	23	(file)	CUSTOMIZATION_ID_KEY (chromeos_ash_s15)
+ash/wallpaper/wallpaper_utils/wallpaper_customization_id.cc	23	OnMachineStatisticsReady	get_customization_id (closure given to schedule_on_machine_statistics_loaded)
+ash/wallpaper/wallpaper_utils/wallpaper_customization_id.cc	23	GetCustomizationId	get_customization_id
+ash/birch/birch_client.h	36	(file)	BirchClient
+ash/birch/birch_client.h	36	BirchClient::GetCalendarProvider	get_calendar_provider
+ash/birch/birch_client.h	36	BirchClient::GetFileSuggestProvider	get_file_suggest_provider
+ash/birch/birch_client.h	36	BirchClient::GetRecentTabsProvider	get_recent_tabs_provider
+ash/birch/birch_client.h	36	BirchClient::GetLastActiveProvider	get_last_active_provider
+ash/birch/birch_client.h	36	BirchClient::GetMostVisitedProvider	get_most_visited_provider
+ash/birch/birch_client.h	36	BirchClient::GetSelfShareProvider	get_self_share_provider
+ash/birch/birch_client.h	36	BirchClient::GetLostMediaProvider	get_lost_media_provider
+ash/birch/birch_client.h	36	BirchClient::GetReleaseNotesProvider	get_release_notes_provider
+ash/birch/birch_client.h	36	BirchClient::WaitForRefreshTokens	wait_for_refresh_tokens
+ash/birch/birch_client.h	36	BirchClient::GetRemovedItemsFilePath	get_removed_items_file_path
+ash/birch/birch_client.h	36	BirchClient::RemoveFileItemFromLauncher	remove_file_item_from_launcher
+ash/birch/birch_client.h	36	BirchClient::GetFaviconImage	get_favicon_image
+ash/birch/birch_client.h	36	BirchClient::GetChromeBackupIcon	get_chrome_backup_icon
+ash/birch/birch_icon_cache.h	24	(file)	MAX_CACHE_SIZE
+ash/birch/birch_icon_cache.h	24	BirchIconCache::size_for_test	BirchIconCache::size_for_test
+ash/birch/birch_icon_cache.cc	20	(file)	BirchIconCache
+ash/birch/birch_icon_cache.cc	20	BirchIconCache::Get	BirchIconCache::get
+ash/birch/birch_icon_cache.cc	20	BirchIconCache::Put	BirchIconCache::put
+ash/birch/birch_icon_cache.cc	20	BirchIconCache::Clear	BirchIconCache::clear
+ash/bluetooth_devices_observer.h	39	(file)	BluetoothDevicesObserver
+ash/bluetooth_devices_observer.cc	65	(file)	BluetoothDevicesObserver
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::BluetoothDevicesObserver	BluetoothDevicesObserver::new
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::~BluetoothDevicesObserver	builtin Drop
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::AdapterPresentChanged	adapter_present_changed
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::AdapterPoweredChanged	adapter_powered_changed
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::DeviceAdded	device_added
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::DeviceChanged	device_changed
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::InitializeOnAdapterReady	initialize_on_adapter_ready
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::IsConnectedBluetoothDevice	is_connected_bluetooth_device
+ash/bluetooth_devices_observer.cc	65	BluetoothDevicesObserver::GetConnectedBluetoothDevice	get_connected_bluetooth_device
+ash/metrics/pip_uma.h	32	(file)	pip_uma
+ash/metrics/task_switch_time_tracker.h	34	(file)	TaskSwitchTimeTracker
+ash/metrics/task_switch_time_tracker.cc	49	(file)	DefaultTickClock
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::TaskSwitchTimeTracker	TaskSwitchTimeTracker::new
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::TaskSwitchTimeTracker	TaskSwitchTimeTracker::with_tick_clock
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::OnTaskSwitch	TaskSwitchTimeTracker::on_task_switch
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::HasLastActionTime	TaskSwitchTimeTracker::has_last_action_time
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::SetLastActionTime	TaskSwitchTimeTracker::set_last_action_time
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::RecordTimeDelta	TaskSwitchTimeTracker::record_time_delta
+ash/metrics/task_switch_time_tracker.cc	49	TaskSwitchTimeTracker::GetHistogram	field histograms
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	(file)	bitmap_is_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapN32DataView, SkBitmap>::IsNull	bitmap_is_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapN32DataView, SkBitmap>::SetToNull	bitmap_set_to_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapN32DataView, SkBitmap>::image_info	bitmap_image_info
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapWithArbitraryBppDataView, SkBitmap>::IsNull	bitmap_is_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapWithArbitraryBppDataView, SkBitmap>::SetToNull	bitmap_set_to_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapWithArbitraryBppDataView, SkBitmap>::image_info	bitmap_image_info
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapWithArbitraryBppDataView, SkBitmap>::UNUSED_row_bytes	bitmap_unused_row_bytes
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapMappedFromTrustedProcessDataView, SkBitmap>::IsNull	bitmap_is_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapMappedFromTrustedProcessDataView, SkBitmap>::SetToNull	bitmap_set_to_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapMappedFromTrustedProcessDataView, SkBitmap>::image_info	bitmap_image_info
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::BitmapMappedFromTrustedProcessDataView, SkBitmap>::UNUSED_row_bytes	bitmap_unused_row_bytes
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::InlineBitmapDataView, SkBitmap>::IsNull	bitmap_is_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::InlineBitmapDataView, SkBitmap>::SetToNull	bitmap_set_to_null
+skia/public/mojom/bitmap_skbitmap_mojom_traits.h	54	StructTraits<skia::mojom::InlineBitmapDataView, SkBitmap>::image_info	bitmap_image_info
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	(file)	create_sk_bitmap_for_pixel_data
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	BigBufferPixelRef::BigBufferPixelRef	missing the pixels are a Vec, so no pixel ref class is needed
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	CreateSkBitmapForPixelData	create_sk_bitmap_for_pixel_data
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::pixel_data	bitmap_n32_to_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::Read	bitmap_n32_from_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::pixel_data	bitmap_with_arbitrary_bpp_to_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::Read	bitmap_with_arbitrary_bpp_from_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::pixel_data	bitmap_mapped_from_trusted_process_to_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::Read	bitmap_mapped_from_trusted_process_from_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::pixel_data	inline_bitmap_to_mojom
+skia/public/mojom/bitmap_skbitmap_mojom_traits.cc	126	StructTraits::Read	inline_bitmap_from_mojom
+skia/config/sk_ref_cnt_ext_debug.h	45	(file)	SkRefCnt
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::ref	ref_checked
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::deref	missing the count is in Rc, so there is no deref that frees
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::adopted	SkRefCnt::adopted
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::requireAdoption	SkRefCnt::require_adoption
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::SkRefCnt	SkRefCnt::new
+skia/config/sk_ref_cnt_ext_debug.h	45	SkRefCnt::~SkRefCnt	builtin Drop
+skia/config/sk_ref_cnt_ext_debug.h	45	adopted	adopted
+skia/config/sk_ref_cnt_ext_debug.h	45	requireAdoption	require_adoption
+skia/ext/skcms_ext.h	26	(file)	Skcms
+skia/ext/skcms_ext.cc	123	(file)	Skcms
+skia/ext/skcms_ext.cc	123	TransferFunction_eval	transfer_function_eval
+skia/ext/skcms_ext.cc	123	TransferFunction_invert	transfer_function_invert
+skia/ext/skcms_ext.cc	123	Vector3_dot	vector3_dot
+skia/ext/skcms_ext.cc	123	Matrix3x3_apply	matrix3x3_apply
+skia/ext/skcms_ext.cc	123	Matrix3x3_apply_inverse	matrix3x3_apply_inverse
+skia/ext/skcms_ext.cc	123	Matrix3x3_invert	matrix3x3_invert
+skia/ext/skcms_ext.cc	123	TransferFunction_apply	transfer_function_apply
+skia/ext/skcms_ext.cc	123	TransferFunction_apply_inverse	transfer_function_apply_inverse
+skia/ext/skcms_ext.cc	123	Equal	equal_transfer_function
+skia/ext/skcms_ext.cc	123	Equal	equal_matrix3x3

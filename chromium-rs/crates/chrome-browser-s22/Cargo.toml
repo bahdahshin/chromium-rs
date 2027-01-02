@@ -1,0 +1,47 @@
+[package]
+name = "chrome-browser-s22"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/accessibility/phrase_segmentation"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chrome-browser-s11 = { path = "../chrome-browser-s11" }
+chrome-browser-s3 = { path = "../chrome-browser-s3" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+third-party-api = { path = "../third-party-api" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-device-s6 = { path = "../services-device-s6" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+sql-s1 = { path = "../sql-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }

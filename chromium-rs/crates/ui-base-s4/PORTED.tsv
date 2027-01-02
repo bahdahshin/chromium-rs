@@ -1,0 +1,179 @@
+# C++ file	lines	function	in Rust
+ui/base/clipboard/custom_data_helper.h	37	(file)	module custom_data_helper
+ui/base/clipboard/custom_data_helper.cc	98	(file)	module custom_data_helper
+ui/base/clipboard/custom_data_helper.cc	98	SkipString16	skip_string16
+ui/base/clipboard/custom_data_helper.cc	98	ReadCustomDataTypes	read_custom_data_types
+ui/base/clipboard/custom_data_helper.cc	98	ReadCustomDataForType	read_custom_data_for_type
+ui/base/clipboard/custom_data_helper.cc	98	ReadCustomDataIntoMap	read_custom_data_into_map
+ui/base/clipboard/custom_data_helper.cc	98	WriteCustomDataToPickle	write_custom_data_to_pickle
+ui/base/clipboard/custom_data_helper.cc	98	WriteCustomDataToPickle	write_custom_data_to_pickle
+ui/base/emoji/emoji_panel_helper.h	36	(file)	module emoji_panel_helper
+ui/base/emoji/emoji_panel_helper.cc	7	(file)	module emoji_panel_helper
+ui/base/emoji/emoji_panel_helper.cc	7	IsEmojiPanelSupported	is_emoji_panel_supported
+ui/base/emoji/emoji_panel_helper.cc	7	ShowEmojiPanel	show_emoji_panel
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	(file)	module emoji_panel_helper::chromeos
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	IsEmojiPanelSupported	chromeos::is_emoji_panel_supported
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	ShowEmojiPanel	chromeos::show_emoji_panel
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	ShowEmojiPanelInSpecificMode	chromeos::show_emoji_panel_in_specific_mode
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	ShowTabletModeEmojiPanel	chromeos::show_tablet_mode_emoji_panel
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	SetShowEmojiKeyboardCallback	chromeos::set_show_emoji_keyboard_callback
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	SetTabletModeShowEmojiKeyboardCallback	chromeos::set_tablet_mode_show_emoji_keyboard_callback
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	GetShowEmojiKeyboardCallback	chromeos::SHOW_EMOJI_KEYBOARD_CALLBACK
+ui/base/emoji/emoji_panel_helper_chromeos.cc	42	GetTabletModeShowEmojiKeyboardCallback	chromeos::TABLET_MODE_SHOW_EMOJI_KEYBOARD_CALLBACK
+ui/base/glib/gsettings.h	13	(file)	module gsettings
+ui/base/glib/gsettings.cc	126	(file)	module gsettings
+ui/base/glib/gsettings.cc	126	GFreeDeleter::operator()	builtin Drop
+ui/base/glib/gsettings.cc	126	GVariantDeleter::operator()	builtin Drop
+ui/base/glib/gsettings.cc	126	GSettingsSchemaKeyDeleter::operator()	builtin Drop
+ui/base/glib/gsettings.cc	126	GSettingsSchemaDeleter::operator()	builtin Drop
+ui/base/glib/gsettings.cc	126	ReportInvalidSchema	InvalidSchemaReporter::report_invalid_schema
+ui/base/glib/gsettings.cc	126	GSettingsNew	gsettings_new
+ui/base/glib/gsettings.cc	126	GSettingsHasKey	gsettings_has_key
+ui/base/glib/gsettings.cc	126	AreGdkWaylandFontSchemasValid	are_gdk_wayland_font_schemas_valid
+ui/base/ime/ash/input_method_descriptor.h	52	(file)	module input_method_descriptor
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::id	id
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::name	name
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::indicator	indicator
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::language_codes	language_codes
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::options_page_url	options_page_url
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::input_view_url	input_view_url
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::keyboard_layout	keyboard_layout
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::is_login_keyboard	is_login_keyboard
+ui/base/ime/ash/input_method_descriptor.h	52	InputMethodDescriptor::handwriting_language	handwriting_language
+ui/base/ime/ash/input_method_descriptor.cc	51	(file)	module input_method_descriptor
+ui/base/ime/ash/input_method_descriptor.cc	51	InputMethodDescriptor::InputMethodDescriptor	new
+ui/base/ime/ash/input_method_descriptor.cc	51	InputMethodDescriptor::GetIndicator	get_indicator
+ui/base/interaction/element_specifier.h	54	(file)	module element_specifier
+ui/base/interaction/element_specifier.h	54	ElementSpecifier::operator!	is_empty_specifier
+ui/base/interaction/element_specifier.h	54	ElementSpecifier::is_identifier	is_identifier
+ui/base/interaction/element_specifier.h	54	ElementSpecifier::identifier	identifier
+ui/base/interaction/element_specifier.h	54	ElementSpecifier::is_name	is_name
+ui/base/interaction/element_specifier.h	54	ElementSpecifier::name	name
+ui/base/interaction/element_specifier.cc	31	(file)	module element_specifier
+ui/base/interaction/element_specifier.cc	31	ElementSpecifier::ElementSpecifier	builtin From
+ui/base/interaction/element_specifier.cc	31	ElementSpecifier::ElementSpecifier	builtin From
+ui/base/interaction/element_specifier.cc	31	ElementSpecifier::ElementSpecifier	builtin From
+ui/base/interaction/element_specifier.cc	31	ElementSpecifier::ElementSpecifier	builtin From
+ui/base/interaction/element_specifier.cc	31	operator<<	builtin Display
+ui/base/models/list_selection_model.h	44	(file)	module list_selection_model
+ui/base/models/list_selection_model.h	44	ListSelectionModel::set_anchor	set_anchor
+ui/base/models/list_selection_model.h	44	ListSelectionModel::anchor	anchor
+ui/base/models/list_selection_model.h	44	ListSelectionModel::set_active	set_active
+ui/base/models/list_selection_model.h	44	ListSelectionModel::active	active
+ui/base/models/list_selection_model.h	44	ListSelectionModel::empty	empty
+ui/base/models/list_selection_model.h	44	ListSelectionModel::size	size
+ui/base/models/list_selection_model.h	44	ListSelectionModel::selected_indices	selected_indices
+ui/base/models/list_selection_model.cc	186	(file)	module list_selection_model
+ui/base/models/list_selection_model.cc	186	GetIndexAfterInsertion	index_after_insertion
+ui/base/models/list_selection_model.cc	186	GetIndexAfterInsertion	opt_index_after_insertion
+ui/base/models/list_selection_model.cc	186	GetIndexAfterRemoval	index_after_removal
+ui/base/models/list_selection_model.cc	186	GetIndexAfterRemoval	opt_index_after_removal
+ui/base/models/list_selection_model.cc	186	GetIndexAfterMove	index_after_move
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::IncrementFrom	increment_from
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::DecrementFrom	decrement_from
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::SetSelectedIndex	set_selected_index
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::IsSelected	is_selected
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::AddIndexToSelection	add_index_to_selection
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::AddIndexRangeToSelection	add_index_range_to_selection
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::RemoveIndexFromSelection	remove_index_from_selection
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::SetSelectionFromAnchorTo	set_selection_from_anchor_to
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::AddSelectionFromAnchorTo	add_selection_from_anchor_to
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::Move	move_items
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::Clear	clear
+ui/base/models/list_selection_model.cc	186	ListSelectionModel::ToString	Display::fmt
+ui/base/models/tree_model.h	104	(file)	module tree_model
+ui/base/models/tree_model.h	104	TreeModelNode::Add	add
+ui/base/models/tree_model.h	104	TreeModelNode::Add	add_last
+ui/base/models/tree_model.h	104	TreeModelNode::parent	parent
+ui/base/models/tree_model.h	104	TreeModelNode::parent	parent
+ui/base/models/tree_model.h	104	TreeModelNode::children	children
+ui/base/models/tree_model.h	104	TreeModelObserver::TreeNodeAdded	tree_node_added
+ui/base/models/tree_model.h	104	TreeModelObserver::TreeNodeRemoved	tree_node_removed
+ui/base/models/tree_model.h	104	TreeModelObserver::TreeNodeChanged	tree_node_changed
+ui/base/models/tree_model.h	104	TreeModel::Add	add
+ui/base/models/tree_model.h	104	TreeModel::Add	add_last
+ui/base/models/tree_model.cc	113	(file)	module tree_model
+ui/base/models/tree_model.cc	113	TreeModelNode::TreeModelNode	new
+ui/base/models/tree_model.cc	113	TreeModelNode::~TreeModelNode	NodeData::drop
+ui/base/models/tree_model.cc	113	TreeModelNode::GetIndexOf	get_index_of
+ui/base/models/tree_model.cc	113	TreeModelNode::GetTitle	title
+ui/base/models/tree_model.cc	113	TreeModelNode::GetAccessibleTitle	accessible_title
+ui/base/models/tree_model.cc	113	TreeModelNode::SetPlaceholderAccessibleTitle	set_placeholder_accessible_title
+ui/base/models/tree_model.cc	113	TreeModelNode::GetRootAncestor	root_ancestor
+ui/base/models/tree_model.cc	113	TreeModelNode::AddImpl	add_impl
+ui/base/models/tree_model.cc	113	TreeModelNode::InsertChild	insert_child
+ui/base/models/tree_model.cc	113	TreeModelNode::RemoveChild	remove_child
+ui/base/models/tree_model.cc	113	TreeModel::TreeModel	new
+ui/base/models/tree_model.cc	113	TreeModel::~TreeModel	TreeModel::drop
+ui/base/models/tree_model.cc	113	TreeModel::GetRoot	root
+ui/base/models/tree_model.cc	113	TreeModel::GetRoot	root
+ui/base/models/tree_model.cc	113	TreeModel::Remove	remove
+ui/base/models/tree_model.cc	113	TreeModel::AddObserver	add_observer
+ui/base/models/tree_model.cc	113	TreeModel::RemoveObserver	remove_observer
+ui/base/models/tree_model.cc	113	TreeModel::SetTitle	set_title
+ui/base/models/tree_model.cc	113	TreeModel::AddImpl	add_impl
+ui/base/pointer/pointer_device.h	93	(file)	module pointer_device
+ui/base/pointer/pointer_device.h	93	ScopedSetPointerAndHoverTypesForTesting::pointer_and_hover_types	pointer_and_hover_types
+ui/base/pointer/pointer_device.h	93	operator==	builtin PartialEq
+ui/base/pointer/pointer_device.h	93	operator==	builtin PartialEq
+ui/base/pointer/pointer_device.h	93	operator==	builtin PartialEq
+ui/base/pointer/pointer_device.cc	66	(file)	module pointer_device
+ui/base/pointer/pointer_device.cc	66	ScopedSetPointerAndHoverTypesForTesting:: ScopedSetPointerAndHoverTypesForTesting	ScopedSetPointerAndHoverTypesForTesting::new
+ui/base/pointer/pointer_device.cc	66	ScopedSetPointerAndHoverTypesForTesting:: ~ScopedSetPointerAndHoverTypesForTesting	ScopedSetPointerAndHoverTypesForTesting::drop
+ui/base/pointer/pointer_device.cc	66	GetAvailablePointerAndHoverTypes	get_available_pointer_and_hover_types
+ui/base/pointer/pointer_device.cc	66	GetPrimaryPointerType	get_primary_pointer_type
+ui/base/pointer/pointer_device.cc	66	GetPrimaryHoverType	get_primary_hover_type
+ui/base/pointer/pointer_device.cc	66	GetPrimaryPointerType	get_primary_pointer_type_of
+ui/base/pointer/pointer_device.cc	66	GetPrimaryHoverType	get_primary_hover_type_of
+ui/base/pointer/pointer_device.cc	66	GetPointerDevice	get_pointer_device
+ui/base/pointer/pointer_device.cc	66	GetPointerDevices	get_pointer_devices
+ui/base/prediction/kalman_filter.h	31	(file)	module kalman_filter
+ui/base/prediction/kalman_filter.cc	86	(file)	module kalman_filter
+ui/base/prediction/kalman_filter.cc	86	GetStateTransition	get_state_transition
+ui/base/prediction/kalman_filter.cc	86	GetProcessNoise	get_process_noise
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::KalmanFilter	new
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::GetStateEstimation	get_state_estimation
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::Stable	stable
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::Update	update
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::Reset	reset
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::GetPosition	get_position
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::GetVelocity	get_velocity
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::GetAcceleration	get_acceleration
+ui/base/prediction/kalman_filter.cc	86	KalmanFilter::Predict	predict
+ui/base/ui_base_switches.h	47	(file)	module ui_base_switches
+ui/base/window_open_disposition_utils.h	21	(file)	module window_open_disposition_utils
+ui/base/window_open_disposition_utils.cc	45	(file)	module window_open_disposition_utils
+ui/base/window_open_disposition_utils.cc	45	DispositionFromClick	disposition_from_click
+ui/base/window_open_disposition_utils.cc	45	DispositionFromEventFlags	disposition_from_event_flags
+extensions/common/url_pattern_set.h	75	(file)	module url_pattern_set
+extensions/common/url_pattern_set.h	75	URLPatternSet::patterns	patterns
+extensions/common/url_pattern_set.h	75	URLPatternSet::begin	iter
+extensions/common/url_pattern_set.h	75	URLPatternSet::end	iter
+extensions/common/url_pattern_set.h	75	URLPatternSet::erase	erase
+extensions/common/url_pattern_set.cc	259	(file)	module url_pattern_set
+extensions/common/url_pattern_set.cc	259	URLPatternSet::Empty	empty
+extensions/common/url_pattern_set.cc	259	URLPatternSet::CreateDifference	create_difference
+extensions/common/url_pattern_set.cc	259	URLPatternSet::CreateIntersection	create_intersection
+extensions/common/url_pattern_set.cc	259	URLPatternSet::CreateUnion	create_union
+extensions/common/url_pattern_set.cc	259	URLPatternSet::URLPatternSet	new
+extensions/common/url_pattern_set.cc	259	operator<<	builtin Display
+extensions/common/url_pattern_set.cc	259	URLPatternSet::Clone	builtin Clone
+extensions/common/url_pattern_set.cc	259	URLPatternSet::is_empty	is_empty
+extensions/common/url_pattern_set.cc	259	URLPatternSet::size	size
+extensions/common/url_pattern_set.cc	259	URLPatternSet::AddPattern	add_pattern
+extensions/common/url_pattern_set.cc	259	URLPatternSet::AddPatterns	add_patterns
+extensions/common/url_pattern_set.cc	259	URLPatternSet::ClearPatterns	clear_patterns
+extensions/common/url_pattern_set.cc	259	URLPatternSet::AddOrigin	add_origin_url
+extensions/common/url_pattern_set.cc	259	URLPatternSet::AddOrigin	add_origin
+extensions/common/url_pattern_set.cc	259	URLPatternSet::Contains	contains
+extensions/common/url_pattern_set.cc	259	URLPatternSet::ContainsPattern	contains_pattern
+extensions/common/url_pattern_set.cc	259	URLPatternSet::MatchesURL	matches_url
+extensions/common/url_pattern_set.cc	259	URLPatternSet::MatchesURL	matches_url_with_case
+extensions/common/url_pattern_set.cc	259	URLPatternSet::MatchesAllURLs	matches_all_urls
+extensions/common/url_pattern_set.cc	259	URLPatternSet::MatchesHost	matches_host
+extensions/common/url_pattern_set.cc	259	URLPatternSet::MatchesSecurityOrigin	matches_security_origin
+extensions/common/url_pattern_set.cc	259	URLPatternSet::OverlapsWith	overlaps_with
+extensions/common/url_pattern_set.cc	259	URLPatternSet::ToValue	to_value
+extensions/common/url_pattern_set.cc	259	URLPatternSet::Populate	populate_from_list
+extensions/common/url_pattern_set.cc	259	URLPatternSet::ToStringVector	to_string_vector
+extensions/common/url_pattern_set.cc	259	URLPatternSet::Populate	populate

@@ -1,0 +1,217 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.h	21	(file)	declarations only; each function is a row of the .cc file
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	(file)	constants come from chromeos-ash-s10 enhanced_network_tts_constants; the anonymous namespace is the module
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	ConvertOffsetsToIndexes	convert_offsets_to_indexes
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	ClampRateToLimits	clamp_rate_to_limits
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	FormatJsonRequest	format_json_request
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	FindTextBreaks	find_text_breaks
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	GetResultOnError	get_result_on_error
+chromeos/ash/components/enhanced_network_tts/enhanced_network_tts_utils.cc	159	UnpackJsonResponse	unpack_json_response
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	(file)	trait ArcNotificationItem, trait ArcNotificationItemObserver, and the arc enums
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::Observer::OnItemDestroying	ArcNotificationItemObserver::on_item_destroying
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::Observer::OnItemContentChanged	ArcNotificationItemObserver::on_item_content_changed
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::Observer::OnRemoteInputActivationChanged	ArcNotificationItemObserver::on_remote_input_activation_changed
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OnClosedFromAndroid	ArcNotificationItem::on_closed_from_android
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OnUpdatedFromAndroid	ArcNotificationItem::on_updated_from_android
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::Close	ArcNotificationItem::close
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::Click	ArcNotificationItem::click
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::ClickButton	ArcNotificationItem::click_button
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OpenSettings	ArcNotificationItem::open_settings
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::DisableNotification	ArcNotificationItem::disable_notification
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OpenSnooze	ArcNotificationItem::open_snooze
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::ToggleExpansion	ArcNotificationItem::toggle_expansion
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::SetExpandState	ArcNotificationItem::set_expand_state
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OnWindowActivated	ArcNotificationItem::on_window_activated
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::OnRemoteInputActivationChanged	ArcNotificationItem::on_remote_input_activation_changed
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::AddObserver	ArcNotificationItem::add_observer
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::RemoveObserver	ArcNotificationItem::remove_observer
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::IncrementWindowRefCount	ArcNotificationItem::increment_window_ref_count
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::DecrementWindowRefCount	ArcNotificationItem::decrement_window_ref_count
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetSnapshot	ArcNotificationItem::get_snapshot
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetNotificationType	ArcNotificationItem::get_notification_type
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetExpandState	ArcNotificationItem::get_expand_state
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::IsManuallyExpandedOrCollapsed	ArcNotificationItem::is_manually_expanded_or_collapsed
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::CancelPress	ArcNotificationItem::cancel_press
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetSwipeInputRect	ArcNotificationItem::get_swipe_input_rect
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetNotificationKey	ArcNotificationItem::get_notification_key
+chromeos/ash/experiences/arc/message_center/arc_notification_item.h	47	ArcNotificationItem::GetNotificationId	ArcNotificationItem::get_notification_id
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.h	29	(file)	thread-local StabilityMetricsManager and its accessors
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	(file)	pref path and native bridge enum come from chromeos-ash-s38
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::Initialize	initialize
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::Shutdown	shutdown
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::Get	get
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::StabilityMetricsManager	initialize_manager
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::~StabilityMetricsManager	builtin Drop
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::RecordMetricsToUMA	StabilityMetricsManager::record_metrics_to_uma
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::ResetMetrics	StabilityMetricsManager::reset_metrics
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::GetArcEnabledState	StabilityMetricsManager::get_arc_enabled_state
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::SetArcEnabledState	StabilityMetricsManager::set_arc_enabled_state
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::GetArcNativeBridgeType	StabilityMetricsManager::get_arc_native_bridge_type
+chromeos/ash/experiences/arc/metrics/stability_metrics_manager.cc	78	StabilityMetricsManager::SetArcNativeBridgeType	StabilityMetricsManager::set_arc_native_bridge_type
+chromeos/ash/experiences/arc/session/arc_instance_mode.h	13	(file)	ArcInstanceMode enum and name()
+chromeos/ash/experiences/arc/session/arc_instance_mode.cc	27	(file)	the nullopt rendering is optional_mode_to_string
+chromeos/ash/experiences/arc/session/arc_instance_mode.cc	27	ArcInstanceModeToString	ArcInstanceMode::name
+chromeos/ash/experiences/arc/session/arc_instance_mode.cc	27	operator<<	builtin Display
+chromeos/ash/experiences/arc/session/arc_instance_mode.cc	27	operator<<	optional_mode_to_string
+chromeos/ash/experiences/arc/session/arc_stop_reason.h	14	(file)	ArcStopReason enum and MAX_VALUE
+chromeos/ash/experiences/arc/session/arc_stop_reason.cc	16	(file)	Display impl
+chromeos/ash/experiences/arc/session/arc_stop_reason.cc	16	operator<<	builtin Display
+chromeos/ash/experiences/arc/session/mojo_init_data.h	27	(file)	constants and InterfaceVersion struct
+chromeos/ash/experiences/arc/session/mojo_init_data.h	27	MojoInitData::token	token
+chromeos/ash/experiences/arc/session/mojo_init_data.cc	63	(file)	UUIDs and versions are copied from the mojom files
+chromeos/ash/experiences/arc/session/mojo_init_data.cc	63	MojoInitData::InterfaceVersion::operator<	builtin PartialOrd
+chromeos/ash/experiences/arc/session/mojo_init_data.cc	63	GenerateRandomToken	MojoInitData::new
+chromeos/ash/experiences/arc/session/mojo_init_data.cc	63	MojoInitData::MojoInitData	new
+chromeos/ash/experiences/arc/session/mojo_init_data.cc	63	MojoInitData::AsIOvecVector	as_io_vec_vector
+chromeos/ash/experiences/screenshot_area/screenshot_area.h	28	(file)	ScreenshotArea struct and ScreenshotType enum
+chromeos/ash/experiences/screenshot_area/screenshot_area.cc	17	(file)	constructors are the create_for_* functions
+chromeos/ash/experiences/screenshot_area/screenshot_area.cc	17	ScreenshotArea::CreateForAllRootWindows	ScreenshotArea::create_for_all_root_windows
+chromeos/ash/experiences/screenshot_area/screenshot_area.cc	17	ScreenshotArea::CreateForWindow	ScreenshotArea::create_for_window
+chromeos/ash/experiences/screenshot_area/screenshot_area.cc	17	ScreenshotArea::CreateForPartialWindow	ScreenshotArea::create_for_partial_window
+chromeos/ash/experiences/screenshot_area/screenshot_area.cc	17	ScreenshotArea::ScreenshotArea	builtin Clone
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	(file)	trait AssistantBrowserDelegate and its Error enum
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	AssistantBrowserDelegate::OpenUrl	AssistantBrowserDelegate::open_url
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	AssistantBrowserDelegate::IsNewEntryPointEligibleForPrimaryProfile	AssistantBrowserDelegate::is_new_entry_point_eligible_for_primary_profile
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	AssistantBrowserDelegate::is_new_entry_point_eligible_for_primary_profile_ready	AssistantBrowserDelegate::on_is_new_entry_point_eligible_ready
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	AssistantBrowserDelegate::OpenNewEntryPoint	AssistantBrowserDelegate::open_new_entry_point
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h	35	AssistantBrowserDelegate::GetNewEntryPointName	AssistantBrowserDelegate::get_new_entry_point_name
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.cc	18	(file)	the instance of the thread is kept by register and unregister
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.cc	18	AssistantBrowserDelegate::Get	get
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.cc	18	AssistantBrowserDelegate::AssistantBrowserDelegate	register
+chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.cc	18	AssistantBrowserDelegate::~AssistantBrowserDelegate	unregister
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.h	25	(file)	BluetoothDeviceStatusNotifier struct and its observer remote set
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	(file)	the methods of BluetoothDeviceStatusNotifier
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	BluetoothDeviceStatusNotifier::ObserveDeviceStatusChanges	BluetoothDeviceStatusNotifier::observe_device_status_changes
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	BluetoothDeviceStatusNotifier::NotifyDeviceNewlyPaired	BluetoothDeviceStatusNotifier::notify_device_newly_paired
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	BluetoothDeviceStatusNotifier::NotifyDeviceNewlyConnected	BluetoothDeviceStatusNotifier::notify_device_newly_connected
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	BluetoothDeviceStatusNotifier::NotifyDeviceNewlyDisconnected	BluetoothDeviceStatusNotifier::notify_device_newly_disconnected
+chromeos/ash/services/bluetooth_config/bluetooth_device_status_notifier.cc	39	BluetoothDeviceStatusNotifier::FlushForTesting	BluetoothDeviceStatusNotifier::flush_for_testing
+chromeos/ash/services/bluetooth_config/discovery_session_status_notifier.h	19	(file)	DiscoverySessionStatusNotifier struct and its observer remote set
+chromeos/ash/services/bluetooth_config/discovery_session_status_notifier.cc	22	(file)	the methods of DiscoverySessionStatusNotifier
+chromeos/ash/services/bluetooth_config/discovery_session_status_notifier.cc	22	DiscoverySessionStatusNotifier::ObserveDiscoverySessionStatusChanges	DiscoverySessionStatusNotifier::observe_discovery_session_status_changes
+chromeos/ash/services/bluetooth_config/discovery_session_status_notifier.cc	22	DiscoverySessionStatusNotifier::NotifyHasAtLeastOneDiscoverySessionChanged	DiscoverySessionStatusNotifier::notify_has_at_least_one_discovery_session_changed
+chromeos/ash/services/cellular_setup/ota_activator.h	21	(file)	CarrierPortalHandler trait and CarrierPortalStatus enum
+chromeos/ash/services/cellular_setup/ota_activator.cc	16	(file)	the OtaActivator struct
+chromeos/ash/services/cellular_setup/ota_activator.cc	16	OtaActivator::OtaActivator	OtaActivator::new
+chromeos/ash/services/cellular_setup/ota_activator.cc	16	OtaActivator::GenerateRemote	OtaActivator::generate_remote
+chromeos/ash/services/cellular_setup/ota_activator.cc	16	OtaActivator::InvokeOnFinishedCallback	OtaActivator::invoke_on_finished_callback
+chromeos/ash/services/device_sync/cryptauth_device_syncer.h	44	(file)	CryptAuthDeviceSyncerState, handle type, and the CryptAuthDeviceSyncerImpl trait
+chromeos/ash/services/device_sync/cryptauth_device_syncer.h	44	CryptAuthDeviceSyncer::group_private_key_status	group_private_key_status
+chromeos/ash/services/device_sync/cryptauth_device_syncer.h	44	CryptAuthDeviceSyncer::better_together_metadata_status	better_together_metadata_status
+chromeos/ash/services/device_sync/cryptauth_device_syncer.h	44	CryptAuthDeviceSyncer::OnAttemptStarted	CryptAuthDeviceSyncerImpl::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_device_syncer.cc	22	(file)	free functions that act on the shared state
+chromeos/ash/services/device_sync/cryptauth_device_syncer.cc	22	CryptAuthDeviceSyncer::Sync	sync
+chromeos/ash/services/device_sync/cryptauth_device_syncer.cc	22	CryptAuthDeviceSyncer::OnAttemptFinished	on_attempt_finished
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.h	57	(file)	CryptAuthFeatureStatusGetterImpl trait and the state functions
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.h	57	CryptAuthFeatureStatusGetter::OnAttemptStarted	CryptAuthFeatureStatusGetterImpl::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.cc	36	(file)	DeviceSoftwareFeatureInfo and the state functions
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.cc	36	CryptAuthFeatureStatusGetter::DeviceSoftwareFeatureInfo:: DeviceSoftwareFeatureInfo	new
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.cc	36	CryptAuthFeatureStatusGetter::GetFeatureStatuses	get_feature_statuses
+chromeos/ash/services/device_sync/cryptauth_feature_status_getter.cc	36	CryptAuthFeatureStatusGetter::OnAttemptFinished	on_attempt_finished
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	(file)	CryptAuthGcmManager and CryptAuthGcmManagerObserver traits
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::Observer::OnGCMRegistrationResult	CryptAuthGcmManagerObserver::on_gcm_registration_result
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::Observer::OnReenrollMessage	CryptAuthGcmManagerObserver::on_reenroll_message
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::Observer::OnResyncMessage	CryptAuthGcmManagerObserver::on_resync_message
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::StartListening	CryptAuthGcmManager::start_listening
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::IsListening	CryptAuthGcmManager::is_listening
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::RegisterWithGCM	CryptAuthGcmManager::register_with_gcm
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::GetRegistrationId	CryptAuthGcmManager::get_registration_id
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::AddObserver	CryptAuthGcmManager::add_observer
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.h	36	CryptAuthGCMManager::RemoveObserver	CryptAuthGcmManager::remove_observer
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.cc	24	(file)	register_prefs and is_registration_id_deprecated are free functions
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.cc	24	CryptAuthGCMManager::RegisterPrefs	register_prefs
+chromeos/ash/services/device_sync/cryptauth_gcm_manager.cc	24	CryptAuthGCMManager::IsRegistrationIdDeprecated	is_registration_id_deprecated
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	(file)	CryptAuthV2DeviceManager trait, its observer trait, and CryptAuthV2DeviceManagerBase
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::Observer::OnDeviceSyncStarted	CryptAuthV2DeviceManagerObserver::on_device_sync_started
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::Observer::OnDeviceSyncFinished	CryptAuthV2DeviceManagerObserver::on_device_sync_finished
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::Start	CryptAuthV2DeviceManager::start
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::GetSyncedDevices	CryptAuthV2DeviceManager::get_synced_devices
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::ForceDeviceSyncNow	CryptAuthV2DeviceManager::force_device_sync_now
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::IsDeviceSyncInProgress	CryptAuthV2DeviceManager::is_device_sync_in_progress
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::IsRecoveringFromFailure	CryptAuthV2DeviceManager::is_recovering_from_failure
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::GetDeviceSyncerBetterTogetherMetadataStatus	CryptAuthV2DeviceManager::get_device_syncer_better_together_metadata_status
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::GetDeviceSyncerGroupPrivateKeyStatus	CryptAuthV2DeviceManager::get_device_syncer_group_private_key_status
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::GetLastDeviceSyncTime	CryptAuthV2DeviceManager::get_last_device_sync_time
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h	54	CryptAuthV2DeviceManager::GetTimeToNextAttempt	CryptAuthV2DeviceManager::get_time_to_next_attempt
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.cc	23	(file)	the observer methods of CryptAuthV2DeviceManagerBase
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.cc	23	CryptAuthV2DeviceManager::AddObserver	CryptAuthV2DeviceManagerBase::add_observer
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.cc	23	CryptAuthV2DeviceManager::RemoveObserver	CryptAuthV2DeviceManagerBase::remove_observer
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.cc	23	CryptAuthV2DeviceManager::NotifyDeviceSyncStarted	CryptAuthV2DeviceManagerBase::notify_device_sync_started
+chromeos/ash/services/device_sync/cryptauth_v2_device_manager.cc	23	CryptAuthV2DeviceManager::NotifyDeviceSyncFinished	CryptAuthV2DeviceManagerBase::notify_device_sync_finished
+chromeos/ash/services/device_sync/remote_device_provider.h	27	(file)	RemoteDeviceProvider trait, its observer trait, and RemoteDeviceProviderBase
+chromeos/ash/services/device_sync/remote_device_provider.h	27	RemoteDeviceProvider::Observer::OnSyncDeviceListChanged	RemoteDeviceProviderObserver::on_sync_device_list_changed
+chromeos/ash/services/device_sync/remote_device_provider.h	27	RemoteDeviceProvider::GetSyncedDevices	RemoteDeviceProvider::get_synced_devices
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	(file)	the observer methods of RemoteDeviceProviderBase
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	RemoteDeviceProvider::RemoteDeviceProvider	RemoteDeviceProviderBase::new
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	RemoteDeviceProvider::~RemoteDeviceProvider	builtin Drop
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	RemoteDeviceProvider::AddObserver	RemoteDeviceProviderBase::add_observer
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	RemoteDeviceProvider::RemoveObserver	RemoteDeviceProviderBase::remove_observer
+chromeos/ash/services/device_sync/remote_device_provider.cc	17	RemoteDeviceProvider::NotifyObserversDeviceListChanged	RemoteDeviceProviderBase::notify_observers_device_list_changed
+chromeos/ash/services/ime/decoder/decoder_engine.h	35	(file)	DecoderEngine struct
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	(file)	the ClientDelegate struct and the methods of DecoderEngine
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::ClientDelegate	ClientDelegate::new
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::~ClientDelegate	builtin Drop
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::Unused1	ImeClientDelegate::unused1
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::Process	ImeClientDelegate::process
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::Destroy	ImeClientDelegate::destroy
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	ClientDelegate::OnDisconnected	ClientDelegate::new
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	DecoderEngine::DecoderEngine	DecoderEngine::new
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	DecoderEngine::~DecoderEngine	builtin Drop
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	DecoderEngine::BindRequest	DecoderEngine::bind_request
+chromeos/ash/services/ime/decoder/decoder_engine.cc	75	DecoderEngine::ProcessMessage	DecoderEngine::process_message
+chromeos/ash/services/multidevice_setup/host_verifier.h	30	(file)	HostVerifier trait, HostVerifierObserver trait, and HostVerifierBase
+chromeos/ash/services/multidevice_setup/host_verifier.h	30	HostVerifier::Observer::OnHostVerified	HostVerifierObserver::on_host_verified
+chromeos/ash/services/multidevice_setup/host_verifier.h	30	HostVerifier::IsHostVerified	HostVerifier::is_host_verified
+chromeos/ash/services/multidevice_setup/host_verifier.h	30	HostVerifier::PerformAttemptVerificationNow	HostVerifier::perform_attempt_verification_now
+chromeos/ash/services/multidevice_setup/host_verifier.cc	27	(file)	the methods of HostVerifier and HostVerifierBase
+chromeos/ash/services/multidevice_setup/host_verifier.cc	27	HostVerifier::AttemptVerificationNow	HostVerifier::attempt_verification_now
+chromeos/ash/services/multidevice_setup/host_verifier.cc	27	HostVerifier::AddObserver	HostVerifier::add_observer
+chromeos/ash/services/multidevice_setup/host_verifier.cc	27	HostVerifier::RemoveObserver	HostVerifier::remove_observer
+chromeos/ash/services/multidevice_setup/host_verifier.cc	27	HostVerifier::NotifyHostVerified	HostVerifierBase::notify_host_verified
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.h	23	(file)	AccountKeyFilter struct
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.cc	70	(file)	the methods of AccountKeyFilter
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.cc	70	AccountKeyFilterTest	account_key_filter_test
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.cc	70	AccountKeyFilter::AccountKeyFilter	new
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.cc	70	AccountKeyFilter::AccountKeyFilter	from_advertisement
+chromeos/ash/services/quick_pair/public/cpp/account_key_filter.cc	70	AccountKeyFilter::IsAccountKeyInFilter	is_account_key_in_filter
+chromeos/ash/services/quick_pair/quick_pair_process_shutdown_controller.h	22	(file)	QuickPairProcessShutdownController struct
+chromeos/ash/services/quick_pair/quick_pair_process_shutdown_controller.cc	17	(file)	the methods of QuickPairProcessShutdownController
+chromeos/ash/services/quick_pair/quick_pair_process_shutdown_controller.cc	17	QuickPairProcessShutdownController::Start	QuickPairProcessShutdownController::start
+chromeos/ash/services/quick_pair/quick_pair_process_shutdown_controller.cc	17	QuickPairProcessShutdownController::Stop	QuickPairProcessShutdownController::stop
+chromeos/ash/services/recording/gif_file_writer.h	29	(file)	GifFileWriter struct and GifFileStatusCodes trait
+chromeos/ash/services/recording/gif_file_writer.cc	39	(file)	the methods of GifFileWriter
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::GifFileWriter	GifFileWriter::new
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::WriteByte	GifFileWriter::write_byte
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::WriteBuffer	GifFileWriter::write_buffer
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::WriteString	GifFileWriter::write_string
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::WriteShort	GifFileWriter::write_short
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::FlushFile	GifFileWriter::flush_file
+chromeos/ash/services/recording/gif_file_writer.cc	39	GifFileWriter::WriteBytesAndCheck	GifFileWriter::write_bytes_and_check
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.h	31	(file)	BluetoothLowEnergyWeavePacketGenerator struct
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	(file)	the methods of BluetoothLowEnergyWeavePacketGenerator
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::BluetoothLowEnergyWeavePacketGenerator	BluetoothLowEnergyWeavePacketGenerator::new
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator:: ~BluetoothLowEnergyWeavePacketGenerator	BluetoothLowEnergyWeavePacketGenerator::drop
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::CreateConnectionRequest	BluetoothLowEnergyWeavePacketGenerator::create_connection_request
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::CreateConnectionResponse	BluetoothLowEnergyWeavePacketGenerator::create_connection_response
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::CreateConnectionClose	BluetoothLowEnergyWeavePacketGenerator::create_connection_close
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetMaxPacketSize	BluetoothLowEnergyWeavePacketGenerator::set_max_packet_size
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::EncodeDataMessage	BluetoothLowEnergyWeavePacketGenerator::encode_data_message
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetShortField	set_short_field
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetPacketTypeBit	BluetoothLowEnergyWeavePacketGenerator::set_packet_type_bit
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetControlCommand	BluetoothLowEnergyWeavePacketGenerator::set_control_command
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetPacketCounter	BluetoothLowEnergyWeavePacketGenerator::set_packet_counter
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetDataFirstBit	BluetoothLowEnergyWeavePacketGenerator::set_data_first_bit
+chromeos/ash/services/secure_channel/ble_weave_packet_generator.cc	110	BluetoothLowEnergyWeavePacketGenerator::SetDataLastBit	BluetoothLowEnergyWeavePacketGenerator::set_data_last_bit
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.h	65	(file)	ClientConnectionParametersImpl struct and ClientConnectionDelegates
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.h	65	ClientConnectionParametersImpl::Factory::CreateInstance	ClientConnectionParametersFactory::create_instance
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	(file)	the methods of ClientConnectionParametersImpl
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::Factory::Create	ClientConnectionParametersImpl::create
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::Factory::SetFactoryForTesting	ClientConnectionParametersImpl::set_factory_for_testing
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::ClientConnectionParametersImpl	ClientConnectionParametersImpl::new
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::HasClientCanceledRequest	ClientConnectionDelegates::has_client_canceled_request
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::PerformSetConnectionAttemptFailed	ClientConnectionDelegates::perform_set_connection_attempt_failed
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::PerformSetConnectionSucceeded	ClientConnectionDelegates::perform_set_connection_succeeded
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::OnConnectionDelegateRemoteDisconnected	ClientConnectionParametersImpl::new
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::UpdateBleDiscoveryState	ClientConnectionDelegates::update_ble_discovery_state
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::UpdateNearbyConnectionState	ClientConnectionDelegates::update_nearby_connection_state
+chromeos/ash/services/secure_channel/client_connection_parameters_impl.cc	78	ClientConnectionParametersImpl::UpdateSecureChannelAuthenticationState	ClientConnectionDelegates::update_secure_channel_authentication_state

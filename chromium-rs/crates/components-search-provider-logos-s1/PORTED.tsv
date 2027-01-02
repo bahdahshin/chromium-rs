@@ -1,0 +1,189 @@
+# C++ file	lines	function	in Rust
+components/search_provider_logos/logo_cache_dir.h	38	(file)	LogoCacheDir
+components/search_provider_logos/logo_cache_dir_default.cc	79	(file)	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	IsCacheDirectoryOrParentLink	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::Open	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::LogoCacheDir	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::IsValid	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::ReadFile	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::WriteFile	other-system Windows
+components/search_provider_logos/logo_cache_dir_default.cc	79	LogoCacheDir::RemoveFile	other-system Windows
+components/search_provider_logos/logo_cache_dir_posix.cc	101	(file)	O_NOFOLLOW, O_DIRECTORY and O_NONBLOCK constants in logo_cache_dir.rs
+components/search_provider_logos/logo_cache_dir_posix.cc	101	IsCacheDirectoryOrParentLink	is_cache_directory_or_parent_link
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::Open	LogoCacheDir::open
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::LogoCacheDir	builtin Default
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::IsValid	LogoCacheDir::is_valid
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::ReadFile	LogoCacheDir::read_file
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::WriteFile	LogoCacheDir::write_file
+components/search_provider_logos/logo_cache_dir_posix.cc	101	LogoCacheDir::RemoveFile	LogoCacheDir::remove_file
+components/search_provider_logos/logo_common.h	142	(file)	MAX_TIME_TO_LIVE_MS, LogoType, MuralCoreContentArea, MuralMetadata, LogoMetadata, LogoCallbackReason, EncodedLogo, Logo, LogoCallbacks, ParseLogoResponse, AppendQueryparamsToLogoUrl
+components/search_provider_logos/logo_common.cc	29	(file)	Default (manual impl with the C++ defaults, share button positions -1) and Clone derives in logo_common.rs
+components/search_provider_logos/logo_cache.h	69	(file)	LogoCache
+components/search_provider_logos/logo_cache.cc	571	(file)	key, type and file name constants in logo_cache.rs
+components/search_provider_logos/logo_cache.cc	571	GetTimeValue	get_time_value
+components/search_provider_logos/logo_cache.cc	571	SetTimeValue	set_time_value
+components/search_provider_logos/logo_cache.cc	571	LogoTypeFromString	logo_type_from_string
+components/search_provider_logos/logo_cache.cc	571	LogoTypeToString	logo_type_to_string
+components/search_provider_logos/logo_cache.cc	571	DeleteLogoAndMetadataInDir	delete_logo_and_metadata_in_dir
+components/search_provider_logos/logo_cache.cc	571	ReadImageInDir	read_image_in_dir
+components/search_provider_logos/logo_cache.cc	571	LogoCache::LogoCache	LogoCache::new
+components/search_provider_logos/logo_cache.cc	571	LogoCache::~LogoCache	builtin Drop (the fields release themselves)
+components/search_provider_logos/logo_cache.cc	571	LogoCache::UpdateCachedLogoMetadata	LogoCache::update_cached_logo_metadata
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetCachedLogoMetadata	LogoCache::cached_logo_metadata
+components/search_provider_logos/logo_cache.cc	571	LogoCache::SetCachedLogo	LogoCache::set_cached_logo
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetCachedLogo	LogoCache::cached_logo
+components/search_provider_logos/logo_cache.cc	571	LogoCache::LogoMetadataFromString	LogoCache::logo_metadata_from_string
+components/search_provider_logos/logo_cache.cc	571	LogoCache::LogoMetadataToString	LogoCache::logo_metadata_to_string
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetLogoPath	LogoCache::logo_path
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetDarkLogoPath	LogoCache::dark_logo_path
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetSuperGLogoPathForTesting	LogoCache::super_g_logo_path_for_testing
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetDarkSuperGLogoPathForTesting	LogoCache::dark_super_g_logo_path_for_testing
+components/search_provider_logos/logo_cache.cc	571	LogoCache::GetMetadataPath	LogoCache::metadata_path
+components/search_provider_logos/logo_cache.cc	571	LogoCache::UpdateMetadata	LogoCache::update_metadata
+components/search_provider_logos/logo_cache.cc	571	LogoCache::ReadMetadataIfNeeded	LogoCache::read_metadata_if_needed
+components/search_provider_logos/logo_cache.cc	571	LogoCache::WriteMetadata	LogoCache::write_metadata
+components/search_provider_logos/logo_cache.cc	571	LogoCache::WriteLogo	LogoCache::write_logo
+components/search_provider_logos/logo_cache.cc	571	LogoCache::DeleteLogoAndMetadata	LogoCache::delete_logo_and_metadata
+components/favicon/content/large_icon_service_getter.h	14	(file)	LargeIconServiceGetter, LargeIconServiceGetterCell
+components/favicon/content/large_icon_service_getter.cc	16	(file)	LargeIconServiceGetterCell
+components/favicon/content/large_icon_service_getter.cc	16	GetGetter	LargeIconServiceGetterCell
+components/favicon/content/large_icon_service_getter.cc	16	SetLargeIconServiceGetter	LargeIconServiceGetterCell::set
+components/favicon/content/large_icon_service_getter.cc	16	GetLargeIconService	LargeIconServiceGetterCell::get_large_icon_service
+components/tabs/public/tab_alert.h	32	(file)	TabAlert
+components/offline_items_collection/core/update_delta.h	16	(file)	UpdateDelta
+components/offline_items_collection/core/update_delta.cc	18	(file)	builtin Clone derive in update_delta.rs
+components/offline_items_collection/core/update_delta.cc	18	UpdateDelta::MergeUpdates	UpdateDelta::merge_updates
+components/offline_items_collection/core/update_delta.cc	18	UpdateDelta::UpdateDelta	UpdateDelta::default
+components/global_media_controls/public/media_item_manager.h	36	(file)	MediaItemManager
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::AddObserver	add_observer
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::RemoveObserver	remove_observer
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::AddItemProducer	add_item_producer
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::RemoveItemProducer	remove_item_producer
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::ShowItem	show_item
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::HideItem	hide_item
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::RefreshItem	refresh_item
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::OnItemsChanged	on_items_changed
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::SetDialogDelegate	set_dialog_delegate
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::SetDialogDelegateForId	set_dialog_delegate_for_id
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::FocusDialog	focus_dialog
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::HideDialog	hide_dialog
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::HasActiveItems	has_active_items
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::HasFrozenItems	has_frozen_items
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::HasOpenDialog	has_open_dialog
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::GetActiveItemIds	get_active_item_ids
+components/global_media_controls/public/media_item_manager.h	36	MediaItemManager::GetWeakPtr	get_weak_ptr
+components/lens/lens_overlay_invocation_source.h	36	(file)	LensOverlayInvocationSource
+components/regional_capabilities/access/country_access_reason.h	36	(file)	CountryAccessReason, CountryAccessKey
+components/regional_capabilities/access/country_access_reason.h	36	CountryAccessKey::CountryAccessKey	builtin struct literal: the key holds the reason as a public field
+components/metrics_services_manager/metrics_services_manager_client.h	37	(file)	OFFLOAD_UPDATE_RUNNING_SERVICES_WIN, MetricsServicesManagerClient
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::CreateVariationsService	create_variations_service
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::CreateMetricsServiceClient	create_metrics_service_client
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::GetMetricsStateManager	get_metrics_state_manager
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::GetURLLoaderFactory	get_url_loader_factory
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::GetEnabledStateProvider	get_enabled_state_provider
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::IsOffTheRecordSessionActive	is_off_the_record_session_active
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::UpdateRunningServices	update_running_services
+components/metrics_services_manager/metrics_services_manager_client.h	37	MetricsServicesManagerClient::OnPageLoadStarted	on_page_load_started
+components/live_caption/caption_bubble_settings.h	39	(file)	CaptionBubbleSettings, CaptionBubbleSettingsObserver
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::Observer::OnLiveTranslateEnabledChanged	on_live_translate_enabled_changed
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::Observer::OnLiveCaptionLanguageChanged	on_live_caption_language_changed
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::Observer::OnLiveTranslateTargetLanguageChanged	on_live_translate_target_language_changed
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::SetObserver	set_observer
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::RemoveObserver	remove_observer
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::IsLiveTranslateFeatureEnabled	is_live_translate_feature_enabled
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::GetLiveCaptionBubbleExpanded	get_live_caption_bubble_expanded
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::GetLiveTranslateEnabled	get_live_translate_enabled
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::GetLiveCaptionLanguageCode	get_live_caption_language_code
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::GetLiveTranslateTargetLanguageCode	get_live_translate_target_language_code
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::SetLiveCaptionEnabled	set_live_caption_enabled
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::SetLiveCaptionBubbleExpanded	set_live_caption_bubble_expanded
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::SetLiveTranslateTargetLanguageCode	set_live_translate_target_language_code
+components/live_caption/caption_bubble_settings.h	39	CaptionBubbleSettings::ShouldAdjustPositionOnExpand	should_adjust_position_on_expand
+components/fcm/engine/checkin_info.h	25	(file)	CheckinInfo
+components/fcm/engine/checkin_info.h	25	CheckinInfo::IsValid	CheckinInfo::is_valid
+components/fcm/engine/checkin_info.h	25	CheckinInfo::android_id	CheckinInfo::android_id
+components/fcm/engine/checkin_info.h	25	CheckinInfo::set_android_id	CheckinInfo::set_android_id
+components/fcm/engine/checkin_info.h	25	CheckinInfo::secret	CheckinInfo::secret
+components/fcm/engine/checkin_info.h	25	CheckinInfo::set_secret	CheckinInfo::set_secret
+components/fcm/engine/checkin_info.cc	15	(file)	builtin Default and Clone derives in checkin_info.rs
+components/fcm/engine/checkin_info.cc	15	CheckinInfo::CheckinInfo	CheckinInfo::new
+components/fcm/engine/checkin_info.cc	15	CheckinInfo::Reset	CheckinInfo::reset
+components/gapis/gapis_manager.h	22	(file)	GapisManager
+components/gapis/gapis_manager.cc	18	(file)	GapisManager
+components/gapis/gapis_manager.cc	18	GapisManager::GetInstance	GapisManager::with_instance
+components/gapis/gapis_manager.cc	18	GapisManager::SetAppToken	GapisManager::set_app_token
+components/gapis/gapis_manager.cc	18	GapisManager::GetAppToken	GapisManager::app_token
+components/contextual_search/footprints/public/fpop_service.h	41	(file)	FpopService, ResponseCallback
+components/contextual_search/footprints/public/fpop_service.h	41	FpopService::GetFacs	get_facs
+components/contextual_search/footprints/public/fpop_service.h	41	FpopService::UpdateActivityControlsSettings	update_activity_controls_settings
+components/contextual_search/footprints/public/fpop_service.h	41	FpopService::ShouldShowMobileConsentFlow	should_show_mobile_consent_flow
+components/proxy_config/dynamic_routing_overlay_provider.h	42	(file)	DynamicRoutingOverlayProvider, DynamicRoutingOverlayObserver, DynamicRoutingOverlayScopedObservationTraits
+components/proxy_config/dynamic_routing_overlay_provider.h	42	DynamicRoutingOverlayProvider::Observer::OnDynamicRoutingOverlayChanged	on_dynamic_routing_overlay_changed
+components/proxy_config/dynamic_routing_overlay_provider.h	42	DynamicRoutingOverlayProvider::Observer::OnDynamicRoutingOverlayProviderDestroyed	on_dynamic_routing_overlay_provider_destroyed
+components/proxy_config/dynamic_routing_overlay_provider.h	42	DynamicRoutingOverlayProvider::AddDynamicRoutingOverlayObserver	add_dynamic_routing_overlay_observer
+components/proxy_config/dynamic_routing_overlay_provider.h	42	DynamicRoutingOverlayProvider::RemoveDynamicRoutingOverlayObserver	remove_dynamic_routing_overlay_observer
+components/proxy_config/dynamic_routing_overlay_provider.h	42	DynamicRoutingOverlayProvider::GetDynamicRoutingConfig	get_dynamic_routing_config
+components/proxy_config/dynamic_routing_overlay_provider.h	42	ScopedObservationTraits< proxy_config::DynamicRoutingOverlayProvider, proxy_config::DynamicRoutingOverlayProvider::Observer>::AddObserver	DynamicRoutingOverlayScopedObservationTraits::add_observer
+components/proxy_config/dynamic_routing_overlay_provider.h	42	ScopedObservationTraits< proxy_config::DynamicRoutingOverlayProvider, proxy_config::DynamicRoutingOverlayProvider::Observer>::RemoveObserver	DynamicRoutingOverlayScopedObservationTraits::remove_observer
+components/web_distiller/core/web_distiller_switches.h	26	(file)	ENABLE_DISTILLABILITY_SERVICE, ENABLE_WEB_DISTILLER, DISTILLER_HEURISTICS, READER_MODE_FEEDBACK, distiller_heuristics, READER_MODE_DISCOVERABILITY_PARAM_NAME, READER_MODE_OFFER_IN_SETTINGS
+components/web_distiller/core/web_distiller_switches.cc	16	(file)	ENABLE_DISTILLABILITY_SERVICE, ENABLE_WEB_DISTILLER, DISTILLER_HEURISTICS, READER_MODE_FEEDBACK, distiller_heuristics, READER_MODE_DISCOVERABILITY_PARAM_NAME, READER_MODE_OFFER_IN_SETTINGS
+components/safety_check/features.h	20	(file)	SAFETY_HUB, BACKGROUND_PASSWORD_CHECK_INTERVAL, PASSWORD_CHECK_OVERDUE_INTERVAL, PASSWORD_CHECK_*_WEIGHT
+components/safety_check/features.cc	23	(file)	SAFETY_HUB, BACKGROUND_PASSWORD_CHECK_INTERVAL, PASSWORD_CHECK_OVERDUE_INTERVAL, PASSWORD_CHECK_*_WEIGHT
+components/browsing_data/content/shared_worker_info.h	23	(file)	SharedWorkerInfo, SharedWorkerSameSiteCookies
+components/browsing_data/content/shared_worker_info.cc	21	(file)	SharedWorkerInfo
+components/browsing_data/content/shared_worker_info.cc	21	SharedWorkerInfo::SharedWorkerInfo	SharedWorkerInfo::new
+components/browsing_data/content/shared_worker_info.cc	21	SharedWorkerInfo::operator<	SharedWorkerInfo::less_than
+components/application_locale_storage/application_locale_storage.h	23	(file)	ApplicationLocaleStorage, LanguageTagType
+components/application_locale_storage/application_locale_storage.cc	23	(file)	ApplicationLocaleStorage
+components/application_locale_storage/application_locale_storage.cc	23	ApplicationLocaleStorage::ApplicationLocaleStorage	ApplicationLocaleStorage::new
+components/application_locale_storage/application_locale_storage.cc	23	ApplicationLocaleStorage::GetTag	ApplicationLocaleStorage::get_tag
+components/application_locale_storage/application_locale_storage.cc	23	ApplicationLocaleStorage::SetTag	ApplicationLocaleStorage::set_tag
+components/application_locale_storage/application_locale_storage.cc	23	ApplicationLocaleStorage::RegisterOnLocaleChangedCallback	ApplicationLocaleStorage::register_on_locale_changed_callback
+components/openscreen_platform/socket_factory.h	14	(file)	SocketFactoryGetter, Callback
+components/openscreen_platform/socket_factory.cc	32	(file)	SocketFactoryGetter
+components/openscreen_platform/socket_factory.cc	32	GetInstance	SocketFactoryGetter
+components/openscreen_platform/socket_factory.cc	32	Set	SocketFactoryGetter::set
+components/openscreen_platform/socket_factory.cc	32	Clear	SocketFactoryGetter::clear
+components/openscreen_platform/socket_factory.cc	32	IsSet	SocketFactoryGetter::is_set
+components/openscreen_platform/socket_factory.cc	32	GetSocketFactory	SocketFactoryGetter::get_socket_factory
+components/page_info/core/page_info_action.h	42	(file)	PageInfoAction
+components/page_info/core/page_info_action.cc	4	(file)	WEBSITE_SETTINGS_ACTION_HISTOGRAM
+components/global_media_controls/media_item_manager_impl.cc	218	(file)	COUNT_HISTOGRAM_NAME, check_some, MediaItemManagerImpl, ObserverList-based observers, the tests
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManager::Create	create
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::MediaItemManagerImpl	MediaItemManagerImpl::new
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::~MediaItemManagerImpl	builtin Drop
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::AddObserver	add_observer
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::RemoveObserver	remove_observer
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::AddItemProducer	add_item_producer
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::RemoveItemProducer	remove_item_producer
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::ShowItem	show_item
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HideItem	hide_item
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::RefreshItem	refresh_item
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::OnItemsChanged	on_items_changed
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::SetDialogDelegate	set_dialog_delegate
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::SetDialogDelegateForId	set_dialog_delegate_for_id
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::FocusDialog	focus_dialog
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HideDialog	hide_dialog
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HasActiveItems	has_active_items
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HasFrozenItems	has_frozen_items
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HasOpenDialog	has_open_dialog
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::GetActiveItemIds	get_active_item_ids
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::ShowMediaItemUI	show_media_item_ui
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::GetItem	get_item
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::GetItemProducer	get_item_producer
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::SetDialogDelegateCommon	set_dialog_delegate_common
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::HasOpenDialogForItem	has_open_dialog_for_item
+components/global_media_controls/media_item_manager_impl.cc	218	MediaItemManagerImpl::GetWeakPtr	get_weak_ptr
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	(file)	FPOP_GET_FACS_URL, FPOP_UPDATE_FACS_URL, FPOP_SHOULD_SHOW_MOBILE_CONSENT_FLOW_URL, MAX_RESPONSE_SIZE, FPOP_TRAFFIC_ANNOTATION (its policy text is not ported), FootprintsMessages; the log lines of DLOG and LOG are not written
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopService::Create	create
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::FpopServiceImpl	FpopServiceImpl::new
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::~FpopServiceImpl	builtin Drop
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::GetFacs	get_facs
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::OnGetFacsResponse	get_facs
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::UpdateActivityControlsSettings	update_activity_controls_settings
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::OnUpdateActivityControlsSettingsResponse	update_activity_controls_settings
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::RequestAccessToken	request_access_token
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::OnAccessTokenFetched	on_access_token_fetched
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::SendRequest	send_request
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::ShouldShowMobileConsentFlow	should_show_mobile_consent_flow
+components/contextual_search/footprints/internal/fpop_service_impl.cc	316	FpopServiceImpl::OnShouldShowMobileConsentFlowResponse	should_show_mobile_consent_flow

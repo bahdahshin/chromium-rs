@@ -1,0 +1,163 @@
+# C++ file	lines	function	in Rust
+third_party/blink/renderer/core/editing/commands/editor_command_names.h	146	(file)	constant FOR_EACH_BLINK_EDITING_COMMAND_NAME, in the order of the C++ list
+third_party/blink/renderer/core/editing/finder/find_options.h	78	(file)	type FindOptions with its methods
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsCaseInsensitive	is_case_insensitive
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetCaseInsensitive	set_case_insensitive
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsBackwards	is_backwards
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetBackwards	set_backwards
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsWrappingAround	is_wrapping_around
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetWrappingAround	set_wrapping_around
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsStartingInSelection	is_starting_in_selection
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetStartingInSelection	set_starting_in_selection
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsWholeWord	is_whole_word
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetWholeWord	set_whole_word
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsRubySupported	is_ruby_supported
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetRubySupported	set_ruby_supported
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::RequireWordBoundedStart	require_word_bounded_start
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetRequireWordBoundedStart	set_require_word_bounded_start
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::RequireWordBoundedEnd	require_word_bounded_end
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetRequireWordBoundedEnd	set_require_word_bounded_end
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::AllowOverlapMatches	allow_overlap_matches
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetAllowOverlapMatches	set_allow_overlap_matches
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::MatchAcrossIgnoredNodes	match_across_ignored_nodes
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetMatchAcrossIgnoredNodes	set_match_across_ignored_nodes
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::IsSymmetricDiacriticMatch	is_symmetric_diacritic_match
+third_party/blink/renderer/core/editing/finder/find_options.h	78	FindOptions::SetSymmetricDiacriticMatch	set_symmetric_diacritic_match
+third_party/blink/renderer/core/editing/forward.h	40	(file)	no code outside functions: forward declarations are not needed in Rust
+third_party/blink/renderer/core/html/collection_type.h	49	(file)	type CollectionType, constants and functions
+third_party/blink/renderer/core/html/collection_type.h	49	IsUnnamedHTMLCollectionType	is_unnamed_html_collection_type
+third_party/blink/renderer/core/html/collection_type.h	49	IsHTMLCollectionType	is_html_collection_type
+third_party/blink/renderer/core/html/collection_type.h	49	IsLiveNodeListType	is_live_node_list_type
+third_party/blink/renderer/core/layout/layout_invalidation_reason.h	37	(file)	module layout_invalidation_reason: constants and type alias
+third_party/blink/renderer/core/layout/layout_invalidation_reason.cc	32	(file)	module layout_invalidation_reason: the string values of the constants
+third_party/blink/renderer/core/loader/frame_loader_types.h	45	(file)	enums of the frame loader
+third_party/blink/renderer/core/view_transition/view_transition_skip_reason.h	29	(file)	enum ViewTransitionSkipReason and MAX_VALUE
+third_party/blink/renderer/core/view_transition/view_transition_skip_reason.cc	47	(file)	function skip_reason_to_string, with the enum
+third_party/blink/renderer/core/view_transition/view_transition_skip_reason.cc	47	SkipReasonToString	skip_reason_to_string
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	(file)	type VideoTrackAdapterSettings with its methods
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::target_size	target_size
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::target_width	target_width
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::target_height	target_height
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::min_aspect_ratio	min_aspect_ratio
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::max_aspect_ratio	max_aspect_ratio
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::max_frame_rate	max_frame_rate
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.h	43	VideoTrackAdapterSettings::set_max_frame_rate	set_max_frame_rate
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.cc	40	(file)	constructors of VideoTrackAdapterSettings
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.cc	40	VideoTrackAdapterSettings::VideoTrackAdapterSettings	builtin Default
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.cc	40	VideoTrackAdapterSettings::VideoTrackAdapterSettings	with_target_size
+third_party/blink/renderer/modules/mediastream/video_track_adapter_settings.cc	40	VideoTrackAdapterSettings::VideoTrackAdapterSettings	new
+third_party/blink/renderer/modules/peerconnection/peer_connection_features.h	19	(file)	constants: the WebRTC features, declared
+third_party/blink/renderer/modules/peerconnection/peer_connection_features.cc	19	(file)	constants: the WebRTC features, with their defaults
+third_party/blink/renderer/modules/webgl/webgl_extension_name.h	68	(file)	enum WebGLExtensionName
+third_party/blink/renderer/platform/audio/audio_channel.h	48	(file)	type AudioChannel with its methods
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::AudioChannel	new
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::Set	set
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::length	length
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::MutableSpan	mutable_span
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::Span	span
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::Zero	zero
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::ClearSilentFlag	clear_silent_flag
+third_party/blink/renderer/platform/audio/audio_channel.h	48	AudioChannel::IsSilent	is_silent
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	(file)	methods of AudioChannel
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::TryAllocate	try_allocate
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::ResizeSmaller	resize_smaller
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::Scale	scale
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::CopyFrom	copy_from
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::CopyFromRange	copy_from_range
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::SumFrom	sum_from
+third_party/blink/renderer/platform/audio/audio_channel.cc	77	AudioChannel::MaxAbsValue	max_abs_value
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.h	30	(file)	type ScrollbarThemeSettings: its access list is not enforced
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	(file)	thread-local settings of ScrollbarThemeSettings
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::SetMockScrollbarsEnabled	set_mock_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::MockScrollbarsEnabled	mock_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::SetOverlayScrollbarsEnabled	set_overlay_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::OverlayScrollbarsEnabled	overlay_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::SetFluentScrollbarsEnabled	set_fluent_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::FluentScrollbarsEnabled	fluent_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::SetDesktopAndroidScrollbarsEnabled	set_desktop_android_scrollbars_enabled
+third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.cc	31	ScrollbarThemeSettings::DesktopAndroidScrollbarsEnabled	desktop_android_scrollbars_enabled
+third_party/blink/renderer/platform/instrumentation/memory_coordinator/memory_consumer_registration.h	23	(file)	type MemoryConsumerRegistration, generic over the registration
+third_party/blink/renderer/platform/instrumentation/memory_coordinator/memory_consumer_registration.cc	19	(file)	methods of MemoryConsumerRegistration
+third_party/blink/renderer/platform/instrumentation/memory_coordinator/memory_consumer_registration.cc	19	MemoryConsumerRegistration::MemoryConsumerRegistration	new
+third_party/blink/renderer/platform/instrumentation/memory_coordinator/memory_consumer_registration.cc	19	MemoryConsumerRegistration::~MemoryConsumerRegistration	MemoryConsumerRegistration::drop
+third_party/blink/renderer/platform/instrumentation/memory_coordinator/memory_consumer_registration.cc	19	MemoryConsumerRegistration::Dispose	dispose
+third_party/blink/renderer/platform/loader/mixed_content.h	15	(file)	type MixedContent helpers: enums CheckModeForPlugin and MixedContentContextType
+third_party/blink/renderer/platform/loader/mixed_content.cc	59	(file)	function context_type_from_request_context
+third_party/blink/renderer/platform/loader/mixed_content.cc	59	MixedContent::ContextTypeFromRequestContext	context_type_from_request_context
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.h	34	(file)	type VoiceIsolationEffortStatsAccumulator, not Clone
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	(file)	methods of VoiceIsolationEffortStatsAccumulator
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::Update	update
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::UpdateWithoutAudioFlow	update_without_audio_flow
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::Absorb	absorb
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::Reset	reset
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::latest	latest
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::average	average
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::minimum	minimum
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::maximum	maximum
+third_party/blink/renderer/platform/mediastream/voice_isolation_effort_stats_accumulator.cc	83	VoiceIsolationEffortStatsAccumulator::MergeEffortExtremes	merge_effort_extremes
+third_party/blink/renderer/platform/region_capture_crop_id.h	13	(file)	type RegionCaptureCropId, a newtype of Token
+third_party/blink/renderer/platform/region_capture_crop_id.cc	37	(file)	functions guid_to_token and token_to_guid, with UUIDs as text
+third_party/blink/renderer/platform/region_capture_crop_id.cc	37	GUIDToToken	guid_to_token
+third_party/blink/renderer/platform/region_capture_crop_id.cc	37	TokenToGUID	token_to_guid
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	(file)	trait SingleThreadTaskRunner, Location, DelayPolicy, DelayedTaskHandle, and the wrapper methods
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::PostDelayedTask	post_delayed_task
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::PostNonNestableDelayedTask	post_non_nestable_delayed_task
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::PostCancelableDelayedTask	post_cancelable_delayed_task
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::PostCancelableDelayedTaskAt	post_cancelable_delayed_task_at
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::PostDelayedTaskAt	post_delayed_task_at
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.h	72	BlinkSchedulerSingleThreadTaskRunner::RunsTasksInCurrentSequence	runs_tasks_in_current_sequence
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	(file)	the wrapper and its deleter helper
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	DeleteHelper::DeleteHelper	new
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	DeleteHelper::Delete	run_delete
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	DeleteHelper::~DeleteHelper	DeleteHelper::drop
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	DeleteOrReleaseSoonImpl	delete_or_release_soon_impl
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	BlinkSchedulerSingleThreadTaskRunner::BlinkSchedulerSingleThreadTaskRunner	new
+third_party/blink/renderer/platform/scheduler/common/blink_scheduler_single_thread_task_runner.cc	86	BlinkSchedulerSingleThreadTaskRunner::DeleteOrReleaseSoonInternal	delete_or_release_soon_internal
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.h	55	(file)	type ProcessTimeOverrideCoordinator, ScopedOverride
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.h	55	ProcessTimeOverrideCoordinator::ScopedOverride::ScheduleWork	schedule_work
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	(file)	the coordinator functions, with a thread-local instance
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::ScopedOverride::ScopedOverride	new
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::ScopedOverride::~ScopedOverride	ScopedOverride::drop
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::ScopedOverride::TryAdvancingTime	try_advancing_time
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::ScopedOverride::NowTicks	now_ticks
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::Instance	instance
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::CreateOverride	create_override
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::RegisterOverride	register_override
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::UnregisterOverride	unregister_override
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::EnableOverride	enable_override
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::DisableOverride	disable_override
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::TryAdvancingTime	try_advancing_time_for
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::CurrentTime	current_time
+third_party/blink/renderer/platform/scheduler/common/process_time_override_coordinator.cc	116	ProcessTimeOverrideCoordinator::CurrentTicks	current_ticks
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	(file)	type SchedulerHelper, traits SchedulerDelegate and SequenceManager
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::DefaultTaskRunner	default_task_runner
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::ControlTaskRunner	control_task_runner
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::IsShutdown	is_shutdown
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::CheckOnValidThread	check_on_valid_thread
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::Observer::OnBeginNestedRunLoop	on_begin_nested_run_loop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::Observer::OnExitNestedRunLoop	on_exit_nested_run_loop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::IsInNestedRunloop	is_in_nested_runloop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.h	79	SchedulerHelper::ShutdownAllQueues	shutdown_all_queues
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	(file)	methods of SchedulerHelper
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::SchedulerHelper	new
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::InitDefaultTaskQueue	init_default_task_queue
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::AttachToCurrentThread	attach_to_current_thread
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::~SchedulerHelper	SchedulerHelper::drop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::Shutdown	shutdown
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::SetWorkBatchSizeForTesting	set_work_batch_size_for_testing
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::GetAndClearSystemIsQuiescentBit	get_and_clear_system_is_quiescent_bit
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::AddTaskObserver	add_task_observer
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::RemoveTaskObserver	remove_task_observer
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::AddTaskTimeObserver	add_task_time_observer
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::RemoveTaskTimeObserver	remove_task_time_observer
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::SetObserver	set_observer
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::ReclaimMemory	reclaim_memory
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::GetNextWakeUp	get_next_wake_up
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::SetTimeDomain	set_time_domain
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::ResetTimeDomain	reset_time_domain
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::OnBeginNestedRunLoop	on_begin_nested_run_loop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::OnExitNestedRunLoop	on_exit_nested_run_loop
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::GetClock	get_clock
+third_party/blink/renderer/platform/scheduler/common/scheduler_helper.cc	130	SchedulerHelper::NowTicks	now_ticks
+third_party/blink/renderer/platform/wtf/dynamic_annotations.h	23	(file)	macro wtf_annotate_benign_race: expands to nothing, as in the default build
+third_party/blink/renderer/platform/wtf/dynamic_annotations.cc	21	(file)	no code in the default build: the annotation functions are only compiled with DYNAMIC_ANNOTATIONS_ENABLED

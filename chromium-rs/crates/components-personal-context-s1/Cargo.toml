@@ -1,0 +1,54 @@
+[package]
+name = "components-personal-context-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/personal_context/core/network"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-critical-actions-s1 = { path = "../components-critical-actions-s1" }
+components-enterprise-s4 = { path = "../components-enterprise-s4" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-metrics-s3 = { path = "../components-metrics-s3" }
+components-offline-pages-s1 = { path = "../components-offline-pages-s1" }
+components-page-content-annotations-s1 = { path = "../components-page-content-annotations-s1" }
+components-page-load-metrics-s1 = { path = "../components-page-load-metrics-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-reporting-s2 = { path = "../components-reporting-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+extensions-common-s1 = { path = "../extensions-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }

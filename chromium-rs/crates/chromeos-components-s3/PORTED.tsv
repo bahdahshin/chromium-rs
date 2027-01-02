@@ -1,0 +1,156 @@
+# C++ file	lines	function	in Rust
+chromeos/components/cdm_factory_daemon/cdm_factory_daemon_proxy.h	23	(file)	CdmFactoryDaemonProxy, BrowserCdmFactory (no methods)
+chromeos/components/cdm_factory_daemon/cdm_factory_daemon_proxy.cc	12	(file)	CdmFactoryDaemonProxy
+chromeos/components/cdm_factory_daemon/cdm_factory_daemon_proxy.cc	12	CdmFactoryDaemonProxy::CdmFactoryDaemonProxy	CdmFactoryDaemonProxy::new
+chromeos/components/cdm_factory_daemon/cdm_factory_daemon_proxy.cc	12	CdmFactoryDaemonProxy::BindReceiver	CdmFactoryDaemonProxy::bind_receiver
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	(file)	ChromeOsCdmContext
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::GetHwKeyData	ChromeOsCdmContext::get_hw_key_data
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::GetHwConfigData	ChromeOsCdmContext::get_hw_config_data
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::GetScreenResolutions	ChromeOsCdmContext::get_screen_resolutions
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::GetCdmContextRef	ChromeOsCdmContext::get_cdm_context_ref
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::UsingArcCdm	ChromeOsCdmContext::using_arc_cdm
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::IsRemoteCdm	ChromeOsCdmContext::is_remote_cdm
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::AllocateSecureBuffer	ChromeOsCdmContext::allocate_secure_buffer
+chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h	50	ChromeOsCdmContext::ParseEncryptedSliceHeader	ChromeOsCdmContext::parse_encrypted_slice_header
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.h	38	(file)	CdmKeyInformationStructTraits
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.h	38	StructTraits<chromeos::cdm::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::key_id	CdmKeyInformationStructTraits::key_id
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.h	38	StructTraits<chromeos::cdm::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::status	CdmKeyInformationStructTraits::status
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.h	38	StructTraits<chromeos::cdm::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>::system_code	CdmKeyInformationStructTraits::system_code
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.cc	63	(file)	CdmKeyStatusEnumTraits
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.cc	63	EnumTraits::ToMojom	CdmKeyStatusEnumTraits::to_mojom
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.cc	63	EnumTraits::FromMojom	CdmKeyStatusEnumTraits::from_mojom
+chromeos/components/cdm_factory_daemon/mojom/cdm_key_information_mojom_traits.cc	63	StructTraits<chromeos::cdm::mojom::CdmKeyInformationDataView, std::unique_ptr<media::CdmKeyInformation>>:: Read	CdmKeyInformationStructTraits::read
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	(file)	EncryptionPatternStructTraits
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::EncryptionPatternDataView, ::media::EncryptionPattern>::crypt_byte_block	EncryptionPatternStructTraits::crypt_byte_block
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::EncryptionPatternDataView, ::media::EncryptionPattern>::skip_byte_block	EncryptionPatternStructTraits::skip_byte_block
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::SubsampleEntryDataView, ::media::SubsampleEntry>::clear_bytes	SubsampleEntryStructTraits::clear_bytes
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::SubsampleEntryDataView, ::media::SubsampleEntry>::cipher_bytes	SubsampleEntryStructTraits::cipher_bytes
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::IsNull	DecryptConfigStructTraits::is_null
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::SetToNull	DecryptConfigStructTraits::set_to_null
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::encryption_scheme	DecryptConfigStructTraits::encryption_scheme
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::key_id	DecryptConfigStructTraits::key_id
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::iv	DecryptConfigStructTraits::iv
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::subsamples	DecryptConfigStructTraits::subsamples
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.h	91	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>::encryption_pattern	DecryptConfigStructTraits::encryption_pattern
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	(file)	DecryptStatusEnumTraits
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	EnumTraits::ToMojom	DecryptStatusEnumTraits::to_mojom
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	EnumTraits::FromMojom	DecryptStatusEnumTraits::from_mojom
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	EnumTraits::ToMojom	EncryptionSchemeEnumTraits::to_mojom
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	EnumTraits::FromMojom	EncryptionSchemeEnumTraits::from_mojom
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	StructTraits:: Read	EncryptionPatternStructTraits::read
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	StructTraits:: Read	SubsampleEntryStructTraits::read
+chromeos/components/cdm_factory_daemon/mojom/decrypt_config_mojom_traits.cc	101	StructTraits<chromeos::cdm::mojom::DecryptConfigDataView, std::unique_ptr<media::DecryptConfig>>:: Read	DecryptConfigStructTraits::read
+chromeos/components/cdm_factory_daemon/remote_cdm_context.h	68	(file)	RemoteCdmContext, HandleFds, CdmContext and ChromeOsCdmContext impls
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	(file)	remote_cdm_context module
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContextRef::GetCdmContext	RemoteCdmContextRef::get_cdm_context
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::MojoSequenceState	MojoSequenceState (fields set in RemoteCdmContext::new)
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::~MojoSequenceState	MojoSequenceState::drop
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::GetCdmContextForOOPVD	MojoSequenceState::cdm_context_for_oopvd
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::RegisterEventCB	CdmContext::register_event_cb for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::DeleteOnCorrectSequence	MojoSequenceState::drop
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::MojoSequenceState::EventCallback	EventCallbackTarget::event_callback
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::RemoteCdmContext	RemoteCdmContext::new
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::RegisterEventCB	CdmContext::register_event_cb for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::~RemoteCdmContext	RemoteCdmContext::drop
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetDecryptor	CdmContext::get_decryptor for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetChromeOsCdmContext	CdmContext::get_chrome_os_cdm_context for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetHwKeyData	ChromeOsCdmContext::get_hw_key_data for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetHwConfigData	ChromeOsCdmContext::get_hw_config_data for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetScreenResolutions	ChromeOsCdmContext::get_screen_resolutions for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::AllocateSecureBuffer	ChromeOsCdmContext::allocate_secure_buffer for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::ParseEncryptedSliceHeader	ChromeOsCdmContext::parse_encrypted_slice_header for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::GetCdmContextRef	ChromeOsCdmContext::get_cdm_context_ref for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::UsingArcCdm	ChromeOsCdmContext::using_arc_cdm for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::IsRemoteCdm	ChromeOsCdmContext::is_remote_cdm for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::Decrypt	Decryptor::decrypt for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::OnDecryptVideoBufferDone	on_decrypt_video_buffer_done
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::CancelDecrypt	Decryptor::cancel_decrypt for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::InitializeAudioDecoder	Decryptor::initialize_audio_decoder for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::InitializeVideoDecoder	Decryptor::initialize_video_decoder for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::DecryptAndDecodeAudio	Decryptor::decrypt_and_decode_audio for RemoteCdmContext (panics, as NOTREACHED)
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::DecryptAndDecodeVideo	Decryptor::decrypt_and_decode_video for RemoteCdmContext (panics, as NOTREACHED)
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::ResetDecoder	Decryptor::reset_decoder for RemoteCdmContext (panics, as NOTREACHED)
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::DeinitializeDecoder	Decryptor::deinitialize_decoder for RemoteCdmContext
+chromeos/components/cdm_factory_daemon/remote_cdm_context.cc	204	RemoteCdmContext::CanAlwaysDecrypt	Decryptor::can_always_decrypt for RemoteCdmContext
+chromeos/components/sensors/ash/sensor_hal_dispatcher.h	41	(file)	SensorHalDispatcher, SensorHalServer, SensorHalClient, SensorService, ServiceManagerProxy, ServiceManagerConnection
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	(file)	sensor_hal_dispatcher module
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::Initialize	SensorHalDispatcher::initialize
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::Shutdown	SensorHalDispatcher::shutdown
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::GetInstance	SensorHalDispatcher::get_instance
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::RegisterServer	SensorHalDispatcher::register_server
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::RegisterClient	SensorHalDispatcher::register_client
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::SensorHalDispatcher	SensorHalDispatcher::new
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::TryToEstablishMojoChannelByServiceManager	SensorHalDispatcher::try_to_establish_mojo_channel_by_service_manager
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::OnServiceEvent	SensorHalDispatcher::on_service_event
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::~SensorHalDispatcher	SensorHalDispatcher::drop
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::QueryCallback	SensorHalDispatcher::query_callback
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::OnIioSensorServiceRegistered	SensorHalDispatcher::on_iio_sensor_service_registered
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::EstablishMojoChannel	SensorHalDispatcher::establish_mojo_channel
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::OnSensorHalServerDisconnect	SensorHalDispatcher::on_sensor_hal_server_disconnect
+chromeos/components/sensors/ash/sensor_hal_dispatcher.cc	156	SensorHalDispatcher::OnSensorHalClientDisconnect	SensorHalDispatcher::on_sensor_hal_client_disconnect
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	(file)	MahiMediaAppContentManager
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::active_client_id	MahiMediaAppContentManager::active_client_id
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::GetFileName	MahiMediaAppContentManager::get_file_name
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::GetContent	MahiMediaAppContentManager::get_content
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::OnMahiContextMenuClicked	MahiMediaAppContentManager::on_mahi_context_menu_clicked
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::AddClient	MahiMediaAppContentManager::add_client
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::RemoveClient	MahiMediaAppContentManager::remove_client
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::ObservingWindow	MahiMediaAppContentManager::observing_window
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::ActivateClientWindow	MahiMediaAppContentManager::activate_client_window
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::SetSelectedText	MahiMediaAppContentManager::set_selected_text
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.h	59	MahiMediaAppContentManager::GetSelectedText	MahiMediaAppContentManager::get_selected_text
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	(file)	MahiMediaAppContentManagerRegistration
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	MahiMediaAppContentManager::Get	get
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	MahiMediaAppContentManager::MahiMediaAppContentManager	MahiMediaAppContentManagerRegistration::new
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	MahiMediaAppContentManager::~MahiMediaAppContentManager	MahiMediaAppContentManagerRegistration::drop
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	ScopedMahiMediaAppContentManagerSetter::ScopedMahiMediaAppContentManagerSetter	ScopedMahiMediaAppContentManagerSetter::new
+chromeos/components/mahi/public/cpp/mahi_media_app_content_manager.cc	37	ScopedMahiMediaAppContentManagerSetter:: ~ScopedMahiMediaAppContentManagerSetter	ScopedMahiMediaAppContentManagerSetter::drop
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	(file)	QuickAnswersController
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::SetClient	QuickAnswersController::set_client
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::GetClient	QuickAnswersController::get_client
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::DismissQuickAnswers	QuickAnswersController::dismiss_quick_answers
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::GetQuickAnswersDelegate	QuickAnswersController::get_quick_answers_delegate
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::GetQuickAnswersVisibility	QuickAnswersController::get_quick_answers_visibility
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.h	30	QuickAnswersController::SetVisibility	QuickAnswersController::set_visibility
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.cc	16	(file)	QuickAnswersControllerRegistration
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.cc	16	QuickAnswersController::QuickAnswersController	QuickAnswersControllerRegistration::new
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.cc	16	QuickAnswersController::~QuickAnswersController	QuickAnswersControllerRegistration::drop
+chromeos/components/quick_answers/public/cpp/controller/quick_answers_controller.cc	16	QuickAnswersController::Get	get
+chromeos/components/quick_answers/public/cpp/quick_answers_prefs.h	27	(file)	ConsentStatus
+chromeos/components/quick_answers/public/cpp/quick_answers_prefs.cc	15	(file)	register_profile_prefs
+chromeos/components/quick_answers/public/cpp/quick_answers_prefs.cc	15	RegisterProfilePrefs	register_profile_prefs
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.h	23	(file)	ScannerFeedbackInfoGuard
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	(file)	SupportsUserData
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	BrowserContextData::GetForBrowserContext	get_for_browser_context
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	BrowserContextData::CreateOrGetForBrowserContext	create_or_get_for_browser_context
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	SetScannerFeedbackInfoForBrowserContext	set_scanner_feedback_info_for_browser_context
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	GetScannerFeedbackInfoForBrowserContext	with_scanner_feedback_info_for_browser_context
+ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.cc	88	TakeScannerFeedbackInfoForBrowserContext	take_scanner_feedback_info_for_browser_context
+ash/webui/scanning/mojom/scanning_mojom_traits.h	48	(file)	lorgnette, mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	(file)	color_mode_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	AreaSupportsPageSize	area_supports_page_size
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	GetSupportedPageSizes	get_supported_page_sizes
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	SetScanRegion	set_scan_region
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::ToMojom	color_mode_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::FromMojom	color_mode_from_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::ToMojom	source_type_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::FromMojom	source_type_from_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::ToMojom	file_type_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::FromMojom	file_type_from_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::ToMojom	scan_result_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	EnumTraits::FromMojom	scan_result_from_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	StructTraits:: ToMojom	scanner_capabilities_to_mojom
+ash/webui/scanning/mojom/scanning_mojom_traits.cc	281	StructTraits::ToMojom	scan_settings_from_mojom
+ash/webui/scanning/scanning_metrics_handler.h	20	(file)	ScanningMetricsHandler
+ash/webui/scanning/scanning_metrics_handler.cc	92	(file)	ScanningMetricsHandler
+ash/webui/scanning/scanning_metrics_handler.cc	92	ScanningMetricsHandler::RegisterMessages	ScanningMetricsHandler::register_messages
+ash/webui/scanning/scanning_metrics_handler.cc	92	ScanningMetricsHandler::HandleRecordNumScanSettingChanges	HandlerCore::handle_record_num_scan_setting_changes
+ash/webui/scanning/scanning_metrics_handler.cc	92	ScanningMetricsHandler::HandleRecordScanCompleteAction	HandlerCore::handle_record_scan_complete_action
+ash/webui/scanning/scanning_metrics_handler.cc	92	ScanningMetricsHandler::HandleRecordScanJobSettings	HandlerCore::handle_record_scan_job_settings
+ash/webui/scanning/scanning_metrics_handler.cc	92	ScanningMetricsHandler::HandleRecordNumCompletedScans	HandlerCore::handle_record_num_completed_scans
+ash/constants/devicetype.h	13	(file)	get_device_bluetooth_name
+ash/constants/devicetype.cc	45	(file)	device_type_to_string
+ash/constants/devicetype.cc	45	GetDeviceBluetoothName	get_device_bluetooth_name
+ash/constants/devicetype.cc	45	DeviceTypeToString	device_type_to_string
+ash/constants/devicetype.cc	45	IsGoogleBrandedDevice	is_google_branded_device
+ash/constants/tray_background_view_catalog.h	35	(file)	TrayBackgroundViewCatalogName

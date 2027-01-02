@@ -1,0 +1,80 @@
+# C++ file	lines	function	in Rust
+media/base/video_codec_string_parsers.h	28	(file)	module video_codec_string_parsers (no constants or types in the header)
+media/base/video_codec_string_parsers.cc	893	(file)	module video_codec_string_parsers (ParsedAomCodecFields, in place of the anonymous namespace struct)
+media/base/video_codec_string_parsers.cc	893	IsDolbyVisionAVCCodecId	is_dolby_vision_avc_codec_id
+media/base/video_codec_string_parsers.cc	893	IsDolbyVisionHEVCCodecId	is_dolby_vision_hevc_codec_id
+media/base/video_codec_string_parsers.cc	893	IsDolbyVisionAV1CodecId	is_dolby_vision_av1_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseAomCodecFields	parse_aom_codec_fields
+media/base/video_codec_string_parsers.cc	893	ParseNewStyleVp9CodecID	parse_new_style_vp9_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseLegacyVp9CodecID	parse_legacy_vp9_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseAv1CodecId	parse_av1_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseAv2CodecId	parse_av2_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseAVCCodecId	parse_avc_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseHEVCCodecId	parse_hevc_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseDolbyVisionCodecId	parse_dolby_vision_codec_id
+media/base/video_codec_string_parsers.cc	893	ParseCodec	parse_codec
+media/base/video_codec_string_parsers.cc	893	StringToVideoCodec	string_to_video_codec
+media/base/video_codec_string_parsers.cc	893	TranslateLegacyAvc1CodecIds	translate_legacy_avc1_codec_ids
+media/midi/message_util.h	20	(file)	module message_util (the constants kSysExByte and the others)
+media/midi/message_util.cc	88	(file)	module message_util (SYS_EX_MESSAGE_SIZE_HISTOGRAM, the name of the histogram)
+media/midi/message_util.cc	88	GetMessageLength	get_message_length
+media/midi/message_util.cc	88	IsDataByte	is_data_byte
+media/midi/message_util.cc	88	IsSystemRealTimeMessage	is_system_real_time_message
+media/midi/message_util.cc	88	IsSystemMessage	is_system_message
+media/midi/message_util.cc	88	IsValidWebMIDIData	is_valid_web_midi_data
+media/midi/midi_manager.h	88	(file)	module midi_manager (kMaxPendingClientCount is MidiManager::MAX_PENDING_CLIENT_COUNT); the mojom types are in midi_service_mojom
+media/midi/midi_manager.h	88	MidiManagerClient::~MidiManagerClient	builtin Drop
+media/midi/midi_manager.h	88	MidiManagerClient::AddInputPort	add_input_port
+media/midi/midi_manager.h	88	MidiManagerClient::AddOutputPort	add_output_port
+media/midi/midi_manager.h	88	MidiManagerClient::SetInputPortState	set_input_port_state
+media/midi/midi_manager.h	88	MidiManagerClient::SetOutputPortState	set_output_port_state
+media/midi/midi_manager.h	88	MidiManagerClient::CompleteStartSession	complete_start_session
+media/midi/midi_manager.h	88	MidiManagerClient::ReceiveMidiData	receive_midi_data
+media/midi/midi_manager.h	88	MidiManagerClient::AccumulateMidiBytesSent	accumulate_midi_bytes_sent
+media/midi/midi_manager.h	88	MidiManagerClient::Detach	detach
+media/midi/midi_manager.h	88	MidiManager::service	MidiManager::service
+media/midi/midi_manager.cc	226	(file)	module midi_manager (the histogram names and the enums of Usage and SendReceiveUsage)
+media/midi/midi_manager.cc	226	ReportUsage	report_usage
+media/midi/midi_manager.cc	226	MidiManager::MidiManager	MidiManager::new
+media/midi/midi_manager.cc	226	MidiManager::~MidiManager	builtin Drop
+media/midi/midi_manager.cc	226	MidiManager::Create	missing Linux takes Create from midi_manager_alsa.cc, which no crate has; the fallback body is create_on_unsupported_platform
+media/midi/midi_manager.cc	226	MidiManager::StartSession	MidiManager::start_session
+media/midi/midi_manager.cc	226	MidiManager::EndSession	MidiManager::end_session
+media/midi/midi_manager.cc	226	MidiManager::HasOpenSession	MidiManager::has_open_session
+media/midi/midi_manager.cc	226	MidiManager::DispatchSendMidiData	MidiManager::dispatch_send_midi_data
+media/midi/midi_manager.cc	226	MidiManager::EndAllSessions	MidiManager::end_all_sessions
+media/midi/midi_manager.cc	226	MidiManager::GetBackendName	MidiManager::get_backend_name
+media/midi/midi_manager.cc	226	MidiManager::StartInitialization	MidiBackend::start_initialization
+media/midi/midi_manager.cc	226	MidiManager::CompleteInitialization	MidiManager::complete_initialization
+media/midi/midi_manager.cc	226	MidiManager::AddInputPort	MidiManager::add_input_port
+media/midi/midi_manager.cc	226	MidiManager::AddOutputPort	MidiManager::add_output_port
+media/midi/midi_manager.cc	226	MidiManager::SetInputPortState	MidiManager::set_input_port_state
+media/midi/midi_manager.cc	226	MidiManager::SetOutputPortState	MidiManager::set_output_port_state
+media/midi/midi_manager.cc	226	MidiManager::GetOutputPortState	MidiManager::get_output_port_state
+media/midi/midi_manager.cc	226	MidiManager::AccumulateMidiBytesSent	MidiManager::accumulate_midi_bytes_sent
+media/midi/midi_manager.cc	226	MidiManager::ReceiveMidiData	MidiManager::receive_midi_data
+media/midi/midi_manager.cc	226	MidiManager::GetClientCountForTesting	MidiManager::get_client_count_for_testing
+media/midi/midi_manager.cc	226	MidiManager::GetPendingClientCountForTesting	MidiManager::get_pending_client_count_for_testing
+media/midi/midi_service.h	110	(file)	module midi_service (the part that the manager needs)
+media/midi/midi_service.h	110	MidiService::ManagerFactory::ManagerFactory	builtin the trait has no constructor
+media/midi/midi_service.h	110	MidiService::ManagerFactory::~ManagerFactory	builtin Drop
+media/midi/midi_service.h	110	MidiService::ManagerFactory::Create	ManagerFactory::create
+media/midi/midi_service.h	110	MidiService::TimestampToTimeDeltaDelay	MidiService::timestamp_to_time_delta_delay
+media/midi/midi_service.h	110	MidiService::MidiService	MidiService::new (the default constructor is missing: it needs the platform ManagerFactory::Create, which is in midi_manager_alsa.cc on Linux)
+media/midi/midi_service.h	110	MidiService::~MidiService	builtin Drop
+media/midi/midi_service.h	110	MidiService::Shutdown	MidiService::shutdown
+media/midi/midi_service.h	110	MidiService::StartSession	MidiService::start_session
+media/midi/midi_service.h	110	MidiService::EndSession	MidiService::end_session
+media/midi/midi_service.h	110	MidiService::DispatchSendMidiData	MidiService::dispatch_send_midi_data
+media/midi/midi_service.h	110	MidiService::GetTaskRunner	missing threads of the platform managers, in task_service.cc, which no crate has
+media/midi/midi_service.h	110	MidiService::task_service	missing TaskService is in task_service.h and task_service.cc, which no crate has
+media/midi/midi_service.cc	115	(file)	module midi_service
+media/midi/midi_service.cc	115	MidiService::ManagerFactory::Create	missing Linux takes Create from midi_manager_alsa.cc, which no crate has; the fallback body is create_on_unsupported_platform
+media/midi/midi_service.cc	115	MidiService::TimestampToTimeDeltaDelay	MidiService::timestamp_to_time_delta_delay
+media/midi/midi_service.cc	115	MidiService::MidiService	missing the default constructor chooses the platform manager (see ManagerFactory::Create); the factory constructor is MidiService::new
+media/midi/midi_service.cc	115	MidiService::~MidiService	builtin Drop
+media/midi/midi_service.cc	115	MidiService::Shutdown	MidiService::shutdown
+media/midi/midi_service.cc	115	MidiService::StartSession	MidiService::start_session
+media/midi/midi_service.cc	115	MidiService::EndSession	MidiService::end_session
+media/midi/midi_service.cc	115	MidiService::DispatchSendMidiData	MidiService::dispatch_send_midi_data
+media/midi/midi_service.cc	115	MidiService::GetTaskRunner	missing threads of the platform managers, in task_service.cc, which no crate has

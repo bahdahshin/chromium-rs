@@ -1,0 +1,59 @@
+# C++ file	lines	function	in Rust
+chrome/browser/contextual_cueing/features.h	54	(file)	feature and parameter constants, TabListVisibility and TAB_LIST_VISIBILITY_OPTIONS in contextual_cueing_features.rs
+chrome/browser/contextual_cueing/features.cc	162	(file)	feature constants, parameter defaults and the options of kTabListVisibility in contextual_cueing_features.rs
+chrome/browser/devtools/devtools_file_system_indexer.h	87	(file)	DevToolsFileSystemIndexer, FileSystemIndexingJob, the callback types and IndexFileSystem in devtools_file_system_indexer.rs. The instance count is not ported, see lib.rs
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	(file)	constants and typedefs in devtools_file_system_indexer.rs (TRIGRAM_COUNT, MAX_READ_LENGTH, the markers). g_instance_count is not ported, see lib.rs
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	impl_task_runner	impl_poster
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	GetTrigramIndex	lock_index
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	TrigramCharForChar	trigram_char_for_char
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	TrigramAtIndex	trigram_at_index
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::Index	TrigramIndex::new
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::Reset	TrigramIndex::reset
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::EnsureInitialized	TrigramIndex::ensure_initialized
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::LastModifiedTimeForFile	TrigramIndex::last_modified_time_for_file
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::SetTrigramsForFile	TrigramIndex::set_trigrams_for_file
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::Search	TrigramIndex::search
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::GetFileId	TrigramIndex::get_file_id
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	Index::NormalizeVectors	TrigramIndex::normalize_vectors
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::FileSystemIndexingJob	FileSystemIndexingJob::new
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::Start	FileSystemIndexingJob::start
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::Stop	FileSystemIndexingJob::stop
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::StopOnImplSequence	FileSystemIndexingJob::stop_on_impl_sequence
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::CollectFilesToIndex	FileSystemIndexingJob::collect_files_to_index
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::IndexFiles	FileSystemIndexingJob::index_files and index_files_locked
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::ReadFromFile	FileSystemIndexingJob::read_from_file and read_from_file_locked
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::FinishFileIndexing	FileSystemIndexingJob::finish_file_indexing_locked
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::CloseFile	close_file
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::FileSystemIndexingJob::ReportWorked	FileSystemIndexingJob::report_worked_locked
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::DevToolsFileSystemIndexer	DevToolsFileSystemIndexer::new
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::~DevToolsFileSystemIndexer	DevToolsFileSystemIndexer::drop
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::IndexPath	DevToolsFileSystemIndexer::index_path
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::SearchInPath	DevToolsFileSystemIndexer::search_in_path
+chrome/browser/devtools/devtools_file_system_indexer.cc	463	DevToolsFileSystemIndexer::SearchInPathOnImplSequence	search_in_path_on_impl_sequence
+chrome/browser/dictation/metrics.h	94	(file)	histogram and action name constants, the enums with MAX_VALUE, and the histograms() and user_actions() accessors in dictation_metrics.rs
+chrome/browser/dictation/metrics.cc	69	(file)	no constants of its own; the names are in dictation_metrics.rs
+chrome/browser/dictation/metrics.cc	69	RecordDictationFirstRunExitStatus	record_dictation_first_run_exit_status
+chrome/browser/dictation/metrics.cc	69	RecordDictationIsEnabledOnProfileInit	record_dictation_is_enabled_on_profile_init
+chrome/browser/dictation/metrics.cc	69	RecordDictationPageContextEligibility	record_dictation_page_context_eligibility
+chrome/browser/dictation/metrics.cc	69	RecordDictationSessionStartSource	record_dictation_session_start_source
+chrome/browser/dictation/metrics.cc	69	RecordDictationSessionUrlCategory	record_dictation_session_url_category
+chrome/browser/dictation/metrics.cc	69	RecordDictationStreamStartTrigger	record_dictation_stream_start_trigger
+chrome/browser/dictation/metrics.cc	69	RecordDictationStreamExitStatus	record_dictation_stream_exit_status
+chrome/browser/dictation/metrics.cc	69	RecordDictationStreamStartLatency	record_dictation_stream_start_latency
+chrome/browser/dictation/metrics.cc	69	RecordDictationStreamAbandonedBeforeListening	record_dictation_stream_abandoned_before_listening
+chrome/browser/dictation/metrics.cc	69	RecordDictationTextCommitted	record_dictation_text_committed
+chrome/browser/dictation/metrics.cc	69	RecordDictationTextNone	record_dictation_text_none
+chrome/browser/glic/experimental_triggering/glic_experimental_triggering_types.h	175	(file)	structs, enums, capability names and callback types in glic_experimental_triggering_types.rs; the Android-only capability constants are not ported, see lib.rs
+chrome/browser/glic/experimental_triggering/glic_experimental_triggering_types.h	175	TaskUpdate::IsTerminalState	TaskUpdate::is_terminal_state
+chrome/browser/glic/experimental_triggering/glic_experimental_triggering_types.h	175	TaskUpdate::IsTerminal	TaskUpdate::is_terminal
+chrome/browser/glic/glic_enums.h	160	(file)	enums with their values and MAX_VALUE constants in glic_enums.rs
+chrome/browser/glic/glic_enums.cc	15	(file)	no constants of its own; the names of ClientLoadState are in its Display impl in glic_enums.rs
+chrome/browser/glic/glic_enums.cc	15	operator<<	ClientLoadState::fmt (Display)
+chrome/browser/glic/public/glic_api_metrics.h	157	(file)	GlicHostApiRequestId and GlicRequestEvent in glic_api_metrics.rs; the wrap functions and the latency helpers are there too
+chrome/browser/glic/public/glic_api_metrics.h	157	LogApiRequestCount	log_api_request_count and log_api_request_count_raw
+chrome/browser/glic/public/glic_api_metrics.h	157	WrapCallbackToLogApiRequestLatency	wrap_callback_to_log_api_request_latency
+chrome/browser/glic/public/glic_api_metrics.h	157	WrapCallbackToLogApiRequestWithLatency	wrap_callback_to_log_api_request_with_latency
+chrome/browser/glic/public/glic_api_metrics.cc	267	(file)	histogram names are written inline in glic_api_metrics.rs; the name table is GlicHostApiRequestId::as_str and from_raw
+chrome/browser/glic/public/glic_api_metrics.cc	267	ToString	GlicHostApiRequestId::as_str and to_string
+chrome/browser/glic/public/glic_api_metrics.cc	267	LogApiRequestCount	log_api_request_count and log_api_request_count_raw
+chrome/browser/glic/public/glic_api_metrics.cc	267	LogApiRequestLatency	log_api_request_latency

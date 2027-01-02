@@ -1,0 +1,158 @@
+# C++ file	lines	function	in Rust
+ui/events/ash/top_row_action_keys.h	41	(file)	TopRowActionKey enum and MAX_VALUE
+ui/events/ash/top_row_action_keys.cc	20	(file)	builtin no constants outside functions
+ui/events/ash/top_row_action_keys.cc	20	GetTopRowActionKeyName	get_top_row_action_key_name
+ui/events/event_switches.h	19	(file)	constants of event_switches
+ui/events/event_switches.cc	17	(file)	constants of event_switches
+ui/events/base_event_utils.h	22	(file)	builtin forward declarations only
+ui/events/base_event_utils.cc	52	(file)	MICROPHONE-free statics: NEXT_EVENT_ID, TICK_CLOCK, SYSTEM_KEY_MODIFIER_MASK_* constants
+ui/events/base_event_utils.cc	52	GetNextEventId	get_next_event_id
+ui/events/base_event_utils.cc	52	IsSystemKeyModifier	is_system_key_modifier
+ui/events/base_event_utils.cc	52	EventTimeForNow	event_time_for_now
+ui/events/base_event_utils.cc	52	SetEventTickClockForTesting	set_event_tick_clock_for_testing
+ui/events/base_event_utils.cc	52	EventTimeStampToSeconds	event_time_stamp_to_seconds
+ui/events/base_event_utils.cc	52	EventTimeStampFromSeconds	event_time_stamp_from_seconds
+ui/events/base_event_utils.cc	52	IsValidTimebase	is_valid_timebase
+ui/events/base_event_utils.cc	52	ValidateEventTimeClock	validate_event_time_clock
+ui/events/devices/device_util_linux.h	14	(file)	builtin forward declarations only
+ui/events/devices/device_util_linux.cc	49	(file)	builtin no constants outside functions
+ui/events/devices/device_util_linux.cc	49	GetInputPathInSys	get_input_path_in_sys
+ui/events/devices/device_util_linux.cc	49	GetInputDeviceTypeFromPath	get_input_device_type_from_path
+ui/events/devices/keyboard_device.h	32	(file)	KeyboardDevice struct
+ui/events/devices/keyboard_device.cc	34	(file)	builtin no constants outside functions
+ui/events/devices/keyboard_device.cc	34	KeyboardDevice::KeyboardDevice	KeyboardDevice::new
+ui/events/devices/keyboard_device.cc	34	KeyboardDevice::KeyboardDevice	KeyboardDevice::with_details
+ui/events/devices/keyboard_device.cc	34	KeyboardDevice::KeyboardDevice	KeyboardDevice::from_input_device
+ui/events/devices/microphone_mute_switch_monitor.h	30	(file)	MicrophoneMuteSwitchMonitor struct and Observer trait
+ui/events/devices/microphone_mute_switch_monitor.h	30	MicrophoneMuteSwitchMonitor::Observer::OnMicrophoneMuteSwitchValueChanged	Observer::on_microphone_mute_switch_value_changed
+ui/events/devices/microphone_mute_switch_monitor.h	30	MicrophoneMuteSwitchMonitor::microphone_mute_switch_on	MicrophoneMuteSwitchMonitor::microphone_mute_switch_on
+ui/events/devices/microphone_mute_switch_monitor.cc	24	(file)	INSTANCE (thread_local singleton)
+ui/events/devices/microphone_mute_switch_monitor.cc	24	MicrophoneMuteSwitchMonitor::Get	MicrophoneMuteSwitchMonitor::get
+ui/events/devices/microphone_mute_switch_monitor.cc	24	MicrophoneMuteSwitchMonitor::AddObserver	MicrophoneMuteSwitchMonitor::add_observer
+ui/events/devices/microphone_mute_switch_monitor.cc	24	MicrophoneMuteSwitchMonitor::RemoveObserver	MicrophoneMuteSwitchMonitor::remove_observer
+ui/events/devices/microphone_mute_switch_monitor.cc	24	MicrophoneMuteSwitchMonitor::SetMicrophoneMuteSwitchValue	MicrophoneMuteSwitchMonitor::set_microphone_mute_switch_value
+ui/events/event_target_iterator.h	37	(file)	EventTargetIterator trait and EventTargetIteratorPtrImpl
+ui/events/event_target_iterator.h	37	EventTargetIterator::~EventTargetIterator	builtin trait object drop
+ui/events/event_target_iterator.h	37	EventTargetIterator::GetNextTarget	EventTargetIterator::get_next_target
+ui/events/event_target_iterator.h	37	EventTargetIteratorPtrImpl::EventTargetIteratorPtrImpl	EventTargetIteratorPtrImpl::new
+ui/events/event_target_iterator.h	37	EventTargetIteratorPtrImpl::GetNextTarget	EventTargetIteratorPtrImpl::get_next_target
+ui/events/event_target_iterator.h	37	MakeEventTargetIterator	make_event_target_iterator
+ui/events/event_targeter.h	29	(file)	EventTargeter trait and EventSink trait
+ui/events/event_targeter.h	29	EventTargeter::FindTargetForEvent	EventTargeter::find_target_for_event
+ui/events/event_targeter.h	29	EventTargeter::FindNextBestTarget	EventTargeter::find_next_best_target
+ui/events/event_targeter.h	29	EventTargeter::GetWeakPtr	get_weak_ptr
+ui/events/event_targeter.cc	11	(file)	builtin no constants outside functions
+ui/events/event_targeter.cc	11	EventTargeter::GetNewEventSinkForEvent	EventTargeter::get_new_event_sink_for_event
+ui/events/gesture_detection/scale_gesture_listeners.h	25	(file)	ScaleGestureListener trait and ScaleGestureDetector marker trait
+ui/events/gesture_detection/scale_gesture_listeners.h	25	ScaleGestureListener::~ScaleGestureListener	builtin trait object drop
+ui/events/gesture_detection/scale_gesture_listeners.h	25	ScaleGestureListener::OnScale	ScaleGestureListener::on_scale
+ui/events/gesture_detection/scale_gesture_listeners.h	25	ScaleGestureListener::OnScaleBegin	ScaleGestureListener::on_scale_begin
+ui/events/gesture_detection/scale_gesture_listeners.h	25	ScaleGestureListener::OnScaleEnd	ScaleGestureListener::on_scale_end
+ui/events/gesture_detection/scale_gesture_listeners.cc	14	(file)	builtin no constants outside functions
+ui/events/gesture_detection/scale_gesture_listeners.cc	14	SimpleScaleGestureListener::OnScale	SimpleScaleGestureListener::on_scale
+ui/events/gesture_detection/scale_gesture_listeners.cc	14	SimpleScaleGestureListener::OnScaleBegin	SimpleScaleGestureListener::on_scale_begin
+ui/events/gesture_detection/scale_gesture_listeners.cc	14	SimpleScaleGestureListener::OnScaleEnd	SimpleScaleGestureListener::on_scale_end
+ui/events/ozone/device/device_event.h	39	(file)	DeviceType, ActionType and PropertyMap types, DeviceEvent struct
+ui/events/ozone/device/device_event.h	39	DeviceEvent::device_type	DeviceEvent::device_type
+ui/events/ozone/device/device_event.h	39	DeviceEvent::action_type	DeviceEvent::action_type
+ui/events/ozone/device/device_event.h	39	DeviceEvent::path	DeviceEvent::path
+ui/events/ozone/device/device_event.h	39	DeviceEvent::properties	DeviceEvent::properties
+ui/events/ozone/device/device_event.cc	12	(file)	builtin no constants outside functions
+ui/events/ozone/device/device_event.cc	12	DeviceEvent::DeviceEvent	DeviceEvent::new
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	(file)	HEATMAP_PALM_DETECTION, ModelId, CropHeatmap, TouchRecord, HeatmapPalmDetector trait
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	HeatmapPalmDetector::Start	HeatmapPalmDetector::start
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	HeatmapPalmDetector::IsPalm	HeatmapPalmDetector::is_palm
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	HeatmapPalmDetector::IsReady	HeatmapPalmDetector::is_ready
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	HeatmapPalmDetector::AddTouchRecord	HeatmapPalmDetector::add_touch_record
+ui/events/ozone/evdev/heatmap_palm_detector.h	47	HeatmapPalmDetector::RemoveTouch	HeatmapPalmDetector::remove_touch
+ui/events/ozone/evdev/heatmap_palm_detector.cc	28	(file)	INSTANCE (thread_local registration slot)
+ui/events/ozone/evdev/heatmap_palm_detector.cc	28	HeatmapPalmDetector::HeatmapPalmDetector	HeatmapPalmDetectorRegistration::new
+ui/events/ozone/evdev/heatmap_palm_detector.cc	28	HeatmapPalmDetector::~HeatmapPalmDetector	builtin Drop of HeatmapPalmDetectorRegistration
+ui/events/ozone/evdev/heatmap_palm_detector.cc	28	HeatmapPalmDetector::TouchRecord::TouchRecord	TouchRecord::new
+ui/events/ozone/evdev/heatmap_palm_detector.cc	28	HeatmapPalmDetector::GetInstance	get_instance
+ui/events/ozone/evdev/microphone_mute_key_metrics.h	52	(file)	KEY_MICMUTE, histogram name, MicrophoneMuteToggleDevices enum
+ui/events/ozone/evdev/microphone_mute_key_metrics.cc	192	(file)	vendor ids and usage codes as constants
+ui/events/ozone/evdev/microphone_mute_key_metrics.cc	192	MicrophoneMuteKeyMetrics::MicrophoneMuteKeyMetrics	MicrophoneMuteKeyMetrics::new
+ui/events/ozone/evdev/microphone_mute_key_metrics.cc	192	MicrophoneMuteKeyMetrics::RecordMicMuteKeyMetrics	MicrophoneMuteKeyMetrics::record_mic_mute_key_metrics
+ui/events/ozone/evdev/touch_evdev_types.h	53	(file)	NUM_TOUCH_EVDEV_SLOTS, InProgressTouchEvdev, InProgressStylusState
+ui/events/ozone/evdev/touch_evdev_types.cc	11	(file)	builtin defaulted special members only
+ui/events/ozone/gamepad/gamepad_event.h	27	(file)	GamepadEventType enum and GamepadEvent struct
+ui/events/ozone/gamepad/gamepad_event.h	27	GamepadEvent::device_id	GamepadEvent::device_id
+ui/events/ozone/gamepad/gamepad_event.h	27	GamepadEvent::type	GamepadEvent::event_type
+ui/events/ozone/gamepad/gamepad_event.h	27	GamepadEvent::code	GamepadEvent::code
+ui/events/ozone/gamepad/gamepad_event.h	27	GamepadEvent::value	GamepadEvent::value
+ui/events/ozone/gamepad/gamepad_event.h	27	GamepadEvent::timestamp	GamepadEvent::timestamp
+ui/events/ozone/gamepad/gamepad_event.cc	13	(file)	builtin no constants outside functions
+ui/events/ozone/gamepad/gamepad_event.cc	13	GamepadEvent::GamepadEvent	GamepadEvent::new
+ui/events/ozone/keyboard/event_auto_repeat_handler.h	63	(file)	EventAutoRepeatHandler struct and Delegate trait
+ui/events/ozone/keyboard/event_auto_repeat_handler.h	63	EventAutoRepeatHandler::Delegate::FlushInput	Delegate::flush_input
+ui/events/ozone/keyboard/event_auto_repeat_handler.h	63	EventAutoRepeatHandler::Delegate::DispatchKey	Delegate::dispatch_key
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	(file)	REPEAT_DELAY_MS, REPEAT_INTERVAL_MS, INVALID_KEY constants
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::EventAutoRepeatHandler	EventAutoRepeatHandler::new
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::~EventAutoRepeatHandler	builtin Drop (timers hold weak handles)
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::IsAutoRepeatEnabled	EventAutoRepeatHandler::is_auto_repeat_enabled
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::SetAutoRepeatEnabled	EventAutoRepeatHandler::set_auto_repeat_enabled
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::SetAutoRepeatRate	EventAutoRepeatHandler::set_auto_repeat_rate
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::GetAutoRepeatRate	EventAutoRepeatHandler::get_auto_repeat_rate
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::UpdateKeyRepeat	EventAutoRepeatHandler::update_key_repeat
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::StartKeyRepeat	start_key_repeat
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::StopKeyRepeat	EventAutoRepeatHandler::stop_key_repeat
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::ScheduleKeyRepeat	schedule_key_repeat
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::OnRepeatTimeout	on_repeat_timeout
+ui/events/ozone/keyboard/event_auto_repeat_handler.cc	91	EventAutoRepeatHandler::OnRepeatCommit	on_repeat_commit
+ui/events/ozone/layout/xkb/xkb_modifier_converter.h	25	(file)	XKB_MOD_NAME_* constants, XkbKeymap trait, XkbModifierConverter struct
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	(file)	FLAGS table (kFlags)
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::XkbModifierConverter	XkbModifierConverter::new
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::CreateFromKeymap	XkbModifierConverter::create_from_keymap
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::MaskFromNames	XkbModifierConverter::mask_from_names
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::MaskFromUiFlags	XkbModifierConverter::mask_from_ui_flags
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::UiFlagsFromMask	XkbModifierConverter::ui_flags_from_mask
+ui/events/ozone/layout/xkb/xkb_modifier_converter.cc	74	XkbModifierConverter::MaskFromName	XkbModifierConverter::mask_from_name
+ui/events/platform/wayland/wayland_event_watcher.h	62	(file)	WaylandEventWatcher struct, FdWatch and WaylandDisplay traits
+ui/events/platform/wayland/wayland_event_watcher.h	62	WaylandEventWatcher::StartWatchingFD	FdWatch::start_watching_fd
+ui/events/platform/wayland/wayland_event_watcher.h	62	WaylandEventWatcher::StopWatchingFD	FdWatch::stop_watching_fd
+ui/events/platform/wayland/wayland_event_watcher.cc	249	(file)	ERROR_LOG, crash key statics, EPIPE, EPROTO, ECONNRESET constants
+ui/events/platform/wayland/wayland_event_watcher.cc	249	FormatErrorMessage	format_error_message
+ui/events/platform/wayland/wayland_event_watcher.cc	249	GetErrorLog	ERROR_LOG (static Mutex)
+ui/events/platform/wayland/wayland_event_watcher.cc	249	wayland_log	wayland_log
+ui/events/platform/wayland/wayland_event_watcher.cc	249	RecordCrashKeys	record_crash_keys
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcherThread::WaylandEventWatcherThread	ThreadedWaylandEventWatcher::start_processing_events creates the thread and sets the log handler on the UI thread
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcherThread::~WaylandEventWatcherThread	ThreadedWaylandEventWatcher::drop stops the watch and joins the thread
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcherThread::Init	watch_thread_main runs the start on the thread, then poll_fd_once with FdReadiness and the thread's tasks
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WaylandEventWatcher	WaylandEventWatcher::new
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::~WaylandEventWatcher	builtin Drop for WaylandEventWatcher
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::SetShutdownCb	WaylandEventWatcher::set_shutdown_cb
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEvents	WaylandEventWatcher::start_processing_events (threaded branch: ThreadedWaylandEventWatcher::start_processing_events, chosen by AnyWaylandEventWatcher::start_processing_events)
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEventsInternal	WaylandEventWatcher::start_processing_events_internal
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StartProcessingEventsThread	start_processing_events_internal run on the watch thread by watch_thread_main, then poll_fd_once each pass
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::RoundTripQueue	WaylandEventWatcher::round_trip_queue
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StopProcessingEvents	WaylandEventWatcher::stop_processing_events (threaded branch: ThreadedWaylandEventWatcher::stop_processing_events, chosen by AnyWaylandEventWatcher::stop_processing_events)
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::StopProcessingEventsInternal	WaylandEventWatcher::stop_processing_events_internal
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::Flush	WaylandEventWatcher::flush
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayPrepareToRead	WaylandEventWatcher::wl_display_prepare_to_read
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayReadEvents	WaylandEventWatcher::wl_display_read_events
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayCancelRead	WaylandEventWatcher::wl_display_cancel_read
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayDispatchPendingQueue	WaylandEventWatcher::wl_display_dispatch_pending_queue (threaded branch: ThreadedWaylandEventWatcher::wl_display_dispatch_pending_queue, chosen by AnyWaylandEventWatcher::wl_display_dispatch_pending_queue)
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayDispatchPendingQueueInternal	WaylandEventWatcher::wl_display_dispatch_pending_queue_internal
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::WlDisplayCheckForErrors	WaylandEventWatcher::wl_display_check_for_errors
+ui/events/platform/wayland/wayland_event_watcher.cc	249	WaylandEventWatcher::GetWaylandProtocolError	get_wayland_protocol_error
+ui/events/platform/wayland/wayland_event_watcher_glib.h	27	(file)	WaylandEventWatcherGlib type alias and GlibWatch struct
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	(file)	G_PRIORITY_DEFAULT_IDLE, PRIORITY_FD_WATCH, G_IO_IN, G_IO_ERR, G_IO_HUP constants
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WatchSourcePrepare	WaylandEventWatcherGlib::watch_source_prepare
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WatchSourceCheck	WaylandEventWatcherGlib::watch_source_check
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WatchSourceDispatch	WaylandEventWatcherGlib::watch_source_dispatch
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WatchSourceFinalize	WaylandEventWatcherGlib::watch_source_finalize
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::WaylandEventWatcherGlib	WaylandEventWatcher::new_glib
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::~WaylandEventWatcherGlib	builtin Drop of WaylandEventWatcher stops the watch
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::StartWatchingFD	GlibWatch::start_watching_fd
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::StopWatchingFD	GlibWatch::stop_watching_fd
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandlePrepare	WaylandEventWatcher::handle_prepare
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandleCheck	WaylandEventWatcher::handle_check
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcherGlib::HandleDispatch	WaylandEventWatcher::handle_dispatch
+ui/events/platform/wayland/wayland_event_watcher_glib.cc	105	WaylandEventWatcher::CreateWaylandEventWatcher	create_wayland_event_watcher_for_mode (threaded branch: ThreadedWaylandEventWatcher when use_threaded_polling is true; single thread: WaylandEventWatcherGlib)
+ui/events/pointer_details.h	43	(file)	PointerId, POINTER_ID_UNKNOWN, POINTER_ID_MOUSE, PointerDetails struct
+ui/events/pointer_details.cc	53	(file)	builtin no constants outside functions
+ui/events/pointer_details.cc	53	PointerDetails::PointerDetails	PointerDetails::new
+ui/events/pointer_details.cc	53	PointerDetails::PointerDetails	PointerDetails::with_details
+ui/events/pointer_details.cc	53	PointerDetails::operator==	PointerDetails::eq (PartialEq)
+ui/events/pointer_details.cc	53	PointerDetails::ToString	PointerDetails Display (to_string)

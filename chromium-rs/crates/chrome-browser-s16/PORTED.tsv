@@ -1,0 +1,151 @@
+# C++ file	lines	function	in Rust
+chrome/browser/finds/core/finds_features.h	27	(file)	finds_features.rs: the features and the parameters, with their defaults
+chrome/browser/finds/core/finds_features.cc	46	(file)	finds_features.rs: the features and the parameters, with their defaults (both .cc files are ported there)
+chrome/browser/glic/actor/glic_actor_metrics.h	30	(file)	glic_actor_metrics.rs: GlicActorTaskIdMismatchMethod and GlicActorTaskIdMismatchReason
+chrome/browser/glic/actor/glic_actor_metrics.cc	46	(file)	glic_actor_metrics.rs: the enums and the histogram names
+chrome/browser/glic/actor/glic_actor_metrics.cc	46	ToString	GlicActorTaskIdMismatchMethod::as_str
+chrome/browser/glic/actor/glic_actor_metrics.cc	46	ToString	GlicActorTaskIdMismatchReason::as_str
+chrome/browser/glic/actor/glic_actor_metrics.cc	46	RecordTaskIdMatchesCurrent	record_task_id_matches_current
+chrome/browser/glic/actor/glic_actor_metrics.cc	46	RecordTaskIdMismatch	record_task_id_mismatch
+chrome/browser/glic/host/glic_drive_picker_types.h	34	(file)	glic_drive_picker_types.rs: GlicDrivePickerError and GlicDriveFileSelection
+chrome/browser/glic/host/glic_drive_picker_types.cc	13	(file)	glic_drive_picker_types.rs: the special members are the derived defaults of GlicDriveFileSelection
+chrome/browser/glic/host/glic_web_contents_manager.h	50	(file)	glic_web_contents_manager.rs: the trait GlicWebContentsManager, the base GlicWebContentsManagerBase and ZoomAction
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::AttachToHost	GlicWebContentsManager::attach_to_host
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::AttachModalDialogManagerDelegate	GlicWebContentsManager::attach_modal_dialog_manager_delegate
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::SetVisibility	GlicWebContentsManager::set_visibility
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::active_web_contents	GlicWebContentsManager::active_web_contents
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::overlay_contents	GlicWebContentsManager::overlay_contents
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::guest_contents	GlicWebContentsManager::guest_contents
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::RegisterWebContentsChangedCallback	GlicWebContentsManager::register_web_contents_changed_callback
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::guest_contents_manager	GlicWebContentsManager::guest_contents_manager
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::ShouldReloadOnShow	GlicWebContentsManager::should_reload_on_show
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::IsCrashed	GlicWebContentsManager::is_crashed
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::Zoom	GlicWebContentsManager::zoom
+chrome/browser/glic/host/glic_web_contents_manager.h	50	GlicWebContentsManager::SetErrorCallback	GlicWebContentsManager::set_error_callback
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	(file)	glic_web_contents_manager.rs: WebContentsChangedCallback and the trait; the native loading callback type is its return value
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::~GlicWebContentsManager	GlicWebContentsManagerBase::notify_will_destroy (run by the implementor's Drop)
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::IsShowingNativeLoading	GlicWebContentsManager::is_showing_native_loading (default method)
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::OnPanelSizeChanged	GlicWebContentsManager::on_panel_size_changed (default method)
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::RegisterNativeLoadingChangedCallback	GlicWebContentsManager::register_native_loading_changed_callback (default method, returns None)
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::GetGuestState	GlicWebContentsManager::get_guest_state (default method)
+chrome/browser/glic/host/glic_web_contents_manager.cc	24	GlicWebContentsManager::AddWillDestroyCallback	GlicWebContentsManagerBase::add_will_destroy_callback
+chrome/browser/glic/service/glic_state_tracker.h	22	(file)	glic_state_tracker.rs: GlicStateTracker
+chrome/browser/glic/service/glic_state_tracker.h	22	GlicStateTracker::state	GlicStateTracker::state
+chrome/browser/glic/service/glic_state_tracker.h	22	GlicStateTracker::total_duration	GlicStateTracker::total_duration
+chrome/browser/glic/service/glic_state_tracker.cc	40	(file)	glic_state_tracker.rs: the histogram recording is in GlicStateTracker::record_duration
+chrome/browser/glic/service/glic_state_tracker.cc	40	GlicStateTracker::GlicStateTracker	GlicStateTracker::new
+chrome/browser/glic/service/glic_state_tracker.cc	40	GlicStateTracker::OnStateChanged	GlicStateTracker::on_state_changed
+chrome/browser/glic/service/glic_state_tracker.cc	40	GlicStateTracker::Finalize	GlicStateTracker::finalize
+chrome/browser/glic/service/metrics/glic_structured_metrics_conversions.h	14	(file)	glic_structured_metrics_conversions.rs: GlicClientLoadErrorReason and GlicBlockedGoogleDomain, the generated enums
+chrome/browser/glic/service/metrics/glic_structured_metrics_conversions.cc	102	(file)	glic_structured_metrics_conversions.rs: the enums, mirrored from the generated structured events
+chrome/browser/glic/service/metrics/glic_structured_metrics_conversions.cc	102	ToStructuredClientLoadErrorReason	to_structured_client_load_error_reason
+chrome/browser/glic/service/metrics/glic_structured_metrics_conversions.cc	102	ToStructuredBlockedGoogleDomain	to_structured_blocked_google_domain
+chrome/browser/infobars/confirm_infobar_creation_allowlist.h	75	(file)	confirm_infobar_creation_allowlist.rs: PassKey and ConfirmInfoBarCreationAllowlist
+chrome/browser/infobars/confirm_infobar_creation_allowlist.h	75	ConfirmInfoBarCreationAllowlist::GetPassKeyForTesting	ConfirmInfoBarCreationAllowlist::get_pass_key_for_testing
+chrome/browser/infobars/confirm_infobar_creation_allowlist.h	75	ConfirmInfoBarCreationAllowlist::GetPassKey	ConfirmInfoBarCreationAllowlist::get_pass_key
+chrome/browser/infobars/confirm_infobar_creation_allowlist.h	75	ConfirmInfoBarCreationAllowlist::GetPassKeyForMigration	ConfirmInfoBarCreationAllowlist::get_pass_key_for_migration
+chrome/browser/launchpad/features.h	28	(file)	launchpad_features.rs: LAUNCHPAD (from the mojom) and the parameters
+chrome/browser/launchpad/features.cc	46	(file)	launchpad_features.rs: the parameter defaults
+chrome/browser/lifetime/xsmp_api_linux.h	89	(file)	xsmp_api_linux.rs: the types, the constants, the error handler functions, XsmpApi and the loader trait XsmpLoader
+chrome/browser/lifetime/xsmp_api_linux.cc	75	(file)	xsmp_api_linux.rs: the constants and the types
+chrome/browser/lifetime/xsmp_api_linux.cc	75	OnIceIOError	on_ice_io_error
+chrome/browser/lifetime/xsmp_api_linux.cc	75	OnIceError	on_ice_error
+chrome/browser/lifetime/xsmp_api_linux.cc	75	OnSmcError	on_smc_error
+chrome/browser/lifetime/xsmp_api_linux.cc	75	LoadSymbol	XsmpLoader::load_symbol (the dlopen and dlsym are the caller's, in its implementation of the trait)
+chrome/browser/lifetime/xsmp_api_linux.cc	75	Load	load
+chrome/browser/lifetime/xsmp_api_linux.cc	75	XsmpApi::Get	XsmpApi::get
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	(file)	service_discovery_device_lister.rs: ServiceDiscoveryDeviceListerDelegate and ServiceDiscoveryDeviceLister
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::Delegate::OnDeviceChanged	ServiceDiscoveryDeviceListerDelegate::on_device_changed
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::Delegate::OnDeviceRemoved	ServiceDiscoveryDeviceListerDelegate::on_device_removed
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::Delegate::OnDeviceCacheFlushed	ServiceDiscoveryDeviceListerDelegate::on_device_cache_flushed
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::Delegate::OnPermissionRejected	ServiceDiscoveryDeviceListerDelegate::on_permission_rejected
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::Start	ServiceDiscoveryDeviceLister::start
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::DiscoverNewDevices	ServiceDiscoveryDeviceLister::discover_new_devices
+chrome/browser/local_discovery/service_discovery_device_lister.h	30	ServiceDiscoveryDeviceLister::service_type	ServiceDiscoveryDeviceLister::service_type
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	(file)	service_discovery_device_lister.rs: the implementation is ServiceDiscoveryDeviceLister, and the anonymous namespace is the module
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::ServiceDiscoveryDeviceListerImpl	ServiceDiscoveryDeviceLister::create
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::Start	ServiceDiscoveryDeviceLister::start
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::DiscoverNewDevices	ServiceDiscoveryDeviceLister::discover_new_devices
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::service_type	ServiceDiscoveryDeviceLister::service_type
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::OnServiceUpdated	on_service_updated
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::OnResolveComplete	on_resolve_complete
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceListerImpl::CreateServiceWatcher	create_service_watcher
+chrome/browser/local_discovery/service_discovery_device_lister.cc	104	ServiceDiscoveryDeviceLister::Create	ServiceDiscoveryDeviceLister::create
+chrome/browser/media/redirection_remoting_source_bridge.h	57	(file)	redirection_remoting_source_bridge.rs: RedirectionRemotingSourceBridge and its receiver target ReceiverTarget
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	(file)	redirection_remoting_source_bridge.rs: the constants and the types are in the module
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::RedirectionRemotingSourceBridge	RedirectionRemotingSourceBridge::new
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::Start	RedirectionRemotingSourceBridge::start
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::StartRemotingDataStreams	RedirectionRemotingSourceBridge::start_remoting_data_streams
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::SendMessageToSink	RedirectionRemotingSourceBridge::send_message_to_sink
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::StopRemoting	RedirectionRemotingSourceBridge::stop_remoting
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnSinkAvailable	RedirectionRemotingSourceBridge::handle_on_sink_available
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnMessageFromSink	RedirectionRemotingSourceBridge::handle_on_message_from_sink
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnStopped	ReceiverTarget::on_stopped
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnSinkGone	ReceiverTarget::on_sink_gone
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnStarted	RedirectionRemotingSourceBridge::handle_on_started
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnStartFailed	RedirectionRemotingSourceBridge::handle_on_start_failed
+chrome/browser/media/redirection_remoting_source_bridge.cc	97	RedirectionRemotingSourceBridge::OnSessionDisconnected	RedirectionRemotingSourceBridge::on_session_disconnected
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	(file)	dial_device_data.rs: DialDeviceData and DialDeviceDescriptionData
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::operator==	DialDeviceData::eq
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::device_id	DialDeviceData::device_id
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::set_device_id	DialDeviceData::set_device_id
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::label	DialDeviceData::label
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::set_label	DialDeviceData::set_label
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::response_time	DialDeviceData::response_time
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::set_response_time	DialDeviceData::set_response_time
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::max_age	DialDeviceData::max_age
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::set_max_age	DialDeviceData::set_max_age
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::has_max_age	DialDeviceData::has_max_age
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::config_id	DialDeviceData::config_id
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::set_config_id	DialDeviceData::set_config_id
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::has_config_id	DialDeviceData::has_config_id
+chrome/browser/media/router/discovery/dial/dial_device_data.h	60	DialDeviceData::ip_address	DialDeviceData::ip_address
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	(file)	dial_device_data.rs: the constants and the members are in DialDeviceData
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::DialDeviceData	builtin Default
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::DialDeviceData	DialDeviceData::new
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::device_description_url	DialDeviceData::device_description_url
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::set_device_description_url	DialDeviceData::set_device_description_url
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::set_ip_address	DialDeviceData::set_ip_address
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::IsValidUrl	DialDeviceData::is_valid_url
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceData::UpdateFrom	DialDeviceData::update_from
+chrome/browser/media/router/discovery/dial/dial_device_data.cc	56	DialDeviceDescriptionData::DialDeviceDescriptionData	DialDeviceDescriptionData::new
+chrome/browser/media/router/discovery/dial/parsed_dial_app_info.h	25	(file)	parsed_dial_app_info.rs: DialAppState and ParsedDialAppInfo
+chrome/browser/media/router/discovery/dial/parsed_dial_app_info.cc	20	(file)	parsed_dial_app_info.rs: the structs are in the module
+chrome/browser/media/router/discovery/dial/parsed_dial_app_info.cc	20	DialAppStateToString	dial_app_state_to_string
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.h	28	(file)	dns_sd_delegate.rs: DnsSdService and DnsSdDelegate
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.h	28	DnsSdDelegate::ServiceChanged	DnsSdDelegate::service_changed
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.h	28	DnsSdDelegate::ServiceRemoved	DnsSdDelegate::service_removed
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.h	28	DnsSdDelegate::ServicesFlushed	DnsSdDelegate::services_flushed
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.h	28	DnsSdDelegate::ServicesPermissionRejected	DnsSdDelegate::services_permission_rejected
+chrome/browser/media/router/discovery/mdns/dns_sd_delegate.cc	6	(file)	dns_sd_delegate.rs: the constructors are derived defaults of DnsSdService
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.h	44	(file)	dns_sd_device_lister.rs: DnsSdDeviceLister
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	(file)	dns_sd_device_lister.rs: the anonymous namespace is the module
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	FillServiceInfo	fill_service_info
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::DnsSdDeviceLister	DnsSdDeviceLister::new
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::Discover	DnsSdDeviceLister::discover
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::Reset	DnsSdDeviceLister::reset
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::OnDeviceChanged	DnsSdDeviceLister::on_device_changed
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::OnDeviceRemoved	DnsSdDeviceLister::on_device_removed
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::OnDeviceCacheFlushed	DnsSdDeviceLister::on_device_cache_flushed
+chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc	61	DnsSdDeviceLister::OnPermissionRejected	DnsSdDeviceLister::on_permission_rejected
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.h	87	(file)	media_sink_discovery_metrics.rs: the enums, the histogram names and the classes
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.h	87	DeviceCountMetrics::RecordDeviceCounts	DeviceCountMetrics::record_device_counts_if_needed (the record_device_counts argument)
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	(file)	media_sink_discovery_metrics.rs: DefaultClock and the histogram recording
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	DeviceCountMetrics::DeviceCountMetrics	builtin Default
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	DeviceCountMetrics::RecordDeviceCountsIfNeeded	DeviceCountMetrics::record_device_counts_if_needed
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	DeviceCountMetrics::SetClockForTest	DeviceCountMetrics::set_clock_for_test
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	DialDeviceCountMetrics::RecordDeviceCounts	DialDeviceCountMetrics::record_device_counts
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	CastDeviceCountMetrics::RecordDeviceCounts	CastDeviceCountMetrics::record_device_counts
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	CastDeviceCountMetrics::RecordCastSinkDiscoverySource	CastDeviceCountMetrics::record_cast_sink_discovery_source
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	CastAnalytics::RecordCastChannelConnectResult	CastAnalytics::record_cast_channel_connect_result
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	CastAnalytics::RecordDeviceChannelError	CastAnalytics::record_device_channel_error
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	CastAnalytics::RecordDeviceChannelOpenDuration	CastAnalytics::record_device_channel_open_duration
+chrome/browser/media/router/discovery/media_sink_discovery_metrics.cc	93	WiredDisplayDeviceCountMetrics::RecordDeviceCounts	WiredDisplayDeviceCountMetrics::record_device_counts
+chrome/browser/metrics/perf/cpu_identity.h	29	(file)	cpu_identity.rs: CpuIdentity, CpuInfo, the uarch table and the functions
+chrome/browser/metrics/perf/cpu_identity.cc	152	(file)	cpu_identity.rs: the uarch table is CPU_UARCH_TABLE
+chrome/browser/metrics/perf/cpu_identity.cc	152	CpuUarchTableCmp	cpu_uarch_table_cmp
+chrome/browser/metrics/perf/cpu_identity.cc	152	CPUIdentity::CPUIdentity	builtin Default
+chrome/browser/metrics/perf/cpu_identity.cc	152	GetCpuUarch	get_cpu_uarch
+chrome/browser/metrics/perf/cpu_identity.cc	152	GetCPUIdentity	get_cpu_identity
+chrome/browser/metrics/perf/cpu_identity.cc	152	SimplifyCPUModelName	simplify_cpu_model_name
+chrome/browser/nearby_sharing/certificates/constants.h	31	(file)	nearby_certificate_constants.rs: every constant

@@ -1,0 +1,151 @@
+# C++ file	lines	function	in Rust
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.h	43	(file)	struct DependencyParserModelLoader, types GetModelCallback, NotifyModelAvailableCallback
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.h	43	DependencyParserModelLoader::IsModelAvailable	DependencyParserModelLoader::is_model_available
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	(file)	const WAS_LOADED_HISTOGRAM, const K_MAX_PENDING_REQUESTS_ALLOWED
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	LoadModelFile	load_model_file
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	CloseModelFile	close_model_file
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	ScopedModelLoadingResultRecorder::~ScopedModelLoadingResultRecorder	ScopedModelLoadingResultRecorder::drop
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	ScopedModelLoadingResultRecorder::SetLoaded	ScopedModelLoadingResultRecorder::set_loaded
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::DependencyParserModelLoader	DependencyParserModelLoader::new
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::~DependencyParserModelLoader	DependencyParserModelLoader::drop
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::Shutdown	DependencyParserModelLoader::shutdown
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::UnloadModelFile	unload_model_file
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::NotifyModelUpdatesAndClear	notify_model_updates_and_clear
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::OnModelUpdated	DependencyParserModelLoader::on_model_updated
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::OnModelFileLoaded	on_model_file_loaded
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::GetDependencyParserModelFile	DependencyParserModelLoader::get_dependency_parser_model_file
+chrome/browser/accessibility/phrase_segmentation/dependency_parser_model_loader.cc	111	DependencyParserModelLoader::NotifyOnModelFileAvailable	DependencyParserModelLoader::notify_on_model_file_available
+chrome/browser/actor/ui/states/actor_task_nudge_state.h	33	(file)	enum Text, struct ActorTaskNudgeState
+chrome/browser/actor/ui/states/actor_task_nudge_state.h	33	ToString	to_string
+chrome/browser/ai/decision_model_prompt_builder.h	17	(file)	no items
+chrome/browser/ai/decision_model_prompt_builder.cc	51	(file)	fn get_boolean_description, fn is_blank, const assert
+chrome/browser/ai/decision_model_prompt_builder.cc	51	GetBooleanDescription	get_boolean_description
+chrome/browser/ai/decision_model_prompt_builder.cc	51	IsBlank	is_blank
+chrome/browser/ai/decision_model_prompt_builder.cc	51	DecisionModelPromptBuilder::GetOptionKey	DecisionModelPromptBuilder::get_option_key
+chrome/browser/ai/decision_model_prompt_builder.cc	51	DecisionModelPromptBuilder::BuildSystemPrompt	DecisionModelPromptBuilder::build_system_prompt
+chrome/browser/ai/decision_model_prompt_builder.cc	51	DecisionModelPromptBuilder::BuildInputPrompt	DecisionModelPromptBuilder::build_input_prompt
+chrome/browser/ai/decision_model_prompt_builder.cc	51	DecisionModelPromptBuilder::BuildQuestionPrompt	DecisionModelPromptBuilder::build_question_prompt
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.h	18	(file)	struct ArcAppIconDescriptor
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	(file)	no items
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	GetScalePercent	get_scale_percent
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	ArcAppIconDescriptor::ArcAppIconDescriptor	ArcAppIconDescriptor::new
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	ArcAppIconDescriptor::GetSizeInPixels	ArcAppIconDescriptor::get_size_in_pixels
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	ArcAppIconDescriptor::GetName	ArcAppIconDescriptor::get_name
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	ArcAppIconDescriptor::GetForegroundIconName	ArcAppIconDescriptor::get_foreground_icon_name
+chrome/browser/ash/app_list/arc/arc_app_icon_descriptor.cc	36	ArcAppIconDescriptor::GetBackgroundIconName	ArcAppIconDescriptor::get_background_icon_name
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.h	27	(file)	struct KioskAppIconLoader, type ResultCallback
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.cc	63	(file)	fn bitmap_from_mojom (public), fn load_icon_file
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.cc	63	CreateResultFromBitmap	create_result_from_bitmap
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.cc	63	LoadOnBlockingPool	load_icon_file (the read; the decode is started in KioskAppIconLoader::start)
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.cc	63	KioskAppIconLoader::Start	KioskAppIconLoader::start
+chrome/browser/ash/app_mode/kiosk_app_icon_loader.cc	63	KioskAppIconLoader::OnImageDecoded	KioskAppIconLoader::start (its reply closure, which checks liveness and calls the callback)
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	(file)	struct KioskAppDataBase, const K_KEY_APPS (associated)
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	KioskAppDataBase::dictionary_name	KioskAppDataBase::dictionary_name
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	KioskAppDataBase::app_id	KioskAppDataBase::app_id
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	KioskAppDataBase::account_id	KioskAppDataBase::account_id
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	KioskAppDataBase::name	KioskAppDataBase::name
+chrome/browser/ash/app_mode/kiosk_app_data_base.h	53	KioskAppDataBase::icon	KioskAppDataBase::icon
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	(file)	const K_KEY_NAME, const K_KEY_ICON, const K_ICON_FILE_EXTENSION, type DecodeIconCallback
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	SaveIconToLocalOnBlockingPool	save_icon_to_local
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	RemoveDictionaryPath	remove_dictionary_path
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::KioskAppDataBase	KioskAppDataBase::new
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::SaveToDictionary	KioskAppDataBase::save_to_dictionary
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::SaveIconToDictionary	KioskAppDataBase::save_icon_to_dictionary
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::LoadFromDictionary	KioskAppDataBase::load_from_dictionary
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::DecodeIcon	KioskAppDataBase::decode_icon
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::SaveIcon	KioskAppDataBase::save_icon
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::ClearCache	KioskAppDataBase::clear_cache
+chrome/browser/ash/app_mode/kiosk_app_data_base.cc	139	KioskAppDataBase::OnIconDecoded	KioskAppDataBase::decode_icon (its reply closure, which releases the loader and calls the callback)
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	(file)	struct KioskAppLevelLogsSaver, struct KioskLogMessage, type LoggerCallback
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	KioskAppLevelLogsSaver::KioskLogMessage::message	KioskLogMessage::message
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	KioskAppLevelLogsSaver::KioskLogMessage::severity	KioskLogMessage::severity
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	KioskAppLevelLogsSaver::KioskLogMessage::line_no	KioskLogMessage::line_no
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	KioskAppLevelLogsSaver::KioskLogMessage::source	KioskLogMessage::source
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.h	53	KioskAppLevelLogsSaver::KioskLogMessage::untrusted_stack_trace	KioskLogMessage::untrusted_stack_trace
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	(file)	const MAXIMUM_LOG_ENTRIES_TO_BE_SAVED, fn replace_string_placeholders (FormatString)
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	SaveLogAccordingToSeverity	syslog_level_for (the level only; the default logger does not write)
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	FormatLogMessage	format_log_message
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	KioskAppLevelLogsSaver::KioskLogMessage::KioskLogMessage	KioskLogMessage::new
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	KioskAppLevelLogsSaver::KioskLogMessage::KioskLogMessage	KioskLogMessage::with_location
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	KioskAppLevelLogsSaver::KioskAppLevelLogsSaver	KioskAppLevelLogsSaver::new
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	KioskAppLevelLogsSaver::KioskAppLevelLogsSaver	KioskAppLevelLogsSaver::with_logger
+chrome/browser/ash/app_mode/kiosk_app_level_logs_saver.cc	81	KioskAppLevelLogsSaver::SaveLog	KioskAppLevelLogsSaver::save_log
+chrome/browser/ash/app_mode/kiosk_launch_state.h	17	(file)	enum KioskLaunchState, KIOSK_LAUNCH_STATE_CRASH_KEY
+chrome/browser/ash/app_mode/kiosk_launch_state.cc	27	(file)	KIOSK_LAUNCH_STATE_CRASH_KEY, KIOSK_LAUNCH_STATE_KEY
+chrome/browser/ash/app_mode/kiosk_launch_state.cc	27	KioskLaunchStateToString	kiosk_launch_state_to_string
+chrome/browser/ash/app_mode/kiosk_launch_state.cc	27	SetKioskLaunchStateCrashKey	set_kiosk_launch_state_crash_key
+chrome/browser/ash/arc/input_overlay/touch_id_manager.h	21	(file)	struct TouchIdManager, thread_local INSTANCE
+chrome/browser/ash/arc/input_overlay/touch_id_manager.cc	26	(file)	const MAX_TOUCH_IDS
+chrome/browser/ash/arc/input_overlay/touch_id_manager.cc	26	TouchIdManager::GetInstance	TouchIdManager::with_instance
+chrome/browser/ash/arc/input_overlay/touch_id_manager.cc	26	TouchIdManager::ObtainTouchID	TouchIdManager::obtain_touch_id
+chrome/browser/ash/arc/input_overlay/touch_id_manager.cc	26	TouchIdManager::ReleaseTouchID	TouchIdManager::release_touch_id
+chrome/browser/ash/arc/print_spooler/arc_print_spooler_util.h	11	(file)	no items
+chrome/browser/ash/arc/print_spooler/arc_print_spooler_util.cc	49	(file)	fn delete_file, fn create_temporary_file, fn copy_print_document, const K_COPY_BUFFER_SIZE
+chrome/browser/ash/arc/print_spooler/arc_print_spooler_util.cc	49	DeletePrintDocument	delete_print_document
+chrome/browser/ash/arc/print_spooler/arc_print_spooler_util.cc	49	SavePrintDocument	save_print_document
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.h	39	(file)	enum Stage, WARM_UP_SAMPLES, SAMPLES_FOR_RATE_DETECTION, PAUSE_DETECTION_THRESHOLD
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.h	39	ArcGraphicsJankDetector::stage	ArcGraphicsJankDetector::stage
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.h	39	ArcGraphicsJankDetector::period	ArcGraphicsJankDetector::period
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	(file)	const JANK_DETECTION_THRESHOLD_PERCENT, fn now
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	ArcGraphicsJankDetector::ArcGraphicsJankDetector	ArcGraphicsJankDetector::new
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	ArcGraphicsJankDetector::IsEnoughSamplesToDetect	ArcGraphicsJankDetector::is_enough_samples_to_detect
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	ArcGraphicsJankDetector::Reset	ArcGraphicsJankDetector::reset
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	ArcGraphicsJankDetector::SetPeriodFixed	ArcGraphicsJankDetector::set_period_fixed
+chrome/browser/ash/arc/tracing/arc_graphics_jank_detector.cc	61	ArcGraphicsJankDetector::OnSample	ArcGraphicsJankDetector::on_sample
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_allowlist_policy_wrapper.h	22	(file)	struct AppTimeLimitsAllowlistPolicyWrapper
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_allowlist_policy_wrapper.cc	28	(file)	no items
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_allowlist_policy_wrapper.cc	28	AppTimeLimitsAllowlistPolicyWrapper::AppTimeLimitsAllowlistPolicyWrapper	AppTimeLimitsAllowlistPolicyWrapper::new
+chrome/browser/ash/child_accounts/time_limits/app_time_limits_allowlist_policy_wrapper.cc	28	AppTimeLimitsAllowlistPolicyWrapper::GetAllowlistAppList	AppTimeLimitsAllowlistPolicyWrapper::get_allowlist_app_list
+chrome/browser/ash/customization/customization_wallpaper_downloader.h	59	(file)	struct CustomizationWallpaperDownloader, type OnWallpaperFetchCompleted
+chrome/browser/ash/customization/customization_wallpaper_downloader.h	59	CustomizationWallpaperDownloader::set_retry_delay_for_testing	CustomizationWallpaperDownloader::set_retry_delay_for_testing
+chrome/browser/ash/customization/customization_wallpaper_downloader.h	59	CustomizationWallpaperDownloader::retry_current_delay_for_testing	CustomizationWallpaperDownloader::retry_current_delay_for_testing
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	(file)	const K_TEMPORARY_SUFFIX, const K_RETRY_SLEEP_SECONDS, const K_MAX_RETRY_SLEEP_SECONDS, fn customization_wallpaper_downloader_network_tag, fn temporary_file_of
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CreateWallpaperDirectory	create_wallpaper_directory
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	RenameTemporaryFile	rename_temporary_file
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::CustomizationWallpaperDownloader	CustomizationWallpaperDownloader::new
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::~CustomizationWallpaperDownloader	CustomizationWallpaperDownloader::drop
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::StartRequest	start_request
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::Retry	retry
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::Start	CustomizationWallpaperDownloader::start
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::OnWallpaperDirectoryCreated	on_wallpaper_directory_created
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::OnSimpleLoaderComplete	on_simple_loader_complete
+chrome/browser/ash/customization/customization_wallpaper_downloader.cc	172	CustomizationWallpaperDownloader::OnTemporaryFileRenamed	on_temporary_file_renamed
+chrome/browser/ash/extensions/file_manager/file_system_provider_metrics_util.h	68	(file)	const FILE_SYSTEM_PROVIDER_MOUNTED_METRIC_NAME, enum FileSystemProviderMountedType, const UMA_FOR_FILE_SYSTEM_PROVIDER, fn uma_for_file_system_provider
+chrome/browser/ash/fileapi/copy_from_fd.h	19	(file)	type CopyFromFileDescriptorCallback
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	(file)	const K_BUFFER_LEN, struct FromFdCopier, type CopierRef
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	ReadFromScopedFDOffTheIOThread	read_from_scoped_fd_off_the_io_thread
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::FromFDCopier	copy_from_file_descriptor (struct literal of FromFdCopier)
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::CallRead	call_read
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::OnRead	on_read
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::CallWrite	call_write
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::MaybeFlush	maybe_flush
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	FromFDCopier::Finish	finish
+chrome/browser/ash/fileapi/copy_from_fd.cc	132	CopyFromFileDescriptor	copy_from_file_descriptor
+chrome/browser/ash/fileapi/recent_file.h	24	(file)	struct RecentFile, struct RecentFileComparator
+chrome/browser/ash/fileapi/recent_file.h	24	RecentFile::url	RecentFile::url
+chrome/browser/ash/fileapi/recent_file.h	24	RecentFile::last_modified	RecentFile::last_modified
+chrome/browser/ash/fileapi/recent_file.cc	16	(file)	no items
+chrome/browser/ash/fileapi/recent_file.cc	16	RecentFile::RecentFile	RecentFile::new
+chrome/browser/ash/fileapi/recent_file.cc	16	RecentFileComparator::operator()	RecentFileComparator::compare
+chrome/browser/ash/fusebox/fusebox_errno.h	8	(file)	no items
+chrome/browser/ash/fusebox/fusebox_errno.cc	49	(file)	consts EFAULT EBUSY EEXIST ENOENT EACCES EMFILE ENOMEM ENOSPC ENOTDIR ENOTSUP EINVAL ENOTEMPTY EIO
+chrome/browser/ash/fusebox/fusebox_errno.cc	49	FileErrorToErrno	file_error_to_errno
+chrome/browser/ash/fusebox/fusebox_errno.cc	49	NetErrorToErrno	net_error_to_errno
+chrome/browser/ash/growth/metrics.h	15	(file)	enum CampaignButtonId
+chrome/browser/ash/growth/metrics.cc	68	(file)	const histogram name templates (in the name fns)
+chrome/browser/ash/growth/metrics.cc	68	GetButtonPressedHistogramName	get_button_pressed_histogram_name
+chrome/browser/ash/growth/metrics.cc	68	GetDismissedHistogramName	get_dismissed_histogram_name
+chrome/browser/ash/growth/metrics.cc	68	GetImpressionHistogramName	get_impression_histogram_name
+chrome/browser/ash/growth/metrics.cc	68	RecordButtonPressed	record_button_pressed
+chrome/browser/ash/growth/metrics.cc	68	RecordDismissed	record_dismissed
+chrome/browser/ash/growth/metrics.cc	68	RecordImpression	record_impression
+chrome/browser/ash/growth/ui_action_performer.h	44	(file)	trait UiActionPerformerObserver
+chrome/browser/ash/growth/ui_action_performer.h	44	UiActionPerformer::Observer::OnReadyToLogImpression	UiActionPerformerObserver::on_ready_to_log_impression
+chrome/browser/ash/growth/ui_action_performer.h	44	UiActionPerformer::Observer::OnDismissed	UiActionPerformerObserver::on_dismissed
+chrome/browser/ash/growth/ui_action_performer.h	44	UiActionPerformer::Observer::OnButtonPressed	UiActionPerformerObserver::on_button_pressed
+chrome/browser/ash/growth/ui_action_performer.cc	38	(file)	no items
+chrome/browser/ash/growth/ui_action_performer.cc	38	UiActionPerformer::AddObserver	UiActionPerformer::add_observer
+chrome/browser/ash/growth/ui_action_performer.cc	38	UiActionPerformer::RemoveObserver	UiActionPerformer::remove_observer
+chrome/browser/ash/growth/ui_action_performer.cc	38	UiActionPerformer::NotifyReadyToLogImpression	UiActionPerformer::notify_ready_to_log_impression
+chrome/browser/ash/growth/ui_action_performer.cc	38	UiActionPerformer::NotifyDismissed	UiActionPerformer::notify_dismissed
+chrome/browser/ash/growth/ui_action_performer.cc	38	UiActionPerformer::NotifyButtonPressed	UiActionPerformer::notify_button_pressed

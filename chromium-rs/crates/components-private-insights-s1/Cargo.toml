@@ -1,0 +1,31 @@
+[package]
+name = "components-private-insights-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/private_insights"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-viz-s4 = { path = "../components-viz-s4" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-url-formatter-s1 = { path = "../components-url-formatter-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-log-s1 = { path = "../net-log-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+services-service-manager-public-cpp-1 = { path = "../services-service-manager-public-cpp-1" }
+third-party-api = { path = "../third-party-api" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+third-party-blink-s4 = { path = "../third-party-blink-s4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

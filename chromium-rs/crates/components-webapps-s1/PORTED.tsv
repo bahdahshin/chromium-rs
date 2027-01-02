@@ -1,0 +1,157 @@
+# C++ file	lines	function	in Rust
+components/webapps/isolated_web_apps/download/bundle_downloader.h	75	(file)	DownloadCallback, PartialDownloadCallback, ScopedTempWebBundleFile, IsolatedWebAppDownloader
+components/webapps/isolated_web_apps/download/bundle_downloader.h	75	ScopedTempWebBundleFile::file	ScopedTempWebBundleFile::file
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	(file)	TRAFFIC_ANNOTATION_PROTO, MAX_RETRIES, MAX_INITIAL_BYTES, ScopedTempFile, SimpleUrlLoader, SimpleUrlLoaderFactory
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	CreateScopedTempFileBlocking	ScopedTempFile::create
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	ScopedTempWebBundleFile::Create	ScopedTempWebBundleFile::create
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	ScopedTempWebBundleFile::ScopedTempWebBundleFile	ScopedTempWebBundleFile::new
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	ScopedTempWebBundleFile::~ScopedTempWebBundleFile	ScopedTempWebBundleFile::drop
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	ScopedTempWebBundleFile::path	ScopedTempWebBundleFile::path
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::Create	create_downloader
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::CreateAndStartDownloading	create_and_start_downloading
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::IsolatedWebAppDownloader	IsolatedWebAppDownloader::new
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	GetNetworkTrafficAnnotationTag	get_network_traffic_annotation_tag
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::DownloadSignedWebBundle	IsolatedWebAppDownloader::download_signed_web_bundle
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::DownloadInitialBytes	IsolatedWebAppDownloader::download_initial_bytes
+components/webapps/isolated_web_apps/download/bundle_downloader.cc	195	IsolatedWebAppDownloader::OnSignedWebBundleDownloaded	on_signed_web_bundle_downloaded
+components/webapps/isolated_web_apps/error/uma_logging.h	34	(file)	ToErrorEnum, uma_log_expected_status
+components/webapps/isolated_web_apps/error/uma_logging.h	34	ToErrorEnum	ToErrorEnum::to_error_enum
+components/webapps/isolated_web_apps/error/uma_logging.h	34	UmaLogExpectedStatus	uma_log_expected_status
+components/webapps/isolated_web_apps/error/uma_logging.h	34	UmaLogExpectedStatus	uma_log_expected_status
+components/webapps/isolated_web_apps/error/uma_logging.cc	15	(file)	UMA_SUCCESS_SUFFIX, UMA_ERROR_SUFFIX
+components/webapps/isolated_web_apps/error/uma_logging.cc	15	ToSuccessHistogramName	to_success_histogram_name
+components/webapps/isolated_web_apps/error/uma_logging.cc	15	ToErrorHistogramName	to_error_histogram_name
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.h	89	(file)	CONNECTION_ERROR, ParseIntegrityBlockCallback, ParseMetadataCallback, ParseResponseCallback, WebBundleParserFactoryBinder, BundleFile, DataSourceCreatingStrategy
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.h	89	DataSourceCreatingStrategy::ExpectReady	DataSourceCreatingStrategy::expect_ready
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.h	89	DataSourceCreatingStrategy::CreateDataSource	DataSourceCreatingStrategy::create_data_source
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.h	89	DataSourceCreatingStrategy::Close	DataSourceCreatingStrategy::close
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.h	89	MojoWebBundleParser::is_connected	MojoWebBundleParser::is_connected
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	(file)	FileDataSourceStrategy, get_file_strategy, Connection, Inner
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	CloseFile	BundleFile::close
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	FileDataSourceStrategy::FileDataSourceStrategy	FileDataSourceStrategy::new
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	FileDataSourceStrategy::~FileDataSourceStrategy	FileDataSourceStrategy::drop
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	FileDataSourceStrategy::ExpectReady	FileDataSourceStrategy::expect_ready
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	FileDataSourceStrategy::CreateDataSource	FileDataSourceStrategy::create_data_source
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	FileDataSourceStrategy::Close	FileDataSourceStrategy::close
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	ReplyWithInternalError	reply_integrity_block_error
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	ReplyWithInternalError	reply_metadata_error
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	ReplyWithInternalError	reply_response_error
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::GetFileStrategy	get_file_strategy
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::MojoWebBundleParser	MojoWebBundleParser::new
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::ParseIntegrityBlock	MojoWebBundleParser::parse_integrity_block
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::ParseMetadata	MojoWebBundleParser::parse_metadata
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::ParseResponse	MojoWebBundleParser::parse_response
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::Close	MojoWebBundleParser::close
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::GetFactory	Inner::get_factory
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::ConnectIfNecessary	Inner::connect_if_necessary
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::OnDisconnect	Inner::on_disconnect
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::OnIntegrityBlockParsed	Inner::on_integrity_block_parsed
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::OnMetadataParsed	Inner::on_metadata_parsed
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::OnResponseParsed	Inner::on_response_parsed
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::CloseDataSourceCreator	Inner::close_data_source_creator
+components/webapps/isolated_web_apps/reading/mojo_web_bundle_parser.cc	235	MojoWebBundleParser::ReplyClosed	Inner::reply_closed
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.h	35	(file)	FORMAT_ERROR, INVALID_MANIFEST_ID, INVALID_VALUE_TYPE, INVALID_SCOPE_URL, AssociatedWebApp, ParsedAssociations, JsonReaderWithError
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.cc	115	(file)	EXTENDED_SCOPE, ALLOW_MIGRATION
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.cc	115	UrlIsWithinScope	url_is_within_scope
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.cc	115	ParseExtendedScope	parse_extended_scope
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.cc	115	ParseAssociatedWebApps	parse_associated_web_apps
+components/webapps/services/web_app_origin_association/web_app_origin_association_parser.cc	115	ParseWebAppOriginAssociations	parse_web_app_origin_associations
+components/schema_org/common/time.h	11	(file)	parse_iso8601_duration (declaration)
+components/schema_org/common/time.cc	34	(file)	read_int, read_char
+components/schema_org/common/time.cc	34	ParseISO8601Duration	parse_iso8601_duration
+components/tab_groups/token_id.h	45	(file)	TokenId, TokenIdType
+components/tab_groups/token_id.h	45	TokenId::GenerateNew	TokenId::generate_new
+components/tab_groups/token_id.h	45	TokenId::FromRawToken	TokenId::from_raw_token
+components/tab_groups/token_id.h	45	TokenId::FromOptionalToken	TokenId::from_optional_token
+components/tab_groups/token_id.h	45	TokenId::ToOptionalToken	TokenId::to_optional_token
+components/tab_groups/token_id.h	45	TokenId::CreateEmpty	TokenId::create_empty
+components/tab_groups/token_id.h	45	TokenId::token	TokenId::token
+components/tab_groups/token_id.h	45	TokenId::is_empty	TokenId::is_empty
+components/tab_groups/token_id.h	45	TokenId::ToString	TokenId::to_string_token
+components/tab_groups/token_id.h	45	TokenId::TokenId	builtin private constructor TokenId::new
+components/tab_groups/token_id.h	45	TokenIdHash::operator()	token_id_hash
+components/tab_groups/token_id.h	45	operator<<	builtin Display for TokenId
+components/login/secure_module_util_chromeos.h	15	(file)	SecureModuleUsed, get_secure_module_used (declaration)
+components/login/secure_module_util_chromeos.cc	32	(file)	CR50_USED_INDICATOR_FILE_1, CR50_USED_INDICATOR_FILE_2, SECURE_MODULE_USED
+components/login/secure_module_util_chromeos.cc	32	GetSecureModuleInfoFromFilesAndCacheIt	get_secure_module_info_from_files_and_cache_it
+components/login/secure_module_util_chromeos.cc	32	GetSecureModuleUsed	get_secure_module_used
+components/ntp_tiles/custom_links_util.h	48	(file)	CustomLink
+components/ntp_tiles/custom_links_util.h	48	ReorderLink	reorder_link
+components/ntp_tiles/custom_links_util.h	48	UndoAction	undo_action
+components/ntp_tiles/custom_links_util.h	48	FindLinkWithUrl	find_link_with_url
+components/guest_view/browser/bad_message.h	23	(file)	BadMessageReason, BAD_MESSAGE_MAX
+components/guest_view/browser/bad_message.cc	28	(file)	BAD_MESSAGE_TERMINATED_HISTOGRAM, BadMessageHost
+components/guest_view/browser/bad_message.cc	28	LogBadMessage	received_bad_message (records the histogram; the LOG line is not ported)
+components/guest_view/browser/bad_message.cc	28	ReceivedBadMessage	received_bad_message
+components/guest_view/browser/bad_message.cc	28	ReceivedBadMessage	received_bad_message_by_id
+components/sharing_message/sharing_constants.h	36	(file)	SHARING_FCM_APP_ID, SHARING_SENDER_ID, SHARING_DEVICE_EXPIRATION, SHARING_MESSAGE_TTL, SHARING_ACK_MESSAGE_TTL, RETRY_BACKOFF_POLICY, MAX_DEVICES_SHOWN, SUB_MENU_FIRST_DEVICE_COMMAND_ID, SUB_MENU_LAST_DEVICE_COMMAND_ID, SharingFeatureName, SharingDevicePlatform, SharingChannelType
+components/sharing_message/sharing_constants.cc	19	(file)	the constants of the header, with the same values
+components/consent_auditor/consent_auditor.h	56	(file)	Feature, ConsentStatus, SessionId, ConsentAuditor trait
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::GenerateSessionId	generate_session_id
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordArcPlayConsent	ConsentAuditor::record_arc_play_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordArcGoogleLocationServiceConsent	ConsentAuditor::record_arc_google_location_service_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordArcBackupAndRestoreConsent	ConsentAuditor::record_arc_backup_and_restore_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordSyncConsent	ConsentAuditor::record_sync_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordRecorderSpeakerLabelConsent	ConsentAuditor::record_recorder_speaker_label_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::RecordWalletPrivatePassConsent	ConsentAuditor::record_wallet_private_pass_consent
+components/consent_auditor/consent_auditor.h	56	ConsentAuditor::GetControllerDelegate	ConsentAuditor::get_controller_delegate
+components/regional_capabilities/eea_countries_ids.h	58	(file)	eea_choice_countries_ids
+components/no_state_prefetch/common/no_state_prefetch_utils.h	13	(file)	declarations of the functions below
+components/no_state_prefetch/common/no_state_prefetch_utils.cc	46	(file)	FOLLOW_ONLY_WHEN_PRERENDER_SHOWN, VALID_HTTP_METHODS, ABOUT_BLANK_URL
+components/no_state_prefetch/common/no_state_prefetch_utils.cc	46	DoesURLHaveValidScheme	does_url_have_valid_scheme
+components/no_state_prefetch/common/no_state_prefetch_utils.cc	46	DoesSubresourceURLHaveValidScheme	does_subresource_url_have_valid_scheme
+components/no_state_prefetch/common/no_state_prefetch_utils.cc	46	IsValidHttpMethod	is_valid_http_method
+components/no_state_prefetch/common/no_state_prefetch_utils.cc	46	ComposeHistogramName	compose_histogram_name
+components/reading_list/core/offline_url_utils.h	18	(file)	OfflineFileType, declarations of the functions below
+components/reading_list/core/offline_url_utils.cc	45	(file)	OFFLINE_DIRECTORY, MAIN_PAGE_FILE_NAME, PDF_FILE_NAME
+components/reading_list/core/offline_url_utils.cc	45	Md5AsHexForOfflineUrlUtils	md5_as_hex_for_offline_url_utils
+components/reading_list/core/offline_url_utils.cc	45	OfflineRootDirectoryPath	offline_root_directory_path
+components/reading_list/core/offline_url_utils.cc	45	OfflineURLDirectoryID	offline_url_directory_id
+components/reading_list/core/offline_url_utils.cc	45	OfflineURLDirectoryAbsolutePath	offline_url_directory_absolute_path
+components/reading_list/core/offline_url_utils.cc	45	OfflinePagePath	offline_page_path
+components/reading_list/core/offline_url_utils.cc	45	OfflineURLAbsolutePathFromRelativePath	offline_url_absolute_path_from_relative_path
+components/security_interstitials/core/ssl_error_options_mask.h	14	(file)	SslErrorOptionsMask
+components/security_interstitials/core/ssl_error_options_mask.cc	51	(file)	SslErrorOptionsMask constants, NOTREACHED as panic in is_cert_error_fatal
+components/security_interstitials/core/ssl_error_options_mask.cc	51	IsCertErrorFatal	is_cert_error_fatal
+components/security_interstitials/core/ssl_error_options_mask.cc	51	CalculateSSLErrorOptionsMask	calculate_ssl_error_options_mask
+components/user_data_importer/common/imported_bookmark_entry.h	25	(file)	ImportedBookmarkEntry
+components/user_data_importer/common/imported_bookmark_entry.cc	10	(file)	the defaults of the struct
+components/user_data_importer/common/imported_bookmark_entry.cc	10	ImportedBookmarkEntry::ImportedBookmarkEntry	builtin Default
+components/user_data_importer/common/importer_url_row.h	21	(file)	ImporterUrlRow
+components/user_data_importer/common/importer_url_row.cc	9	(file)	the defaults of the struct
+components/user_data_importer/common/importer_url_row.cc	9	ImporterURLRow::ImporterURLRow	builtin Default
+components/user_data_importer/common/importer_url_row.cc	9	ImporterURLRow::ImporterURLRow	ImporterUrlRow::with_url
+components/continuous_search/common/title_validator.h	12	(file)	validate_title_ascii, validate_title
+components/continuous_search/common/title_validator.cc	56	(file)	MAX_LENGTH
+components/continuous_search/common/title_validator.cc	56	IsUnicodeWhitespaceOrControl	is_unicode_whitespace_or_control
+components/continuous_search/common/title_validator.cc	56	ValidateTitleT	validate_title_t
+components/continuous_search/common/title_validator.cc	56	ValidateTitleAscii	validate_title_ascii
+components/continuous_search/common/title_validator.cc	56	ValidateTitle	validate_title
+components/account_id/mojom/account_id_mojom_traits.h	70	(file)	MojoAccountType, MojoAccountId
+components/account_id/mojom/account_id_mojom_traits.h	70	EnumTraits<signin::mojom::AccountType, AccountType>::ToMojom	account_type_to_mojom
+components/account_id/mojom/account_id_mojom_traits.h	70	EnumTraits<signin::mojom::AccountType, AccountType>::FromMojom	account_type_from_mojom
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::account_type	account_type
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::id	id
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::user_email	user_email
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::Read	read
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::IsNull	is_null
+components/account_id/mojom/account_id_mojom_traits.h	70	StructTraits<signin::mojom::AccountIdDataView, AccountId>::SetToNull	set_to_null
+components/user_prefs/user_prefs.h	22	(file)	UserPrefs, SupportsUserData
+components/user_prefs/user_prefs.cc	49	(file)	UserPrefs (unit tests in user_prefs::tests)
+components/user_prefs/user_prefs.cc	49	UserDataKey	user_data_key
+components/user_prefs/user_prefs.cc	49	UserPrefs::IsInitialized	UserPrefs::is_initialized
+components/user_prefs/user_prefs.cc	49	UserPrefs::ArePrefsLoaded	UserPrefs::are_prefs_loaded
+components/user_prefs/user_prefs.cc	49	UserPrefs::Get	UserPrefs::get
+components/user_prefs/user_prefs.cc	49	UserPrefs::Set	UserPrefs::set
+components/user_prefs/user_prefs.cc	49	UserPrefs::UserPrefs	UserPrefs::new
+components/user_prefs/user_prefs.cc	49	UserPrefs::~UserPrefs	builtin Drop
+gin/time_clamper.h	65	(file)	RESOLUTION_MICROS
+gin/time_clamper.h	65	TimeClamper::TimeClamper	TimeClamper::new
+gin/time_clamper.h	65	TimeClamper::TimeClamper	TimeClamper::with_secret
+gin/time_clamper.h	65	TimeClamper::ClampToMillis	TimeClamper::clamp_to_millis
+gin/time_clamper.h	65	TimeClamper::ClampToMillisHighResolution	TimeClamper::clamp_to_millis_high_resolution
+gin/time_clamper.h	65	TimeClamper::ClampTimeResolution	TimeClamper::clamp_time_resolution
+gin/time_clamper.h	65	TimeClamper::ClampTimeResolutionPositiveValue	TimeClamper::clamp_time_resolution_positive_value
+gin/time_clamper.h	65	TimeClamper::ThresholdFor	TimeClamper::threshold_for
+gin/time_clamper.h	65	TimeClamper::MurmurHash3	murmur_hash3
+gin/time_clamper.cc	9	(file)	RESOLUTION_MICROS (Linux value 5); other-system Android for the value 100

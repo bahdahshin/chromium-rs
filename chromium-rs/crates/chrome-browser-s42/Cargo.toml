@@ -1,0 +1,46 @@
+[package]
+name = "chrome-browser-s42"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ash/floating_sso"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s2 = { path = "../ash-constants-s2" }
+chrome-browser-s13 = { path = "../chrome-browser-s13" }
+chrome-browser-s14 = { path = "../chrome-browser-s14" }
+chrome-browser-s23 = { path = "../chrome-browser-s23" }
+chrome-browser-s24 = { path = "../chrome-browser-s24" }
+chrome-browser-s33 = { path = "../chrome-browser-s33" }
+chrome-browser-s4 = { path = "../chrome-browser-s4" }
+chromeos-ash-s19 = { path = "../chromeos-ash-s19" }
+chromeos-ash-s27 = { path = "../chromeos-ash-s27" }
+chromeos-printing-s1 = { path = "../chromeos-printing-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s14 = { path = "../components-sync-s14" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-fido-s2 = { path = "../device-fido-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }

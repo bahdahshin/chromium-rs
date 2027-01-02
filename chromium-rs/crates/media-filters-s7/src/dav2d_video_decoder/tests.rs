@@ -11,6 +11,8 @@
 //! timestamps of the frames, and the metadata of the frames, but not their
 //! pixels.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use std::sync::Arc;
 
 use chromium_base::command_line::CommandLine;
@@ -47,7 +49,11 @@ pub struct FakeDav2dContext {
 /// library with `dav2d_get_picture`, it gives no timestamp, so that the decoder
 /// takes the timestamps of its inputs in order. Data that is not a fake stream
 /// is an error.
-pub struct FakeDav2dLibrary;
+#[derive(Default)]
+pub struct FakeDav2dLibrary {
+    /// The number of contexts that `dav2d_close` has closed.
+    closed: Rc<Cell<usize>>,
+}
 
 impl Dav2dLibrary for FakeDav2dLibrary {
     type Context = FakeDav2dContext;
@@ -91,6 +97,11 @@ impl Dav2dLibrary for FakeDav2dLibrary {
             Ok(None) => SendResult::Ok,
             Err(()) => SendResult::Error(-EINVAL),
         }
+    }
+
+    fn close(&mut self, context: FakeDav2dContext) {
+        self.closed.set(self.closed.get() + 1);
+        drop(context);
     }
 
     fn get_picture(&mut self, context: &mut FakeDav2dContext) -> GetPictureResult<FakePicture> {
@@ -160,6 +171,10 @@ fn large_config() -> VideoDecoderConfig {
 }
 
 fn fixture(offload: OffloadState) -> Harness<Fake> {
+    fixture_with(offload, FakeDav2dLibrary::default())
+}
+
+fn fixture_with(offload: OffloadState, library: FakeDav2dLibrary) -> Harness<Fake> {
     let queue = TaskQueue::default();
     let decoder = Dav2dVideoDecoder::new(
         media_log(),
@@ -168,7 +183,7 @@ fn fixture(offload: OffloadState) -> Harness<Fake> {
         Box::new(NoAgtmParser),
         false,
         CommandLine::from_argv(["chrome"]),
-        FakeDav2dLibrary,
+        library,
     );
     Harness::new(queue, decoder)
 }
@@ -502,9 +517,21 @@ fn offloading_helper_wraps_an_av2_dav2d_decoder() {
         Box::new(NoAgtmParser),
         false,
         CommandLine::from_argv(["chrome"]),
-        FakeDav2dLibrary,
+        FakeDav2dLibrary::default(),
     );
     assert_eq!(offloading.min_offloading_width(), 0);
     assert_eq!(offloading.supported_codecs(), [VideoCodec::AV2]);
     assert_eq!(offloading.get_decoder_type(), VideoDecoderType::Dav2d);
+}
+
+/// Dropping the decoder closes its context, as the C++ destructor does.
+#[test]
+fn drop_closes_the_context() {
+    let library = FakeDav2dLibrary::default();
+    let closed = Rc::clone(&library.closed);
+    let mut h = fixture_with(OffloadState::Normal, library);
+    initialize(&mut h);
+    assert_eq!(closed.get(), 0);
+    h.destroy();
+    assert_eq!(closed.get(), 1);
 }

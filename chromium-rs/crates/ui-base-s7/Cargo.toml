@@ -1,0 +1,42 @@
+[package]
+name = "ui-base-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/base/clipboard"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-public-s1 = { path = "../ash-public-s1" }
+ash-public-s3 = { path = "../ash-public-s3" }
+ash-public-s5 = { path = "../ash-public-s5" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-base-s4 = { path = "../ui-base-s4" }
+ui-base-s5 = { path = "../ui-base-s5" }
+ui-base-s6 = { path = "../ui-base-s6" }
+ui-color-s1 = { path = "../ui-color-s1" }
+ui-events-s1 = { path = "../ui-events-s1" }
+ui-events-s3 = { path = "../ui-events-s3" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+ui-gfx-s6 = { path = "../ui-gfx-s6" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+services-tracing-s4 = { path = "../services-tracing-s4" }

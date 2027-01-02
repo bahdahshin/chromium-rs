@@ -1,0 +1,44 @@
+[package]
+name = "components-web-distiller-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/web_distiller/core"
+
+[lints]
+workspace = true
+
+[features]
+# `BUILDFLAG(IS_CHROMEOS)`: the ChromeOS platform in the wallet client info.
+chromeos = []
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-browser-apis-s1 = { path = "../components-browser-apis-s1" }
+components-enterprise-s1 = { path = "../components-enterprise-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s4 = { path = "../components-history-s4" }
+components-offline-pages-s2 = { path = "../components-offline-pages-s2" }
+components-payments-s1 = { path = "../components-payments-s1" }
+components-payments-s3 = { path = "../components-payments-s3" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-search-provider-logos-s1 = { path = "../components-search-provider-logos-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s6 = { path = "../components-sync-s6" }
+net-base-s1 = { path = "../net-base-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+third-party-api = { path = "../third-party-api" }
+components-variations-s2 = { path = "../components-variations-s2" }
+
+[dev-dependencies]
+components-private-insights-s1 = { path = "../components-private-insights-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }

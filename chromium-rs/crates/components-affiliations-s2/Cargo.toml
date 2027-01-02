@@ -1,0 +1,63 @@
+[package]
+name = "components-affiliations-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/affiliations/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-domain-reliability-s2 = { path = "../components-domain-reliability-s2" }
+components-download-s1 = { path = "../components-download-s1" }
+components-enterprise-s2 = { path = "../components-enterprise-s2" }
+components-history-s2 = { path = "../components-history-s2" }
+components-language-detection-s1 = { path = "../components-language-detection-s1" }
+components-mirroring-s1 = { path = "../components-mirroring-s1" }
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+components-payments-s3 = { path = "../components-payments-s3" }
+components-performance-manager-s1 = { path = "../components-performance-manager-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s10 = { path = "../components-signin-s10" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-signin-s9 = { path = "../components-signin-s9" }
+components-skills-s1 = { path = "../components-skills-s1" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+components-url-pattern-index-s1 = { path = "../components-url-pattern-index-s1" }
+components-user-education-s2 = { path = "../components-user-education-s2" }
+components-visited-url-ranking-s1 = { path = "../components-visited-url-ranking-s1" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+google-apis-gaia-s2 = { path = "../google-apis-gaia-s2" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s14 = { path = "../media-base-s14" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-base-s1 = { path = "../ui-base-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+third-party-api = { path = "../third-party-api" }
+
+components-history-s1 = { path = "../components-history-s1" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-signin-s13 = { path = "../components-signin-s13" }
+google-apis-youtube-music-s1 = { path = "../google-apis-youtube-music-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

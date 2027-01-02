@@ -1,0 +1,23 @@
+[package]
+name = "components-visited-url-ranking-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/visited_url_ranking/public"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-domain-reliability-s2 = { path = "../components-domain-reliability-s2" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-language-detection-s1 = { path = "../components-language-detection-s1" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

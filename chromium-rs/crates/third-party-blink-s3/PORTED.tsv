@@ -1,0 +1,254 @@
+# C++ file	lines	function	in Rust
+third_party/blink/public/common/storage_key/storage_key.h	122	(file)	StorageKey
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::CopyWithForceEnabledThirdPartyStoragePartitioning	StorageKey::copy_with_force_enabled_third_party_storage_partitioning
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::origin	StorageKey::origin
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::top_level_site	StorageKey::top_level_site
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::ForbidsUnpartitionedStorageAccess	StorageKey::forbids_unpartitioned_storage_access
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::nonce	StorageKey::nonce
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::ancestor_chain_bit	StorageKey::ancestor_chain_bit
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::IsFirstPartyContext	StorageKey::is_first_party_context
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::IsThirdPartyContext	StorageKey::is_third_party_context
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::operator==	builtin PartialEq
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::operator<=>	builtin Ord
+third_party/blink/public/common/storage_key/storage_key.h	122	StorageKey::AbslHashValue	builtin Hash
+third_party/blink/public/common/service_worker/service_worker_status_code.h	33	(file)	ServiceWorkerStatusCode, SERVICE_WORKER_STATUS_CODE_MAX_VALUE
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	(file)	indexeddb_key::OVERHEAD_SIZE (the constant; the methods are in the crate below)
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	CalculateArraySize	indexeddb_key::calculate_array_size
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	Compare	indexeddb_key::compare
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_default
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_with_type
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_from_number
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_from_array
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_from_binary
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IndexedDBKey	indexeddb_key::key_from_string
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IsValid	indexeddb_key::is_valid
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::IsLessThan	indexeddb_key::is_less_than
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::Equals	indexeddb_key::equals
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::HasHoles	indexeddb_key::has_holes
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::Clone	builtin Clone
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::FillHoles	indexeddb_key::fill_holes
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::DebugString	indexeddb_key::debug_string
+third_party/blink/common/indexeddb/indexeddb_key.cc	180	IndexedDBKey::CompareTo	indexeddb_key::compare_to
+third_party/blink/common/link_to_text/link_to_text_mojom_traits.cc	114	(file)	MojomLinkGenerationError
+third_party/blink/common/link_to_text/link_to_text_mojom_traits.cc	114	EnumTraits:: ToMojom	link_generation_error_to_mojom
+third_party/blink/common/link_to_text/link_to_text_mojom_traits.cc	114	EnumTraits:: FromMojom	link_generation_error_from_mojom
+third_party/blink/common/link_to_text/link_to_text_mojom_traits.cc	114	EnumTraits:: ToMojom	link_generation_ready_status_to_mojom
+third_party/blink/common/link_to_text/link_to_text_mojom_traits.cc	114	EnumTraits:: FromMojom	link_generation_ready_status_from_mojom
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	(file)	NavigationDownloadTypes
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	CreateDownloadTypes	create_download_types
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::view_source	download_types_view_source
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::opener_cross_origin	download_types_opener_cross_origin
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::ad_frame_no_gesture	download_types_ad_frame_no_gesture
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::ad_frame	download_types_ad_frame
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::sandbox	download_types_sandbox
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::no_gesture	download_types_no_gesture
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::ad_script	download_types_ad_script
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits::Read	download_types_read
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits:: observed_types	observed_types
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits:: disallowed_types	disallowed_types
+third_party/blink/common/navigation/navigation_policy_mojom_traits.cc	96	StructTraits:: Read	download_policy_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	(file)	Part
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	EnumTraits::FromMojom	modifier_from_mojom
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	StructTraits:: Read	fixed_pattern_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	StructTraits::Read	wildcard_pattern_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	UnionTraits::GetTag	pattern_template_get_tag
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	UnionTraits:: Read	pattern_template_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	StructTraits::Read	safe_url_pattern_part_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	StructTraits::Read	safe_url_pattern_read
+third_party/blink/common/safe_url_pattern_mojom_traits.cc	144	StructTraits:: Read	options_read
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	50	(file)	AssociatedInterfaceProvider
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	50	AssociatedInterfaceProvider::GetInterface	AssociatedInterfaceProvider::get_interface
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	50	AssociatedInterfaceProvider::GetInterface	AssociatedInterfaceProvider::get_interface_receiver
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	50	AssociatedInterfaceProvider::GetInterface (AssociatedRemote)	AssociatedInterfaceProvider::get_interface_for_remote
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	50	AssociatedInterfaceProvider::GetTaskRunner	AssociatedInterfaceProvider::get_task_runner
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	54	(file)	AssociatedInterfaceRegistry, PendingAssociatedReceiver, Binder
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	54	AssociatedInterfaceRegistry::AddInterface	AssociatedInterfaceRegistry::add_interface
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	54	AssociatedInterfaceRegistry::GetInterfacesForTesting	AssociatedInterfaceRegistry::get_interfaces_for_testing
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	54	AssociatedInterfaceRegistry::BindInterfaceReceiver	AssociatedInterfaceRegistry::add_interface_receiver
+third_party/blink/public/common/bluetooth/web_bluetooth_device_id.h	42	(file)	WebBluetoothDeviceId, WebBluetoothDeviceIdKey
+third_party/blink/public/common/bluetooth/web_bluetooth_device_id.h	42	WebBluetoothDeviceIdHash::operator()	builtin Hash
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	(file)	FrameAdEvidence, more_restrictive_filter_list_evidence
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::is_complete	FrameAdEvidence::is_complete
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::set_is_complete	FrameAdEvidence::set_is_complete
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::parent_is_ad	FrameAdEvidence::parent_is_ad
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::latest_filter_list_result	FrameAdEvidence::latest_filter_list_result
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::most_restrictive_filter_list_result	FrameAdEvidence::most_restrictive_filter_list_result
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::created_by_ad_script	FrameAdEvidence::created_by_ad_script
+third_party/blink/public/common/frame/frame_ad_evidence.h	45	FrameAdEvidence::set_created_by_ad_script	FrameAdEvidence::set_created_by_ad_script
+third_party/blink/public/common/frame/user_activation_state.h	37	(file)	UserActivationState, ACTIVATION_LIFESPAN
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	(file)	SiteSpecificTimeDelta, SiteSpecificTimeTicks, LocalTimeTicks, LocalTimeDelta, RemoteTimeTicks, RemoteTimeDelta, InterProcessTimeTicksConverter
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::FromTimeDelta	SiteSpecificTimeDelta::from_time_delta
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::FromMicroseconds	SiteSpecificTimeDelta::from_microseconds
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::ToTimeDelta	SiteSpecificTimeDelta::to_time_delta
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::operator<	builtin Ord
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::operator<=	builtin Ord
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeDelta::SiteSpecificTimeDelta	SiteSpecificTimeDelta::new
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	operator<<	builtin Debug
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::FromTimeTicks	SiteSpecificTimeTicks::from_time_ticks
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::ToTimeTicks	SiteSpecificTimeTicks::to_time_ticks
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::is_null	SiteSpecificTimeTicks::is_null
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::operator+	builtin Add
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::operator-	builtin Sub
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::operator<	builtin Ord
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::operator<=	builtin Ord
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	SiteSpecificTimeTicks::SiteSpecificTimeTicks	SiteSpecificTimeTicks::new
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	89	operator<<	builtin Debug
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	(file)	PendingURLLoaderFactoryBundle
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::pending_default_factory	pending_default_factory
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::pending_scheme_specific_factories	pending_scheme_specific_factories
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::pending_isolated_world_factories	pending_isolated_world_factories
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::local_resource_loader_config	local_resource_loader_config
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::set_local_resource_loader_config	set_local_resource_loader_config
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::bypass_redirect_checks	bypass_redirect_checks
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	PendingURLLoaderFactoryBundle::set_bypass_redirect_checks	set_bypass_redirect_checks
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	URLLoaderFactoryBundle::HasBoundDefaultFactory	has_bound_default_factory
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	URLLoaderFactoryBundle::CloneRemoteMapToPendingRemoteMap	clone_remote_map
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	(file)	manifest_mojom_traits
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	TruncateString16	manifest_mojom_traits::internal::truncate_string16
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	TruncateOptionalString16	manifest_mojom_traits::internal::truncate_optional_string16
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	ConvertAndTruncateOptionalString	manifest_mojom_traits::internal::convert_and_truncate_optional_string
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestImageResourceDataView, ::blink::Manifest::ImageResource>::src	manifest_mojom_traits::ManifestImageResourceTraits::src
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestImageResourceDataView, ::blink::Manifest::ImageResource>::type	manifest_mojom_traits::ManifestImageResourceTraits::type_
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestImageResourceDataView, ::blink::Manifest::ImageResource>::sizes	manifest_mojom_traits::ManifestImageResourceTraits::sizes
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestImageResourceDataView, ::blink::Manifest::ImageResource>::purpose	manifest_mojom_traits::ManifestImageResourceTraits::purpose
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits< blink::mojom::ManifestLocalizedTextObjectDataView, blink::Manifest::ManifestLocalizedTextObject>::value	manifest_mojom_traits::ManifestLocalizedTextObjectTraits::value
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits< blink::mojom::ManifestLocalizedTextObjectDataView, blink::Manifest::ManifestLocalizedTextObject>::lang	manifest_mojom_traits::ManifestLocalizedTextObjectTraits::lang
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits< blink::mojom::ManifestLocalizedTextObjectDataView, blink::Manifest::ManifestLocalizedTextObject>::dir	manifest_mojom_traits::ManifestLocalizedTextObjectTraits::dir
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::name	manifest_mojom_traits::ManifestShortcutItemTraits::name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::short_name	manifest_mojom_traits::ManifestShortcutItemTraits::short_name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::description	manifest_mojom_traits::ManifestShortcutItemTraits::description
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::url	manifest_mojom_traits::ManifestShortcutItemTraits::url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::icons	manifest_mojom_traits::ManifestShortcutItemTraits::icons
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::icons_localized	manifest_mojom_traits::ManifestShortcutItemTraits::icons_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::name_localized	manifest_mojom_traits::ManifestShortcutItemTraits::name_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::short_name_localized	manifest_mojom_traits::ManifestShortcutItemTraits::short_name_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShortcutItemDataView, ::blink::Manifest::ShortcutItem>::description_localized	manifest_mojom_traits::ManifestShortcutItemTraits::description_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestRelatedApplicationDataView, ::blink::Manifest::RelatedApplication>::platform	manifest_mojom_traits::ManifestRelatedApplicationTraits::platform
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestRelatedApplicationDataView, ::blink::Manifest::RelatedApplication>::url	manifest_mojom_traits::ManifestRelatedApplicationTraits::url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestRelatedApplicationDataView, ::blink::Manifest::RelatedApplication>::id	manifest_mojom_traits::ManifestRelatedApplicationTraits::id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileFilterDataView, ::blink::Manifest::FileFilter>::name	manifest_mojom_traits::ManifestFileFilterTraits::name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileFilterDataView, ::blink::Manifest::FileFilter>::accept	manifest_mojom_traits::ManifestFileFilterTraits::accept
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetParamsDataView, ::blink::Manifest::ShareTargetParams>::text	manifest_mojom_traits::ManifestShareTargetParamsTraits::text
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetParamsDataView, ::blink::Manifest::ShareTargetParams>::title	manifest_mojom_traits::ManifestShareTargetParamsTraits::title
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetParamsDataView, ::blink::Manifest::ShareTargetParams>::url	manifest_mojom_traits::ManifestShareTargetParamsTraits::url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetParamsDataView, ::blink::Manifest::ShareTargetParams>::files	manifest_mojom_traits::ManifestShareTargetParamsTraits::files
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetDataView, ::blink::Manifest::ShareTarget>::action	manifest_mojom_traits::ManifestShareTargetTraits::action
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetDataView, ::blink::Manifest::ShareTarget>::method	manifest_mojom_traits::ManifestShareTargetTraits::method
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetDataView, ::blink::Manifest::ShareTarget>::enctype	manifest_mojom_traits::ManifestShareTargetTraits::enctype
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestShareTargetDataView, ::blink::Manifest::ShareTarget>::params	manifest_mojom_traits::ManifestShareTargetTraits::params
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestLaunchHandlerDataView, ::blink::Manifest::LaunchHandler>::client_mode	manifest_mojom_traits::ManifestLaunchHandlerTraits::client_mode
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestTranslationItemDataView, ::blink::Manifest::TranslationItem>::name	manifest_mojom_traits::ManifestTranslationItemTraits::name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestTranslationItemDataView, ::blink::Manifest::TranslationItem>::short_name	manifest_mojom_traits::ManifestTranslationItemTraits::short_name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestTranslationItemDataView, ::blink::Manifest::TranslationItem>::description	manifest_mojom_traits::ManifestTranslationItemTraits::description
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::HomeTabParamsDataView, ::blink::Manifest::HomeTabParams>::icons	manifest_mojom_traits::HomeTabParamsTraits::icons
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::HomeTabParamsDataView, ::blink::Manifest::HomeTabParams>::scope_patterns	manifest_mojom_traits::HomeTabParamsTraits::scope_patterns
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::NewTabButtonParamsDataView, ::blink::Manifest::NewTabButtonParams>::url	manifest_mojom_traits::NewTabButtonParamsTraits::url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	UnionTraits<blink::mojom::HomeTabUnionDataView, ::blink::Manifest::TabStrip::HomeTab>::visibility	manifest_mojom_traits::HomeTabUnionTraits::visibility
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	UnionTraits<blink::mojom::HomeTabUnionDataView, ::blink::Manifest::TabStrip::HomeTab>::params	manifest_mojom_traits::HomeTabUnionTraits::params
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestTabStripDataView, ::blink::Manifest::TabStrip>::home_tab	manifest_mojom_traits::ManifestTabStripTraits::home_tab
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestTabStripDataView, ::blink::Manifest::TabStrip>::new_tab_button	manifest_mojom_traits::ManifestTabStripTraits::new_tab_button
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits< blink::mojom::DisplayOverrideItemDataView, ::blink::Manifest::DisplayOverride>::display	manifest_mojom_traits::DisplayOverrideItemTraits::display
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits< blink::mojom::DisplayOverrideItemDataView, ::blink::Manifest::DisplayOverride>::url_patterns	manifest_mojom_traits::DisplayOverrideItemTraits::url_patterns
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestScreenshotDataView, ::blink::Manifest::Screenshot>::image	manifest_mojom_traits::ManifestScreenshotTraits::image
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestScreenshotDataView, ::blink::Manifest::Screenshot>::form_factor	manifest_mojom_traits::ManifestScreenshotTraits::form_factor
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestScreenshotDataView, ::blink::Manifest::Screenshot>::label	manifest_mojom_traits::ManifestScreenshotTraits::label
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileHandlerDataView, ::blink::Manifest::FileHandler>::action	manifest_mojom_traits::ManifestFileHandlerTraits::action
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileHandlerDataView, ::blink::Manifest::FileHandler>::name	manifest_mojom_traits::ManifestFileHandlerTraits::name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileHandlerDataView, ::blink::Manifest::FileHandler>::accept	manifest_mojom_traits::ManifestFileHandlerTraits::accept
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestFileHandlerDataView, ::blink::Manifest::FileHandler>::launch_type	manifest_mojom_traits::ManifestFileHandlerTraits::launch_type
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestProtocolHandlerDataView, ::blink::Manifest::ProtocolHandler>::protocol	manifest_mojom_traits::ManifestProtocolHandlerTraits::protocol
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestProtocolHandlerDataView, ::blink::Manifest::ProtocolHandler>::url	manifest_mojom_traits::ManifestProtocolHandlerTraits::url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestScopeExtensionDataView, ::blink::Manifest::ScopeExtension>::origin	manifest_mojom_traits::ManifestScopeExtensionTraits::origin
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestScopeExtensionDataView, ::blink::Manifest::ScopeExtension>::has_origin_wildcard	manifest_mojom_traits::ManifestScopeExtensionTraits::has_origin_wildcard
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestLockScreenDataView, ::blink::Manifest::LockScreen>::start_url	manifest_mojom_traits::ManifestLockScreenTraits::start_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestNoteTakingDataView, ::blink::Manifest::NoteTaking>::new_note_url	manifest_mojom_traits::ManifestNoteTakingTraits::new_note_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestMigrateFromDataView, ::blink::Manifest::MigrateFrom>::id	manifest_mojom_traits::ManifestMigrateFromTraits::id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestMigrateFromDataView, ::blink::Manifest::MigrateFrom>::install_url	manifest_mojom_traits::ManifestMigrateFromTraits::install_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestMigrateFromDataView, ::blink::Manifest::MigrateFrom>::behavior	manifest_mojom_traits::ManifestMigrateFromTraits::behavior
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestMigrateToDataView, ::blink::Manifest::MigrateTo>::id	manifest_mojom_traits::ManifestMigrateToTraits::id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestMigrateToDataView, ::blink::Manifest::MigrateTo>::install_url	manifest_mojom_traits::ManifestMigrateToTraits::install_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::manifest_url	manifest_mojom_traits::ManifestTraits::manifest_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::dir	manifest_mojom_traits::ManifestTraits::dir
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::lang	manifest_mojom_traits::ManifestTraits::lang
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::name	manifest_mojom_traits::ManifestTraits::name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::short_name	manifest_mojom_traits::ManifestTraits::short_name
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::description	manifest_mojom_traits::ManifestTraits::description
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::id	manifest_mojom_traits::ManifestTraits::id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::has_custom_id	manifest_mojom_traits::ManifestTraits::has_custom_id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::start_url	manifest_mojom_traits::ManifestTraits::start_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::has_valid_specified_start_url	manifest_mojom_traits::ManifestTraits::has_valid_specified_start_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::display	manifest_mojom_traits::ManifestTraits::display
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::display_override	manifest_mojom_traits::ManifestTraits::display_override
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::orientation	manifest_mojom_traits::ManifestTraits::orientation
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::icons	manifest_mojom_traits::ManifestTraits::icons
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::screenshots	manifest_mojom_traits::ManifestTraits::screenshots
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::shortcuts	manifest_mojom_traits::ManifestTraits::shortcuts
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::share_target	manifest_mojom_traits::ManifestTraits::share_target
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::file_handlers	manifest_mojom_traits::ManifestTraits::file_handlers
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::protocol_handlers	manifest_mojom_traits::ManifestTraits::protocol_handlers
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::scope_extensions	manifest_mojom_traits::ManifestTraits::scope_extensions
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::lock_screen	manifest_mojom_traits::ManifestTraits::lock_screen
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::note_taking	manifest_mojom_traits::ManifestTraits::note_taking
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::related_applications	manifest_mojom_traits::ManifestTraits::related_applications
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::prefer_related_applications	manifest_mojom_traits::ManifestTraits::prefer_related_applications
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::migrate_from	manifest_mojom_traits::ManifestTraits::migrate_from
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::migrate_to	manifest_mojom_traits::ManifestTraits::migrate_to
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::theme_color	manifest_mojom_traits::ManifestTraits::theme_color
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::background_color	manifest_mojom_traits::ManifestTraits::background_color
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::gcm_sender_id	manifest_mojom_traits::ManifestTraits::gcm_sender_id
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::scope	manifest_mojom_traits::ManifestTraits::scope
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::update_manifest_url	manifest_mojom_traits::ManifestTraits::update_manifest_url
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::launch_handler	manifest_mojom_traits::ManifestTraits::launch_handler
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::translations	manifest_mojom_traits::ManifestTraits::translations
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::dark_theme_color	manifest_mojom_traits::ManifestTraits::dark_theme_color
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::dark_background_color	manifest_mojom_traits::ManifestTraits::dark_background_color
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::tab_strip	manifest_mojom_traits::ManifestTraits::tab_strip
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::version	manifest_mojom_traits::ManifestTraits::version
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::name_localized	manifest_mojom_traits::ManifestTraits::name_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::short_name_localized	manifest_mojom_traits::ManifestTraits::short_name_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::description_localized	manifest_mojom_traits::ManifestTraits::description_localized
+third_party/blink/public/common/manifest/manifest_mojom_traits.h	610	StructTraits<blink::mojom::ManifestDataView, ::blink::Manifest>::icons_localized	manifest_mojom_traits::ManifestTraits::icons_localized
+third_party/blink/public/common/service_worker/service_worker_status_code.h	33	ServiceWorkerStatusToString	service_worker_status_to_string
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	102	AssociatedInterfaceProvider::GetEmptyAssociatedInterfaceProvider	with_empty_associated_interface_provider
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	102	AssociatedInterfaceProvider::OverrideBinderForTesting	AssociatedInterfaceProvider::override_binder_for_testing
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	102	AssociatedInterfaceProvider::AssociatedInterfaceProvider	AssociatedInterfaceProvider::new
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	102	AssociatedInterfaceProvider::~AssociatedInterfaceProvider	builtin Drop
+third_party/blink/public/common/associated_interfaces/associated_interface_provider.h	102	AssociatedInterfaceProvider::LocalProvider	LocalProvider (private struct)
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	92	AssociatedInterfaceRegistry::AssociatedInterfaceRegistry	AssociatedInterfaceRegistry::new
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	92	AssociatedInterfaceRegistry::~AssociatedInterfaceRegistry	builtin Drop
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	92	AssociatedInterfaceRegistry::RemoveInterface	AssociatedInterfaceRegistry::remove_interface
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	92	AssociatedInterfaceRegistry::TryBindInterface	AssociatedInterfaceRegistry::try_bind_interface
+third_party/blink/public/common/associated_interfaces/associated_interface_registry.h	92	AssociatedInterfaceRegistry::GetWeakPtr	AssociatedInterfaceRegistry::get_weak_ptr
+third_party/blink/public/common/frame/frame_ad_evidence.h	99	FrameAdEvidence::FrameAdEvidence	FrameAdEvidence::new
+third_party/blink/public/common/frame/frame_ad_evidence.h	99	FrameAdEvidence::IndicatesAdFrame	FrameAdEvidence::indicates_ad_frame
+third_party/blink/public/common/frame/frame_ad_evidence.h	99	FrameAdEvidence::UpdateFilterListResult	FrameAdEvidence::update_filter_list_result
+third_party/blink/public/common/frame/frame_ad_evidence.h	99	MoreRestrictiveFilterListEvidence	more_restrictive_filter_list_evidence
+third_party/blink/public/common/frame/frame_ad_evidence.h	99	FrameAdEvidence::~FrameAdEvidence	builtin Drop
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::UserActivationState	UserActivationState::new
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::Activate	UserActivationState::activate
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::SetHasBeenActive	UserActivationState::set_has_been_active
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::Clear	UserActivationState::clear
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::HasBeenActive	UserActivationState::has_been_active
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::IsActive	UserActivationState::is_active
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::ConsumeIfActive	UserActivationState::consume_if_active
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::LastActivationWasRestricted	UserActivationState::last_activation_was_restricted
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::RecordPreconsumptionUma	UserActivationState::record_preconsumption_uma
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::ActivateTransientState	UserActivationState::activate_transient_state
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::DeactivateTransientState	UserActivationState::deactivate_transient_state
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::IsActiveInternal	UserActivationState::is_active_internal
+third_party/blink/public/common/frame/user_activation_state.h	170	UserActivationState::EffectiveNotificationType	UserActivationState::effective_notification_type
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	206	InterProcessTimeTicksConverter::InterProcessTimeTicksConverter	InterProcessTimeTicksConverter::new
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	206	InterProcessTimeTicksConverter::ToLocalTimeTicks	InterProcessTimeTicksConverter::to_local_time_ticks
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	206	InterProcessTimeTicksConverter::ToLocalTimeDelta	InterProcessTimeTicksConverter::to_local_time_delta
+third_party/blink/public/common/loader/inter_process_time_ticks_converter.h	206	InterProcessTimeTicksConverter::GetSkewForMetrics	InterProcessTimeTicksConverter::get_skew_for_metrics
+third_party/blink/public/common/navigation/navigation_policy.h	104	(file)	NavigationDownloadPolicy, NavigationDownloadType, NavigationDownloadTypes, InputStartPresence, ResourceInterceptPolicy (in resource_intercept_policy.h)
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::NavigationDownloadPolicy	builtin Default
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::~NavigationDownloadPolicy	builtin Drop
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::NavigationDownloadPolicy	builtin Clone
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::SetAllowed	NavigationDownloadPolicy::set_allowed
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::SetDisallowed	NavigationDownloadPolicy::set_disallowed
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::IsType	NavigationDownloadPolicy::is_type
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::GetResourceInterceptPolicy	NavigationDownloadPolicy::get_resource_intercept_policy
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::IsDownloadAllowed	NavigationDownloadPolicy::is_download_allowed
+third_party/blink/public/common/navigation/navigation_policy.h	104	NavigationDownloadPolicy::ApplyDownloadFramePolicy	NavigationDownloadPolicy::apply_download_frame_policy
+third_party/blink/public/common/loader/url_loader_factory_bundle.h	122	URLLoaderFactoryBundle::Clone	URLLoaderFactoryBundle::clone_to_receiver

@@ -1,0 +1,38 @@
+[package]
+name = "chromeos-ash-s49"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/experiences/arc/bitmap"
+
+[lints]
+workspace = true
+
+[dependencies]
+cc-base-s1 = { path = "../cc-base-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s38 = { path = "../chromeos-ash-s38" }
+chromeos-ash-s40 = { path = "../chromeos-ash-s40" }
+chromeos-ash-s42 = { path = "../chromeos-ash-s42" }
+chromeos-ash-s43 = { path = "../chromeos-ash-s43" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s10 = { path = "../content-public-s10" }
+content-public-s4 = { path = "../content-public-s4" }
+content-public-s7 = { path = "../content-public-s7" }
+crypto-s1 = { path = "../crypto-s1" }
+device-bluetooth-s4 = { path = "../device-bluetooth-s4" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+services-network-s9 = { path = "../services-network-s9" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,131 @@
+# C++ file	lines	function	in Rust
+media/capabilities/video_decode_stats_db_impl.h	85	(file)	module video_decode_stats_db_impl
+media/capabilities/video_decode_stats_db_impl.h	85	VideoDecodeStatsDBImpl::set_wall_clock_for_test	VideoDecodeStatsDBImpl::set_wall_clock_for_test
+media/capabilities/video_decode_stats_db_impl.cc	341	(file)	module video_decode_stats_db_impl (constants)
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::GetMaxFramesPerBuffer	get_max_frames_per_buffer
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::GetMaxDaysToKeepStats	get_max_days_to_keep_stats
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::GetEnableUnweightedEntries	get_enable_unweighted_entries
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::GetFieldTrialParams	get_field_trial_params
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::Create	VideoDecodeStatsDBImpl::create
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::VideoDecodeStatsDBImpl	VideoDecodeStatsDBImpl::with_database
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::~VideoDecodeStatsDBImpl	builtin Drop (the sequence check is not ported)
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::Initialize	VideoDecodeStatsDBImpl::initialize
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::OnInit	on_init
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::IsInitialized	VideoDecodeStatsDBImpl::is_initialized
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::AppendDecodeStats	VideoDecodeStatsDBImpl::append_decode_stats
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::GetDecodeStats	VideoDecodeStatsDBImpl::get_decode_stats
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::AreStatsUsable	VideoDecodeStatsDBImpl::are_stats_usable
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::WriteUpdatedEntry	write_updated_entry
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::OnEntryUpdated	on_entry_updated
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::OnGotDecodeStats	on_got_decode_stats
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::ClearStats	VideoDecodeStatsDBImpl::clear_stats
+media/capabilities/video_decode_stats_db_impl.cc	341	VideoDecodeStatsDBImpl::OnStatsCleared	on_stats_cleared
+media/webrtc/voice_isolation/passthrough_voice_isolation.h	25	(file)	module passthrough_voice_isolation
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	(file)	module passthrough_voice_isolation
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::PassthroughVoiceIsolation	PassthroughVoiceIsolation::new
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::ProcessAudio	PassthroughVoiceIsolation::process_audio
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::FrameSize	frame_size
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::FramesPerSecond	frames_per_second
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::ClearBuffers	clear_buffers
+media/webrtc/voice_isolation/passthrough_voice_isolation.cc	34	PassthroughVoiceIsolation::AlgorithmicDelay	algorithmic_delay
+media/remoting/device_capability_checker.h	17	(file)	module device_capability_checker
+media/remoting/device_capability_checker.cc	59	(file)	module device_capability_checker
+media/remoting/device_capability_checker.cc	59	IsKnownToSupportRemoting	is_known_to_support_remoting
+media/remoting/device_capability_checker.cc	59	IsVideoCodecCompatible	is_video_codec_compatible
+media/remoting/device_capability_checker.cc	59	IsAudioCodecCompatible	is_audio_codec_compatible
+media/remoting/device_capability_checker.cc	59	ParseVideoCodec	parse_video_codec
+media/remoting/device_capability_checker.cc	59	ParseAudioCodec	parse_audio_codec
+media/audio/power_observer_helper.h	43	(file)	module power_observer_helper
+media/audio/power_observer_helper.h	43	PowerObserverHelper::TaskRunnerForTesting	missing no task runner is kept: the notifications run on the thread of the helper
+media/audio/power_observer_helper.h	43	PowerObserverHelper::SuspendCallbackForTesting	PowerObserverHelper::suspend_callback_for_testing
+media/audio/power_observer_helper.h	43	PowerObserverHelper::ResumeCallbackForTesting	PowerObserverHelper::resume_callback_for_testing
+media/audio/power_observer_helper.cc	49	(file)	module power_observer_helper
+media/audio/power_observer_helper.cc	49	PowerObserverHelper::PowerObserverHelper	PowerObserverHelper::new
+media/audio/power_observer_helper.cc	49	PowerObserverHelper::~PowerObserverHelper	builtin Drop
+media/audio/power_observer_helper.cc	49	PowerObserverHelper::IsSuspending	PowerObserverHelper::is_suspending
+media/audio/power_observer_helper.cc	49	PowerObserverHelper::OnSuspend	PowerObserverHelper::on_suspend
+media/audio/power_observer_helper.cc	49	PowerObserverHelper::OnResume	PowerObserverHelper::on_resume
+media/capture/mojom/image_capture_types.h	7	(file)	module image_capture_types
+media/capture/mojom/image_capture_types.cc	28	(file)	module image_capture_types
+media/capture/mojom/image_capture_types.cc	28	CreateEmptyPhotoState	create_empty_photo_state
+media/mojo/clients/mojo_media_log_service.h	18	(file)	module mojo_media_log_service
+media/mojo/clients/mojo_media_log_service.cc	20	(file)	module mojo_media_log_service
+media/mojo/clients/mojo_media_log_service.cc	20	MojoMediaLogService::MojoMediaLogService	MojoMediaLogService::new
+media/mojo/clients/mojo_media_log_service.cc	20	MojoMediaLogService::~MojoMediaLogService	builtin Drop
+media/mojo/clients/mojo_media_log_service.cc	20	MojoMediaLogService::AddLogRecord	MojoMediaLogService::add_log_record
+media/mojo/mojom/channel_layout_mojom_traits.h	19	(file)	module channel_layout_mojom_traits
+media/mojo/mojom/channel_layout_mojom_traits.cc	58	(file)	module channel_layout_mojom_traits
+media/mojo/mojom/channel_layout_mojom_traits.cc	58	UnionTraits::GetTag	channel_layout_config_to_mojom
+media/mojo/mojom/channel_layout_mojom_traits.cc	58	UnionTraits:: predefined_layout	channel_layout_to_mojom
+media/mojo/mojom/channel_layout_mojom_traits.cc	58	UnionTraits:: discrete_channels	channel_layout_config_to_mojom
+media/mojo/mojom/channel_layout_mojom_traits.cc	58	UnionTraits:: Read	read_channel_layout_config
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.h	32	(file)	module speech_recognition_recognition_context_mojom_traits
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.h	32	StructTraits<media::mojom::SpeechRecognitionPhraseDataView, media::SpeechRecognitionPhrase>::phrase	phrase
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.h	32	StructTraits<media::mojom::SpeechRecognitionPhraseDataView, media::SpeechRecognitionPhrase>::boost	boost
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.h	32	StructTraits<media::mojom::SpeechRecognitionRecognitionContextDataView, media::SpeechRecognitionRecognitionContext>::phrases	phrases
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.cc	29	(file)	module speech_recognition_recognition_context_mojom_traits
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.cc	29	StructTraits:: Read	read_phrase
+media/mojo/mojom/speech_recognition_recognition_context_mojom_traits.cc	29	StructTraits:: Read	read_phrase
+media/base/amplitude_peak_detector.h	28	(file)	module amplitude_peak_detector
+media/base/amplitude_peak_detector.cc	108	(file)	module amplitude_peak_detector (constant kLoudnessThreshold)
+media/base/amplitude_peak_detector.cc	108	IsDataLoud	is_data_loud
+media/base/amplitude_peak_detector.cc	108	LoudDetector	fixed_limits
+media/base/amplitude_peak_detector.cc	108	LoudDetector<float>	is_data_loud
+media/base/amplitude_peak_detector.cc	108	ConverterTo	AmplitudePeakDetector::find_peak
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::AmplitudePeakDetector	AmplitudePeakDetector::new
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::SetIsTracingEnabledForTests	AmplitudePeakDetector::set_is_tracing_enabled_for_tests
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::FindPeak	AmplitudePeakDetector::find_peak
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::FindPeak	AmplitudePeakDetector::find_peak
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::AreFramesLoud	are_frames_loud
+media/base/amplitude_peak_detector.cc	108	AmplitudePeakDetector::MaybeReportPeak	AmplitudePeakDetector::maybe_report_peak
+media/base/serial_runner.h	48	(file)	module serial_runner
+media/base/serial_runner.cc	79	(file)	module serial_runner
+media/base/serial_runner.cc	79	RunClosure	Queue::push_closure
+media/base/serial_runner.cc	79	RunBoundClosure	Queue::push_bound_closure
+media/base/serial_runner.cc	79	RunOnTaskRunner	run_next_in_series
+media/base/serial_runner.cc	79	SerialRunner::Queue::Push	Queue::push_closure
+media/base/serial_runner.cc	79	SerialRunner::Queue::Push	Queue::push_closure
+media/base/serial_runner.cc	79	SerialRunner::Queue::Push	Queue::push_closure
+media/base/serial_runner.cc	79	SerialRunner::Queue::Pop	Queue::pop
+media/base/serial_runner.cc	79	SerialRunner::Queue::empty	Queue::is_empty
+media/base/serial_runner.cc	79	SerialRunner::SerialRunner	SerialRunner::run
+media/base/serial_runner.cc	79	SerialRunner::Run	SerialRunner::run
+media/base/serial_runner.cc	79	SerialRunner::RunNextInSeries	run_next_in_series
+media/base/time_delta_interpolator.h	34	(file)	module time_delta_interpolator
+media/base/time_delta_interpolator.h	34	TimeDeltaInterpolator::interpolating	TimeDeltaInterpolator::interpolating
+media/base/time_delta_interpolator.cc	58	(file)	module time_delta_interpolator
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::TimeDeltaInterpolator	TimeDeltaInterpolator::new
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::StartInterpolating	TimeDeltaInterpolator::start_interpolating
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::StopInterpolating	TimeDeltaInterpolator::stop_interpolating
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::SetPlaybackRate	TimeDeltaInterpolator::set_playback_rate
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::SetBounds	TimeDeltaInterpolator::set_bounds
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::SetUpperBound	TimeDeltaInterpolator::set_upper_bound
+media/base/time_delta_interpolator.cc	58	TimeDeltaInterpolator::GetInterpolatedTime	TimeDeltaInterpolator::get_interpolated_time
+media/capture/video/chromeos/jpeg_accelerator_provider.h	46	(file)	module jpeg_accelerator_provider
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	(file)	module jpeg_accelerator_provider
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::JpegAcceleratorProviderImpl	JpegAcceleratorProviderImpl::new (service manager and receiver set are traits)
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::~JpegAcceleratorProviderImpl	builtin Drop (the sequence CHECK is not ported)
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::GetJpegEncodeAccelerator	JpegAcceleratorProviderImpl::get_jpeg_encode_accelerator
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::GetMjpegDecodeAccelerator	JpegAcceleratorProviderImpl::get_mjpeg_decode_accelerator
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::AddReceiver	JpegAcceleratorProviderImpl::add_receiver
+media/capture/video/chromeos/jpeg_accelerator_provider.cc	47	JpegAcceleratorProviderImpl::Request	JpegAcceleratorProviderImpl::request
+components/session_proto_db/session_proto_db.h	371	(file)	module session_proto_db
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::DatabasePrefixFilter	session_proto_db::has_prefix
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::SessionProtoDB	SessionProtoDB::new and SessionProtoDB::from_storage_database
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::LoadOneEntry	SessionProtoDB::load_one_entry (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::LoadAllEntries	SessionProtoDB::load_all_entries (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::LoadContentWithPrefix	SessionProtoDB::load_content_with_prefix (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::PerformMaintenance	SessionProtoDB::perform_maintenance (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::InsertContent	SessionProtoDB::insert_content (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::DeleteOneEntry	SessionProtoDB::delete_one_entry (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::UpdateEntries	SessionProtoDB::update_entries (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::DeleteContentWithPrefix	SessionProtoDB::delete_content_with_prefix (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::DeleteAllContent	SessionProtoDB::delete_all_content (SessionProtoStorage impl)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::Destroy	SessionProtoDB::destroy (no-op, as in C++)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::OnDatabaseInitialized	Inner::on_database_initialized
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::OnLoadOneEntry	on_load_one_entry
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::OnLoadContent	on_load_content
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::OnPerformMaintenance	Inner::on_perform_maintenance
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::OnOperationCommitted	Inner::guard_operation (the operation callback is guarded by a Weak reference)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::InitStatusUnknown	Inner::dispatch (Defer case)
+components/session_proto_db/session_proto_db.h	371	SessionProtoDB::FailedToInit	Inner::fail_load and Inner::fail_operation

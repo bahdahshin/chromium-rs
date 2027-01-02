@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+net/proxy_resolution/pac_file_fetcher.h	30	(file)	PacFileFetcher
+net/proxy_resolution/pac_file_fetcher.h	30	PacFileFetcher::Fetch	PacFileFetcher::fetch
+net/proxy_resolution/pac_file_fetcher.h	30	PacFileFetcher::Cancel	PacFileFetcher::cancel
+net/proxy_resolution/pac_file_fetcher.h	30	PacFileFetcher::GetRequestContext	PacFileFetcher::get_request_context
+net/proxy_resolution/pac_file_fetcher.h	30	PacFileFetcher::OnShutdown	PacFileFetcher::on_shutdown
+net/proxy_resolution/pac_file_fetcher.h	30	PacFileFetcher::isolation_info	PacFileFetcher::isolation_info
+net/proxy_resolution/pac_file_fetcher.cc	5	(file)	PacFileFetcherBase::new
+net/proxy_resolution/dhcp_pac_file_fetcher.h	48	(file)	DhcpPacFileFetcher
+net/proxy_resolution/dhcp_pac_file_fetcher.h	48	DhcpPacFileFetcher::Fetch	DhcpPacFileFetcher::fetch
+net/proxy_resolution/dhcp_pac_file_fetcher.h	48	DhcpPacFileFetcher::Cancel	DhcpPacFileFetcher::cancel
+net/proxy_resolution/dhcp_pac_file_fetcher.h	48	DhcpPacFileFetcher::OnShutdown	DhcpPacFileFetcher::on_shutdown
+net/proxy_resolution/dhcp_pac_file_fetcher.h	48	DhcpPacFileFetcher::GetPacURL	DhcpPacFileFetcher::get_pac_url
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	(file)	DoNothingDhcpPacFileFetcher::new
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DhcpPacFileFetcher::GetFetcherName	DhcpPacFileFetcher::get_fetcher_name
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DoNothingDhcpPacFileFetcher::Fetch	DoNothingDhcpPacFileFetcher::fetch
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DoNothingDhcpPacFileFetcher::Cancel	DoNothingDhcpPacFileFetcher::cancel
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DoNothingDhcpPacFileFetcher::OnShutdown	DoNothingDhcpPacFileFetcher::on_shutdown
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DoNothingDhcpPacFileFetcher::GetPacURL	DoNothingDhcpPacFileFetcher::get_pac_url
+net/proxy_resolution/dhcp_pac_file_fetcher.cc	26	DoNothingDhcpPacFileFetcher::GetFetcherName	DoNothingDhcpPacFileFetcher::get_fetcher_name
+net/proxy_resolution/proxy_config_service_linux.h	155	(file)	ProxyConfigServiceLinux, SettingGetter, StringSetting, BoolSetting, IntSetting, StringListSetting, SETTING_GETTER_BUFFER_SIZE, host_setting_to_port_setting
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::Init	SettingGetter::init
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::ShutDown	SettingGetter::shut_down
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::SetUpNotifications	SettingGetter::set_up_notifications
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::GetNotificationTaskRunner	SettingGetter::get_notification_task_runner
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::HostSettingToPortSetting	host_setting_to_port_setting
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::GetString	SettingGetter::get_string
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::GetBool	SettingGetter::get_bool
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::GetInt	SettingGetter::get_int
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::GetStringList	SettingGetter::get_string_list
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::BypassListIsReversed	SettingGetter::bypass_list_is_reversed
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SettingGetter::UseSuffixMatching	SettingGetter::use_suffix_matching
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::SetupAndFetchInitialConfig	ProxyConfigServiceLinux::setup_and_fetch_initial_config
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::OnCheckProxyConfigSettings	ProxyConfigServiceLinux::on_check_proxy_config_settings
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::AddObserver	ProxyConfigService::add_observer
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::RemoveObserver	ProxyConfigService::remove_observer
+net/proxy_resolution/proxy_config_service_linux.h	155	ProxyConfigServiceLinux::GetLatestProxyConfig	ProxyConfigService::get_latest_proxy_config
+net/proxy_resolution/proxy_config_service_linux.cc	1074	(file)	Delegate, SettingGetterImplGSettings, SettingGetterImplKDE, KdeCore, GSettingsCore, Backends, SequencedTaskRunner, DesktopEnvironment (xdg_util)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	RewriteRulesForSuffixMatching	rewrite_rules_for_suffix_matching
+net/proxy_resolution/proxy_config_service_linux.cc	1074	FixupProxyHostScheme	fixup_proxy_host_scheme
+net/proxy_resolution/proxy_config_service_linux.cc	1074	GetConfigOrDirect	get_config_or_direct
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::~Delegate	builtin Drop (fields are dropped)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetProxyFromEnvVarForScheme	Delegate::get_proxy_from_env_var_for_scheme
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetProxyFromEnvVar	Delegate::get_proxy_from_env_var
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetConfigFromEnv	Delegate::get_config_from_env
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::SettingGetterImplGSettings	SettingGetterImplGSettings::new
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::~SettingGetterImplGSettings	builtin Drop (shut_down runs in the Drop impl)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::Init	SettingGetterImplGSettings::init
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::ShutDown	SettingGetterImplGSettings::shut_down
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::SetUpNotifications	SettingGetterImplGSettings::set_up_notifications
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetNotificationTaskRunner	SettingGetterImplGSettings::get_notification_task_runner
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetString	SettingGetterImplGSettings::get_string
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetBool	SettingGetterImplGSettings::get_bool
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetInt	SettingGetterImplGSettings::get_int
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetStringList	SettingGetterImplGSettings::get_string_list
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::BypassListIsReversed	SettingGetterImplGSettings::bypass_list_is_reversed
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::UseSuffixMatching	SettingGetterImplGSettings::use_suffix_matching
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetStringByPath	SettingGetterImplGSettings::get_string_by_path
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetBoolByPath	SettingGetterImplGSettings::get_bool_by_path
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetIntByPath	SettingGetterImplGSettings::get_int_by_path
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::GetStringListByPath	SettingGetterImplGSettings::get_string_list_by_path
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::OnDebouncedNotification	GSettingsCore::on_debounced_notification
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::OnChangeNotification	gsettings_on_change_notification
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::OnGSettingsChangeNotification	SettingGetterImplGSettings::set_up_notifications (the connected closure)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplGSettings::CheckVersion	SettingGetterImplGSettings::check_version
+net/proxy_resolution/proxy_config_service_linux.cc	1074	StringToIntOrDefault	string_to_int_or_default
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::SettingGetterImplKDE	SettingGetterImplKDE::new
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::~SettingGetterImplKDE	builtin Drop (shut_down runs in the Drop impl)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::Init	SettingGetterImplKDE::init
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::ShutDown	SettingGetterImplKDE::shut_down
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::SetUpNotifications	SettingGetterImplKDE::set_up_notifications
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::GetNotificationTaskRunner	SettingGetterImplKDE::get_notification_task_runner
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::GetString	SettingGetterImplKDE::get_string
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::GetBool	SettingGetterImplKDE::get_bool
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::GetInt	SettingGetterImplKDE::get_int
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::GetStringList	SettingGetterImplKDE::get_string_list
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::BypassListIsReversed	SettingGetterImplKDE::bypass_list_is_reversed
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::UseSuffixMatching	SettingGetterImplKDE::use_suffix_matching
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::ResetCachedSettings	KdeCore::reset_cached_settings
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::KDEHomeToConfigPath	kde_home_to_config_path
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::AddProxy	KdeCore::add_proxy
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::AddHostList	KdeCore::add_host_list
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::AddKDESetting	KdeCore::add_kde_setting
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::ResolveIndirect	KdeCore::resolve_indirect
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::ResolveIndirectList	KdeCore::resolve_indirect_list
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::ResolveModeEffects	KdeCore::resolve_mode_effects
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::UpdateCachedSettings	KdeCore::update_cached_settings
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::OnDebouncedNotification	KdeCore::on_debounced_notification
+net/proxy_resolution/proxy_config_service_linux.cc	1074	SettingGetterImplKDE::OnChangeNotification	KdeCore::on_change_notification
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetProxyFromSettings	Delegate::get_proxy_from_settings
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetConfigFromSettings	Delegate::get_config_from_settings
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::Delegate	Delegate::new
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::SetUpAndFetchInitialConfig	Delegate::set_up_and_fetch_initial_config
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::SetUpNotifications	Delegate::set_up_notifications
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::AddObserver	Delegate::add_observer
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::RemoveObserver	Delegate::remove_observer
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::GetLatestProxyConfig	Delegate::get_latest_proxy_config
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::OnCheckProxyConfigSettings	Delegate::on_check_proxy_config_settings
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::SetNewProxyConfig	Delegate::set_new_proxy_config
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::PostDestroyTask	Delegate::post_destroy_task
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::Delegate::OnDestroy	Delegate::on_destroy
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::ProxyConfigServiceLinux	ProxyConfigServiceLinux::new
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::~ProxyConfigServiceLinux	builtin Drop (calls post_destroy_task)
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::ProxyConfigServiceLinux (env, annotation)	ProxyConfigServiceLinux::with_environment
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::ProxyConfigServiceLinux (env, setting getter, annotation)	ProxyConfigServiceLinux::with_setting_getter
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::AddObserver (cc)	ProxyConfigService::add_observer
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::RemoveObserver (cc)	ProxyConfigService::remove_observer
+net/proxy_resolution/proxy_config_service_linux.cc	1074	ProxyConfigServiceLinux::GetLatestProxyConfig (cc)	ProxyConfigService::get_latest_proxy_config
+net/url_request/static_http_user_agent_settings.h	26	(file)	StaticHttpUserAgentSettings
+net/url_request/static_http_user_agent_settings.h	26	StaticHttpUserAgentSettings::set_accept_language	StaticHttpUserAgentSettings::set_accept_language
+net/url_request/static_http_user_agent_settings.cc	16	(file)	StaticHttpUserAgentSettings::new
+net/url_request/static_http_user_agent_settings.cc	16	StaticHttpUserAgentSettings::StaticHttpUserAgentSettings	StaticHttpUserAgentSettings::new
+net/url_request/static_http_user_agent_settings.cc	16	StaticHttpUserAgentSettings::GetAcceptLanguage	StaticHttpUserAgentSettings::get_accept_language
+net/url_request/static_http_user_agent_settings.cc	16	StaticHttpUserAgentSettings::GetUserAgent	StaticHttpUserAgentSettings::get_user_agent
+ipc/message_view.h	28	(file)	MessageView
+ipc/message_view.h	28	MessageView::bytes	MessageView::bytes
+ipc/message_view.cc	16	(file)	MessageView::default
+ipc/message_view.cc	16	MessageView::MessageView	MessageView::new
+ipc/message_view.cc	16	MessageView::TakeHandles	MessageView::take_handles
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	(file)	CropIdBoundsPair
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	StructTraits<viz::mojom::CropIdBoundsPairDataView, CropIdBoundsPair>::crop_id	crop_id
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	StructTraits<viz::mojom::CropIdBoundsPairDataView, CropIdBoundsPair>::bounds	bounds
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	StructTraits<viz::mojom::CropIdBoundsPairDataView, CropIdBoundsPair>::Read	crop_id_bounds_pair_from_mojom
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	StructTraits<viz::mojom::RegionCaptureBoundsDataView, viz::RegionCaptureBounds>::bounds	region_capture_bounds_pairs
+services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h	60	StructTraits<viz::mojom::RegionCaptureBoundsDataView, viz::RegionCaptureBounds>::Read	region_capture_bounds_from_mojom
+net/device_bound_sessions/jwk_utils.h	23	(file)	create_jwk
+net/device_bound_sessions/jwk_utils.cc	80	(file)	KEY_TYPE_PARAM
+net/device_bound_sessions/jwk_utils.cc	80	GetEcCurveName	get_ec_curve_name
+net/device_bound_sessions/jwk_utils.cc	80	Base64UrlEncode	base64url_no_padding
+net/device_bound_sessions/jwk_utils.cc	80	CreateJwk	create_jwk
+net/device_bound_sessions/jwk_utils.cc	80	CreateJwkThumbprint	create_jwk_thumbprint
+net/device_bound_sessions/jwk_utils.cc	80	GetJwkThumbprint	get_jwk_thumbprint

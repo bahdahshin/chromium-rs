@@ -1,0 +1,160 @@
+# C++ file	lines	function	in Rust
+content/common/content_constants_internal.h	40	(file)	constants MAX_LENGTH_OF_DATA_URL_STRING, CHILD_PROCESS_* and GPU/legacy attachment names, frame_accept_header_value and frame_accept_header_value_with_jxl
+content/common/in_process_child_thread_params.h	30	(file)	InProcessChildThreadParams<'a, T, I>: the task runner and invitation types are parameters
+content/common/in_process_child_thread_params.h	30	InProcessChildThreadParams::io_runner	InProcessChildThreadParams::io_runner
+content/common/in_process_child_thread_params.h	30	InProcessChildThreadParams::child_io_runner	InProcessChildThreadParams::child_io_runner
+content/common/in_process_child_thread_params.h	30	InProcessChildThreadParams::mojo_invitation	InProcessChildThreadParams::mojo_invitation
+content/common/in_process_child_thread_params.cc	15	(file)	Clone impl for InProcessChildThreadParams (copy constructor)
+content/common/in_process_child_thread_params.cc	15	InProcessChildThreadParams::InProcessChildThreadParams	InProcessChildThreadParams::new
+content/common/in_process_child_thread_params.cc	15	InProcessChildThreadParams::~InProcessChildThreadParams	builtin Drop: releases the task runner handles
+content/common/input/synthetic_gesture_params.h	31	(file)	SyntheticGestureParams trait, SyntheticGestureParamsBase, GestureSourceType, InputEventPattern, GestureType and DEFAULT_SPEED_IN_PIXELS_PER_SEC
+content/common/input/synthetic_gesture_params.h	31	SyntheticGestureParams::GetGestureType	SyntheticGestureParams::gesture_type
+content/common/input/synthetic_gesture_params.cc	23	(file)	Default for SyntheticGestureParamsBase
+content/common/input/synthetic_gesture_params.cc	23	SyntheticGestureParams::SyntheticGestureParams	SyntheticGestureParamsBase::new
+content/common/input/synthetic_gesture_params.cc	23	SyntheticGestureParams::~SyntheticGestureParams	builtin Drop
+content/common/input/synthetic_gesture_params.cc	23	SyntheticGestureParams::IsGestureSourceTypeSupported	is_gesture_source_type_supported
+content/common/input/synthetic_gesture_target.h	30	(file)	trait SyntheticGestureTarget with associated type WebInputEvent
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::SyntheticGestureTarget	builtin Default: an interface has no state
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::~SyntheticGestureTarget	builtin Drop
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::DispatchInputEventToPlatform	SyntheticGestureTarget::dispatch_input_event_to_platform
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetDefaultSyntheticGestureSourceType	SyntheticGestureTarget::get_default_synthetic_gesture_source_type
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::PointerAssumedStoppedTime	SyntheticGestureTarget::pointer_assumed_stopped_time
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetTouchSlopInDips	SyntheticGestureTarget::get_touch_slop_in_dips
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetSpanSlopInDips	SyntheticGestureTarget::get_span_slop_in_dips
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetMinScalingSpanInDips	SyntheticGestureTarget::get_min_scaling_span_in_dips
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetMouseWheelMinimumGranularity	SyntheticGestureTarget::get_mouse_wheel_minimum_granularity
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::WaitForTargetAck	SyntheticGestureTarget::wait_for_target_ack
+content/common/input/synthetic_gesture_target.h	30	SyntheticGestureTarget::GetVSyncParameters	SyntheticGestureTarget::get_vsync_parameters
+content/common/input/synthetic_gesture.h	60	(file)	trait SyntheticGesture<T, C>, SyntheticGestureState<C> (the base data), SyntheticGestureResult
+content/common/input/synthetic_gesture.h	60	SyntheticGesture::ForwardInputEvents	SyntheticGesture::forward_input_events
+content/common/input/synthetic_gesture.h	60	SyntheticGestureBase::SyntheticGestureBase	SyntheticGestureState::new
+content/common/input/synthetic_gesture.h	60	SyntheticGestureBase::params	SyntheticGestureState::params_as
+content/common/input/synthetic_gesture.h	60	SyntheticGestureBase::params	SyntheticGestureState::params_as_mut
+content/common/input/synthetic_gesture.cc	30	(file)	default methods of the trait SyntheticGesture and of SyntheticGestureState
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::SyntheticGesture	SyntheticGestureState::new
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::~SyntheticGesture	builtin Drop
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::AllowHighFrequencyDispatch	SyntheticGesture::allow_high_frequency_dispatch
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::WaitForTargetAck	SyntheticGesture::wait_for_target_ack
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::DidQueue	SyntheticGestureState::did_queue
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::IsFromDevToolsDebugger	SyntheticGestureState::is_from_devtools_debugger
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::GetVsyncOffsetMs	SyntheticGestureState::get_vsync_offset_ms
+content/common/input/synthetic_gesture.cc	30	SyntheticGesture::InputEventPattern	SyntheticGestureState::input_event_pattern
+content/common/lazy_shared_url_loader_factory.h	80	(file)	LazySharedURLLoaderFactory, LazyPendingSharedURLLoaderFactory, CloneCallback, and the current default task runner (thread-local)
+content/common/lazy_shared_url_loader_factory.cc	178	(file)	Source enum, PendingRequest struct, State, and the current default task runner functions
+content/common/lazy_shared_url_loader_factory.cc	178	ReleaseCallbackOnMainThread	release_callback_on_main_thread
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::LazySharedURLLoaderFactory	LazySharedURLLoaderFactory::new
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::~LazySharedURLLoaderFactory	builtin Drop: releases the clone callback on the main thread
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::CreateLoaderAndStart	LazySharedURLLoaderFactory::create_loader_and_start
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::Clone	LazySharedURLLoaderFactory::clone
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::Clone	LazySharedURLLoaderFactory::clone_pending
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::TriggerMainThreadClone	LazySharedURLLoaderFactory::trigger_main_thread_clone
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::CloneOnMainThread	LazySharedURLLoaderFactory::trigger_main_thread_clone
+content/common/lazy_shared_url_loader_factory.cc	178	LazySharedURLLoaderFactory::OnBindComplete	LazySharedURLLoaderFactory::on_bind_complete
+content/common/lazy_shared_url_loader_factory.cc	178	LazyPendingSharedURLLoaderFactory::LazyPendingSharedURLLoaderFactory	LazyPendingSharedURLLoaderFactory::new
+content/common/lazy_shared_url_loader_factory.cc	178	LazyPendingSharedURLLoaderFactory::~LazyPendingSharedURLLoaderFactory	builtin Drop: releases the clone callback on the main thread
+content/common/lazy_shared_url_loader_factory.cc	178	LazyPendingSharedURLLoaderFactory::CreateFactory	LazyPendingSharedURLLoaderFactory::create_factory
+content/common/lazy_shared_url_loader_factory.cc	178	CreateLazyPendingURLLoaderFactory	create_lazy_pending_url_loader_factory
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	(file)	the enums and struct of base::MemoryConsumerTraits, the mojom struct as u8 fields, and MojomMemoryType
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	EnumTraits<content::mojom::MemoryType, base::MemoryConsumerTraits::MemoryType>::ToMojom	memory_type_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	EnumTraits<content::mojom::MemoryType, base::MemoryConsumerTraits::MemoryType>::FromMojom	memory_type_from_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::ConvertToEnum	convert_to_enum
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::estimated_memory_usage	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::release_memory_data_access	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::information_retention	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::execution_type	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::supports_memory_limit	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::in_process	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::recreate_memory_cost	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::memory_type	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::garbage_collects_v8_heap	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::is_stateful	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::recovery_behavior	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::release_memory_cpu_cost	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::affected_by_backgrounding	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::affected_by_memory_pressure	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::consumer_type	memory_consumer_traits_to_mojom
+content/common/memory_coordinator/mojom/memory_consumer_traits_mojom_traits.h	148	StructTraits<content::mojom::MemoryConsumerTraitsDataView, base::MemoryConsumerTraits>::Read	memory_consumer_traits_read
+content/common/process_priority_tracker.h	33	(file)	ProcessPriorityTracker, ProcessPriorityObserver trait and ProcessPriority enum
+content/common/process_priority_tracker.h	33	ProcessPriorityTracker::ProcessPriorityObserver::OnPriorityChanged	ProcessPriorityObserver::on_priority_changed
+content/common/process_priority_tracker.cc	31	(file)	thread_local instance of ProcessPriorityTracker
+content/common/process_priority_tracker.cc	31	ProcessPriorityTracker::GetInstance	ProcessPriorityTracker::get_instance
+content/common/process_priority_tracker.cc	31	ProcessPriorityTracker::AddObserver	ProcessPriorityTracker::add_observer
+content/common/process_priority_tracker.cc	31	ProcessPriorityTracker::RemoveObserver	ProcessPriorityTracker::remove_observer
+content/common/process_priority_tracker.cc	31	ProcessPriorityTracker::OnProcessPriorityChanged	ProcessPriorityTracker::on_process_priority_changed
+content/common/shared_file_util.h	21	(file)	SharedFileSwitchValueBuilder, SharedFileDescriptors trait, BASE_DESCRIPTOR
+content/common/shared_file_util.h	21	SharedFileSwitchValueBuilder::switch_value	SharedFileSwitchValueBuilder::switch_value
+content/common/shared_file_util.cc	83	(file)	BASE_DESCRIPTOR and the trait SharedFileDescriptors
+content/common/shared_file_util.cc	83	PopulateFDsFromCommandLine	populate_fds_from_command_line
+content/common/shared_file_util.cc	83	PopulateFileDescriptorStoreFromGlobalDescriptors	populate_file_descriptor_store_from_global_descriptors
+content/common/shared_file_util.cc	83	PopulateFileDescriptorStoreFromFdTable	populate_file_descriptor_store_from_fd_table
+content/common/shared_file_util.cc	83	SharedFileSwitchValueBuilder::AddEntry	SharedFileSwitchValueBuilder::add_entry
+content/common/shared_file_util.cc	83	ParseSharedFileSwitchValue	parse_shared_file_switch_value
+ash/quick_pair/common/protocol.h	14	(file)	Protocol enum
+ash/quick_pair/common/protocol.cc	17	(file)	Display for Protocol
+ash/quick_pair/common/protocol.cc	17	operator<<	builtin Display
+ash/quick_pair/common/device.h	75	(file)	Device struct and DeviceFastPairVersion enum
+ash/quick_pair/common/device.h	75	Device::classic_address	Device::classic_address
+ash/quick_pair/common/device.h	75	Device::set_classic_address	Device::set_classic_address
+ash/quick_pair/common/device.h	75	Device::display_name	Device::display_name
+ash/quick_pair/common/device.h	75	Device::set_display_name	Device::set_display_name
+ash/quick_pair/common/device.h	75	Device::version	Device::version
+ash/quick_pair/common/device.h	75	Device::set_version	Device::set_version
+ash/quick_pair/common/device.h	75	Device::account_key	Device::account_key
+ash/quick_pair/common/device.h	75	Device::set_account_key	Device::set_account_key
+ash/quick_pair/common/device.h	75	Device::key_based_pairing_flags	Device::key_based_pairing_flags
+ash/quick_pair/common/device.h	75	Device::set_key_based_pairing_flags	Device::set_key_based_pairing_flags
+ash/quick_pair/common/device.h	75	Device::metadata_id	Device::metadata_id
+ash/quick_pair/common/device.h	75	Device::ble_address	Device::ble_address
+ash/quick_pair/common/device.h	75	Device::protocol	Device::protocol
+ash/quick_pair/common/device.cc	42	(file)	Device::describe (the log text, with verbose chosen by the caller)
+ash/quick_pair/common/device.cc	42	OutputToStream	Device::describe
+ash/quick_pair/common/device.cc	42	Device::Device	Device::new
+ash/quick_pair/common/device.cc	42	operator<<	builtin Display
+ash/quick_pair/common/device.cc	42	operator<<	builtin Display: the Rc<Device> overload prints the device it holds
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.h	45	(file)	FastPairServiceDataCreatorBuilder and FastPairServiceDataCreator structs
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	(file)	hex_string_to_bytes_partial
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::Builder::SetHeader	FastPairServiceDataCreatorBuilder::set_header
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::Builder::SetModelId	FastPairServiceDataCreatorBuilder::set_model_id
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::Builder::AddExtraFieldHeader	FastPairServiceDataCreatorBuilder::add_extra_field_header
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::Builder::AddExtraField	FastPairServiceDataCreatorBuilder::add_extra_field
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::Builder::Build	FastPairServiceDataCreatorBuilder::build
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::FastPairServiceDataCreator	FastPairServiceDataCreator::new
+ash/quick_pair/common/fast_pair/fast_pair_service_data_creator.cc	64	FastPairServiceDataCreator::CreateServiceData	FastPairServiceDataCreator::create_service_data
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	(file)	trait QuickPairBrowserDelegate with associated types ImageFetcher, PrefService, ServiceReceiver
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::GetURLLoaderFactory	QuickPairBrowserDelegate::get_url_loader_factory
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::GetImageFetcher	QuickPairBrowserDelegate::get_image_fetcher
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::GetActivePrefService	QuickPairBrowserDelegate::get_active_pref_service
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::RequestService	QuickPairBrowserDelegate::request_service
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::CompanionAppInstalled	QuickPairBrowserDelegate::companion_app_installed
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::LaunchCompanionApp	QuickPairBrowserDelegate::launch_companion_app
+ash/quick_pair/common/quick_pair_browser_delegate.h	38	QuickPairBrowserDelegate::OpenPlayStorePage	QuickPairBrowserDelegate::open_play_store_page
+ash/quick_pair/common/quick_pair_browser_delegate.cc	26	(file)	QuickPairBrowserDelegateSlot: the global and test instances
+ash/quick_pair/common/quick_pair_browser_delegate.cc	26	QuickPairBrowserDelegate::Get	QuickPairBrowserDelegateSlot::get
+ash/quick_pair/common/quick_pair_browser_delegate.cc	26	QuickPairBrowserDelegate::SetInstance	QuickPairBrowserDelegateSlot::set_instance
+ash/quick_pair/common/quick_pair_browser_delegate.cc	26	QuickPairBrowserDelegate::SetInstanceForTesting	QuickPairBrowserDelegateSlot::set_instance_for_testing
+ash/quick_pair/ui/actions.h	37	(file)	DiscoveryAction, AssociateAccountAction, CompanionAppAction and PairingFailedAction enums
+ash/quick_pair/ui/actions.cc	76	(file)	Display for the four action enums
+ash/quick_pair/ui/actions.cc	76	operator<<	builtin Display
+ash/quick_pair/ui/actions.cc	76	operator<<	builtin Display
+ash/quick_pair/ui/actions.cc	76	operator<<	builtin Display
+ash/quick_pair/ui/actions.cc	76	operator<<	builtin Display
+ash/wm/overview/overview_types.h	51	(file)	all enums of the header, with DeskBarVisibility::MAX_VALUE
+ash/wm/workspace/magnetism_matcher.h	116	(file)	MagnetismEdge, SecondaryMagnetismEdge, MatchedEdge, ALL_MAGNETISM_EDGES, MagnetismEdgeMatcher and MagnetismMatcher
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::edge	MagnetismEdgeMatcher::edge
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::bounds	MagnetismEdgeMatcher::bounds
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::is_edge_obscured	MagnetismEdgeMatcher::is_edge_obscured
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::GetPrimaryCoordinate	primary_coordinate
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::FlipEdge	flip_edge
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::GetPrimaryRange	MagnetismEdgeMatcher::primary_range
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::GetSecondaryRange	MagnetismEdgeMatcher::secondary_range
+ash/wm/workspace/magnetism_matcher.h	116	MagnetismEdgeMatcher::RangesIntersect	ranges_intersect
+ash/wm/workspace/magnetism_matcher.cc	159	(file)	MagnetismMatcher::MAGNETIC_DISTANCE and the test cases of magnetism_matcher_unittest.cc
+ash/wm/workspace/magnetism_matcher.cc	159	IsCloseEnough	is_close_enough
+ash/wm/workspace/magnetism_matcher.cc	159	CanMatchSecondaryEdge	can_match_secondary_edge
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismEdgeMatcher::MagnetismEdgeMatcher	MagnetismEdgeMatcher::new
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismEdgeMatcher::ShouldAttach	MagnetismEdgeMatcher::should_attach
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismEdgeMatcher::UpdateRanges	MagnetismEdgeMatcher::update_ranges
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismMatcher::MagnetismMatcher	MagnetismMatcher::new
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismMatcher::ShouldAttach	MagnetismMatcher::should_attach
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismMatcher::AreEdgesObscured	MagnetismMatcher::are_edges_obscured
+ash/wm/workspace/magnetism_matcher.cc	159	MagnetismMatcher::AttachToSecondaryEdge	MagnetismMatcher::attach_to_secondary_edge

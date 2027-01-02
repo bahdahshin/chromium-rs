@@ -1,0 +1,198 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ui/performance_controls/tab_list_model.h	27	(file)	TabListModel struct and TabListModelObserver trait in tab_list_model.rs
+chrome/browser/ui/performance_controls/tab_list_model.h	27	TabListModel::Observer::OnTabCountChanged	on_tab_count_changed
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	(file)	TabListModel struct and TabListModelObserver trait in tab_list_model.rs; the C++ file scope has no other code
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::TabListModel	TabListModel::new
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::AddObserver	TabListModel::add_observer
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::RemoveObserver	TabListModel::remove_observer
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::RemovePageContext	TabListModel::remove_page_context
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::page_contexts	TabListModel::page_contexts
+chrome/browser/ui/performance_controls/tab_list_model.cc	29	TabListModel::count	TabListModel::count
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	(file)	constants and types in safety_hub_result.rs
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::ToDictValue	to_dict_value
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::IsTriggerForMenuNotification	is_trigger_for_menu_notification
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::WarrantsNewMenuNotification	warrants_new_menu_notification
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::GetNotificationString	get_notification_string
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::GetNotificationCommandId	get_notification_command_id
+chrome/browser/ui/safety_hub/safety_hub_result.h	28	SafetyHubResult::Clone	clone_result
+chrome/browser/ui/safety_hub/safety_hub_result.cc	13	(file)	constants in safety_hub_result.rs; base::Time::Now() is the caller's time
+chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::SafetyHubResult	new
+chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::BaseToDictValue	base_to_dict_value
+chrome/browser/ui/safety_hub/safety_hub_result.cc	13	SafetyHubResult::timestamp	timestamp
+chrome/browser/ui/search/omnibox_mojo_utils.h	44	(file)	missing the constants are defined in a .cc that is not in the tree, and the functions need the generated search mojom types and BookmarkModel, which no crate has
+chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	(file)	SidePanelContentProxy in side_panel_content_proxy.rs; kSidePanelContentProxyKey is SIDE_PANEL_CONTENT_PROXY_KEY, an OwnedClassProperty of ui-base-s1
+chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	SidePanelContentProxy::IsAvailable	is_available
+chrome/browser/ui/side_panel/side_panel_content_proxy.h	23	SidePanelContentProxy::SetAvailableCallback	set_available_callback
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	(file)	constructor, SetAvailable and ResetAvailableCallback in side_panel_content_proxy.rs; DEFINE_OWNED_UI_CLASS_PROPERTY_KEY is SIDE_PANEL_CONTENT_PROXY_KEY
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	::SidePanelContentProxy	SidePanelContentProxy::new
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	SidePanelContentProxy::SetAvailable	set_available
+chrome/browser/ui/side_panel/side_panel_content_proxy.cc	17	SidePanelContentProxy::ResetAvailableCallback	reset_available_callback
+chrome/browser/ui/startup/startup_tab.h	24	(file)	StartupTab, StartupTabType, StartupTabs, CommandLineTabsPresent in startup_tab.rs
+chrome/browser/ui/startup/startup_tab.cc	6	(file)	none
+chrome/browser/ui/startup/startup_tab.cc	6	StartupTab::StartupTab	StartupTab::new
+chrome/browser/ui/startup/startup_tab.cc	6	StartupTab::StartupTab	StartupTab::new
+chrome/browser/ui/tabs/tab_muted_utils.h	24	(file)	constants and types in tab_muted_utils.rs
+chrome/browser/ui/tabs/tab_muted_utils.cc	32	(file)	the WEB_CONTENTS_USER_DATA key is the TypeId of LastMuteMetadata
+chrome/browser/ui/tabs/tab_muted_utils.cc	32	GetTabAudioMutedReason	get_tab_audio_muted_reason
+chrome/browser/ui/tabs/tab_muted_utils.cc	32	SetTabAudioMuted	set_tab_audio_muted
+chrome/browser/ui/tabs/tab_muted_utils.cc	32	LastMuteMetadata::LastMuteMetadata	builtin Default
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	(file)	constants and types in thumbnail_image.rs; the ThumbnailCodec trait stands in for the JPEG codec
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::Subscription::SetUncompressedImageCallback	set_uncompressed_image_callback
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::Subscription::SetCompressedImageCallback	set_compressed_image_callback
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::Subscription::SetSizeHint	set_size_hint
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::Delegate::ThumbnailImageBeingObservedChanged	thumbnail_image_being_observed_changed
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::has_data	has_data
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::set_async_operation_finished_callback_for_testing	set_async_operation_finished_callback_for_testing
+chrome/browser/ui/thumbnails/thumbnail_image.h	108	ThumbnailImage::data	data
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	(file)	constants in thumbnail_image.rs; trace events omitted (no tracing in this tree)
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::Subscription::Subscription	builtin Default
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::Subscription::~Subscription	builtin Drop
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::Delegate::GetCaptureReadiness	get_capture_readiness
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::Delegate::~Delegate	builtin Drop
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::ThumbnailImage	new
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::~ThumbnailImage	builtin Drop
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::GetCaptureReadiness	get_capture_readiness
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::Subscribe	subscribe
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::AssignSkBitmap	assign_sk_bitmap
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::ClearData	clear_data
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::RequestThumbnailImage	request_thumbnail_image
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::RequestCompressedThumbnailData	request_compressed_thumbnail_data
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::GetCompressedDataSizeInBytes	get_compressed_data_size_in_bytes
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::AssignJPEGData	assign_jpeg_data
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::ConvertJPEGDataToImageSkiaAndNotifyObservers	convert_jpeg_data_to_image_skia_and_notify_observers
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::NotifyUncompressedDataObservers	notify_uncompressed_data_observers
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::NotifyCompressedDataObservers	notify_compressed_data_observers
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::CompressBitmap	compress_bitmap
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::UncompressImage	uncompress_image
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::CropPreviewImage	crop_preview_image
+chrome/browser/ui/thumbnails/thumbnail_image.cc	226	ThumbnailImage::HandleSubscriptionDestroyed	handle_subscription_destroyed
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.h	44	(file)	constants and types in chrome_labs_model.rs
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	(file)	constants in chrome_labs_model.rs; the test data is per thread
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	GetTestData	TEST_DATA
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	SetLabInfoForTesting	set_model_data_for_testing
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	GetData	production_data
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	LabInfo::LabInfo	new
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	ChromeLabsModel::GetInstance	get_instance
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	ChromeLabsModel::GetLabInfo	get_lab_info
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	ScopedChromeLabsModelDataForTesting::~ScopedChromeLabsModelDataForTesting	builtin Drop
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_model.cc	60	ScopedChromeLabsModelDataForTesting::SetModelDataForTesting	set_model_data_for_testing
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_prefs.h	21	(file)	constants and types in chrome_labs_prefs.rs
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_prefs.cc	29	(file)	constants in chrome_labs_prefs.rs
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_prefs.cc	29	RegisterProfilePrefs	register_profile_prefs
+chrome/browser/ui/toolbar/chrome_labs/chrome_labs_prefs.cc	29	RegisterLocalStatePrefs	register_local_state_prefs
+chrome/browser/ui/translate/partial_translate_bubble_ui_action_logger.h	28	(file)	constants and types in partial_translate_bubble_ui_action_logger.rs
+chrome/browser/ui/translate/partial_translate_bubble_ui_action_logger.cc	9	(file)	constants in partial_translate_bubble_ui_action_logger.rs; the histogram sink is passed in
+chrome/browser/ui/translate/partial_translate_bubble_ui_action_logger.cc	9	ReportPartialTranslateBubbleUiAction	report_partial_translate_bubble_ui_action
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.h	46	(file)	constants and types in browser_view_layout_params.rs
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.h	46	BrowserLayoutExclusionArea::ContentWithPadding	content_with_padding
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.h	46	BrowserLayoutExclusionArea::IsEmpty	is_empty
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.h	46	ClientFrameElementInfo::top_area_height	top_area_height
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	(file)	constants in browser_view_layout_params.rs
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	ShrinkBy	shrink_by
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutExclusionArea::ContentWithPaddingAndInsets	content_with_padding_and_insets
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::IsEmpty	is_empty
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::InLocalCoordinates	in_local_coordinates
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::WithClientArea	with_client_area
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::WithInsets	with_insets
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::Inset	inset
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::SetTop	set_top
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	BrowserLayoutParams::InsetHorizontal	inset_horizontal
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	operator<<	fmt
+chrome/browser/ui/views/frame/layout/browser_view_layout_params.cc	79	operator<<	fmt
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	(file)	constants and types in opaque_browser_frame_view_layout_delegate.rs
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::ShouldShowWindowIcon	should_show_window_icon
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::ShouldShowWindowTitle	should_show_window_title
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::GetWindowTitle	get_window_title
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::GetIconSize	get_icon_size
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::GetBrowserViewMinimumSize	get_browser_view_minimum_size
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::ShouldShowCaptionButtons	should_show_caption_buttons
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsRegularOrGuestSession	is_regular_or_guest_session
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::CanMaximize	can_maximize
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::CanMinimize	can_minimize
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsMaximized	is_maximized
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsMinimized	is_minimized
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsFullscreen	is_fullscreen
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::GetUnframedModeEnabled	get_unframed_mode_enabled
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsTabStripVisible	is_tab_strip_visible
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsToolbarVisible	is_toolbar_visible
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::GetTopAreaHeight	get_top_area_height
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::UseCustomFrame	use_custom_frame
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsFrameCondensed	is_frame_condensed
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::UpdateWindowControlsOverlay	update_window_controls_overlay
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::ShouldDrawRestoredFrameShadow	should_draw_restored_frame_shadow
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::IsTiled	is_tiled
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.h	46	OpaqueBrowserFrameViewLayoutDelegate::WebAppButtonHeight	web_app_button_height
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.cc	5	(file)	constants in opaque_browser_frame_view_layout_delegate.rs
+chrome/browser/ui/views/frame/opaque_browser_frame_view_layout_delegate.cc	5	OpaqueBrowserFrameViewLayoutDelegate::GetFrameButtonStyle	get_frame_button_style
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	(file)	constants and types in omnibox_popup_webui_pool_host.rs; the WebUI types are associated types
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::GetSharedPopupKind	get_shared_popup_kind
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::GetWebUIContent	get_web_ui_content
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::CanReleaseWebUIContents	can_release_web_ui_contents
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::ReleaseWebUIContents	release_web_ui_contents
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::ReleaseWebUIContentsForClose	release_web_ui_contents_for_close
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::AdoptWebUIContents	adopt_web_ui_contents
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::GetBrowserWidget	get_browser_widget
+chrome/browser/ui/views/omnibox/omnibox_popup_webui_pool_host.h	32	OmniboxPopupWebUIPoolHost::GetPopupMetricPrefix	get_popup_metric_prefix
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	(file)	constants and types in tab_drag_target.rs; the views types are associated types
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::DragController::DetachTabAtForInsertion	detach_tab_at_for_insertion
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::DragController::GetSessionData	get_session_data
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::DragController::GetAttachedContext	get_attached_context
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::OnTabDragEntered	on_tab_drag_entered
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::OnTabDragUpdated	on_tab_drag_updated
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::OnTabDragExited	on_tab_drag_exited
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::OnTabDragEnded	on_tab_drag_ended
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::CanDropTab	can_drop_tab
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::HandleTabDrop	handle_tab_drop
+chrome/browser/ui/views/tabs/dragging/tab_drag_target.h	36	TabDragTarget::RegisterWillDestroyCallback	register_will_destroy_callback
+chrome/browser/ui/views/web_apps/progress_delay.h	29	(file)	constants and types in progress_delay.rs; the timer runs on a TaskQueue
+chrome/browser/ui/views/web_apps/progress_delay.cc	37	(file)	constants in progress_delay.rs
+chrome/browser/ui/views/web_apps/progress_delay.cc	37	ProgressDelay::ProgressDelay	new
+chrome/browser/ui/views/web_apps/progress_delay.cc	37	ProgressDelay::Start	start
+chrome/browser/ui/views/web_apps/progress_delay.cc	37	ProgressDelay::DelayComplete	delay_complete
+chrome/browser/ui/views/web_apps/progress_delay.cc	37	ProgressDelay::OnTimerTick	on_timer_tick
+chrome/browser/ui/webui/ash/app_install/app_install_dialog_args.h	33	(file)	constants and types in app_install_dialog_args.rs; the mojom AppInfoData is the type parameter
+chrome/browser/ui/webui/ash/app_install/app_install_dialog_args.cc	12	(file)	builtin defaults and moves are the Rust types' own (no function bodies)
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.h	11	(file)	constants and types in history_converter.rs and enterprise_reporting_mojom.rs (the mojom structs)
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	(file)	constants in history_converter.rs
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	StatusFromProto	status_from_proto
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateStorageQueueAction	populate_storage_queue_action
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateEnqueueRecord	populate_enqueue_record
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateFlushRecord	populate_flush_record
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateConfirmRecord	populate_confirm_record
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateUploadRecord	populate_upload_record
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateBlockedRecord	populate_blocked_record
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	PopulateBlockedDestinationsUpdated	populate_blocked_destinations_updated
+chrome/browser/ui/webui/ash/enterprise_reporting/history_converter.cc	183	ConvertHistory	convert_history
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.h	42	(file)	missing the mojo PendingReceiver and Remote wiring is the caller's; the PageHandler and Page traits stand in for it
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	(file)	constants and types in enterprise_reporting_page_handler.rs
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::Create	create
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::EnterpriseReportingPageHandler	new
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::~EnterpriseReportingPageHandler	EnterpriseReportingPageHandler::drop (removes the observer target)
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::RecordDebugState	record_debug_state
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::GetDebugState	get_debug_state
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::GetErpHistoryData	get_erp_history_data
+chrome/browser/ui/webui/ash/enterprise_reporting/enterprise_reporting_page_handler.cc	66	EnterpriseReportingPageHandler::OnNewData	on_new_data
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.h	26	(file)	MultideviceLogsHandler class; ClearLogBuffer is declared in the .h, but the .cc has no definition and RegisterMessages does not register it, so there is nothing to port
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	(file)	constants in multidevice_internals_logs_handler.rs; times are UTC, not local
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	LogMessageToDictionary	log_message_to_dictionary
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::RegisterMessages	register_messages
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::OnJavascriptAllowed	on_javascript_allowed
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::OnJavascriptDisallowed	on_javascript_disallowed
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::HandleGetLogMessages	handle_get_log_messages
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::OnLogBufferCleared	on_log_buffer_cleared
+chrome/browser/ui/webui/ash/multidevice_internals/multidevice_internals_logs_handler.cc	55	MultideviceLogsHandler::OnLogMessageAdded	on_log_message_added
+chrome/browser/ui/webui/ash/office_fallback/office_fallback_page_handler.h	26	(file)	missing the mojo PendingReceiver wiring is the caller's; close is ported as a method
+chrome/browser/ui/webui/ash/office_fallback/office_fallback_page_handler.cc	14	(file)	constants and types in office_fallback_page_handler.rs
+chrome/browser/ui/webui/ash/office_fallback/office_fallback_page_handler.cc	14	OfficeFallbackPageHandler::OfficeFallbackPageHandler	new
+chrome/browser/ui/webui/ash/office_fallback/office_fallback_page_handler.cc	14	OfficeFallbackPageHandler::Close	close
+chrome/browser/ui/webui/new_tab_page/foo/foo_handler.h	14	(file)	missing the mojo PendingReceiver wiring is the caller's; get_data is ported as a method
+chrome/browser/ui/webui/new_tab_page/foo/foo_handler.cc	35	(file)	constants in foo_handler.rs (the tile data)
+chrome/browser/ui/webui/new_tab_page/foo/foo_handler.cc	35	FooHandler::FooHandler	new
+chrome/browser/ui/webui/new_tab_page/foo/foo_handler.cc	35	FooHandler::GetData	get_data
+chrome/browser/ui/webui/omnibox_internals/logging/logs_page_handler.h	34	(file)	missing the mojo receiver and remote wiring is the caller's; the LogsPage trait stands in for the remote
+chrome/browser/ui/webui/omnibox_internals/logging/logs_page_handler.cc	22	(file)	constants and types in logs_page_handler.rs
+chrome/browser/ui/webui/omnibox_internals/logging/logs_page_handler.cc	22	LogsPageHandler::LogsPageHandler	new
+chrome/browser/ui/webui/omnibox_internals/logging/logs_page_handler.cc	22	LogsPageHandler::OnLogMessageAdded	on_log_message_added
+chrome/browser/ui/webui/print_preview/parse_data_path.h	14	(file)	PrintPreviewIdAndPageIndex
+chrome/browser/ui/webui/print_preview/parse_data_path.cc	43	(file)	none
+chrome/browser/ui/webui/print_preview/parse_data_path.cc	43	ParseDataPath	parse_data_path

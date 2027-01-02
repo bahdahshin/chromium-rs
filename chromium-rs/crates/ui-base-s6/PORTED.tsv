@@ -1,0 +1,226 @@
+# C++ file	lines	function	in Rust
+ui/base/accelerators/menu_label_accelerator_util.h	10	(file)	module menu_label_accelerator_util
+ui/base/accelerators/menu_label_accelerator_util.cc	30	(file)	module menu_label_accelerator_util
+ui/base/accelerators/menu_label_accelerator_util.cc	30	GetMnemonic	get_mnemonic
+ui/base/accelerators/menu_label_accelerator_util.cc	30	EscapeMenuLabelAmpersands	escape_menu_label_ampersands
+ui/base/glib/glib_callback.h	105	(file)	module glib_callback (C function pointers are not in Rust: the handle is passed instead)
+ui/base/glib/glib_callback.h	105	FindGlibUserDataIndex	missing C signature position of gpointer: the C++ picks it from the C function type; Rust passes the handle first
+ui/base/glib/glib_callback.h	105	GlibOnceCallbackThunk::Invoke	GlibOnceCallbackThunk::invoke
+ui/base/glib/glib_callback.h	105	WrapGlibOnceCallback	wrap_glib_once_callback
+ui/base/glib/glib_callback.h	105	CallGlibWithCallback	call_glib_with_callback
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	(file)	trait IMEAssistiveWindowHandlerInterface, struct Bounds
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::SetAssistiveWindowProperties	IMEAssistiveWindowHandlerInterface::set_assistive_window_properties
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::ShowSuggestion	IMEAssistiveWindowHandlerInterface::show_suggestion
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::SetButtonHighlighted	IMEAssistiveWindowHandlerInterface::set_button_highlighted
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::AcceptSuggestion	IMEAssistiveWindowHandlerInterface::accept_suggestion
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::HideSuggestion	IMEAssistiveWindowHandlerInterface::hide_suggestion
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::GetSuggestionText	IMEAssistiveWindowHandlerInterface::get_suggestion_text
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::GetConfirmedLength	IMEAssistiveWindowHandlerInterface::get_confirmed_length
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::SetBounds	IMEAssistiveWindowHandlerInterface::set_bounds
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::FocusStateChanged	IMEAssistiveWindowHandlerInterface::focus_state_changed
+ui/base/ime/ash/ime_assistive_window_handler_interface.h	42	IMEAssistiveWindowHandlerInterface::Announce	IMEAssistiveWindowHandlerInterface::announce
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	(file)	trait IMECandidateWindowHandlerInterface
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::HideLookupTable	IMECandidateWindowHandlerInterface::hide_lookup_table
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::UpdateLookupTable	IMECandidateWindowHandlerInterface::update_lookup_table
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::UpdatePreeditText	IMECandidateWindowHandlerInterface::update_preedit_text
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::SetCursorAndCompositionBounds	IMECandidateWindowHandlerInterface::set_cursor_and_composition_bounds
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::GetCursorBounds	IMECandidateWindowHandlerInterface::get_cursor_bounds
+ui/base/ime/ash/ime_candidate_window_handler_interface.h	31	IMECandidateWindowHandlerInterface::FocusStateChanged	IMECandidateWindowHandlerInterface::focus_state_changed
+ui/base/interaction/implementation_list.h	97	(file)	module implementation_list
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator*	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator->	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator++	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator++	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator--	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::operator--	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::Iterator::Iterator	builtin Iterator of iter / iter_mut (DoubleEndedIterator, ExactSizeIterator)
+ui/base/interaction/implementation_list.h	97	ImplementationList::size	ImplementationList::size
+ui/base/interaction/implementation_list.h	97	ImplementationList::begin	ImplementationList::iter_mut
+ui/base/interaction/implementation_list.h	97	ImplementationList::end	ImplementationList::iter_mut
+ui/base/interaction/implementation_list.h	97	ImplementationList::rbegin	ImplementationList::iter_mut
+ui/base/interaction/implementation_list.h	97	ImplementationList::rend	ImplementationList::iter_mut
+ui/base/interaction/implementation_list.h	97	ImplementationList::begin	ImplementationList::iter
+ui/base/interaction/implementation_list.h	97	ImplementationList::end	ImplementationList::iter
+ui/base/interaction/implementation_list.h	97	ImplementationList::rbegin	ImplementationList::iter
+ui/base/interaction/implementation_list.h	97	ImplementationList::rend	ImplementationList::iter
+ui/base/interaction/implementation_list.h	97	ImplementationList::operator[]	IndexMut::index_mut
+ui/base/interaction/implementation_list.h	97	ImplementationList::operator[]	Index::index
+ui/base/interaction/implementation_list.h	97	ImplementationList::MaybeRegister	ImplementationList::maybe_register
+ui/base/interaction/implementation_list.h	97	ImplementationList::GetImplementation	ImplementationList::get_implementation
+ui/base/models/table_model.h	55	(file)	trait TableModel, enum Alignment, struct TableColumn, trait TableModelObserver (table_model_observer.h)
+ui/base/models/table_model.h	55	TableModel::RowCount	TableModel::row_count
+ui/base/models/table_model.h	55	TableModel::GetText	TableModel::get_text
+ui/base/models/table_model.h	55	TableModel::SetObserver	TableModel::set_observer
+ui/base/models/table_model.cc	74	(file)	constant TableModel::ICON_SIZE, static COLLATOR (g_collator)
+ui/base/models/table_model.cc	74	TableColumn::TableColumn	builtin Default for TableColumn
+ui/base/models/table_model.cc	74	TableColumn::TableColumn	TableColumn::with_resource_title
+ui/base/models/table_model.cc	74	TableModel::GetIcon	TableModel::get_icon
+ui/base/models/table_model.cc	74	TableModel::GetTooltip	TableModel::get_tooltip
+ui/base/models/table_model.cc	74	TableModel::GetAXNameForHeader	TableModel::get_ax_name_for_header
+ui/base/models/table_model.cc	74	TableModel::GetAXNameForHeaderCell	TableModel::get_ax_name_for_header_cell
+ui/base/models/table_model.cc	74	TableModel::GetAXNameForRow	TableModel::get_ax_name_for_row
+ui/base/models/table_model.cc	74	TableModel::CompareValues	TableModel::compare_values
+ui/base/models/table_model.cc	74	TableModel::CreateCollator	create_collator
+ui/base/models/table_model.cc	74	TableModel::ClearCollator	clear_collator
+ui/base/prediction/linear_resampling.h	41	(file)	type LinearResampling
+ui/base/prediction/linear_resampling.cc	132	(file)	constants RESAMPLE_MIN_DELTA, RESAMPLE_MAX_PREDICTION, PREDICT_FRAME_AHEAD_BY, RESAMPLE_LATENCY
+ui/base/prediction/linear_resampling.cc	132	lerp	lerp
+ui/base/prediction/linear_resampling.cc	132	GetResampleScrollEventLatency	get_resample_scroll_event_latency
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::GetName	LinearResampling::get_name
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::Reset	LinearResampling::reset
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::Update	LinearResampling::update
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::HasPrediction	LinearResampling::has_prediction
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::GeneratePrediction	LinearResampling::generate_prediction
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::TimeInterval	LinearResampling::time_interval
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::ResampleLatency	LinearResampling::resample_latency
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::AppliesResampleLatencyInternally	LinearResampling::applies_resample_latency_internally
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::LatencyCalculator::GetResampleLatencyInternal	LinearResampling::resample_latency_internal
+ui/base/prediction/linear_resampling.cc	132	LinearResampling::LatencyCalculator::CalculateLatency	LinearResampling::calculate_latency
+ui/base/shortcut_mapping_pref_delegate.h	17	(file)	trait ShortcutMappingPrefDelegate
+ui/base/shortcut_mapping_pref_delegate.h	17	ShortcutMappingPrefDelegate::IsDeviceEnterpriseManaged	ShortcutMappingPrefDelegate::is_device_enterprise_managed
+ui/base/shortcut_mapping_pref_delegate.h	17	ShortcutMappingPrefDelegate::IsI18nShortcutPrefEnabled	ShortcutMappingPrefDelegate::is_i18n_shortcut_pref_enabled
+ui/base/shortcut_mapping_pref_delegate.cc	20	(file)	struct ShortcutMappingPrefDelegateRegistration, thread_local INSTANCE
+ui/base/shortcut_mapping_pref_delegate.cc	20	ShortcutMappingPrefDelegate::GetInstance	get_instance
+ui/base/shortcut_mapping_pref_delegate.cc	20	ShortcutMappingPrefDelegate::IsInitialized	is_initialized
+ui/base/shortcut_mapping_pref_delegate.cc	20	ShortcutMappingPrefDelegate::ShortcutMappingPrefDelegate	ShortcutMappingPrefDelegateRegistration::new
+ui/base/shortcut_mapping_pref_delegate.cc	20	ShortcutMappingPrefDelegate::~ShortcutMappingPrefDelegate	ShortcutMappingPrefDelegateRegistration::drop
+ui/base/template_expressions.h	30	(file)	type TemplateReplacements
+ui/base/template_expressions.cc	251	(file)	constants LEADER, KEY_OPEN, KEY_CLOSE, HTML_TEMPLATE_END, HTML_TEMPLATE_START
+ui/base/template_expressions.cc	251	FindHtmlTemplate	find_html_template
+ui/base/template_expressions.cc	251	PolymerParameterEscape	polymer_parameter_escape
+ui/base/template_expressions.cc	251	HasTrailingUnescapedBackslash	has_trailing_unescaped_backslash
+ui/base/template_expressions.cc	251	EscapeForJS	escape_for_js
+ui/base/template_expressions.cc	251	HasUnexpectedPlaceholder	has_unexpected_placeholder
+ui/base/template_expressions.cc	251	ReplaceTemplateExpressionsInternal	replace_internal
+ui/base/template_expressions.cc	251	TemplateReplacementsFromDictionaryValue	template_replacements_from_dictionary_value
+ui/base/template_expressions.cc	251	ReplaceTemplateExpressionsInJS	replace_template_expressions_in_js
+ui/base/template_expressions.cc	251	ReplaceTemplateExpressions	replace_template_expressions
+ui/base/template_expressions.cc	251	TryReplaceTemplateExpressions	try_replace_template_expressions
+ui/touch_selection/touch_selection_draggable.h	31	(file)	trait TouchSelectionDraggable, trait TouchSelectionDraggableClient, enum TouchSelectionDraggableType
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggableClient::~TouchSelectionDraggableClient	builtin Drop (trait object)
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggableClient::OnDragBegin	TouchSelectionDraggableClient::on_drag_begin
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggableClient::OnDragUpdate	TouchSelectionDraggableClient::on_drag_update
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggableClient::OnDragEnd	TouchSelectionDraggableClient::on_drag_end
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggableClient::IsWithinTapSlop	TouchSelectionDraggableClient::is_within_tap_slop
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggable::~TouchSelectionDraggable	builtin Drop (trait object)
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggable::WillHandleTouchEvent	TouchSelectionDraggable::will_handle_touch_event
+ui/touch_selection/touch_selection_draggable.h	31	TouchSelectionDraggable::IsActive	TouchSelectionDraggable::is_active
+ui/decoration/highlight_border_value.h	58	(file)	struct HighlightBorderValue, enum InsetsType, type SkColor
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::HighlightBorderValue	HighlightBorderValue::new
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::highlight_color	HighlightBorderValue::highlight_color
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::border_color	HighlightBorderValue::border_color
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::thickness	HighlightBorderValue::thickness
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::is_pill_shaped	HighlightBorderValue::is_pill_shaped
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::insets_type	HighlightBorderValue::insets_type
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::GetOutwardThickness	HighlightBorderValue::get_outward_thickness
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::GetInwardThickness	HighlightBorderValue::get_inward_thickness
+ui/decoration/highlight_border_value.h	58	HighlightBorderValue::operator<	builtin PartialOrd (derived, fields in C++ order)
+ui/views/accessibility/ax_update_observer.h	26	(file)	trait AXUpdateObserver
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnViewEvent	AXUpdateObserver::on_view_event
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnVirtualViewEvent	AXUpdateObserver::on_virtual_view_event
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnDataChanged	AXUpdateObserver::on_data_changed
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnVirtualViewDataChanged	AXUpdateObserver::on_virtual_view_data_changed
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnChildAdded	AXUpdateObserver::on_child_added
+ui/views/accessibility/ax_update_observer.h	26	AXUpdateObserver::OnChildRemoved	AXUpdateObserver::on_child_removed
+ui/views/accessibility/ax_update_observer.cc	5	(file)	builtin trait has no state
+ui/views/widget/native_widget_delegate.h	77	(file)	trait NativeWidgetDelegate
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::IsModal	NativeWidgetDelegate::is_modal
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::IsDialogBox	NativeWidgetDelegate::is_dialog_box
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::CanActivate	NativeWidgetDelegate::can_activate
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::IsNativeWidgetInitialized	NativeWidgetDelegate::is_native_widget_initialized
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetActivationChanged	NativeWidgetDelegate::on_native_widget_activation_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::ShouldHandleNativeWidgetActivationChanged	NativeWidgetDelegate::should_handle_native_widget_activation_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeFocus	NativeWidgetDelegate::on_native_focus
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeBlur	NativeWidgetDelegate::on_native_blur
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetVisibilityChanged	NativeWidgetDelegate::on_native_widget_visibility_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetVisibilityOnScreenChanged	NativeWidgetDelegate::on_native_widget_visibility_on_screen_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetCreated	NativeWidgetDelegate::on_native_widget_created
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetDestroying	NativeWidgetDelegate::on_native_widget_destroying
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetDestroyed	NativeWidgetDelegate::on_native_widget_destroyed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetParentChanged	NativeWidgetDelegate::on_native_widget_parent_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::GetMinimumSize	NativeWidgetDelegate::get_minimum_size
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::GetMaximumSize	NativeWidgetDelegate::get_maximum_size
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetMove	NativeWidgetDelegate::on_native_widget_move
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetSizeChanged	NativeWidgetDelegate::on_native_widget_size_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetUserResizeStarted	NativeWidgetDelegate::on_native_widget_user_resize_started
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetUserResizeEnded	NativeWidgetDelegate::on_native_widget_user_resize_ended
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetUserDragStarted	NativeWidgetDelegate::on_native_widget_user_drag_started
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetUserDragEnded	NativeWidgetDelegate::on_native_widget_user_drag_ended
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetWorkspaceChanged	NativeWidgetDelegate::on_native_widget_workspace_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetWindowShowStateChanged	NativeWidgetDelegate::on_native_widget_window_show_state_changed
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetBeginUserBoundsChange	NativeWidgetDelegate::on_native_widget_begin_user_bounds_change
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetEndUserBoundsChange	NativeWidgetDelegate::on_native_widget_end_user_bounds_change
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetAddedToCompositor	NativeWidgetDelegate::on_native_widget_added_to_compositor
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetRemovingFromCompositor	NativeWidgetDelegate::on_native_widget_removing_from_compositor
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::HasFocusManager	NativeWidgetDelegate::has_focus_manager
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnNativeWidgetPaint	NativeWidgetDelegate::on_native_widget_paint
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::GetNonClientComponent	NativeWidgetDelegate::get_non_client_component
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnKeyEvent	NativeWidgetDelegate::on_key_event
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnMouseEvent	NativeWidgetDelegate::on_mouse_event
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnMouseCaptureLost	NativeWidgetDelegate::on_mouse_capture_lost
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnScrollEvent	NativeWidgetDelegate::on_scroll_event
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::OnGestureEvent	NativeWidgetDelegate::on_gesture_event
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::ExecuteCommand	NativeWidgetDelegate::execute_command
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::HasHitTestMask	NativeWidgetDelegate::has_hit_test_mask
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::GetHitTestMask	NativeWidgetDelegate::get_hit_test_mask
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::AsWidget	NativeWidgetDelegate::as_widget_mut
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::AsWidget	NativeWidgetDelegate::as_widget
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::SetInitialFocus	NativeWidgetDelegate::set_initial_focus
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::ShouldDescendIntoChildForEventHandling	NativeWidgetDelegate::should_descend_into_child_for_event_handling
+ui/views/widget/native_widget_delegate.h	77	NativeWidgetDelegate::LayoutRootViewIfNecessary	NativeWidgetDelegate::layout_root_view_if_necessary
+ui/accessibility/platform/ax_style_data.h	45	(file)	struct AXStyleData, type RangePairs, struct FloatKey
+ui/accessibility/platform/ax_style_data.h	45	AXStyleData::AddRange	AXStyleData::add_range
+ui/accessibility/platform/ax_style_data.cc	7	(file)	builtin derives Clone, Default
+ui/accessibility/platform/inspect/ax_event_recorder.h	39	(file)	struct AXEventRecorder, type AXEventCallback
+ui/accessibility/platform/inspect/ax_event_recorder.h	39	AXEventRecorder::SetOnlyWebEvents	AXEventRecorder::set_only_web_events
+ui/accessibility/platform/inspect/ax_event_recorder.h	39	AXEventRecorder::SetPropertyFilters	AXEventRecorder::set_property_filters
+ui/accessibility/platform/inspect/ax_event_recorder.h	39	AXEventRecorder::WaitForDoneRecording	AXEventRecorder::wait_for_done_recording
+ui/accessibility/platform/inspect/ax_event_recorder.cc	33	(file)	builtin Default, Mutex listener (event_logs_, callback_)
+ui/accessibility/platform/inspect/ax_event_recorder.cc	33	AXEventRecorder::ListenToEvents	AXEventRecorder::listen_to_events
+ui/accessibility/platform/inspect/ax_event_recorder.cc	33	AXEventRecorder::StopListeningToEvents	AXEventRecorder::stop_listening_to_events
+ui/accessibility/platform/inspect/ax_event_recorder.cc	33	AXEventRecorder::OnEvent	AXEventRecorder::on_event
+ui/accessibility/platform/inspect/ax_event_recorder.cc	33	AXEventRecorder::GetEventLogs	AXEventRecorder::get_event_logs
+ui/gl/angle_platform_impl.h	16	(file)	type EglDisplay
+ui/gl/angle_platform_impl.cc	117	(file)	constant PLATFORM_METHOD_NAMES, struct PlatformMethods, trait AngleHost, trait AngleLibrary, type WorkerTask
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_currentTime	angle_platform_impl_current_time
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_monotonicallyIncreasingTime	angle_platform_impl_monotonically_increasing_time
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_logError	angle_platform_impl_log_error
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_logWarning	angle_platform_impl_log_warning
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_histogramCustomCounts	angle_platform_impl_histogram_custom_counts
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_histogramEnumeration	angle_platform_impl_histogram_enumeration
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_histogramSparse	angle_platform_impl_histogram_sparse
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_histogramBoolean	angle_platform_impl_histogram_boolean
+ui/gl/angle_platform_impl.cc	117	AnglePlatformImpl_runWorkerTask	angle_platform_impl_run_worker_task
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_recordShaderCacheUse	angle_platform_impl_record_shader_cache_use
+ui/gl/angle_platform_impl.cc	117	ANGLEPlatformImpl_postWorkerTask	angle_platform_impl_post_worker_task
+ui/gl/angle_platform_impl.cc	117	InitializePlatform	initialize_platform
+ui/gl/angle_platform_impl.cc	117	ResetPlatform	reset_platform
+ui/compositor/host_begin_frame_observer.h	48	(file)	trait SimpleBeginFrameObserver, trait BeginFrameObserverInterface, type SimpleBeginFrameObserverList
+ui/compositor/host_begin_frame_observer.h	48	HostBeginFrameObserver::SimpleBeginFrameObserver::OnBeginFrame	SimpleBeginFrameObserver::on_begin_frame
+ui/compositor/host_begin_frame_observer.h	48	HostBeginFrameObserver::SimpleBeginFrameObserver::OnBeginFrameSourceShuttingDown	SimpleBeginFrameObserver::on_begin_frame_source_shutting_down
+ui/compositor/host_begin_frame_observer.cc	91	(file)	struct CoalesceState, struct Inner, struct ReceiverTarget
+ui/compositor/host_begin_frame_observer.cc	91	WriteBeginFrameIdToTrace	missing tracing (perfetto trace events) is not ported
+ui/compositor/host_begin_frame_observer.cc	91	HostBeginFrameObserver::HostBeginFrameObserver	HostBeginFrameObserver::new
+ui/compositor/host_begin_frame_observer.cc	91	HostBeginFrameObserver::OnStandaloneBeginFrame	HostBeginFrameObserver::on_standalone_begin_frame
+ui/compositor/host_begin_frame_observer.cc	91	HostBeginFrameObserver::GetBoundRemote	HostBeginFrameObserver::get_bound_remote
+ui/compositor/host_begin_frame_observer.cc	91	HostBeginFrameObserver::CoalescedBeginFrame	Inner::coalesced_begin_frame
+ui/compositor/host_begin_frame_observer.cc	91	HostBeginFrameObserver::CallObservers	Inner::call_observers
+storage/browser/quota/storage_directory_util.h	16	(file)	module storage_directory_util
+storage/browser/quota/storage_directory_util.cc	27	(file)	module storage_directory_util (directory names from components_services_s3::storage_constants)
+storage/browser/quota/storage_directory_util.cc	27	CreateBucketPath	create_bucket_path
+storage/browser/quota/storage_directory_util.cc	27	CreateClientBucketPath	create_client_bucket_path
+storage/browser/quota/storage_directory.h	34	(file)	struct StorageDirectory
+storage/browser/quota/storage_directory.h	34	StorageDirectory::path	StorageDirectory::path
+storage/browser/quota/storage_directory.h	34	StorageDirectory::EnumerateDoomedDirectoriesForTesting	StorageDirectory::enumerate_doomed_directories_for_testing
+storage/browser/quota/storage_directory.h	34	StorageDirectory::EnumerateDoomedBucketsForTesting	StorageDirectory::enumerate_doomed_buckets_for_testing
+storage/browser/quota/storage_directory.cc	87	(file)	constant DOOMED_PATH_NAME
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::StorageDirectory	StorageDirectory::new
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::Create	StorageDirectory::create
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::Doom	StorageDirectory::doom
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::ClearDoomed	StorageDirectory::clear_doomed
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::CreateBucket	StorageDirectory::create_bucket
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::DoomBucket	StorageDirectory::doom_bucket
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::ClearDoomedBuckets	StorageDirectory::clear_doomed_buckets
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::DoomPath	doom_path
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::EnumerateDoomedDirectories	StorageDirectory::enumerate_doomed_directories
+storage/browser/quota/storage_directory.cc	87	StorageDirectory::EnumerateDoomedBuckets	StorageDirectory::enumerate_doomed_buckets

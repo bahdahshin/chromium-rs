@@ -1,0 +1,100 @@
+# C++ file	lines	function	in Rust
+chromeos/printing/printing_constants.h	30	(file)	printing_constants: PrintAttemptOutcome, the PPD size limit, the scheme names and the ports
+chromeos/printing/ppd_cache.h	36	(file)	ppd_cache: FindResult, FindCallback and the PpdCache trait
+chromeos/printing/ppd_cache.h	36	PpdCache::Find	PpdCache::find
+chromeos/printing/ppd_cache.h	36	PpdCache::Store	PpdCache::store
+chromeos/printing/ppd_cache.h	36	PpdCache::StoreForTesting	PpdCache::store_for_testing
+chromeos/printing/ppd_cache.h	36	PpdCache::~PpdCache	builtin Drop, the trait has no destructor
+chromeos/printing/ppd_cache.cc	150	(file)	ppd_cache: the cache file operations and PpdCacheImpl
+chromeos/printing/ppd_cache.cc	150	FilePathForKey	file_path_for_key
+chromeos/printing/ppd_cache.cc	150	MaybeCreateCache	maybe_create_cache
+chromeos/printing/ppd_cache.cc	150	FindImpl	find_impl
+chromeos/printing/ppd_cache.cc	150	StoreImpl	store_impl
+chromeos/printing/ppd_cache.cc	150	PpdCacheImpl::PpdCacheImpl	PpdCacheImpl::new
+chromeos/printing/ppd_cache.cc	150	PpdCacheImpl::Find	PpdCacheImpl::find
+chromeos/printing/ppd_cache.cc	150	PpdCacheImpl::Store	PpdCacheImpl::store
+chromeos/printing/ppd_cache.cc	150	PpdCacheImpl::StoreForTesting	PpdCacheImpl::store_for_testing
+chromeos/printing/ppd_cache.cc	150	PpdCache::Create	create
+chromeos/printing/ppd_cache.cc	150	PpdCache::CreateForTesting	create_for_testing
+chromeos/printing/ppd_metadata_parser.h	74	(file)	ppd_metadata_parser: Restrictions, ReverseIndexLeaf, ParsedPrinter, ParsedIndexLeaf, ParsedIndexValues and the index types
+chromeos/printing/ppd_metadata_parser.cc	292	(file)	ppd_metadata_parser: the parse functions and the private helpers
+chromeos/printing/ppd_metadata_parser.cc	292	ParseJsonAndUnnestKey	parse_json_and_unnest_key
+chromeos/printing/ppd_metadata_parser.cc	292	ParseRestrictionsFromDict	parse_restrictions_from_dict
+chromeos/printing/ppd_metadata_parser.cc	292	ParsePrinterFromDict	parse_printer_from_dict
+chromeos/printing/ppd_metadata_parser.cc	292	ParsedIndexLeafFrom	parsed_index_leaf_from
+chromeos/printing/ppd_metadata_parser.cc	292	UnnestPpdMetadata	unnest_ppd_metadata
+chromeos/printing/ppd_metadata_parser.cc	292	ParseLocales	parse_locales
+chromeos/printing/ppd_metadata_parser.cc	292	ParseManufacturers	parse_manufacturers
+chromeos/printing/ppd_metadata_parser.cc	292	ParseForwardIndex	parse_forward_index
+chromeos/printing/ppd_metadata_parser.cc	292	ParseUsbIndex	parse_usb_index
+chromeos/printing/ppd_metadata_parser.cc	292	ParseUsbVendorIdMap	parse_usb_vendor_id_map
+chromeos/printing/ppd_metadata_parser.cc	292	ParsePrinters	parse_printers
+chromeos/printing/ppd_metadata_parser.cc	292	ParseReverseIndex	parse_reverse_index
+chromeos/printing/ppd_metadata_matchers.h	101	(file)	ppd_metadata_matchers (test only): the gmock matchers as functions of the test module, with unordered_elements_are
+chromeos/services/network_config/public/cpp/cros_network_config_observer.h	18	(file)	cros_network_config_observer: the CrosNetworkConfigObserver struct
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	(file)	cros_network_config_observer: no constants
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnActiveNetworksChanged	CrosNetworkConfigObserver::on_active_networks_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnNetworkStateChanged	CrosNetworkConfigObserver::on_network_state_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnNetworkStateListChanged	CrosNetworkConfigObserver::on_network_state_list_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnDeviceStateListChanged	CrosNetworkConfigObserver::on_device_state_list_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnVpnProvidersChanged	CrosNetworkConfigObserver::on_vpn_providers_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnNetworkCertificatesChanged	CrosNetworkConfigObserver::on_network_certificates_changed
+chromeos/services/network_config/public/cpp/cros_network_config_observer.cc	13	CrosNetworkConfigObserver::OnPoliciesApplied	CrosNetworkConfigObserver::on_policies_applied
+chromeos/constants/devicetype.h	20	(file)	devicetype: DeviceType, form_factor::CLAMSHELL and the SysInfo trait
+chromeos/constants/devicetype.cc	50	(file)	devicetype: the form factor and lsb-release key constants
+chromeos/constants/devicetype.cc	50	GetFormFactor	get_form_factor
+chromeos/constants/devicetype.cc	50	GetDeviceType	get_device_type
+chromeos/constants/devicetype.cc	50	DeviceSupportsSubpixelFontRendering	device_supports_subpixel_font_rendering
+chromeos/dbus/missive/history_tracker.h	39	(file)	history_tracker: HistoryTracker and the HistoryTrackerObserver trait
+chromeos/dbus/missive/history_tracker.h	39	HistoryTracker::Observer::OnNewData	HistoryTrackerObserver::on_new_data
+chromeos/dbus/missive/history_tracker.cc	74	(file)	history_tracker: no constants
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::HistoryTracker	HistoryTracker::new
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::Get	HistoryTracker::get
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::AddObserver	HistoryTracker::add_observer
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::RemoveObserver	HistoryTracker::remove_observer
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::debug_state	HistoryTracker::debug_state
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::set_debug_state	HistoryTracker::set_debug_state
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::retrieve_data	HistoryTracker::retrieve_data
+chromeos/dbus/missive/history_tracker.cc	74	HistoryTracker::set_data	HistoryTracker::set_data
+chromeos/system/cpu_temperature_reader.h	33	(file)	cpu_temperature_reader: CpuTemperatureInfo and CpuTemperatureReader
+chromeos/system/cpu_temperature_reader.h	33	CPUTemperatureReader::CPUTemperatureInfo::operator<	CpuTemperatureInfo::less_than
+chromeos/system/cpu_temperature_reader.h	33	CPUTemperatureReader::set_hwmon_dir_for_test	CpuTemperatureReader::set_hwmon_dir_for_test
+chromeos/system/cpu_temperature_reader.cc	88	(file)	cpu_temperature_reader: the sysfs path constants and the helper functions
+chromeos/system/cpu_temperature_reader.cc	88	ReadFileContentsAndTrimWhitespace	read_file_contents_and_trim_whitespace
+chromeos/system/cpu_temperature_reader.cc	88	ReadTemperatureFromPath	read_temperature_from_path
+chromeos/system/cpu_temperature_reader.cc	88	GetLabelFromPath	get_label_from_path
+chromeos/system/cpu_temperature_reader.cc	88	ReadTemperaturesFromDirectory	read_temperatures_from_directory
+chromeos/system/cpu_temperature_reader.cc	88	CPUTemperatureReader::CPUTemperatureReader	CpuTemperatureReader::new
+chromeos/system/cpu_temperature_reader.cc	88	CPUTemperatureReader::GetCPUTemperatures	CpuTemperatureReader::get_cpu_temperatures
+skia/ext/SkDiscardableMemory_chrome.h	26	(file)	sk_discardable_memory_chrome: the SkDiscardableMemory trait and SkDiscardableMemoryChrome
+skia/ext/SkDiscardableMemory_chrome.cc	32	(file)	sk_discardable_memory_chrome: no constants
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemoryChrome::lock	SkDiscardableMemoryChrome::lock
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemoryChrome::data	SkDiscardableMemoryChrome::data
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemoryChrome::unlock	SkDiscardableMemoryChrome::unlock
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemoryChrome::SkDiscardableMemoryChrome	SkDiscardableMemoryChrome::new
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemoryChrome::CreateMemoryAllocatorDump	SkDiscardableMemoryChrome::create_memory_allocator_dump
+skia/ext/SkDiscardableMemory_chrome.cc	32	SkDiscardableMemory::Create	create
+skia/ext/skcolorspace_trfn.h	26	(file)	missing kSRGB, kRec2020 and kSRGBExtended1023Over510 are defined from the Skia named curves SkNamedTransferFn, whose values are not in the source tree
+skia/ext/skcolorspace_trfn.cc	87	(file)	skcolorspace_trfn: the helper functions and the scale functions
+skia/ext/skcolorspace_trfn.cc	87	GetLinearScale	get_linear_scale
+skia/ext/skcolorspace_trfn.cc	87	GetPowerScale	get_power_scale
+skia/ext/skcolorspace_trfn.cc	87	ScaleTransferFunction	scale_transfer_function
+skia/ext/skcolorspace_trfn.cc	87	IsScaledTransferFunction	is_scaled_transfer_function
+skia/ext/skia_trace_memory_dump_impl.h	54	(file)	skia_trace_memory_dump_impl: SkiaTraceMemoryDumpImpl, the tracing traits and MemoryDumpLevelOfDetail
+skia/ext/skia_trace_memory_dump_impl.h	54	SkiaTraceMemoryDumpImpl::process_memory_dump	SkiaTraceMemoryDumpImpl::process_memory_dump
+skia/ext/skia_trace_memory_dump_impl.cc	85	(file)	skia_trace_memory_dump_impl: the overrides of SkiaTraceMemoryDumpImpl
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::SkiaTraceMemoryDumpImpl	SkiaTraceMemoryDumpImpl::new
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::SkiaTraceMemoryDumpImpl	SkiaTraceMemoryDumpImpl::with_dump_name_prefix
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::dumpNumericValue	SkiaTraceMemoryDumpImpl::dump_numeric_value
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::dumpStringValue	SkiaTraceMemoryDumpImpl::dump_string_value
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::setMemoryBacking	SkiaTraceMemoryDumpImpl::set_memory_backing
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::setDiscardableMemoryBacking	SkiaTraceMemoryDumpImpl::set_discardable_memory_backing
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::getRequestedDetails	SkiaTraceMemoryDumpImpl::get_requested_details
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::shouldDumpWrappedObjects	SkiaTraceMemoryDumpImpl::should_dump_wrapped_objects
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::dumpWrappedState	SkiaTraceMemoryDumpImpl::dump_wrapped_state
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::shouldDumpUnbudgetedObjects	SkiaTraceMemoryDumpImpl::should_dump_unbudgeted_objects
+skia/ext/skia_trace_memory_dump_impl.cc	85	SkiaTraceMemoryDumpImpl::dumpBudgetedState	SkiaTraceMemoryDumpImpl::dump_budgeted_state
+skia/config/SkUserConfig.h	84	(file)	missing the file holds the C preprocessor defines of the Skia build, which have no Rust counterpart
+skia/public/mojom/blend_mode_mojom_traits.h	138	(file)	blend_mode_mojom_traits: SkBlendMode and the two conversions
+skia/public/mojom/blend_mode_mojom_traits.h	138	EnumTraits<skia::mojom::BlendMode, SkBlendMode>::ToMojom	to_mojom
+skia/public/mojom/blend_mode_mojom_traits.h	138	EnumTraits<skia::mojom::BlendMode, SkBlendMode>::FromMojom	from_mojom

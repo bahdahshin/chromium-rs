@@ -1,0 +1,36 @@
+[package]
+name = "chromeos-ash-s42"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/heatmap"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+ash-constants-s2 = { path = "../ash-constants-s2" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s22 = { path = "../chromeos-ash-s22" }
+chromeos-ash-s36 = { path = "../chromeos-ash-s36" }
+chromeos-ash-s38 = { path = "../chromeos-ash-s38" }
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-speech-s1 = { path = "../components-speech-s1" }
+components-sync-s14 = { path = "../components-sync-s14" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-fido-s2 = { path = "../device-fido-s2" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+printing-s1 = { path = "../printing-s1" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+ui-events-s3 = { path = "../ui-events-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

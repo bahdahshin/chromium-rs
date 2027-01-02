@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+content/browser/background_fetch/background_fetch_registration_notifier.h	45	(file)	BackgroundFetchRegistrationNotifier, BackgroundFetchRegistrationObserver
+content/browser/background_fetch/background_fetch_registration_notifier.h	45	BackgroundFetchRegistrationNotifier::GetWeakPtr	BackgroundFetchRegistrationNotifier::get_weak_ptr
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	(file)	builtin no constants or types outside functions
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::BackgroundFetchRegistrationNotifier	BackgroundFetchRegistrationNotifier::new
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::~BackgroundFetchRegistrationNotifier	builtin Drop
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::AddObserver	BackgroundFetchRegistrationNotifier::add_observer
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::Notify	BackgroundFetchRegistrationNotifier::notify
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::NotifyRecordsUnavailable	BackgroundFetchRegistrationNotifier::notify_records_unavailable
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::AddObservedUrl	BackgroundFetchRegistrationNotifier::add_observed_url
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::NotifyRequestCompleted	BackgroundFetchRegistrationNotifier::notify_request_completed
+content/browser/background_fetch/background_fetch_registration_notifier.cc	78	BackgroundFetchRegistrationNotifier::OnConnectionError	on_connection_error
+content/browser/cache_storage/cache_storage_ref.h	33	(file)	CacheStorageRef, CacheStorageRefTarget
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::CacheStorageRef	builtin Default
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::CacheStorageRef	CacheStorageRef::new
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::operator=	builtin Drop
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::~CacheStorageRef	builtin Drop
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::value	CacheStorageRef::value
+content/browser/cache_storage/cache_storage_ref.h	33	CacheStorageRef::Clone	CacheStorageRef::clone_ref
+content/browser/devtools/devtools_response_store.h	62	(file)	devtools_response_store::Record, DEFAULT_MAX_SIZE, MAX_REQUEST_ID_LENGTH, MAX_MISSED_LOOKUPS
+content/browser/devtools/devtools_response_store.h	62	DevToolsResponseStore::size	DevToolsResponseStore::size
+content/browser/devtools/devtools_response_store.cc	137	(file)	devtools_response_store::Record (Default)
+content/browser/devtools/devtools_response_store.cc	137	IsValidKey	is_valid_key
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::DevToolsResponseStore	DevToolsResponseStore::new
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::Add	DevToolsResponseStore::add
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::RecordMissedLookup	DevToolsResponseStore::record_missed_lookup
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::AddUrlAlias	DevToolsResponseStore::add_url_alias
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::Remove	DevToolsResponseStore::remove
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::Find	DevToolsResponseStore::find
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::DigestUrlWithoutRef	DevToolsResponseStore::digest_url_without_ref
+content/browser/devtools/devtools_response_store.cc	137	DevToolsResponseStore::Clear	DevToolsResponseStore::clear
+content/browser/gpu/browser_child_process_backgrounded_bridge.h	31	(file)	missing needs base::PortProvider, which base/process/port_provider_mac.h declares with <mach/mach.h>; the file has no preprocessor condition of its own
+content/browser/media/capture/web_contents_auto_scaler.h	42	(file)	web_contents_auto_scaler::Delegate
+content/browser/media/capture/web_contents_auto_scaler.h	42	WebContentsAutoScaler::Delegate::SetCaptureScaleOverride	Delegate::set_capture_scale_override
+content/browser/media/capture/web_contents_auto_scaler.h	42	WebContentsAutoScaler::Delegate::GetCaptureScaleOverride	Delegate::get_capture_scale_override
+content/browser/media/capture/web_contents_auto_scaler.cc	131	(file)	web_contents_auto_scaler::MIN_CAPTURE_SCALE_OVERRIDE
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::WebContentsAutoScaler	WebContentsAutoScaler::new
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::SetCapturedContentSize	WebContentsAutoScaler::set_captured_content_size
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::OnUtilizationReport	WebContentsAutoScaler::on_utilization_report
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::GetDesiredCaptureScaleOverride	WebContentsAutoScaler::get_desired_capture_scale_override
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::GetScaleOverrideChangeCount	WebContentsAutoScaler::get_scale_override_change_count
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::SetCaptureScaleOverride	WebContentsAutoScaler::set_capture_scale_override
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::CalculatePreferredScaleFactor	WebContentsAutoScaler::calculate_preferred_scale_factor
+content/browser/media/capture/web_contents_auto_scaler.cc	131	WebContentsAutoScaler::DetermineMaxScaleOverride	WebContentsAutoScaler::determine_max_scale_override
+content/browser/preloading/prerender/reserved_prerender_host_info.h	17	(file)	reserved_prerender_host_info::ReservedPrerenderHostInfo
+content/browser/preloading/prerender/reserved_prerender_host_info.cc	17	(file)	builtin no constants or types outside functions
+content/browser/preloading/prerender/reserved_prerender_host_info.cc	17	ReservedPrerenderHostInfo::ReservedPrerenderHostInfo	ReservedPrerenderHostInfo::new
+content/browser/preloading/speculation_rules/speculation_rules_params.h	24	(file)	speculation_rules_params::SpeculationRulesParams, SpeculationTargetHint, SpeculationEagerness
+content/browser/preloading/speculation_rules/speculation_rules_params.cc	18	(file)	builtin no constants or types outside functions
+content/browser/preloading/speculation_rules/speculation_rules_params.cc	18	SpeculationRulesParams::SpeculationRulesParams	SpeculationRulesParams::new
+content/browser/renderer_host/visible_time_request_trigger.h	20	(file)	visible_time_request_trigger::VisibleTimeRequestTrigger
+content/browser/renderer_host/visible_time_request_trigger.cc	19	(file)	builtin no constants or types outside functions
+content/browser/renderer_host/visible_time_request_trigger.cc	19	VisibleTimeRequestTrigger::UpdateRequest	VisibleTimeRequestTrigger::update_request
+content/browser/renderer_host/visible_time_request_trigger.cc	19	VisibleTimeRequestTrigger::TakeRequest	VisibleTimeRequestTrigger::take_request
+content/browser/ssl/ssl_error_handler.h	55	(file)	SSLErrorHandler, SSLErrorHandlerDelegate
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::Delegate::CancelSSLRequest	SSLErrorHandlerDelegate::cancel_ssl_request
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::Delegate::ContinueSSLRequest	SSLErrorHandlerDelegate::continue_ssl_request
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::Delegate::~Delegate	builtin Drop
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::ssl_info	SSLErrorHandler::ssl_info
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::request_url	SSLErrorHandler::request_url
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::is_primary_main_frame_request	SSLErrorHandler::is_primary_main_frame_request
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::web_contents	SSLErrorHandler::web_contents
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::cert_error	SSLErrorHandler::cert_error
+content/browser/ssl/ssl_error_handler.h	55	SSLErrorHandler::fatal	SSLErrorHandler::fatal
+content/browser/ssl/ssl_error_handler.cc	39	(file)	builtin no constants or types outside functions
+content/browser/ssl/ssl_error_handler.cc	39	SSLErrorHandler::SSLErrorHandler	SSLErrorHandler::new
+content/browser/ssl/ssl_error_handler.cc	39	SSLErrorHandler::~SSLErrorHandler	builtin Drop
+content/browser/ssl/ssl_error_handler.cc	39	SSLErrorHandler::CancelRequest	SSLErrorHandler::cancel_request
+content/browser/ssl/ssl_error_handler.cc	39	SSLErrorHandler::DenyRequest	SSLErrorHandler::deny_request
+content/browser/ssl/ssl_error_handler.cc	39	SSLErrorHandler::ContinueRequest	SSLErrorHandler::continue_request
+content/browser/ssl_private_key_impl.h	26	(file)	SSLPrivateKeyImpl
+content/browser/ssl_private_key_impl.cc	28	(file)	builtin no constants or types outside functions
+content/browser/ssl_private_key_impl.cc	28	SSLPrivateKeyImpl::SSLPrivateKeyImpl	SSLPrivateKeyImpl::new
+content/browser/ssl_private_key_impl.cc	28	SSLPrivateKeyImpl::Sign	SSLPrivateKeyImpl::sign
+content/browser/ssl_private_key_impl.cc	28	SSLPrivateKeyImpl::Callback	SSLPrivateKeyImpl::sign
+content/public/browser/browser_plugin_guest_delegate.h	18	(file)	BrowserPluginGuestDelegate
+content/public/browser/browser_plugin_guest_delegate.cc	17	(file)	builtin no constants or types outside functions
+content/public/browser/browser_plugin_guest_delegate.cc	17	BrowserPluginGuestDelegate::CreateNewGuestWindow	BrowserPluginGuestDelegate::create_new_guest_window
+content/public/browser/browser_plugin_guest_delegate.cc	17	BrowserPluginGuestDelegate::GetOwnerWebContents	BrowserPluginGuestDelegate::get_owner_web_contents
+content/public/browser/browser_plugin_guest_delegate.cc	17	BrowserPluginGuestDelegate::GetProspectiveOuterDocument	BrowserPluginGuestDelegate::get_prospective_outer_document
+content/public/browser/browser_plugin_guest_delegate.cc	17	BrowserPluginGuestDelegate::GetGuestDelegateWeakPtr	BrowserPluginGuestDelegate::get_guest_delegate_weak_ptr
+content/public/browser/clear_site_data_utils.h	42	(file)	ClearSiteDataType, ClearSiteDataTypeSet; missing ClearSiteData has no definition in the source tree
+content/public/browser/file_system_access_entry_factory.h	75	(file)	FileSystemAccessEntryFactory, BindingContext, SensitiveEntryReadCheck, AccessTrigger
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::BindingContext::BindingContext	BindingContext::new_for_frame
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::BindingContext::BindingContext	BindingContext::new_for_worker
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::BindingContext::process_id	BindingContext::process_id
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::CreateFileEntryFromPath	FileSystemAccessEntryFactory::create_file_entry_from_path
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::CreateDirectoryEntryFromPath	FileSystemAccessEntryFactory::create_directory_entry_from_path
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::ResolveTransferToken	FileSystemAccessEntryFactory::resolve_transfer_token
+content/public/browser/file_system_access_entry_factory.h	75	FileSystemAccessEntryFactory::~FileSystemAccessEntryFactory	builtin Drop
+content/public/browser/frame_eviction_opt_out_client.h	21	(file)	frame_eviction_opt_out_client::PassKey, FrameEvictionOptOutClient
+content/public/browser/frame_eviction_opt_out_client.cc	10	(file)	builtin no constants or types outside functions
+content/public/browser/frame_eviction_opt_out_client.cc	10	FrameEvictionOptOutClient::GetPassKeyForTesting	FrameEvictionOptOutClient::get_pass_key_for_testing
+content/public/browser/frame_eviction_opt_out_client.cc	10	FrameEvictionOptOutClient::GetPassKey	FrameEvictionOptOutClient::get_pass_key
+content/public/browser/prerender_handle.h	43	(file)	PrerenderLifecycleStatus, PrerenderHandle, PrerenderHandleObserver
+content/public/browser/prerender_handle.h	43	PrerenderHandle::Observer::OnLifecycleStateChanged	PrerenderHandleObserver::on_lifecycle_state_changed
+content/public/browser/prerender_handle.h	43	PrerenderHandle::GetPrerenderHostId	PrerenderHandle::get_prerender_host_id
+content/public/browser/prerender_handle.h	43	PrerenderHandle::GetInitialPrerenderingUrl	PrerenderHandle::get_initial_prerendering_url
+content/public/browser/prerender_handle.h	43	PrerenderHandle::GetNoVarySearchHint	PrerenderHandle::get_no_vary_search_hint
+content/public/browser/prerender_handle.h	43	PrerenderHandle::GetWeakPtr	PrerenderHandle::get_weak_ptr
+content/public/browser/prerender_handle.h	43	PrerenderHandle::SetPreloadingAttemptFailureReason	PrerenderHandle::set_preloading_attempt_failure_reason
+content/public/browser/prerender_handle.h	43	PrerenderHandle::AddObserver	PrerenderHandle::add_observer
+content/public/browser/prerender_handle.h	43	PrerenderHandle::RemoveObserver	PrerenderHandle::remove_observer
+content/public/browser/prerender_handle.h	43	PrerenderHandle::IsValid	PrerenderHandle::is_valid
+content/public/browser/prerender_handle.h	43	PrerenderHandle::IsWaitingForResponseHeaders	PrerenderHandle::is_waiting_for_response_headers
+content/public/browser/service_worker_version_base_info.h	33	(file)	ServiceWorkerVersionBaseInfo, AncestorFrameType, INVALID_SERVICE_WORKER_REGISTRATION_ID, INVALID_SERVICE_WORKER_VERSION_ID
+content/public/browser/service_worker_version_base_info.cc	21	(file)	builtin no constants or types outside functions
+content/public/browser/service_worker_version_base_info.cc	21	ServiceWorkerVersionBaseInfo::ServiceWorkerVersionBaseInfo	ServiceWorkerVersionBaseInfo::new
+content/public/browser/stored_payment_app.h	40	(file)	StoredRelatedApplication, StoredCapabilities, StoredPaymentApp
+content/public/browser/stored_payment_app.cc	22	(file)	builtin no constants or types outside functions
+content/public/browser/stored_payment_app.cc	22	StoredPaymentApp::StoredPaymentApp	builtin Default, Clone
+content/public/browser/tts_platform.h	36	(file)	TtsPlatform
+content/public/browser/tts_platform.h	36	TtsPlatform::PlatformImplSupported	TtsPlatform::platform_impl_supported
+content/public/browser/tts_platform.h	36	TtsPlatform::PlatformImplInitialized	TtsPlatform::platform_impl_initialized
+content/public/browser/tts_platform.h	36	TtsPlatform::LoadBuiltInTtsEngine	TtsPlatform::load_built_in_tts_engine
+content/public/browser/tts_platform.h	36	TtsPlatform::Speak	TtsPlatform::speak
+content/public/browser/tts_platform.h	36	TtsPlatform::StopSpeaking	TtsPlatform::stop_speaking
+content/public/browser/tts_platform.h	36	TtsPlatform::IsSpeaking	TtsPlatform::is_speaking
+content/public/browser/tts_platform.h	36	TtsPlatform::GetVoices	TtsPlatform::get_voices
+content/public/browser/tts_platform.h	36	TtsPlatform::Pause	TtsPlatform::pause
+content/public/browser/tts_platform.h	36	TtsPlatform::Resume	TtsPlatform::resume
+content/public/browser/tts_platform.h	36	TtsPlatform::WillSpeakUtteranceWithVoice	TtsPlatform::will_speak_utterance_with_voice
+content/public/browser/tts_platform.h	36	TtsPlatform::GetError	TtsPlatform::get_error
+content/public/browser/tts_platform.h	36	TtsPlatform::ClearError	TtsPlatform::clear_error
+content/public/browser/tts_platform.h	36	TtsPlatform::SetError	TtsPlatform::set_error
+content/public/browser/tts_platform.h	36	TtsPlatform::Shutdown	TtsPlatform::shutdown
+content/public/browser/tts_platform.h	36	TtsPlatform::FinalizeVoiceOrdering	TtsPlatform::finalize_voice_ordering
+content/public/browser/tts_platform.h	36	TtsPlatform::RefreshVoices	TtsPlatform::refresh_voices
+content/public/browser/tts_platform.h	36	TtsPlatform::GetInstance	get_instance
+content/public/browser/webrtc_event_logger.h	19	(file)	WebRtcEventLogger, register, unregister
+content/public/browser/webrtc_event_logger.h	19	WebRtcEventLogger::EnableLocalLogging	WebRtcEventLogger::enable_local_logging
+content/public/browser/webrtc_event_logger.h	19	WebRtcEventLogger::DisableLocalLogging	WebRtcEventLogger::disable_local_logging
+content/public/browser/webrtc_event_logger.h	19	WebRtcEventLogger::EnableDataChannelLogging	WebRtcEventLogger::enable_data_channel_logging
+content/public/browser/webrtc_event_logger.h	19	WebRtcEventLogger::DisableDataChannelLogging	WebRtcEventLogger::disable_data_channel_logging
+content/public/browser/webrtc_event_logger.cc	19	(file)	builtin thread_local INSTANCE (g_webrtc_event_logger)
+content/public/browser/webrtc_event_logger.cc	19	WebRtcEventLogger::Get	get
+content/public/browser/webrtc_event_logger.cc	19	WebRtcEventLogger::WebRtcEventLogger	register
+content/public/browser/webrtc_event_logger.cc	19	WebRtcEventLogger::~WebRtcEventLogger	unregister

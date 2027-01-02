@@ -1,0 +1,20 @@
+[package]
+name = "google-apis-youtube-music-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's google_apis/youtube_music"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+gpu-command-buffer-s9 = { path = "../gpu-command-buffer-s9" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+services-network-s11 = { path = "../services-network-s11" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

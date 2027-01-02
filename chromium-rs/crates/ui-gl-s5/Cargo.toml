@@ -1,0 +1,21 @@
+[package]
+name = "ui-gl-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/gl"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gl-s1 = { path = "../ui-gl-s1" }
+ui-gl-s2 = { path = "../ui-gl-s2" }
+ui-gl-s3 = { path = "../ui-gl-s3" }
+ui-gl-s4 = { path = "../ui-gl-s4" }

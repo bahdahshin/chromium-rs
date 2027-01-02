@@ -1,0 +1,96 @@
+# C++ file	lines	function	in Rust
+ash/public/mojom/accelerator_actions_mojom_traits.h	14	(file)	EnumTraits struct, and mojom_enums::AcceleratorAction
+ash/public/mojom/accelerator_actions_mojom_traits.cc	711	(file)	the using alias is not needed: the mojom enum is in mojom_enums
+ash/public/mojom/accelerator_actions_mojom_traits.cc	711	EnumTraits::ToMojom	EnumTraits::to_mojom
+ash/public/mojom/accelerator_actions_mojom_traits.cc	711	EnumTraits::FromMojom	EnumTraits::from_mojom
+ash/ash_element_identifiers.h	125	(file)	the identifiers are constants of ash_element_identifiers; the element names are &str constants
+ash/ash_element_identifiers.cc	78	(file)	the definitions are the constants of ash_element_identifiers
+ash/shell_delegate.h	133	(file)	ShellDelegate trait with associated types, and FeedbackSource enum
+ash/shell_delegate.h	133	ShellDelegate::CreateCaptureModeDelegate	ShellDelegate::create_capture_mode_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateClipboardHistoryControllerDelegate	ShellDelegate::create_clipboard_history_controller_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateClipboardImageModelFactory	ShellDelegate::create_clipboard_image_model_factory
+ash/shell_delegate.h	133	ShellDelegate::CreateCoralDelegate	ShellDelegate::create_coral_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateGameDashboardDelegate	ShellDelegate::create_game_dashboard_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateAcceleratorPrefsDelegate	ShellDelegate::create_accelerator_prefs_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateAccessibilityDelegate	ShellDelegate::create_accessibility_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateBackGestureContextualNudgeDelegate	ShellDelegate::create_back_gesture_contextual_nudge_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateMediaNotificationProvider	ShellDelegate::create_media_notification_provider
+ash/shell_delegate.h	133	ShellDelegate::CreateNearbyShareDelegate	ShellDelegate::create_nearby_share_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateSavedDeskDelegate	ShellDelegate::create_saved_desk_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateTasksDelegate	ShellDelegate::create_tasks_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateTabStripDelegate	ShellDelegate::create_tab_strip_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateFocusModeDelegate	ShellDelegate::create_focus_mode_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateSystemSoundsDelegate	ShellDelegate::create_system_sounds_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateUserEducationDelegate	ShellDelegate::create_user_education_delegate
+ash/shell_delegate.h	133	ShellDelegate::CreateScannerDelegate	ShellDelegate::create_scanner_delegate
+ash/shell_delegate.h	133	ShellDelegate::GetBrowserProcessUrlLoaderFactory	ShellDelegate::get_browser_process_url_loader_factory
+ash/shell_delegate.h	133	ShellDelegate::CanGoBack	ShellDelegate::can_go_back
+ash/shell_delegate.h	133	ShellDelegate::SetTabScrubberEnabled	ShellDelegate::set_tab_scrubber_enabled
+ash/shell_delegate.h	133	ShellDelegate::BindFingerprint	ShellDelegate::bind_fingerprint
+ash/shell_delegate.h	133	ShellDelegate::BindMultiDeviceSetup	ShellDelegate::bind_multi_device_setup
+ash/shell_delegate.h	133	ShellDelegate::OpenKeyboardShortcutHelpPage	ShellDelegate::open_keyboard_shortcut_help_page
+ash/shell_delegate.h	133	ShellDelegate::IsSessionRestoreInProgress	ShellDelegate::is_session_restore_in_progress
+ash/shell_delegate.h	133	ShellDelegate::SetUpEnvironmentForLockedFullscreen	ShellDelegate::set_up_environment_for_locked_fullscreen
+ash/shell_delegate.h	133	ShellDelegate::StartUiDevTools	ShellDelegate::start_ui_dev_tools
+ash/shell_delegate.h	133	ShellDelegate::StopUiDevTools	ShellDelegate::stop_ui_dev_tools
+ash/shell_delegate.h	133	ShellDelegate::IsLoggingRedirectDisabled	ShellDelegate::is_logging_redirect_disabled
+ash/shell_delegate.h	133	ShellDelegate::GetPrimaryUserDownloadsFolder	ShellDelegate::get_primary_user_downloads_folder
+ash/shell_delegate.h	133	ShellDelegate::CrackFileSystemUrl	ShellDelegate::crack_file_system_url
+ash/shell_delegate.h	133	ShellDelegate::OpenFeedbackDialog	ShellDelegate::open_feedback_dialog
+ash/shell_delegate.h	133	ShellDelegate::SendSpecializedFeatureFeedback	ShellDelegate::send_specialized_feature_feedback
+ash/shell_delegate.h	133	ShellDelegate::OpenProfileManager	ShellDelegate::open_profile_manager
+ash/shell_delegate.h	133	ShellDelegate::GetChannel	ShellDelegate::get_channel
+ash/shell_delegate.h	133	ShellDelegate::ForceSkipWarningUserOnClose	ShellDelegate::force_skip_warning_user_on_close
+ash/shell_delegate.h	133	ShellDelegate::GetVersionString	ShellDelegate::get_version_string
+ash/shell_delegate.h	133	ShellDelegate::OpenMultitaskingSettings	ShellDelegate::open_multitasking_settings
+ash/shell_delegate.cc	26	(file)	the default methods are in the ShellDelegate trait
+ash/shell_delegate.cc	26	ShellDelegate::AllowDefaultTouchActions	ShellDelegate::allow_default_touch_actions
+ash/shell_delegate.cc	26	ShellDelegate::ShouldWaitForTouchPressAck	ShellDelegate::should_wait_for_touch_press_ack
+ash/shell_delegate.cc	26	ShellDelegate::GetMediaSessionService	ShellDelegate::get_media_session_service
+ash/shell_delegate.cc	26	ShellDelegate::IsUiDevToolsStarted	ShellDelegate::is_ui_dev_tools_started
+ash/shell_delegate.cc	26	ShellDelegate::GetUiDevToolsPort	ShellDelegate::get_ui_dev_tools_port
+ash/shell_delegate.cc	26	ShellDelegate::GetLastCommittedURLForWindowIfAny	ShellDelegate::get_last_committed_url_for_window_if_any
+ash/shell_delegate.cc	26	ShellDelegate::IsNoFirstRunSwitchOn	ShellDelegate::is_no_first_run_switch_on
+ash/webui/eche_app_ui/feature_status.h	18	(file)	FeatureStatus enum in feature_status
+ash/webui/eche_app_ui/feature_status.cc	31	(file)	Display impl of FeatureStatus
+ash/webui/eche_app_ui/feature_status.cc	31	operator<<	builtin Display for FeatureStatus
+ash/webui/eche_app_ui/eche_connection_status_handler.h	68	(file)	EcheConnectionStatusHandler struct and Observer trait
+ash/webui/eche_app_ui/eche_connection_status_handler.h	68	EcheConnectionStatusHandler::connection_status_for_ui	EcheConnectionStatusHandler::connection_status_for_ui
+ash/webui/eche_app_ui/eche_connection_status_handler.h	68	EcheConnectionStatusHandler::set_feature_status_for_test	EcheConnectionStatusHandler::set_feature_status_for_test
+ash/webui/eche_app_ui/eche_connection_status_handler.h	68	EcheConnectionStatusHandler::is_connecting_or_connected_for_test	EcheConnectionStatusHandler::is_connecting_or_connected_for_test
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	(file)	methods of EcheConnectionStatusHandler, and the two throttle constants
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Observer::OnConnectionStatusChanged	Observer::on_connection_status_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Observer::OnConnectionStatusForUiChanged	Observer::on_connection_status_for_ui_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Observer:: OnRequestBackgroundConnectionAttempt	Observer::on_request_background_connection_attempt
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Observer::OnRequestCloseConnection	Observer::on_request_close_connection
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Observer::OnConnectionClosed	Observer::on_connection_closed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::OnConnectionStatusChanged	EcheConnectionStatusHandler::on_connection_status_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::OnFeatureStatusChanged	EcheConnectionStatusHandler::on_feature_status_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::AddObserver	EcheConnectionStatusHandler::add_observer
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::RemoveObserver	EcheConnectionStatusHandler::remove_observer
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::SetConnectionStatusForUi	EcheConnectionStatusHandler::set_connection_status_for_ui
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::ResetConnectionStatus	EcheConnectionStatusHandler::reset_connection_status
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::CheckConnectionStatusForUi	EcheConnectionStatusHandler::check_connection_status_for_ui
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::Bind	EcheConnectionStatusHandler::bind
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::NotifyConnectionStatusChanged	EcheConnectionStatusHandler::notify_connection_status_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::NotifyConnectionStatusForUiChanged	EcheConnectionStatusHandler::notify_connection_status_for_ui_changed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::NotifyRequestCloseConnection	EcheConnectionStatusHandler::notify_request_close_connection
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::NotifyConnectionClosed	EcheConnectionStatusHandler::notify_connection_closed
+ash/webui/eche_app_ui/eche_connection_status_handler.cc	147	EcheConnectionStatusHandler::NotifyRequestBackgroundConnectionAttempt	EcheConnectionStatusHandler::notify_request_background_connection_attempt
+ash/webui/diagnostics_ui/backend/common/routine_properties.h	24	(file)	RoutineProperties struct, ROUTINE_PROPERTIES and ROUTINE_PROPERTIES_LENGTH
+ash/webui/diagnostics_ui/backend/common/routine_properties.cc	74	(file)	ROUTINE_PROPERTIES table and its static assert
+ash/webui/diagnostics_ui/backend/common/routine_properties.cc	74	GetRoutineMetricName	get_routine_metric_name
+ash/webui/diagnostics_ui/backend/common/routine_properties.cc	74	GetExpectedRoutineDurationInSeconds	get_expected_routine_duration_in_seconds
+ash/webui/diagnostics_ui/backend/common/routine_properties.cc	74	GetRoutineProperties	get_routine_properties
+ash/webui/diagnostics_ui/backend/common/histogram_util.h	36	(file)	DataError enum and DATA_ERROR_MAX_VALUE in histogram_util
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	(file)	histogram name constants in histogram_util
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	GetMetricNameForSourceType	get_metric_name_for_source_type
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitAppOpenDuration	emit_app_open_duration
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitMemoryRoutineDuration	emit_memory_routine_duration
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitRoutineRunCount	emit_routine_run_count
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitRoutineResult	emit_routine_result
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitSystemDataError	emit_system_data_error
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitBatteryDataError	emit_battery_data_error
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitNetworkDataError	emit_network_data_error
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitCrosHealthdProbeError	emit_cros_healthd_probe_error
+ash/webui/diagnostics_ui/backend/common/histogram_util.cc	78	EmitKeyboardTesterRoutineDuration	emit_keyboard_tester_routine_duration

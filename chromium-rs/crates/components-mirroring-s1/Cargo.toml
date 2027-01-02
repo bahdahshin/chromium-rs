@@ -1,0 +1,27 @@
+[package]
+name = "components-mirroring-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/mirroring/service"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-compose-s1 = { path = "../components-compose-s1" }
+components-services-s1 = { path = "../components-services-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s7 = { path = "../media-base-s7" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1" }

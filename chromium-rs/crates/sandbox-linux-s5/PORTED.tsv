@@ -1,0 +1,83 @@
+# C++ file	lines	function	in Rust
+sandbox/linux/bpf_dsl/trap_registry.h	36	(file)	TrapFnc, Handler and the trait TrapRegistry
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::Handler::Handler	Handler::new (the default constructor is the derived Default)
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::Handler::operator<	builtin Ord for Handler, by (fnc address, aux, safe)
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::Add	TrapRegistry::add
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::EnableUnsafeTraps	TrapRegistry::enable_unsafe_traps
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::TrapRegistry	builtin a trait has no constructor or state
+sandbox/linux/bpf_dsl/trap_registry.h	36	TrapRegistry::~TrapRegistry	builtin a trait has no destructor
+sandbox/linux/system_headers/linux_filter.h	101	(file)	SockFilter, SockFprog, bpf_class, bpf_size, bpf_mode, bpf_op, bpf_src and the BPF_* constants
+sandbox/linux/bpf_dsl/verifier.h	21	(file)	module verifier: Verifier is the function evaluate_bpf
+sandbox/linux/bpf_dsl/verifier.cc	210	(file)	verifier.rs: State, seccomp_data_bytes and SECCOMP_DATA_SIZE
+sandbox/linux/bpf_dsl/verifier.cc	210	State::State	builtin struct literal of State in evaluate_bpf
+sandbox/linux/bpf_dsl/verifier.cc	210	Ld	ld
+sandbox/linux/bpf_dsl/verifier.cc	210	Jmp	jmp
+sandbox/linux/bpf_dsl/verifier.cc	210	Ret	ret
+sandbox/linux/bpf_dsl/verifier.cc	210	Alu	alu
+sandbox/linux/bpf_dsl/verifier.cc	210	Verifier::EvaluateBPF	evaluate_bpf
+sandbox/linux/system_headers/linux_signal.h	99	(file)	LinuxSigSet, LinuxSigAction, LinuxSigInfo and the LINUX_* constants (cfg per architecture)
+sandbox/linux/seccomp-bpf/syscall.h	107	(file)	SyscallBackend (the entry point the caller supplies) and the unit struct Syscall
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.h	107	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.cc	326	(file)	syscall.rs: INVALID_SYSCALL_NUMBER, MIPS_CONVENTION, call_padded and mips_result; the assembly is the SyscallBackend
+sandbox/linux/seccomp-bpf/syscall.cc	326	Syscall::InvalidCall	Syscall::invalid_call
+sandbox/linux/seccomp-bpf/syscall.cc	326	Syscall::Call	Syscall::call
+sandbox/linux/seccomp-bpf/syscall.cc	326	Syscall::PutValueInUcontext	Syscall::put_value_in_ucontext
+sandbox/linux/seccomp-bpf/syscall.cc	326	Syscall::SandboxSyscallRaw	SyscallBackend::sandbox_syscall_raw
+sandbox/linux/services/init_process_reaper.h	9	(file)	create_init_process_reaper signature and ReaperOutcome
+sandbox/linux/services/init_process_reaper.cc	75	(file)	ReaperOs trait and WaitedChild
+sandbox/linux/services/init_process_reaper.cc	75	DoNothingSignalHandler	do_nothing_signal_handler
+sandbox/linux/services/init_process_reaper.cc	75	CreateInitProcessReaper	create_init_process_reaper
+sandbox/linux/services/proc_util.h	17	(file)	ProcUtil unit struct with associated functions
+sandbox/linux/services/proc_util.cc	100	(file)	proc_util.rs: fd_table_directory, self_fd_directory_path, list_self_fd_directory, is_fd_table_handle, fd_number and open_proc_directory
+sandbox/linux/services/proc_util.cc	100	DIRCloser::operator()	builtin std::fs::ReadDir closes its handle on drop
+sandbox/linux/services/proc_util.cc	100	OpenDirectory	open_proc_directory
+sandbox/linux/services/proc_util.cc	100	ProcUtil::CountOpenFds	ProcUtil::count_open_fds
+sandbox/linux/services/proc_util.cc	100	ProcUtil::HasOpenDirectory	ProcUtil::has_open_directory_with_fd
+sandbox/linux/services/proc_util.cc	100	ProcUtil::HasOpenDirectory	ProcUtil::has_open_directory
+sandbox/linux/services/proc_util.cc	100	ProcUtil::OpenProc	ProcUtil::open_proc
+sandbox/linux/system_headers/linux_futex.h	61	(file)	linux_futex.rs: FUTEX_* constants as i32
+gpu/ipc/common/constants_mojom_traits.h	28	(file)	constants_mojom_traits.rs: the enum conversions are functions
+gpu/ipc/common/constants_mojom_traits.cc	139	(file)	constants_mojom_traits.rs: the chromium_mojom and gpu_command_buffer_s1 imports
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits::ToMojom	error_to_mojom
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits::FromMojom	error_from_mojom
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits:: ToMojom	context_lost_reason_to_mojom
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits:: FromMojom	context_lost_reason_from_mojom
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits:: ToMojom	command_buffer_namespace_to_mojom
+gpu/ipc/common/constants_mojom_traits.cc	139	EnumTraits:: FromMojom	command_buffer_namespace_from_mojom
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.h	60	(file)	gpu_disk_cache_type_mojom_traits.rs: mojom module, StructHandle trait and the union functions
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.h	60	GpuDiskCacheHandleMojomTraitsHelper::IsNull	handle_is_null
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.h	60	GpuDiskCacheHandleMojomTraitsHelper::SetToNull	handle_set_to_null
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.h	60	GpuDiskCacheHandleMojomTraitsHelper::Read	handle_read
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.h	60	GpuDiskCacheHandleMojomTraitsHelper::value	handle_value
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	(file)	gpu_disk_cache_type_mojom_traits.rs: the mojom union value and its tags
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	EnumTraits::ToMojom	gpu_disk_cache_type_to_mojom
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	EnumTraits::FromMojom	gpu_disk_cache_type_from_mojom
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits::IsNull	union_is_null
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits::SetToNull	union_set_to_null
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits::Read	union_read
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits::GetTag	union_get_tag
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits:: gl_shader_handle	union_gl_shader_handle
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits:: dawn_webgpu_handle	union_dawn_webgpu_handle
+gpu/ipc/common/gpu_disk_cache_type_mojom_traits.cc	98	UnionTraits:: dawn_graphite_handle	union_dawn_graphite_handle
+gpu/webgpu/callback.h	108	(file)	webgpu_callback.rs: WgpuCallbacks registry and the Userdata token
+gpu/webgpu/callback.h	108	WGPUCallbackBase<BaseCallbackTemplate<R(Args...)>>::WGPUCallbackBase	WgpuCallbacks::make_once
+gpu/webgpu/callback.h	108	WGPUCallbackBase<BaseCallbackTemplate<R(Args...)>>::AsUserdata	Userdata::as_u64
+gpu/webgpu/callback.h	108	WGPUCallbackBase<BaseCallbackTemplate<R(Args...)>>::FromUserdata	WgpuCallbacks::run_once
+gpu/webgpu/callback.h	108	WGPUCallbackBase<BaseCallbackTemplate<R(Args...)>>::Run	WgpuCallbacks::run_once
+gpu/webgpu/callback.h	108	WGPUCallbackBase<BaseCallbackTemplate<R(Args...)>>::Run	WgpuCallbacks::run_repeating
+gpu/webgpu/callback.h	108	WGPUOnceCallback<R(Args...)>::UnboundCallback	WgpuCallbacks::run_once
+gpu/webgpu/callback.h	108	WGPUOnceCallback<R(Args...)>::CallUnboundOnceCallback	WgpuCallbacks::run_once
+gpu/webgpu/callback.h	108	WGPURepeatingCallback<R(Args...)>::UnboundCallback	WgpuCallbacks::run_repeating
+gpu/webgpu/callback.h	108	WGPURepeatingCallback<R(Args...)>::CallUnboundRepeatingCallback	WgpuCallbacks::run_repeating
+gpu/webgpu/callback.h	108	MakeWGPUOnceCallback	WgpuCallbacks::make_once
+gpu/webgpu/callback.h	108	BindWGPUOnceCallback	WgpuCallbacks::make_once
+gpu/webgpu/callback.h	108	MakeWGPURepeatingCallback	WgpuCallbacks::make_repeating
+gpu/webgpu/callback.h	108	BindWGPURepeatingCallback	WgpuCallbacks::make_repeating

@@ -1,0 +1,174 @@
+# C++ file	lines	function	in Rust
+ui/gl/gl_display_manager.h	42	(file)	GlDisplayManager, GlDisplayEglFactory (types)
+ui/gl/gl_display_manager.cc	93	(file)	preference_index and features_supports_egl_dual_gpu_rendering (helpers); thread-local instance in with_instance
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetInstance	with_instance
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::SetGpuPreference	set_gpu_preference
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::RemoveGpuPreference	remove_gpu_preference
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetSystemDeviceId	get_system_device_id
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::IsEmpty	is_empty
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::OverrideEGLDualGPURenderingSupportForTests	override_egl_dual_gpu_rendering_support_for_tests
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::SupportsEGLDualGPURendering	supports_egl_dual_gpu_rendering
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetDisplay	get_display
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetDisplay	get_display_for_preference
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetDisplay	get_display_for_platform
+ui/gl/gl_display_manager.cc	93	GLDisplayManager::GetDisplay	get_display_for_device
+ui/gl/gl_fence_arb.h	22	(file)	GlFenceFunctions, SyncWaitResult, GlFenceArb (types and trait)
+ui/gl/gl_fence_arb.cc	63	(file)	GlFenceArb implementation of GlFence (types)
+ui/gl/gl_fence_arb.cc	63	GetGLErrors	get_gl_errors
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::GLFenceARB	GlFenceArb::new
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::HasCompleted	GlFenceArb::has_completed
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::ClientWait	GlFenceArb::client_wait
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::ServerWait	GlFenceArb::server_wait
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::~GLFenceARB	GlFenceArb::drop
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::Invalidate	GlFenceArb::invalidate
+ui/gl/gl_fence_arb.cc	63	GLFenceARB::HandleClientWaitFailure	GlFenceArb::handle_client_wait_failure
+ui/gl/gl_fence_nv.h	23	(file)	GlFenceNvFunctions, GlFenceNv (types and trait)
+ui/gl/gl_fence_nv.cc	37	(file)	GlFenceNv implementation of GlFence (types)
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::GLFenceNV	GlFenceNv::new
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::ResetSupported	GlFenceNv::reset_supported
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::ResetState	GlFenceNv::reset_state
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::HasCompleted	GlFenceNv::has_completed
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::ClientWait	GlFenceNv::client_wait
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::ServerWait	GlFenceNv::server_wait
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::~GLFenceNV	GlFenceNv::drop
+ui/gl/gl_fence_nv.cc	37	GLFenceNV::Invalidate	GlFenceNv::invalidate
+ui/gl/os_compositor_tree_base.h	373	(file)	OsCompositorTreeBase, OsCompositorTreeBackend, UpdateMode, HasParentLayerId, OsCompositorVisualsWrapper (types)
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::OsCompositorTreeBase	new
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::OsCompositorTreeBase	with_update_mode
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::OsCompositorTreeBase	with_histograms
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::num_layers_modified_last_frame_for_testing	num_layers_modified_last_frame_for_testing
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::GetLayerForTesting	get_layer_for_testing
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::num_layers_for_testing	num_layers_for_testing
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::UpdateLayer	OsCompositorTreeBackend::update_layer
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::DestroyLayer	OsCompositorTreeBackend::destroy_layer
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::CommitTree	OsCompositorTreeBackend::commit_tree
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::UsingPatchSiblingsOptimization	using_patch_siblings_optimization
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::UpdateTree	update_tree
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::GetLayer	get_layer
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::PatchSiblingsTogether	patch_siblings_together
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::RemoveSibling	remove_sibling
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::MoveSibling	move_sibling
+ui/gl/os_compositor_tree_base.h	373	OsCompositorTreeBase::PrintOverlayId	print_overlay_id
+ui/gl/scoped_make_current_unsafe.h	25	(file)	ScopedMakeCurrentUnsafe (struct)
+ui/gl/scoped_make_current_unsafe.h	25	ScopedMakeCurrentUnsafe::IsContextCurrent	ScopedMakeCurrentUnsafe::is_context_current
+ui/gl/scoped_make_current_unsafe.cc	24	(file)	no constants or types beyond the struct
+ui/gl/scoped_make_current_unsafe.cc	24	ScopedMakeCurrentUnsafe::ScopedMakeCurrentUnsafe	ScopedMakeCurrentUnsafe::new
+ui/gl/scoped_make_current_unsafe.cc	24	ScopedMakeCurrentUnsafe::~ScopedMakeCurrentUnsafe	ScopedMakeCurrentUnsafe::drop
+ui/linux/linux_ui_getter.h	22	(file)	AuraWindow, LinuxUiTheme, LinuxUiGetter (traits); instance and set_instance (functions)
+ui/linux/linux_ui_getter.h	22	LinuxUiGetter::GetForWindow	LinuxUiGetter::get_for_window
+ui/linux/linux_ui_getter.h	22	LinuxUiGetter::instance	instance
+ui/linux/linux_ui_getter.h	22	LinuxUiGetter::set_instance	set_instance
+ui/linux/linux_ui_getter.cc	12	(file)	INSTANCE thread-local; LinuxUiGetterBase (registration)
+ui/linux/linux_ui_getter.cc	12	LinuxUiGetter::LinuxUiGetter	LinuxUiGetterBase::new
+ui/linux/linux_ui_getter.cc	12	LinuxUiGetter::~LinuxUiGetter	LinuxUiGetterBase::drop
+ui/gfx/mojom/gpu_extra_info_mojom_traits.h	33	(file)	AngleFeatureDataView, GpuExtraInfoDataView (traits of the generated views)
+ui/gfx/mojom/gpu_extra_info_mojom_traits.h	33	StructTraits<gfx::mojom::ANGLEFeatureDataView, gfx::ANGLEFeature>::name	name
+ui/gfx/mojom/gpu_extra_info_mojom_traits.h	33	StructTraits<gfx::mojom::ANGLEFeatureDataView, gfx::ANGLEFeature>::category	category
+ui/gfx/mojom/gpu_extra_info_mojom_traits.h	33	StructTraits<gfx::mojom::ANGLEFeatureDataView, gfx::ANGLEFeature>::status	status
+ui/gfx/mojom/gpu_extra_info_mojom_traits.h	33	StructTraits<gfx::mojom::GpuExtraInfoDataView, gfx::GpuExtraInfo>::angle_features	angle_features
+ui/gfx/mojom/gpu_extra_info_mojom_traits.cc	16	(file)	read_angle_feature, read_gpu_extra_info
+ui/gfx/mojom/gpu_extra_info_mojom_traits.cc	16	StructTraits::Read (ANGLEFeatureDataView)	read_angle_feature
+ui/gfx/mojom/gpu_extra_info_mojom_traits.cc	16	StructTraits::Read (GpuExtraInfoDataView)	read_gpu_extra_info
+ui/views/repeat_controller.h	35	(file)	RepeatController, INITIAL_WAIT, REPEATING_WAIT (constants)
+ui/views/repeat_controller.h	35	RepeatController::GetInitialWaitForTesting	get_initial_wait_for_testing
+ui/views/repeat_controller.h	35	RepeatController::GetRepeatingWaitForTesting	get_repeating_wait_for_testing
+ui/views/repeat_controller.h	35	RepeatController::timer_for_testing	timer_is_running_for_testing (the timer state, not the timer object)
+ui/views/repeat_controller.cc	20	(file)	start_timer, stop_timer, run (helpers)
+ui/views/repeat_controller.cc	20	RepeatController::RepeatController	RepeatController::new
+ui/views/repeat_controller.cc	20	RepeatController::Start	RepeatController::start
+ui/views/repeat_controller.cc	20	RepeatController::Stop	RepeatController::stop
+ui/views/repeat_controller.cc	20	RepeatController::Run	run
+ui/platform_window/extensions/x11_extension.h	28	(file)	X11Extension, X11ExtensionDelegate (traits)
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::IsSyncExtensionAvailable	is_sync_extension_available
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::IsWmTiling	is_wm_tiling
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::OnCompleteSwapAfterResize	on_complete_swap_after_resize
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::GetXRootWindowOuterBounds	get_x_root_window_outer_bounds
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::LowerXWindow	lower_x_window
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::SetOverrideRedirect	set_override_redirect
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::CanResetOverrideRedirect	can_reset_override_redirect
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::SetX11ExtensionDelegate	set_x11_extension_delegate
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::IsWmSyncActiveForTest	is_wm_sync_active_for_test
+ui/platform_window/extensions/x11_extension.h	28	X11Extension::OnFrameTypeChanged	on_frame_type_changed
+ui/platform_window/extensions/x11_extension.cc	15	(file)	X11_EXTENSION_KEY (property key)
+ui/platform_window/extensions/x11_extension.cc	15	X11Extension::SetX11Extension	set_x11_extension
+ui/platform_window/extensions/x11_extension.cc	15	GetX11Extension	get_x11_extension
+ui/platform_window/wm/wm_move_loop_handler.h	22	(file)	WmMoveLoopHandler (trait)
+ui/platform_window/wm/wm_move_loop_handler.h	22	WmMoveLoopHandler::RunMoveLoop	WmMoveLoopHandler::run_move_loop
+ui/platform_window/wm/wm_move_loop_handler.h	22	WmMoveLoopHandler::EndMoveLoop	WmMoveLoopHandler::end_move_loop
+ui/platform_window/wm/wm_move_loop_handler.h	22	WmMoveLoopHandler::~WmMoveLoopHandler	missing no destructor in the trait; the handler is dropped with its Rc
+ui/platform_window/wm/wm_move_loop_handler.cc	14	(file)	WM_MOVE_LOOP_HANDLER_KEY (property key)
+ui/platform_window/wm/wm_move_loop_handler.cc	14	SetWmMoveLoopHandler	set_wm_move_loop_handler
+ui/platform_window/wm/wm_move_loop_handler.cc	14	GetWmMoveLoopHandler	get_wm_move_loop_handler
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	(file)	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::ScopedCoMemArray	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::operator=	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::~ScopedCoMemArray	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::size	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::data	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::data	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::as_span	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::operator[]	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::Receive	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::ReceiveSize	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::FreeContents	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::Reset	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h	80	ScopedCoMemArray::ScopedCoMemArray	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.cc	24	(file)	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.cc	24	ScopedCoMemArray::FreeContents	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/accessibility/platform/iaccessible2/scoped_co_mem_array.cc	24	ScopedCoMemArray::FreeContents	missing Windows-only COM task memory (base/win/windows_types.h); the file has no preprocessor condition
+ui/display/manager/display_properties_parser.h	12	(file)	declaration only; ParseDisplayPanelRadii is parse_display_panel_radii
+ui/display/manager/display_properties_parser.cc	70	(file)	constants kDisplayRadiiKeyName and the four corner key names (constants)
+ui/display/manager/display_properties_parser.cc	70	ParsePanelRadii	parse_panel_radii
+ui/display/manager/display_properties_parser.cc	70	ParseDisplayPanelRadii	parse_display_panel_radii
+ui/display/mojom/display_configuration_params_mojom_traits.h	30	(file)	DisplayConfigurationParamsDataView (trait of the reads)
+ui/display/mojom/display_configuration_params_mojom_traits.h	30	StructTraits<display::mojom::DisplayConfigurationParamsDataView, display::DisplayConfigurationParams>::id	id (getter for the message, a free function)
+ui/display/mojom/display_configuration_params_mojom_traits.h	30	StructTraits<display::mojom::DisplayConfigurationParamsDataView, display::DisplayConfigurationParams>::origin	origin (getter for the message, a free function)
+ui/display/mojom/display_configuration_params_mojom_traits.h	30	StructTraits<display::mojom::DisplayConfigurationParamsDataView, display::DisplayConfigurationParams>::mode	mode (getter for the message, a free function)
+ui/display/mojom/display_configuration_params_mojom_traits.h	30	StructTraits<display::mojom::DisplayConfigurationParamsDataView, display::DisplayConfigurationParams>::enable_vrr	enable_vrr (getter for the message, a free function)
+ui/display/mojom/display_configuration_params_mojom_traits.cc	19	(file)	read_display_configuration_params
+ui/display/mojom/display_configuration_params_mojom_traits.cc	19	StructTraits::Read	read_display_configuration_params
+ui/compositor/compositor_lock.h	60	(file)	CompositorLockClient (trait), CompositorLockManager, CompositorLock (types)
+ui/compositor/compositor_lock.h	60	CompositorLockClient::~CompositorLockClient	missing no destructor in the trait; clients are held as Weak
+ui/compositor/compositor_lock.h	60	CompositorLockClient::CompositorLockTimedOut	CompositorLockClient::compositor_lock_timed_out
+ui/compositor/compositor_lock.h	60	CompositorLockManager::set_allow_locks_to_extend_timeout	set_allow_locks_to_extend_timeout
+ui/compositor/compositor_lock.h	60	CompositorLockManager::IsLocked	is_locked
+ui/compositor/compositor_lock.h	60	CompositorLockManager::TimeoutLocksForTesting	timeout_locks_for_testing
+ui/compositor/compositor_lock.cc	75	(file)	LockState, ManagerState (shared state)
+ui/compositor/compositor_lock.cc	75	CompositorLockManager::CompositorLockManager	CompositorLockManager::new
+ui/compositor/compositor_lock.cc	75	CompositorLockManager::GetCompositorLock	get_compositor_lock
+ui/compositor/compositor_lock.cc	75	CompositorLockManager::RemoveCompositorLock	remove_compositor_lock
+ui/compositor/compositor_lock.cc	75	CompositorLockManager::TimeoutLocks	timeout_locks
+ui/compositor/compositor_lock.cc	75	CompositorLock::CompositorLock	get_compositor_lock (the lock is made there)
+ui/compositor/compositor_lock.cc	75	CompositorLock::~CompositorLock	CompositorLock::drop
+ui/compositor/compositor_lock.cc	75	CompositorLock::TimeoutLock	timeout_lock
+chromeos/printing/ppd_line_reader.h	19	(file)	PpdLineReader (trait), create, contains_magic_number
+chromeos/printing/ppd_line_reader.h	19	PpdLineReader::NextLine	PpdLineReader::next_line
+chromeos/printing/ppd_line_reader.h	19	PpdLineReader::RemainingContent	PpdLineReader::remaining_content
+chromeos/printing/ppd_line_reader.h	19	PpdLineReader::Error	PpdLineReader::error
+chromeos/printing/ppd_line_reader.cc	148	(file)	PPD_MAGIC_NUMBER_STRING, READ_BUF_CAPACITY, StringSourceStream, PpdLineReaderImpl (types)
+chromeos/printing/ppd_line_reader.cc	148	IsNewline	is_newline
+chromeos/printing/ppd_line_reader.cc	148	StringSourceStream::StringSourceStream	StringSourceStream (struct literal)
+chromeos/printing/ppd_line_reader.cc	148	StringSourceStream::Read	SourceStream::read for StringSourceStream
+chromeos/printing/ppd_line_reader.cc	148	StringSourceStream::Description	SourceStream::description for StringSourceStream
+chromeos/printing/ppd_line_reader.cc	148	StringSourceStream::MayHaveMoreBytes	SourceStream::may_have_more_bytes for StringSourceStream
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::PpdLineReaderImpl	PpdLineReaderImpl::new
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::NextLine	PpdLineReader::next_line for PpdLineReaderImpl
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::RemainingContent	PpdLineReader::remaining_content for PpdLineReaderImpl
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::Error	PpdLineReader::error for PpdLineReaderImpl
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::SkipToNextLine	PpdLineReaderImpl::skip_to_next_line
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::ReadNextChunk	PpdLineReaderImpl::read_next_chunk
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::NextChar	PpdLineReaderImpl::next_char
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReaderImpl::Eof	eof
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReader::Create	create
+chromeos/printing/ppd_line_reader.cc	148	PpdLineReader::ContainsMagicNumber	contains_magic_number
+chromeos/components/quick_answers/public/cpp/service/spell_check_dictionary.h	25	(file)	Hunspell, HunspellBackend (traits); SpellCheckDictionary (struct)
+chromeos/components/quick_answers/public/cpp/service/spell_check_dictionary.cc	26	(file)	SpellCheckDictionary (implementation)
+chromeos/components/quick_answers/public/cpp/service/spell_check_dictionary.cc	26	SpellCheckDictionary::Initialize	SpellCheckDictionary::initialize
+chromeos/components/quick_answers/public/cpp/service/spell_check_dictionary.cc	26	SpellCheckDictionary::CheckSpelling	SpellCheckDictionaryMojom::check_spelling for SpellCheckDictionary
+chromeos/components/quick_answers/public/cpp/service/spell_check_service.h	24	(file)	SpellCheckService (struct), SpellCheckServiceImpl (target of the calls)
+chromeos/components/quick_answers/public/cpp/service/spell_check_service.cc	22	(file)	SELF_OWNED, make_self_owned_receiver (helpers)
+chromeos/components/quick_answers/public/cpp/service/spell_check_service.cc	22	SpellCheckService::SpellCheckService	SpellCheckService::new
+chromeos/components/quick_answers/public/cpp/service/spell_check_service.cc	22	SpellCheckService::CreateDictionary	SpellCheckServiceMojom::create_dictionary for SpellCheckServiceImpl
+chromeos/components/quick_answers/utils/translation_v2_utils.h	10	(file)	TranslationV2Utils (struct)
+chromeos/components/quick_answers/utils/translation_v2_utils.cc	31	(file)	SUPPORTED_LOCALES, language_subtag_using_language_tag
+chromeos/components/quick_answers/utils/translation_v2_utils.cc	31	TranslationV2Utils::IsSupported	TranslationV2Utils::is_supported

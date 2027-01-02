@@ -1,0 +1,16 @@
+[package]
+name = "extensions-browser-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's extensions/browser/api/declarative_net_request"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+content-public-s3 = { path = "../content-public-s3" }
+extensions-common-s1 = { path = "../extensions-common-s1" }
+url-4 = { path = "../url-4" }

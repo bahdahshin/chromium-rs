@@ -1,0 +1,201 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ttc/core/session_inactivity_detector.h	43	(file)	SessionInactivityDetector
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	(file)	session_inactivity_detector
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::SessionInactivityDetector	SessionInactivityDetector::new
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::SessionInactivityDetector	SessionInactivityDetector::with_feature_timeout
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnSessionLifecycleChanged	SessionInactivityDetector::on_session_lifecycle_changed
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnModelTurnStarted	SessionInactivityDetector::on_model_turn_started
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnModelTurnComplete	SessionInactivityDetector::on_model_turn_complete
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnModelInterrupted	SessionInactivityDetector::on_model_interrupted
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnInputTranscription	SessionInactivityDetector::on_input_transcription
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnUserAudioLevelUpdate	SessionInactivityDetector::on_user_audio_level_update
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnToolExecutionCompleted	SessionInactivityDetector::on_tool_execution_completed
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::ResetTimer	SessionInactivityDetector::reset_timer
+chrome/browser/ttc/core/session_inactivity_detector.cc	79	SessionInactivityDetector::OnTimeout	SessionInactivityDetector::on_timeout
+chrome/browser/ttc/debug/ttc_session_audio_recorder.h	58	(file)	Stream, Placement, constants
+chrome/browser/ttc/debug/ttc_session_audio_recorder.h	58	TtcSessionAudioRecorder::bytes	TtcSessionAudioRecorder::bytes
+chrome/browser/ttc/debug/ttc_session_audio_recorder.h	58	TtcSessionAudioRecorder::cap_bytes	TtcSessionAudioRecorder::cap_bytes
+chrome/browser/ttc/debug/ttc_session_audio_recorder.h	58	TtcSessionAudioRecorder::cap_reached	TtcSessionAudioRecorder::cap_reached
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	(file)	ttc_session_audio_recorder
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	SamplesToTime	samples_to_time
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TimeToSamples	time_to_samples
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::Chunk::Chunk	Chunk::new
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::Chunk::end	Chunk::end
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::TtcSessionAudioRecorder	TtcSessionAudioRecorder::new
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::~TtcSessionAudioRecorder	builtin Drop
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::SampleRate	TtcSessionAudioRecorder::sample_rate
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::Append	TtcSessionAudioRecorder::append
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::DiscardAfter	TtcSessionAudioRecorder::discard_after
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::GetRange	TtcSessionAudioRecorder::get_range
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::SegmentRanges	TtcSessionAudioRecorder::segment_ranges
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::GetChunks	TtcSessionAudioRecorder::chunks
+chrome/browser/ttc/debug/ttc_session_audio_recorder.cc	143	TtcSessionAudioRecorder::GetMutableChunks	TtcSessionAudioRecorder::chunks_mut
+chrome/browser/ui/ash/input_method/input_method_menu_manager.h	38	(file)	InputMethodMenuManagerObserver
+chrome/browser/ui/ash/input_method/input_method_menu_manager.h	38	InputMethodMenuManager::Observer::InputMethodMenuItemChanged	InputMethodMenuManagerObserver::input_method_menu_item_changed
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	(file)	input_method_menu_manager
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::InputMethodMenuManager	builtin Default
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::AddObserver	InputMethodMenuManager::add_observer
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::RemoveObserver	InputMethodMenuManager::remove_observer
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::GetCurrentInputMethodMenuItemList	InputMethodMenuManager::get_current_input_method_menu_item_list
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::SetCurrentInputMethodMenuItemList	InputMethodMenuManager::set_current_input_method_menu_item_list
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::HasInputMethodMenuItemForKey	InputMethodMenuManager::has_input_method_menu_item_for_key
+chrome/browser/ui/ash/input_method/input_method_menu_manager.cc	40	InputMethodMenuManager::GetInstance	InputMethodMenuManager::get_instance
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.h	34	(file)	ReadWriteCardsManager
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.h	34	ReadWriteCardsManager::FetchController	ReadWriteCardsManager::fetch_controller
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.h	34	ReadWriteCardsManager::TryCreatingEditorSession	ReadWriteCardsManager::try_creating_editor_session
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.h	34	ReadWriteCardsManager::SetContextMenuBounds	ReadWriteCardsManager::set_context_menu_bounds
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.cc	18	(file)	read_write_cards_manager
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.cc	18	ReadWriteCardsManager::ReadWriteCardsManager	ReadWriteCardsManagerSlot::register
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.cc	18	ReadWriteCardsManager::~ReadWriteCardsManager	ReadWriteCardsManagerSlot::unregister
+chrome/browser/ui/ash/read_write_cards/read_write_cards_manager.cc	18	ReadWriteCardsManager::Get	ReadWriteCardsManagerSlot::get
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.h	25	(file)	ArcAppShelfId
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.h	25	ArcAppShelfId::has_shelf_group_id	ArcAppShelfId::has_shelf_group_id
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.h	25	ArcAppShelfId::shelf_group_id	ArcAppShelfId::shelf_group_id
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.h	25	ArcAppShelfId::app_id	ArcAppShelfId::app_id
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.h	25	ArcAppShelfId::valid	ArcAppShelfId::valid
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	(file)	arc_app_shelf_id
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::ArcAppShelfId	ArcAppShelfId::new
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::FromString	ArcAppShelfId::from_string
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::FromIntentAndAppId	ArcAppShelfId::from_intent_and_app_id
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::ToString	ArcAppShelfId::to_string_repr
+chrome/browser/ui/ash/shelf/arc_app_shelf_id.cc	63	ArcAppShelfId::operator<	builtin PartialOrd
+chrome/browser/ui/bookmarks/bookmark_drag_drop.h	55	(file)	BookmarkDragParams, BookmarkReorderDropTarget, DoBookmarkDragCallback
+chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	(file)	bookmark_drag_drop
+chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	BookmarkDragParams::BookmarkDragParams	BookmarkDragParams::new
+chrome/browser/ui/browser_window/public/browser_collection.h	55	(file)	BrowserCollection, Order
+chrome/browser/ui/browser_window/public/browser_collection.h	55	BrowserCollection::IsEmpty	BrowserCollection::is_empty
+chrome/browser/ui/browser_window/public/browser_collection.h	55	BrowserCollection::GetSize	BrowserCollection::get_size
+chrome/browser/ui/browser_window/public/browser_collection.h	55	BrowserCollection::observers	BrowserCollection::observers
+chrome/browser/ui/browser_window/public/browser_collection.h	55	BrowserCollection::GetBrowsers	BrowserCollection::get_browsers
+chrome/browser/ui/commerce/commerce_page_action_controller.h	34	(file)	PageActionIconInteractionState, CommercePageActionController
+chrome/browser/ui/commerce/commerce_page_action_controller.h	34	CommercePageActionController::ShouldShowForNavigation	CommercePageActionController::should_show_for_navigation
+chrome/browser/ui/commerce/commerce_page_action_controller.h	34	CommercePageActionController::WantsExpandedUi	CommercePageActionController::wants_expanded_ui
+chrome/browser/ui/commerce/commerce_page_action_controller.h	34	CommercePageActionController::ResetForNewNavigation	CommercePageActionController::reset_for_new_navigation
+chrome/browser/ui/commerce/commerce_page_action_controller.cc	18	(file)	commerce_page_action_controller
+chrome/browser/ui/commerce/commerce_page_action_controller.cc	18	CommercePageActionController::CommercePageActionController	CommercePageActionControllerBase::new
+chrome/browser/ui/commerce/commerce_page_action_controller.cc	18	CommercePageActionController::NotifyHost	CommercePageActionControllerBase::notify_host
+chrome/browser/ui/commerce/commerce_page_action_controller.cc	18	CommercePageActionController::RunHostUpdateCallback	CommercePageActionControllerBase::run_host_update_callback
+chrome/browser/ui/search/ntp_user_data_types.h	62	(file)	BackgroundCustomization, ShortcutCustomization, CustomizedFeature, CustomizedShortcutSettings, CustomizeChromeBackgroundAction, CustomizeLocalImageBackgroundAction, CustomizeShortcutAction
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	(file)	SidePanelEntryScope, ScopeType, SidePanelEntryScopeAccess
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	SidePanelEntryScope::get_scope_type	SidePanelEntryScope::get_scope_type
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	SidePanelEntryScope::GetTabInterface	SidePanelEntryScopeAccess::get_tab_interface
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	SidePanelEntryScope::GetTabInterface	SidePanelEntryScopeAccess::get_tab_interface
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	SidePanelEntryScope::GetBrowserWindowInterface	SidePanelEntryScopeAccess::get_browser_window_interface
+chrome/browser/ui/side_panel/side_panel_entry_scope.h	32	SidePanelEntryScope::GetBrowserWindowInterface	SidePanelEntryScopeAccess::get_browser_window_interface
+chrome/browser/ui/side_panel/side_panel_entry_scope.cc	3	(file)	side_panel_entry_scope
+chrome/browser/ui/side_panel/side_panel_entry_scope.cc	3	SidePanelEntryScope::SidePanelEntryScope	SidePanelEntryScope::new
+chrome/browser/ui/signin/signin_modal_dialog.h	21	(file)	SigninModalDialog, SigninModalDialogBase
+chrome/browser/ui/signin/signin_modal_dialog.h	21	SigninModalDialog::CloseModalDialog	SigninModalDialog::close_modal_dialog
+chrome/browser/ui/signin/signin_modal_dialog.h	21	SigninModalDialog::ResizeNativeView	SigninModalDialog::resize_native_view
+chrome/browser/ui/signin/signin_modal_dialog.h	21	SigninModalDialog::GetModalDialogWebContentsForTesting	SigninModalDialog::get_modal_dialog_web_contents_for_testing
+chrome/browser/ui/signin/signin_modal_dialog.cc	15	(file)	signin_modal_dialog
+chrome/browser/ui/signin/signin_modal_dialog.cc	15	SigninModalDialog::SigninModalDialog	SigninModalDialogBase::new
+chrome/browser/ui/signin/signin_modal_dialog.cc	15	SigninModalDialog::~SigninModalDialog	SigninModalDialogBase::drop
+chrome/browser/ui/signin/signin_modal_dialog.cc	15	SigninModalDialog::NotifyModalDialogClosed	SigninModalDialogBase::notify_modal_dialog_closed
+chrome/browser/ui/simple_message_box.h	46	(file)	SimpleMessageBox, MessageBoxResult, MessageBoxType
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	(file)	TabModalConfirmDialogBase, TabModalConfirmDialogCloseDelegate, TabModalStringId
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	TabModalConfirmDialogCloseDelegate::CloseDialog	TabModalConfirmDialogCloseDelegate::close_dialog
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	TabModalConfirmDialogDelegate::set_close_delegate	TabModalConfirmDialogBase::set_close_delegate
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	TabModalConfirmDialogDelegate::GetTitle	TabModalConfirmDialogDelegate::get_title
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	TabModalConfirmDialogDelegate::GetDialogMessage	TabModalConfirmDialogDelegate::get_dialog_message
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.h	63	TabModalConfirmDialogDelegate::close_delegate	TabModalConfirmDialogBase::close_delegate
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	(file)	tab_modal_confirm_dialog_delegate
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::TabModalConfirmDialogDelegate	builtin Default
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::~TabModalConfirmDialogDelegate	TabModalConfirmDialogDelegate::on_destroyed
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::Cancel	TabModalConfirmDialogDelegate::cancel
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::Accept	TabModalConfirmDialogDelegate::accept
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::Close	TabModalConfirmDialogDelegate::close
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::LinkClicked	TabModalConfirmDialogDelegate::link_clicked
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetIcon	TabModalConfirmDialogDelegate::get_icon
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetDialogButtons	TabModalConfirmDialogDelegate::get_dialog_buttons
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetAcceptButtonTitle	TabModalConfirmDialogDelegate::get_accept_button_title
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetCancelButtonTitle	TabModalConfirmDialogDelegate::get_cancel_button_title
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetLinkText	TabModalConfirmDialogDelegate::get_link_text
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetAcceptButtonIcon	TabModalConfirmDialogDelegate::get_accept_button_icon
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetCancelButtonIcon	TabModalConfirmDialogDelegate::get_cancel_button_icon
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::OnAccepted	TabModalConfirmDialogDelegate::on_accepted
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::OnCanceled	TabModalConfirmDialogDelegate::on_canceled
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::OnLinkClicked	TabModalConfirmDialogDelegate::on_link_clicked
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::OnClosed	TabModalConfirmDialogDelegate::on_closed
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::CloseDialog	TabModalConfirmDialogDelegate::close_dialog_internal
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetDefaultDialogButton	TabModalConfirmDialogDelegate::get_default_dialog_button
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::GetInitiallyFocusedButton	TabModalConfirmDialogDelegate::get_initially_focused_button
+chrome/browser/ui/tab_modal_confirm_dialog_delegate.cc	89	TabModalConfirmDialogDelegate::DidStartLoading	TabModalConfirmDialogDelegate::did_start_loading
+chrome/browser/ui/views/autofill/payments/dialog_view_ids.h	41	(file)	DialogViewId
+chrome/browser/ui/views/payments/validation_delegate.h	25	(file)	ValidationDelegate
+chrome/browser/ui/views/payments/validation_delegate.h	25	ValidationDelegate::IsValidTextfield	ValidationDelegate::is_valid_textfield
+chrome/browser/ui/views/payments/validation_delegate.h	25	ValidationDelegate::IsValidCombobox	ValidationDelegate::is_valid_combobox
+chrome/browser/ui/views/payments/validation_delegate.h	25	ValidationDelegate::TextfieldValueChanged	ValidationDelegate::textfield_value_changed
+chrome/browser/ui/views/payments/validation_delegate.h	25	ValidationDelegate::ComboboxValueChanged	ValidationDelegate::combobox_value_changed
+chrome/browser/ui/views/payments/validation_delegate.h	25	ValidationDelegate::ComboboxModelChanged	ValidationDelegate::combobox_model_changed
+chrome/browser/ui/views/payments/validation_delegate.cc	11	(file)	validation_delegate
+chrome/browser/ui/views/payments/validation_delegate.cc	11	ValidationDelegate::ShouldFormat	ValidationDelegate::should_format
+chrome/browser/ui/views/payments/validation_delegate.cc	11	ValidationDelegate::Format	ValidationDelegate::format
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer_internal.h	8	(file)	compute_deadline_delta, compute_next_refresh_delta
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer_internal.cc	42	(file)	relaunch_required_timer_internal
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer_internal.cc	42	ComputeDeadlineDelta	compute_deadline_delta
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer_internal.cc	42	ComputeNextRefreshDelta	compute_next_refresh_delta
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.h	22	(file)	RelaunchRequiredTimer
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.h	22	RelaunchRequiredTimer::deadline	RelaunchRequiredTimer::deadline
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	(file)	relaunch_required_timer
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	RelaunchRequiredTimer::RelaunchRequiredTimer	RelaunchRequiredTimer::new
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	RelaunchRequiredTimer::ScheduleNextTitleRefresh	RelaunchRequiredTimer::schedule_next_title_refresh
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	RelaunchRequiredTimer::SetDeadline	RelaunchRequiredTimer::set_deadline
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	RelaunchRequiredTimer::GetRoundedDeadlineDelta	RelaunchRequiredTimer::get_rounded_deadline_delta
+chrome/browser/ui/views/relaunch_notification/relaunch_required_timer.cc	37	RelaunchRequiredTimer::OnTitleRefresh	RelaunchRequiredTimer::on_title_refresh
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.h	43	(file)	CallbackDelayer
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.h	43	CallbackDelayer::StartDelayingCallback	CallbackDelayer::start_delaying_callback
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.h	43	CallbackDelayer::BindArguments	CallbackDelayer::bind_arguments
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	(file)	callback_delayer
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	Stopwatch::Start	Stopwatch::start
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	Stopwatch::Pause	Stopwatch::pause
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	Stopwatch::Elapsed	Stopwatch::elapsed
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	CallbackDelayer::CallbackDelayer	CallbackDelayer::new
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	CallbackDelayer::StartTimer	CallbackDelayer::start_timer
+chrome/browser/ui/views/web_apps/isolated_web_apps/callback_delayer.cc	67	CallbackDelayer::OnTimerTick	CallbackDelayer::on_timer_tick
+chrome/browser/ui/webui/ash/mako/url_constants.h	24	(file)	mako_url_constants
+chrome/browser/ui/webui/ash/mako/url_constants.cc	22	(file)	mako_url_constants
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.h	29	(file)	ParentAccessStateTracker, FlowResult
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.cc	45	(file)	parent_access_state_tracker
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.cc	45	IsDisabledStateAllowed	is_disabled_state_allowed
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.cc	45	ParentAccessStateTracker::ParentAccessStateTracker	ParentAccessStateTracker::new
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.cc	45	ParentAccessStateTracker::~ParentAccessStateTracker	ParentAccessStateTracker::drop
+chrome/browser/ui/webui/ash/parent_access/parent_access_state_tracker.cc	45	ParentAccessStateTracker::OnWebUiStateChanged	ParentAccessStateTracker::on_web_ui_state_changed
+chrome/browser/ui/webui/history/history_ui_platform_handlers.h	48	(file)	HistoryUiPlatformHandlers
+chrome/browser/ui/webui/intro/finish_or_continue_handler.h	29	(file)	FinishOrContinueChoice, FinishOrContinuePageHandler
+chrome/browser/ui/webui/intro/finish_or_continue_handler.cc	20	(file)	finish_or_continue_handler
+chrome/browser/ui/webui/intro/finish_or_continue_handler.cc	20	FinishOrContinueHandler::FinishOrContinueHandler	FinishOrContinueHandler::new
+chrome/browser/ui/webui/intro/finish_or_continue_handler.cc	20	FinishOrContinueHandler::StartBrowsing	FinishOrContinueHandler::start_browsing
+chrome/browser/ui/webui/intro/finish_or_continue_handler.cc	20	FinishOrContinueHandler::ContinueEducation	FinishOrContinueHandler::continue_education
+chrome/browser/ui/webui/intro/finish_or_continue_handler.cc	20	FinishOrContinueHandler::HandleChoice	FinishOrContinueHandler::handle_choice
+chrome/browser/ui/webui/metrics_handler.h	18	(file)	MetricsHandler, MetricsHandlerCore
+chrome/browser/ui/webui/metrics_handler.cc	77	(file)	metrics_handler
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::RegisterMessages	MetricsHandler::register_messages
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordAction	MetricsHandlerCore::handle_record_action
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordInHistogram	MetricsHandlerCore::handle_record_in_histogram
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordBooleanHistogram	MetricsHandlerCore::handle_record_boolean_histogram
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordTime	MetricsHandlerCore::handle_record_time
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordMediumTime	MetricsHandlerCore::handle_record_medium_time
+chrome/browser/ui/webui/metrics_handler.cc	77	MetricsHandler::HandleRecordSparseHistogram	MetricsHandlerCore::handle_record_sparse_histogram
+chrome/browser/ui/webui/settings/settings_element_ids.h	23	(file)	settings_element_ids
+chrome/browser/ui/webui/settings/settings_element_ids.cc	21	(file)	settings_element_ids
+chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.h	13	(file)	WebUIContentsWarmupLevel
+chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.cc	22	(file)	webui_contents_warmup_level
+chrome/browser/ui/webui/top_chrome/webui_contents_warmup_level.cc	22	ToString	webui_contents_warmup_level::to_string
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	(file)	browser_collection
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::BrowserCollection	builtin Default
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::~BrowserCollection	builtin Drop
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::ForEach	BrowserCollection::for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::BrowserCollectionEnumerator	builtin struct literal in for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::ForEach	BrowserCollection::for_each
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::OnBrowserCreated	BrowserCollectionEnumerator::on_browser_created
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollectionEnumerator::OnBrowserClosed	BrowserCollectionEnumerator::on_browser_closed
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::GetLastActiveBrowser	BrowserCollection::get_last_active_browser
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithWindow	BrowserCollection::find_browser_with_window
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithID	BrowserCollection::find_browser_with_id
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::FindBrowserWithTab	BrowserCollection::find_browser_with_tab
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::AddObserver	BrowserCollection::add_observer
+chrome/browser/ui/browser_window/internal/browser_collection.cc	117	BrowserCollection::RemoveObserver	BrowserCollection::remove_observer
+chrome/browser/ui/bookmarks/bookmark_drag_drop.cc	19	BookmarkDragParams::~BookmarkDragParams	builtin Drop
+chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc	309	chrome::DragBookmarks	missing Views drag of a bookmark folder, in a views file of another slice that no crate has
+chrome/browser/ui/views/bookmarks/bookmark_drag_drop_views.cc	309	chrome::DragBookmarksForTest	missing Views drag of a bookmark folder, in a views file of another slice that no crate has

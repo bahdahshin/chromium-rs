@@ -1,0 +1,30 @@
+[package]
+name = "ash-public-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s7 = { path = "../content-public-s7" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-s2 = { path = "../url-s2" }

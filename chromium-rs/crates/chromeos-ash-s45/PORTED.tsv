@@ -1,0 +1,103 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.h	82	(file)	ReceiverType, State, ReceiverError, BluetoothLowEnergyWeavePacketReceiver (types)
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	(file)	reason_for_close_from_wire, first_byte, constants
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::BluetoothLowEnergyWeavePacketReceiver	BluetoothLowEnergyWeavePacketReceiver::new
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver:: ~BluetoothLowEnergyWeavePacketReceiver	Drop::drop (automatic; the struct has no Drop impl of its own)
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetState	BluetoothLowEnergyWeavePacketReceiver::get_state
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetMaxPacketSize	BluetoothLowEnergyWeavePacketReceiver::get_max_packet_size
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetReasonForClose	BluetoothLowEnergyWeavePacketReceiver::get_reason_for_close
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetReasonToClose	BluetoothLowEnergyWeavePacketReceiver::get_reason_to_close
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetDataMessage	BluetoothLowEnergyWeavePacketReceiver::get_data_message
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetReceiverError	BluetoothLowEnergyWeavePacketReceiver::get_receiver_error
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceivePacket	BluetoothLowEnergyWeavePacketReceiver::receive_packet
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceiveFirstPacket	BluetoothLowEnergyWeavePacketReceiver::receive_first_packet
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceiveNonFirstPacket	BluetoothLowEnergyWeavePacketReceiver::receive_non_first_packet
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceiveConnectionRequest	BluetoothLowEnergyWeavePacketReceiver::receive_connection_request
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceiveConnectionResponse	BluetoothLowEnergyWeavePacketReceiver::receive_connection_response
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::ReceiveConnectionClose	BluetoothLowEnergyWeavePacketReceiver::receive_connection_close
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::AppendData	BluetoothLowEnergyWeavePacketReceiver::append_data
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetShortField	get_short_field
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetPacketType	BluetoothLowEnergyWeavePacketReceiver::get_packet_type
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetControlCommand	BluetoothLowEnergyWeavePacketReceiver::get_control_command
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::VerifyPacketCounter	BluetoothLowEnergyWeavePacketReceiver::verify_packet_counter
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::IsFirstDataPacket	BluetoothLowEnergyWeavePacketReceiver::is_first_data_packet
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::IsLastDataPacket	BluetoothLowEnergyWeavePacketReceiver::is_last_data_packet
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::AreLowerTwoBitsCleared	BluetoothLowEnergyWeavePacketReceiver::are_lower_two_bits_cleared
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::MoveToErrorState	BluetoothLowEnergyWeavePacketReceiver::move_to_error_state
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::SetMaxPacketSize	BluetoothLowEnergyWeavePacketReceiver::set_max_packet_size
+chromeos/ash/services/secure_channel/ble_weave_packet_receiver.cc	356	BluetoothLowEnergyWeavePacketReceiver::GetConceptualMaxPacketSize	BluetoothLowEnergyWeavePacketReceiver::get_conceptual_max_packet_size
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.h	83	(file)	ClientChannelFactory trait (the test factory) and the constructor parameters
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.h	83	ClientChannelImpl::Factory::CreateInstance	ClientChannelFactory::create_instance
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	(file)	file transfer callback type, TEST_FACTORY, canceled_update, ChannelState, targets
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::Factory::Create	create
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::Factory::SetFactoryForTesting	set_factory_for_testing
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::ClientChannelImpl	ClientChannelImpl::new
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::~ClientChannelImpl	ChannelState::drop
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::PerformGetConnectionMetadata	ChannelState::perform_get_connection_metadata
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnMessageReceived	MessageReceiverTarget::on_message_received
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnNearbyConnectionStateChanged	NearbyConnectionStateListenerTarget::on_nearby_connection_state_changed
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnGetConnectionMetadata	on_get_connection_metadata
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::PerformSendMessage	ChannelState::perform_send_message
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::PerformRegisterPayloadFile	ChannelState::perform_register_payload_file
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnFileTransferUpdate	ChannelState::on_file_transfer_update
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::CleanUpPendingFileTransfers	ChannelState::clean_up_pending_file_transfers
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnFilePayloadListenerRemoteDisconnected	ChannelState::on_file_payload_listener_remote_disconnected
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::OnChannelDisconnected	ChannelState::on_channel_disconnected
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel_impl.cc	140	ClientChannelImpl::FlushForTesting	ClientChannelImpl::flush_for_testing
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.h	30	(file)	ConnectionAttemptDelegate trait of chromeos-ash-s43 (used, not redefined)
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.h	30	ConnectionAttempt::Delegate::OnConnectionAttemptFailure	ConnectionAttemptDelegate::on_connection_attempt_failure
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.h	30	ConnectionAttempt::Delegate::OnConnection	ConnectionAttemptDelegate::on_connection
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.cc	26	(file)	ConnectionAttemptDelegateSlot (the delegate slot of the .cc)
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.cc	26	ConnectionAttempt::SetDelegate	ConnectionAttemptDelegateSlot::set_delegate
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.cc	26	ConnectionAttempt::NotifyConnectionAttemptFailure	ConnectionAttemptDelegateSlot::notify_connection_attempt_failure
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.cc	26	ConnectionAttempt::NotifyConnection	ConnectionAttemptDelegateSlot::notify_connection
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.h	41	(file)	ConnectionAttemptImplFactory trait
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.h	41	ConnectionAttemptImpl::Factory::CreateInstance	ConnectionAttemptImplFactory::create_instance
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	(file)	TEST_FACTORY, ConnectionAttemptImpl, ConnectionDelegateTarget
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	ConnectionAttemptImpl::Factory::Create	create
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	ConnectionAttemptImpl::Factory::SetFactoryForTesting	set_factory_for_testing
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	ConnectionAttemptImpl::GenerateRemote	ConnectionAttemptImpl::generate_remote
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	ConnectionAttemptImpl::OnConnectionAttemptFailure	ConnectionDelegateTarget::on_connection_attempt_failure
+chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt_impl.cc	38	ConnectionAttemptImpl::OnConnection	ConnectionDelegateTarget::on_connection
+chromeos/services/assistant/public/shared/constants.h	20	(file)	PAYLOAD_PARAM_NAME, KNOWLEDGE_API_ENDPOINT, SAMPLE_KNOWLEDGE_API_REQUEST, SERVICE_ID_ENDPOINT, SAMPLE_SERVICE_ID_REQUEST, SERVICE_ID_REQUEST_PAYLOAD, ENTRY_POINT_ID
+chromeos/services/assistant/public/shared/constants.cc	10	(file)	PAYLOAD_PARAM_NAME, KNOWLEDGE_API_ENDPOINT, SAMPLE_KNOWLEDGE_API_REQUEST, SERVICE_ID_ENDPOINT, SAMPLE_SERVICE_ID_REQUEST, SERVICE_ID_REQUEST_PAYLOAD, ENTRY_POINT_ID (all empty)
+chromeos/constants/chromeos_switches.h	17	(file)	GEMINI_APP_PREINSTALL_ACTIVATION_TIME_THRESHOLD, MAHI_RESTRICTIONS_OVERRIDE
+chromeos/constants/chromeos_switches.cc	18	(file)	GEMINI_APP_PREINSTALL_ACTIVATION_TIME_THRESHOLD, MAHI_RESTRICTIONS_OVERRIDE
+chromeos/constants/chromeos_switches.cc	18	GetGeminiAppPreinstallActivationTimeThreshold	get_gemini_app_preinstall_activation_time_threshold (command line and UTC parser as parameters)
+chromeos/ui/frame/immersive/immersive_revealed_lock.h	25	(file)	AnimateReveal enum and Delegate trait
+chromeos/ui/frame/immersive/immersive_revealed_lock.h	25	ImmersiveRevealedLock::Delegate::LockRevealedState	Delegate::lock_revealed_state
+chromeos/ui/frame/immersive/immersive_revealed_lock.h	25	ImmersiveRevealedLock::Delegate::UnlockRevealedState	Delegate::unlock_revealed_state
+chromeos/ui/frame/immersive/immersive_revealed_lock.h	25	ImmersiveRevealedLock::Delegate::~Delegate	builtin destructor
+chromeos/ui/frame/immersive/immersive_revealed_lock.cc	13	(file)	ImmersiveRevealedLock struct
+chromeos/ui/frame/immersive/immersive_revealed_lock.cc	13	ImmersiveRevealedLock::ImmersiveRevealedLock	ImmersiveRevealedLock::new
+chromeos/ui/frame/immersive/immersive_revealed_lock.cc	13	ImmersiveRevealedLock::~ImmersiveRevealedLock	ImmersiveRevealedLock::drop
+chromeos/printing/printer_config_cache.h	39	(file)	PrinterConfigCache trait, FetchResult, FetchCallback
+chromeos/printing/printer_config_cache.h	39	PrinterConfigCache::Fetch	PrinterConfigCache::fetch
+chromeos/printing/printer_config_cache.h	39	PrinterConfigCache::Drop	PrinterConfigCache::drop_entry
+chromeos/printing/printer_config_cache.h	39	PrinterConfigCache::SizeForTesting	PrinterConfigCache::size_for_testing
+chromeos/printing/printer_config_cache.cc	258	(file)	SERVING_ROOT, LOCALHOST_ROOT, MAX_BOUNDED_STRING_DOWNLOAD_SIZE, Entry, FetchContext, Inner, PrinterConfigCacheImpl
+chromeos/printing/printer_config_cache.cc	258	PrependServingRoot	prepend_serving_root
+chromeos/printing/printer_config_cache.cc	258	FormRequest	form_request
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCache::FetchResult::Failure	FetchResult::failure
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCache::FetchResult::Success	FetchResult::success
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::PrinterConfigCacheImpl	builtin constructor
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::~PrinterConfigCacheImpl	Inner::drop
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::Fetch	PrinterConfigCacheImpl::fetch
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::Drop	PrinterConfigCacheImpl::drop_entry
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::SizeForTesting	PrinterConfigCacheImpl::size_for_testing
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::FetchContext::FetchContext	builtin constructor
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::Entry::Entry	builtin constructor
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::TryToStartNetworkedFetch	try_to_start_networked_fetch
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::FinishNetworkedFetch	finish_networked_fetch
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::PurgeExpiredEntries	purge_expired_entries
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCacheImpl::StartCleanupTimerIfNeeded	start_cleanup_timer_if_needed
+chromeos/printing/printer_config_cache.cc	258	PrinterConfigCache::Create	create
+chromeos/printing/remote_ppd_fetcher.h	26	(file)	RemotePpdFetcher trait, FetchResultCode, FetchCallback
+chromeos/printing/remote_ppd_fetcher.h	26	RemotePpdFetcher::Fetch	RemotePpdFetcher::fetch
+chromeos/printing/remote_ppd_fetcher.cc	111	(file)	MAX_BOUNDED_STRING_DOWNLOAD_SIZE, RemotePpdFetcherImpl
+chromeos/printing/remote_ppd_fetcher.cc	111	InvokeCallbackWithContents	invoke_callback_with_contents
+chromeos/printing/remote_ppd_fetcher.cc	111	InvokeCallbackWithError	invoke_callback_with_error
+chromeos/printing/remote_ppd_fetcher.cc	111	OnRemoteUrlLoaded	on_remote_url_loaded
+chromeos/printing/remote_ppd_fetcher.cc	111	RemotePpdFetcherImpl::RemotePpdFetcherImpl	builtin constructor
+chromeos/printing/remote_ppd_fetcher.cc	111	RemotePpdFetcherImpl::Fetch	RemotePpdFetcherImpl::fetch
+chromeos/printing/remote_ppd_fetcher.cc	111	RemotePpdFetcher::Create	create

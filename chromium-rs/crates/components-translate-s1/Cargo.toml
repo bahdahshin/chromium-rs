@@ -1,0 +1,40 @@
+[package]
+name = "components-translate-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/translate/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+cc-base-s2 = { path = "../cc-base-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-dbus-s2 = { path = "../components-dbus-s2" }
+components-send-tab-to-self-s1 = { path = "../components-send-tab-to-self-s1" }
+components-viz-s2 = { path = "../components-viz-s2" }
+crypto-s1 = { path = "../crypto-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-base-s4 = { path = "../net-base-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-events-s1 = { path = "../ui-events-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }

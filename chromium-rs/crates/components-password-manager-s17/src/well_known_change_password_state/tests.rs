@@ -209,14 +209,17 @@ impl WellKnownUrlLoader for FakeUrlLoader {
 #[derive(Default)]
 struct FakeAffiliationService {
     fetch_calls: usize,
+    /// The URL of the last fetch.
+    fetch_url: Option<GURL>,
     fetch_callback: Option<ChangePasswordUrlCallback>,
 }
 
 impl KeyedService for FakeAffiliationService {}
 
 impl AffiliationService for FakeAffiliationService {
-    fn fetch_change_password_url(&mut self, _url: &GURL, callback: ChangePasswordUrlCallback) {
+    fn fetch_change_password_url(&mut self, url: &GURL, callback: ChangePasswordUrlCallback) {
         self.fetch_calls += 1;
+        self.fetch_url = Some(url.clone());
         self.fetch_callback = Some(callback);
     }
 
@@ -636,5 +639,64 @@ fn fetch_callback_with_empty_url_stops_timer_and_finishes() {
             .scheduler
             .fast_forward_by(FETCH_TIMEOUT.as_millis() as u64);
         assert_eq!(fixture.calls(), vec![false]);
+    });
+}
+
+#[test]
+fn prefetch_callback_triggers_on_processing_finished() {
+    // The fetch of the affiliation service completes without a change password
+    // URL. The service itself is in no slice: this fake gives the answer that
+    // its fetcher produces for an empty response.
+    for_each_params(|params| {
+        let fixture = Fixture::new();
+        let mut affiliation = FakeAffiliationService::default();
+        fixture
+            .state
+            .fetch_change_password_url(Some(&mut affiliation), &gurl("https://example.com"));
+        fixture.respond_to_change_password_request(HTTP_NOT_FOUND, params.change_password_delay);
+        fixture.respond_to_non_existing_request(HTTP_NOT_FOUND, params.not_exist_delay);
+        fixture.scheduler.fast_forward_by(ms_to_forward(params));
+        // Both requests are done, but the fetch has not answered yet.
+        assert_eq!(fixture.calls(), Vec::<bool>::new());
+        let prefetch_callback = affiliation
+            .fetch_callback
+            .take()
+            .expect("the fetch was made");
+        prefetch_callback(None);
+        fixture.scheduler.fast_forward_by(0);
+        assert_eq!(fixture.calls(), vec![false]);
+        assert!(fixture.state.change_password_url_override().is_empty());
+    });
+}
+
+#[test]
+fn fetch_callback_stores_patterned_change_password_url_override() {
+    // The URL matching of the patterns of a facet is done by the affiliation
+    // service, which is in no slice. This fake gives the URL that the pattern
+    // gives, and the state must store it.
+    for_each_params(|params| {
+        let fixture = Fixture::new();
+        let mut affiliation = FakeAffiliationService::default();
+        let requested = gurl("https://example.com/.well-known/change-password");
+        fixture
+            .state
+            .fetch_change_password_url(Some(&mut affiliation), &requested);
+        assert_eq!(affiliation.fetch_url, Some(requested));
+        fixture.respond_to_change_password_request(HTTP_NOT_FOUND, params.change_password_delay);
+        fixture.respond_to_non_existing_request(HTTP_NOT_FOUND, params.not_exist_delay);
+        fixture.scheduler.fast_forward_by(ms_to_forward(params));
+        assert_eq!(fixture.calls(), Vec::<bool>::new());
+        let fetch_callback = affiliation
+            .fetch_callback
+            .take()
+            .expect("the fetch was made");
+        fetch_callback(Some(match_with_url(gurl(
+            "https://example.com/settings/password",
+        ))));
+        assert_eq!(fixture.calls(), vec![false]);
+        assert_eq!(
+            fixture.state.change_password_url_override(),
+            gurl("https://example.com/settings/password")
+        );
     });
 }

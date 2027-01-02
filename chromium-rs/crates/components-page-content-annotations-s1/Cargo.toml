@@ -1,0 +1,17 @@
+[package]
+name = "components-page-content-annotations-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/page_content_annotations/content"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }

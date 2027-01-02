@@ -1,0 +1,128 @@
+# C++ file	lines	function	in Rust
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.h	40	(file)	CmtgDeviceKeysResult, CmtgHttpRequest, CmtgHttpResponse, the trait declarations and the URL and path constants
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	(file)	CmtgDeviceKeysResult, CmtgHttpRequest, CmtgHttpResponse, the trait declarations and the URL and path constants
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	GetBaseUrl	get_base_url
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	GetEndpointPath	get_endpoint_path
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	GetEndpointUrl	get_endpoint_url
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	ParseWrapperKeyInfo	parse_wrapper_key_info
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	ParseGetOrCreateResponse	parse_get_or_create_response
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	ParseGetKeysResponse	parse_get_keys_response
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	ToMetricResult	to_metric_result
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	RequestImpl::RequestImpl	CryptauthRequest
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	RequestImpl::Start	start
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	RequestImpl::OnAccessTokenFetched	on_access_token_fetched
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	RequestImpl::OnResponseReceived	on_response_received
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	RequestImpl::Finish	finish
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	CryptauthCmtgDeviceKeyProvider::CryptauthCmtgDeviceKeyProvider	CryptauthCmtgDeviceKeyProvider::new
+components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.cc	299	CryptauthCmtgDeviceKeyProvider::GetDeviceKeys	CryptauthCmtgDeviceKeyProvider::get_device_keys
+components/webauthn/core/browser/passkey_change_quota_tracker.h	30	(file)	PasskeyChangeQuotaTracker struct, MAX_TOKENS_PER_RP, refill_interval
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	(file)	builtin the destructor and the private constructor are Drop and PasskeyChangeQuotaTracker::new
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	PasskeyChangeQuotaTracker::GetInstance	missing the C++ process-wide singleton is not kept; the embedder owns the tracker and passes the IDNA and suffix list to PasskeyChangeQuotaTracker::new
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	PasskeyChangeQuotaTracker::TrackChange	PasskeyChangeQuotaTracker::track_change
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	PasskeyChangeQuotaTracker::CanMakeChange	PasskeyChangeQuotaTracker::can_make_change
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	PasskeyChangeQuotaTracker::ResetForTesting	PasskeyChangeQuotaTracker::reset_for_testing
+components/webauthn/core/browser/passkey_change_quota_tracker.cc	42	PasskeyChangeQuotaTracker::GetOrAllocateQuota	PasskeyChangeQuotaTracker::get_or_allocate_quota
+components/segmentation_platform/embedder/default_model/compose_promotion.h	23	(file)	ComposePromotion, the model that is the struct of this file
+components/segmentation_platform/embedder/default_model/compose_promotion.cc	72	(file)	ComposePromotion, Feature, and the metadata constants
+components/segmentation_platform/embedder/default_model/compose_promotion.cc	72	ComposePromotion::GetConfig	ComposePromotion::get_config
+components/segmentation_platform/embedder/default_model/compose_promotion.cc	72	ComposePromotion::ComposePromotion	ComposePromotion::new
+components/segmentation_platform/embedder/default_model/compose_promotion.cc	72	ComposePromotion::GetModelConfig	ComposePromotion::get_model_config
+components/segmentation_platform/embedder/default_model/compose_promotion.cc	72	ComposePromotion::ExecuteModelWithInput	ComposePromotion::execute_model_with_input
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.h	21	(file)	URLVisitResumptionRanker, the struct of this file
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.cc	97	(file)	URLVisitResumptionRanker and the schema and version constants
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.cc	97	URLVisitResumptionRanker::GetConfig	URLVisitResumptionRanker::get_config
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.cc	97	URLVisitResumptionRanker::URLVisitResumptionRanker	URLVisitResumptionRanker::new
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.cc	97	URLVisitResumptionRanker::GetModelConfig	URLVisitResumptionRanker::get_model_config
+components/segmentation_platform/embedder/default_model/url_visit_resumption_ranker.cc	97	URLVisitResumptionRanker::ExecuteModelWithInput	URLVisitResumptionRanker::execute_model_with_input
+components/sharing_message/sharing_app.h	24	(file)	SharingApp struct
+components/sharing_message/sharing_app.cc	11	(file)	builtin move and destructor of SharingApp
+components/sharing_message/sharing_app.cc	11	SharingApp::SharingApp	SharingApp::new
+components/sharing_message/sharing_device_source.h	27	(file)	SharingDeviceSource trait and SharingDeviceSourceBase
+components/sharing_message/sharing_device_source.h	27	SharingDeviceSource::IsReady	SharingDeviceSource::is_ready
+components/sharing_message/sharing_device_source.h	27	SharingDeviceSource::GetDeviceByGuid	SharingDeviceSource::get_device_by_guid
+components/sharing_message/sharing_device_source.h	27	SharingDeviceSource::GetDeviceCandidates	SharingDeviceSource::get_device_candidates
+components/sharing_message/sharing_device_source.cc	17	(file)	builtin constructors and destructor are SharingDeviceSourceBase::new and Drop of the callbacks
+components/sharing_message/sharing_device_source.cc	17	SharingDeviceSource::AddReadyCallback	SharingDeviceSource::add_ready_callback
+components/sharing_message/sharing_device_source.cc	17	SharingDeviceSource::MaybeRunReadyCallbacks	SharingDeviceSource::maybe_run_ready_callbacks
+components/sharing_message/sharing_message_data_type_controller.h	19	(file)	SharingMessageDataTypeController::new and the deref to DataTypeController in sharing_message_data_type_controller.rs
+components/sharing_message/sharing_message_data_type_controller.cc	18	(file)	SharingMessageDataTypeController::new and the deref to DataTypeController in sharing_message_data_type_controller.rs
+components/sharing_message/sharing_message_data_type_controller.cc	18	SharingMessageDataTypeController::SharingMessageDataTypeController	SharingMessageDataTypeController::new
+components/sharing_message/sharing_message_data_type_controller.cc	18	SharingMessageDataTypeController::Stop	SharingMessageDataTypeController::stop
+components/sharing_message/sharing_utils.h	18	(file)	FcmChannelConfiguration (the struct of the FCM channel); the declarations are the functions below
+components/sharing_message/sharing_utils.cc	86	(file)	FcmChannelConfiguration; the anonymous namespace helper is can_list_devices
+components/sharing_message/sharing_utils.cc	86	CanListDevices	can_list_devices
+components/sharing_message/sharing_utils.cc	86	CanSendViaSenderID	can_send_via_sender_id
+components/sharing_message/sharing_utils.cc	86	IsSyncEnabledForSharing	is_sync_enabled_for_sharing
+components/sharing_message/sharing_utils.cc	86	IsSyncDisabledForSharing	is_sync_disabled_for_sharing
+components/sharing_message/sharing_utils.cc	86	GetFCMChannel	get_fcm_channel
+components/sharing_message/sharing_utils.cc	86	GetDevicePlatform	get_device_platform
+components/performance_manager/persistence/site_data/exponential_moving_average.h	21	(file)	ExponentialMovingAverage struct
+components/performance_manager/persistence/site_data/exponential_moving_average.h	21	ExponentialMovingAverage::alpha	ExponentialMovingAverage::alpha
+components/performance_manager/persistence/site_data/exponential_moving_average.h	21	ExponentialMovingAverage::value	ExponentialMovingAverage::value
+components/performance_manager/persistence/site_data/exponential_moving_average.h	21	ExponentialMovingAverage::num_datums	ExponentialMovingAverage::num_datums
+components/performance_manager/persistence/site_data/exponential_moving_average.cc	38	(file)	builtin the DCHECK on alpha is a debug_assert in ExponentialMovingAverage::new
+components/performance_manager/persistence/site_data/exponential_moving_average.cc	38	ExponentialMovingAverage::ExponentialMovingAverage	ExponentialMovingAverage::new
+components/performance_manager/persistence/site_data/exponential_moving_average.cc	38	ExponentialMovingAverage::AppendDatum	ExponentialMovingAverage::append_datum
+components/performance_manager/persistence/site_data/exponential_moving_average.cc	38	ExponentialMovingAverage::PrependDatum	ExponentialMovingAverage::prepend_datum
+components/performance_manager/persistence/site_data/exponential_moving_average.cc	38	ExponentialMovingAverage::Clear	ExponentialMovingAverage::clear
+components/performance_manager/persistence/site_data/site_data_store.h	33	(file)	SiteDataStore trait, its callback aliases, and SiteDataStore::SiteDataProto as an associated type
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::ReadSiteDataFromStore	SiteDataStore::read_site_data_from_store
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::WriteSiteDataIntoStore	SiteDataStore::write_site_data_into_store
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::RemoveSiteDataFromStore	SiteDataStore::remove_site_data_from_store
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::ClearStore	SiteDataStore::clear_store
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::GetStoreSize	SiteDataStore::get_store_size
+components/performance_manager/persistence/site_data/site_data_store.h	33	SiteDataStore::SetInitializationCallbackForTesting	SiteDataStore::set_initialization_callback_for_testing
+components/performance_manager/priority/max_vote_aggregator.cc	132	(file)	missing ported in components-url-pattern-index-s1 (its max_vote_aggregator.rs); the .cc and its 388-line test are not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::GetVotingChannel	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::AddObserver	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::RemoveObserver	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::GetVote	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::HasVotes	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::OnVoteSet	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::NotifyTopVoteChanged	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::StampedVote::StampedVote	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::VoteData::RemoveVote	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::VoteData::SetVote	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::VoteData::HasVote	missing ported in components-url-pattern-index-s1, not copied here
+components/performance_manager/priority/max_vote_aggregator.cc	132	MaxVoteAggregator::VoteData::GetTopVote	missing ported in components-url-pattern-index-s1, not copied here
+components/language/core/browser/grammatical_gender_service.h	48	(file)	GrammaticalGenderService, GenderCapabilities, and the observer traits
+components/language/core/browser/grammatical_gender_service.h	48	GrammaticalGenderService::Observer::OnGrammaticalGenderChanged	on_grammatical_gender_changed
+components/language/core/browser/grammatical_gender_service.h	48	GrammaticalGenderService::Observer::OnGrammaticalGenderServiceShutdown	on_grammatical_gender_service_shutdown
+components/language/core/browser/grammatical_gender_service.cc	108	(file)	GrammaticalGenderService and GenderCapabilities
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::GrammaticalGenderService	GrammaticalGenderService::new
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::~GrammaticalGenderService	builtin Drop; the sequence DCHECK is not kept
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::GetGrammaticalGender	GrammaticalGenderService::get_grammatical_gender
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::AddObserver	GrammaticalGenderService::add_observer
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::RemoveObserver	GrammaticalGenderService::remove_observer
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::Shutdown	GrammaticalGenderService::shutdown
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::OnPrimaryAccountChanged	GrammaticalGenderService::on_primary_account_changed
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::OnExtendedAccountInfoUpdated	GrammaticalGenderService::on_extended_account_info_updated
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::OnIdentityManagerShutdown	GrammaticalGenderService::on_identity_manager_shutdown
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::ComputeGrammaticalGender	GrammaticalGenderService::compute_grammatical_gender
+components/language/core/browser/grammatical_gender_service.cc	108	GrammaticalGenderService::UpdateGrammaticalGender	GrammaticalGenderService::update_grammatical_gender
+components/language/core/browser/language_usage_metrics.h	23	(file)	LanguageUsageMetrics, the struct of this file
+components/language/core/browser/language_usage_metrics.cc	70	(file)	LanguageUsageMetrics and its helpers
+components/language/core/browser/language_usage_metrics.cc	70	LanguageUsageMetrics::RecordAcceptLanguages	LanguageUsageMetrics::record_accept_languages
+components/language/core/browser/language_usage_metrics.cc	70	LanguageUsageMetrics::RecordPageLanguages	LanguageUsageMetrics::record_page_languages
+components/language/core/browser/language_usage_metrics.cc	70	LanguageUsageMetrics::ToLanguageCodeHash	LanguageUsageMetrics::to_language_code_hash
+components/language/core/browser/language_usage_metrics.cc	70	LanguageUsageMetrics::ParseAcceptLanguages	parse_accept_languages
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.h	19	(file)	the declarations are the functions below
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	(file)	the helpers are is_valid_entry, new_entry and in_milliseconds_since_unix_epoch
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	GetOrCreateEntry	new_entry
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	IsValidEntry	is_valid_entry
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	GetEncryptionProtocolString	get_encryption_protocol_string
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	RecordNavigation	record_navigation
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	PopulateSaasUsageDomainMetrics	populate_saas_usage_domain_metrics
+components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.cc	130	ClearSaasUsageReport	clear_saas_usage_report
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.h	29	(file)	SaasUsageReportFactory and the SaasUsageReportFactoryDelegate trait
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.h	29	SaasUsageReportFactory::Delegate::GetProfileId	SaasUsageReportFactoryDelegate::get_profile_id
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.h	29	SaasUsageReportFactory::Delegate::IsProfileAffiliated	SaasUsageReportFactoryDelegate::is_profile_affiliated
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.cc	26	(file)	SaasUsageReportFactory
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.cc	26	SaasUsageReportFactory::SaasUsageReportFactory	SaasUsageReportFactory::new
+components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.cc	26	SaasUsageReportFactory::CreateReport	SaasUsageReportFactory::create_report
+components/enterprise/browser/reporting/startup_command_line_collector.h	24	(file)	StartupCommandLineCollector, the struct of this file
+components/enterprise/browser/reporting/startup_command_line_collector.cc	27	(file)	StartupCommandLineCollector
+components/enterprise/browser/reporting/startup_command_line_collector.cc	27	StartupCommandLineCollector::GetInstance	StartupCommandLineCollector::get_instance
+components/enterprise/browser/reporting/startup_command_line_collector.cc	27	StartupCommandLineCollector::CollectCommandLine	StartupCommandLineCollector::collect_command_line
+components/enterprise/browser/reporting/startup_command_line_collector.cc	27	StartupCommandLineCollector::GetCollectedSwitchKeys	StartupCommandLineCollector::get_collected_switch_keys
+components/enterprise/browser/reporting/startup_command_line_collector.cc	27	StartupCommandLineCollector::ResetForTesting	StartupCommandLineCollector::reset_for_testing

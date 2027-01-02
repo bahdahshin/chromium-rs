@@ -1,0 +1,127 @@
+# C++ file	lines	function	in Rust
+components/web_distiller/core/distilled_content_store.h	63	(file)	distilled_content_store
+components/web_distiller/core/distilled_content_store.h	63	DistilledContentStore::SaveContent	DistilledContentStore::save_content
+components/web_distiller/core/distilled_content_store.h	63	DistilledContentStore::LoadContent	DistilledContentStore::load_content
+components/web_distiller/core/distilled_content_store.cc	95	(file)	distilled_content_store
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::InMemoryContentStore	InMemoryContentStore::new
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::~InMemoryContentStore	InMemoryContentStore::drop
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::SaveContent	DistilledContentStore::save_content (impl for InMemoryContentStore)
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::LoadContent	DistilledContentStore::load_content (impl for InMemoryContentStore)
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::InjectContent	InMemoryContentStore::inject_content
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::AddUrlToIdMapping	InMemoryContentStore::add_url_to_id_mapping
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::EraseUrlToIdMapping	erase_url_to_id_mapping
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::CacheDeletor::CacheDeletor	CachedArticle
+components/web_distiller/core/distilled_content_store.cc	95	InMemoryContentStore::CacheDeletor::operator()	CachedArticle::drop
+components/web_distiller/core/experiments.h	13	(file)	DistillerHeuristicsType
+components/web_distiller/core/experiments.cc	51	(file)	DistillerHeuristicsType
+components/web_distiller/core/experiments.cc	51	GetDistillerHeuristicsType	get_distiller_heuristics_type
+components/web_distiller/core/page_features.h	28	(file)	DERIVED_FEATURES_COUNT
+components/web_distiller/core/page_features.cc	157	(file)	DERIVED_FEATURES_COUNT
+components/web_distiller/core/page_features.cc	157	GetLastSegment	get_last_segment
+components/web_distiller/core/page_features.cc	157	CountMatches	count_matches
+components/web_distiller/core/page_features.cc	157	GetWordCount	word_count
+components/web_distiller/core/page_features.cc	157	Contains	contains
+components/web_distiller/core/page_features.cc	157	EndsWith	ends_with
+components/web_distiller/core/page_features.cc	157	CalculateDerivedFeatures	calculate_derived_features
+components/web_distiller/core/page_features.cc	157	CalculateDerivedFeaturesFromJSON	calculate_derived_features_from_json
+components/web_distiller/core/page_features.cc	157	CalculateDerivedFeatures	calculate_derived_features_with_moz_scores
+components/browsing_data/core/history_notice_utils.h	24	(file)	history_notice_utils
+components/browsing_data/core/history_notice_utils.cc	125	(file)	history_notice_utils
+components/browsing_data/core/history_notice_utils.cc	125	MergeBooleanCallbacks::MergeBooleanCallbacks	MergeBooleanCallbacks::new
+components/browsing_data/core/history_notice_utils.cc	125	MergeBooleanCallbacks::RunCallback	MergeBooleanCallbacks::run_callback
+components/browsing_data/core/history_notice_utils.cc	125	ShouldShowNoticeAboutOtherFormsOfBrowsingHistory	should_show_notice_about_other_forms_of_browsing_history
+components/browsing_data/core/history_notice_utils.cc	125	ShouldPopupDialogAboutOtherFormsOfBrowsingHistory	should_popup_dialog_about_other_forms_of_browsing_history
+components/wallet/core/browser/network/wallet_request.h	33	(file)	wallet_request
+components/wallet/core/browser/network/wallet_request.h	33	WalletRequest::GetRequestUrlPath	WalletRequest::get_request_url_path
+components/wallet/core/browser/network/wallet_request.h	33	WalletRequest::GetRequestContent	WalletRequest::get_request_content
+components/wallet/core/browser/network/wallet_request.h	33	WalletRequest::GetRequestType	WalletRequest::get_request_type
+components/wallet/core/browser/network/wallet_request.h	33	WalletRequest::GetTimeout	WalletRequest::get_timeout
+components/wallet/core/browser/network/wallet_request.h	33	WalletRequest::OnResponse	WalletRequest::on_response
+components/wallet/core/browser/network/wallet_request.cc	36	(file)	wallet_request
+components/wallet/core/browser/network/wallet_request.cc	36	GetPlatform	get_platform
+components/wallet/core/browser/network/wallet_request.cc	36	WalletRequest::GetRequestHeaders	WalletRequest::get_request_headers
+components/wallet/core/browser/network/wallet_request.cc	36	WalletRequest::BuildClientInfo	build_client_info
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.h	24	(file)	get_details_for_upsert_pass_request
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	(file)	get_details_for_upsert_pass_request
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	ToProtoPassType	to_proto_pass_type
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	FromProtoUserEligibility	from_proto_user_eligibility
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::GetDetailsForUpsertPassRequest	GetDetailsForUpsertPassRequest::new
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::GetRequestUrlPath	WalletRequest::get_request_url_path (impl)
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::GetRequestContent	WalletRequest::get_request_content (impl)
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::GetRequestType	WalletRequest::get_request_type (impl)
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::GetTimeout	WalletRequest::get_timeout (impl)
+components/wallet/core/browser/network/get_details_for_upsert_pass_request.cc	77	GetDetailsForUpsertPassRequest::OnResponse	WalletRequest::on_response (impl)
+components/login_detection/oauth_login_detector.h	37	(file)	oauth_login_detector
+components/login_detection/oauth_login_detector.cc	142	(file)	oauth_login_detector
+components/login_detection/oauth_login_detector.cc	142	SplitUrl	split_url
+components/login_detection/oauth_login_detector.cc	142	DoesAnyQueryParamExist	does_any_query_param_exist
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::OAuthLoginFlowInfo::OAuthLoginFlowInfo	OAuthLoginFlowInfo::new
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::OAuthLoginDetector	OAuthLoginDetector::new
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::GetSuccessfulLoginFlowSite	OAuthLoginDetector::get_successful_login_flow_site
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::DidOpenAsPopUp	OAuthLoginDetector::did_open_as_pop_up
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::GetPopUpLoginFlowSite	OAuthLoginDetector::get_pop_up_login_flow_site
+components/login_detection/oauth_login_detector.cc	142	OAuthLoginDetector::CheckSuccessfulLoginCompletion	OAuthLoginDetector::check_successful_login_completion
+components/themes/cross_device/cross_device_theme_tracker.h	221	(file)	cross_device_theme_tracker
+components/themes/cross_device/cross_device_theme_tracker.h	221	OsTypeToDataType	os_type_to_data_type
+components/themes/cross_device/cross_device_theme_tracker.h	221	DeviceThemeInfo::operator==	DeviceThemeInfo::eq
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::Observer::OnCrossDeviceThemeChanged	Observer::on_cross_device_theme_changed
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::Observer::OnServiceStatusChanged	Observer::on_service_status_changed
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::AddObserver	CrossDeviceThemeTracker::add_observer
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::RemoveObserver	CrossDeviceThemeTracker::remove_observer
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::GetOtherDevicesThemes	CrossDeviceThemeTracker::get_other_devices_themes
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::GetServiceStatus	CrossDeviceThemeTracker::get_service_status
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::RegisterBridge	CrossDeviceThemeTracker::register_bridge
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::GetSyncDelegateForType	CrossDeviceThemeTracker::get_sync_delegate_for_type
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::UpdateThemeInfo	CrossDeviceThemeTracker::update_theme_info
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::RemoveThemeInfo	CrossDeviceThemeTracker::remove_theme_info
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::OnBridgeSyncStarting	CrossDeviceThemeTracker::on_bridge_sync_starting
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::OnBridgeSyncStarted	CrossDeviceThemeTracker::on_bridge_sync_started
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::OnBridgeSyncDisabled	CrossDeviceThemeTracker::on_bridge_sync_disabled
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::ClearThemesForDataType	CrossDeviceThemeTracker::clear_themes_for_data_type
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::Shutdown	CrossDeviceThemeTracker::shutdown
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::NotifyObservers	CrossDeviceThemeTracker::notify_observers
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::UpdateAggregateStatus	CrossDeviceThemeTracker::update_aggregate_status
+components/themes/cross_device/cross_device_theme_tracker.h	221	CrossDeviceThemeTracker::SetStatus	CrossDeviceThemeTracker::set_status
+components/payments/core/merchant_page_classifier.h	80	(file)	merchant_page_classifier
+components/payments/core/merchant_page_classifier.h	80	MerchantPageNavigationTracker::classified_checkout_for_testing	MerchantPageNavigationTracker::classified_checkout_for_testing
+components/payments/core/merchant_page_classifier.h	80	MerchantPageNavigationTracker::classified_order_confirmation_for_testing	MerchantPageNavigationTracker::classified_order_confirmation_for_testing
+components/payments/core/merchant_page_classifier.cc	142	(file)	merchant_page_classifier
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageClassifierData::classifier	get_or_create_classifier
+components/payments/core/merchant_page_classifier.cc	142	CompileParamRegex	compile_param_regex
+components/payments/core/merchant_page_classifier.cc	142	Matches	matches
+components/payments/core/merchant_page_classifier.cc	142	ToWebPaymentsClassifierResult	to_web_payments_classifier_result
+components/payments/core/merchant_page_classifier.cc	142	IsEligibleNavigation	is_eligible_navigation
+components/payments/core/merchant_page_classifier.cc	142	GetOrCreateClassifier	get_or_create_classifier
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageClassifier::MerchantPageClassifier	MerchantPageClassifier::new
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageClassifier::Classify	MerchantPageClassifier::classify
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageNavigationTracker::MerchantPageNavigationTracker	MerchantPageNavigationTracker::new
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageNavigationTracker::OnNavigationCommitted	MerchantPageNavigationTracker::on_navigation_committed
+components/payments/core/merchant_page_classifier.cc	142	MerchantPageNavigationTracker::OnTitleUpdated	MerchantPageNavigationTracker::on_title_updated
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	(file)	s2langquadtree
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	SerializedLanguageTree::GetLanguageAt	SerializedLanguageTree::get_language_at
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	SerializedLanguageTree::GetNumLanguages	SerializedLanguageTree::get_num_languages
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	SerializedLanguageTree::GetBitAt	SerializedLanguageTree::get_bit_at
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	SerializedLanguageTree::GetBitsPerLanguageIndex	SerializedLanguageTree::get_bits_per_language_index
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	BitsetSerializedLanguageTree::BitsetSerializedLanguageTree	BitsetSerializedLanguageTree::new
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	BitsetSerializedLanguageTree::GetLanguageAt	SerializedLanguageTree::get_language_at (impl for BitsetSerializedLanguageTree)
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	BitsetSerializedLanguageTree::GetNumLanguages	SerializedLanguageTree::get_num_languages (impl for BitsetSerializedLanguageTree)
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	BitsetSerializedLanguageTree::GetBitAt	SerializedLanguageTree::get_bit_at (impl for BitsetSerializedLanguageTree)
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.h	61	S2LangQuadTreeNode::Get	S2LangQuadTreeNode::get
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	(file)	s2langquadtree
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	S2LangQuadTreeNode::Get	S2LangQuadTreeNode::get_with_level
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	S2LangQuadTreeNode::Deserialize	S2LangQuadTreeNode::deserialize
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	S2LangQuadTreeNode::DeserializeSubtree	deserialize_subtree
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	S2LangQuadTreeNode::GetChild	S2LangQuadTreeNode::get_with_level (child step inlined, no separate function)
+components/language/content/browser/ulp_language_code_locator/s2langquadtree.cc	65	S2LangQuadTreeNode::IsLeaf	S2LangQuadTreeNode::is_leaf
+components/language/core/browser/url_language_histogram.h	34	(file)	url_language_histogram
+components/language/core/browser/url_language_histogram.h	34	UrlLanguageHistogram::LanguageInfo::LanguageInfo	LanguageInfo::new
+components/language/core/browser/url_language_histogram.cc	95	(file)	url_language_histogram
+components/language/core/browser/url_language_histogram.cc	95	GetCountersSum	get_counters_sum
+components/language/core/browser/url_language_histogram.cc	95	DiscountAndCleanCounters	discount_and_clean_counters
+components/language/core/browser/url_language_histogram.cc	95	GetAllLanguages	get_all_languages
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::UrlLanguageHistogram	UrlLanguageHistogram::new
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::RegisterProfilePrefs	UrlLanguageHistogram::register_profile_prefs
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::GetTopLanguages	UrlLanguageHistogram::get_top_languages
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::GetLanguageFrequency	UrlLanguageHistogram::get_language_frequency
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::OnPageVisited	UrlLanguageHistogram::on_page_visited
+components/language/core/browser/url_language_histogram.cc	95	UrlLanguageHistogram::ClearHistory	UrlLanguageHistogram::clear_history

@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ttc/core/pointer_tracker.h	68	(file)	Config, Sample, Location, ResolvedTarget, PointerTracker
+chrome/browser/ttc/core/pointer_tracker.h	68	PointerTracker::sample_count_for_testing	PointerTracker::sample_count_for_testing
+chrome/browser/ttc/core/pointer_tracker.cc	328	(file)	Run, WindowStats, dot, seconds_f32, lower_bound_index, upper_bound_index
+chrome/browser/ttc/core/pointer_tracker.cc	328	InterpolateAt	interpolate_at
+chrome/browser/ttc/core/pointer_tracker.cc	328	InterpolateAtWordTime	interpolate_at_word_time
+chrome/browser/ttc/core/pointer_tracker.cc	328	HasConsecutiveGapAtLeast	has_consecutive_gap_at_least
+chrome/browser/ttc/core/pointer_tracker.cc	328	ComputeWindowStats	compute_window_stats
+chrome/browser/ttc/core/pointer_tracker.cc	328	MaybeTrimIncomingTransit	maybe_trim_incoming_transit
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::PointerTracker	PointerTracker::new
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::PointerTracker	PointerTracker::with_config
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::RecordSample	PointerTracker::record_sample
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::ResolveLocations	PointerTracker::resolve_locations
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::ResolveAt	PointerTracker::resolve_at
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::Clear	PointerTracker::clear
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::SetLocationOverride	PointerTracker::set_location_override
+chrome/browser/ttc/core/pointer_tracker.cc	328	PointerTracker::Prune	PointerTracker::prune
+chrome/browser/ttc/core/speech/deictic_word_detector.h	49	(file)	Detection, DeicticWordDetector, Update
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	(file)	Update, words_for_locale, find_unchanged_boundaries, ActiveSlot
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	WordsForLocale	words_for_locale
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	FindUnchangedBoundaries	find_unchanged_boundaries
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	DeicticWordDetector::IsLanguageSupported	DeicticWordDetector::is_language_supported
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	DeicticWordDetector::Tokenize	DeicticWordDetector::tokenize
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	DeicticWordDetector::DeicticWordDetector	DeicticWordDetector::new
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	DeicticWordDetector::ProcessHypothesis	DeicticWordDetector::process_hypothesis
+chrome/browser/ttc/core/speech/deictic_word_detector.cc	141	DeicticWordDetector::Reset	DeicticWordDetector::reset
+chrome/browser/ttc/core/speech/session_speech_monitor.h	62	(file)	SessionSpeechMonitor, SessionSpeechMonitorConfig, Conversation
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	(file)	Inner, TimingToken, end_turn, return_source, stop, on_captured_audio, on_segment_reset, resolve_token_time, on_hypothesis
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	FindResyncOffsets	find_resync_offsets
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	MapTokensToWordTimings	map_tokens_to_word_timings
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	WordAnchorAudioTime	word_anchor_audio_time
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	AudioTimeToTimeTicks	audio_time_to_time_ticks
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::SessionSpeechMonitor	SessionSpeechMonitor::new
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::~SessionSpeechMonitor	SessionSpeechMonitor::drop
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::Stop	SessionSpeechMonitor::stop
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::OnSpeakerChanged	SessionSpeechMonitor::on_speaker_changed
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::OnTurnEnded	SessionSpeechMonitor::on_turn_ended
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::OnCapturedAudio	on_captured_audio
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::OnHypothesis	on_hypothesis
+chrome/browser/ttc/core/speech/session_speech_monitor.cc	307	SessionSpeechMonitor::OnSegmentReset	on_segment_reset
+chrome/browser/ui/actions/actions_util.h	13	(file)	CleanTextOptions
+chrome/browser/ui/actions/actions_util.cc	27	(file)	has_option, find_subsequence
+chrome/browser/ui/actions/actions_util.cc	27	GetCleanText	get_clean_text
+chrome/browser/ui/animation/browser_animation_types.h	37	(file)	BrowserAnimationGroup, BrowserAnimationMotion, BrowserAnimationSequence, BrowserAnimationUpdate, BrowserAnimationCallback, browser_animation_group!, browser_animation_motion!, browser_animation_sequence!
+chrome/browser/ui/autofill/email_verifier/email_verification_popup_view.h	40	(file)	EmailVerificationPopupView
+chrome/browser/ui/autofill/email_verifier/email_verification_popup_view.h	40	EmailVerificationPopupView::Hide	EmailVerificationPopupView::hide
+chrome/browser/ui/autofill/email_verifier/email_verification_popup_view.h	40	EmailVerificationPopupView::ShowLoadingState	EmailVerificationPopupView::show_loading_state
+chrome/browser/ui/autofill/email_verifier/email_verification_popup_view.h	40	EmailVerificationPopupView::OverlapsWithPictureInPictureWindow	EmailVerificationPopupView::overlaps_with_picture_in_picture_window
+chrome/browser/ui/autofill/email_verifier/email_verification_popup_view.h	40	EmailVerificationPopupView::IsActive	EmailVerificationPopupView::is_active
+chrome/browser/ui/autofill/next_idle_barrier.h	21	(file)	NextIdleBarrier, UiThreadRuntime
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	(file)	Data
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	NextIdleBarrier::Data::OnUiThreadIdle	Data::on_ui_thread_idle
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	NextIdleBarrier::Data::StartTimerForMeasurementAttempt	Data::start_timer_for_measurement_attempt
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	NextIdleBarrier::Data::AttemptMeasurement	Data::attempt_measurement
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	NextIdleBarrier::CreateNextIdleBarrierWithDelay	NextIdleBarrier::create_next_idle_barrier_with_delay
+chrome/browser/ui/autofill/next_idle_barrier.cc	50	NextIdleBarrier::value	NextIdleBarrier::value
+chrome/browser/ui/autofill/payments/credit_card_scanner_view.h	20	(file)	CreditCardScannerView
+chrome/browser/ui/autofill/payments/credit_card_scanner_view.h	20	CreditCardScannerView::Show	CreditCardScannerView::show
+chrome/browser/ui/autofill/payments/credit_card_scanner_view.cc	14	(file)	CreditCardScannerView, can_show, create
+chrome/browser/ui/autofill/payments/credit_card_scanner_view.cc	14	CreditCardScannerView::CanShow	can_show
+chrome/browser/ui/autofill/payments/credit_card_scanner_view.cc	14	CreditCardScannerView::Create	create
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.h	42	(file)	BrowserActiveStateManager
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	(file)	BrowserActiveStateManager, UserActionRecorder
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::BrowserActiveStateManager	BrowserActiveStateManager::new
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::~BrowserActiveStateManager	builtin Drop
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::From	ActiveStateHandle::from_host
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::From	ActiveStateHandle::from_host
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::IsActive	BrowserActiveStateManager::is_active
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::DidBecomeActive	BrowserActiveStateManager::did_become_active
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::DidBecomeInactive	BrowserActiveStateManager::did_become_inactive
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::RegisterDidBecomeActive	BrowserActiveStateManager::register_did_become_active
+chrome/browser/ui/browser_active_state_manager/browser_active_state_manager.cc	67	BrowserActiveStateManager::RegisterDidBecomeInactive	BrowserActiveStateManager::register_did_become_inactive
+chrome/browser/ui/browser_window/public/desktop_browser_window_capabilities.h	45	(file)	DesktopBrowserWindowCapabilities
+chrome/browser/ui/call_to_action/call_to_action_lock.h	28	(file)	ScopedCallToActionLock, CallToActionLock
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	(file)	ScopedCallToActionLockImpl
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	ScopedCallToActionLockImpl::ScopedCallToActionLockImpl	CallToActionLock::acquire_lock
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	ScopedCallToActionLockImpl::~ScopedCallToActionLockImpl	ScopedCallToActionLockImpl::drop
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	CallToActionLock::CallToActionLock	CallToActionLock::new
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	CallToActionLock::From	CallToActionLock::from_host
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	CallToActionLock::CanAcquireLock	CallToActionLock::can_acquire_lock
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	CallToActionLock::AcquireLock	CallToActionLock::acquire_lock
+chrome/browser/ui/call_to_action/call_to_action_lock.cc	40	CallToActionLock::OnScopedCallToActionLockDestroyed	CallToActionLock::on_scoped_call_to_action_lock_destroyed
+chrome/browser/ui/download/download_bubble_info.h	35	(file)	DownloadBubbleInfo, DownloadBubbleInfoChangeObserver
+chrome/browser/ui/download/download_bubble_info.h	35	DownloadBubbleInfo::AddObserver	DownloadBubbleInfo::add_observer
+chrome/browser/ui/download/download_bubble_info.h	35	DownloadBubbleInfo::RemoveObserver	DownloadBubbleInfo::remove_observer
+chrome/browser/ui/download/download_bubble_info.h	35	DownloadBubbleInfo::NotifyObservers	DownloadBubbleInfo::notify_observers
+chrome/browser/ui/download/download_bubble_info.h	35	DownloadBubbleInfoChangeObserver::OnInfoChanged	DownloadBubbleInfoChangeObserver::on_info_changed
+chrome/browser/ui/download/download_bubble_info.cc	5	(file)	DownloadBubbleInfoChangeObserver
+chrome/browser/ui/download/download_bubble_info.cc	5	DownloadBubbleInfoChangeObserver::~DownloadBubbleInfoChangeObserver	missing the CHECK(!IsInObserverList()) in the destructor, and observers are held weakly, and a dropped observer is no longer called
+chrome/browser/ui/find_bar/find_bar_platform_helper.h	19	(file)	FindBarPlatformHelper, FindBarPlatformHelperBase
+chrome/browser/ui/find_bar/find_bar_platform_helper.h	19	FindBarPlatformHelper::OnUserChangedFindText	FindBarPlatformHelper::on_user_changed_find_text
+chrome/browser/ui/find_bar/find_bar_platform_helper.cc	12	(file)	FindBarPlatformHelperBase
+chrome/browser/ui/find_bar/find_bar_platform_helper.cc	12	FindBarPlatformHelper::Create	create
+chrome/browser/ui/find_bar/find_bar_platform_helper.cc	12	FindBarPlatformHelper::FindBarPlatformHelper	FindBarPlatformHelperBase::new
+chrome/browser/ui/lens/lens_overlay_proto_converter.h	18	(file)	CreateObjectsMojomArrayFromServerResponse, CreateTextMojomFromServerResponse, CreateTextMojomFromInteractionResponse, proto, mojom
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	(file)	proto_to_mojo_box_coordinate_type, proto_to_mojo_writing_direction
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	ProtoToMojo	proto_to_mojo_vertex_ordering
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	ProtoToMojo	proto_to_mojo_polygon_coordinate_type
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreatePolygonMojomFromProto	create_polygon_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateGeometryMojomFromProto	create_geometry_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateWordMojomFromProto	create_word_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateLineMojomFromProto	create_line_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateParagraphMojomFromProto	create_paragraph_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateTextMojomFromProto	create_text_mojom_from_proto
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateObjectsMojomArrayFromServerResponse	create_objects_mojom_array_from_server_response
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateTextMojomFromServerResponse	create_text_mojom_from_server_response
+chrome/browser/ui/lens/lens_overlay_proto_converter.cc	212	CreateTextMojomFromInteractionResponse	create_text_mojom_from_interaction_response
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	(file)	State, PasswordChangeUiDelegate
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::GetCurrentState	PasswordChangeUiDelegate::get_current_state
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::GetChangePasswordUrl	PasswordChangeUiDelegate::get_change_password_url
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::GetDisplayOrigin	PasswordChangeUiDelegate::get_display_origin
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::GetUsername	PasswordChangeUiDelegate::get_username
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::GetGeneratedPassword	PasswordChangeUiDelegate::get_generated_password
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::OnPrivacyNoticeAccepted	PasswordChangeUiDelegate::on_privacy_notice_accepted
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::StartPasswordChangeFlow	PasswordChangeUiDelegate::start_password_change_flow
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::OnPasswordChangeDeclined	PasswordChangeUiDelegate::on_password_change_declined
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::CancelPasswordChangeFlow	PasswordChangeUiDelegate::cancel_password_change_flow
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::RetryLoginCheck	PasswordChangeUiDelegate::retry_login_check
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::OpenPasswordChangeTab	PasswordChangeUiDelegate::open_password_change_tab
+chrome/browser/ui/passwords/password_change_ui_delegate.h	38	PasswordChangeUIDelegate::OnUiDismissed	PasswordChangeUiDelegate::on_ui_dismissed
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::IsDocumentPictureInPicture	is_document_picture_in_picture
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::DesktopBrowserWindowCapabilities	DesktopBrowserWindowCapabilitiesImpl::new
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::~DesktopBrowserWindowCapabilities	builtin Drop: the guard field is declared first and removes the registration, the other fields are released
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::From	DesktopBrowserWindowCapabilitiesImpl::from_host
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::IsVisibleOnScreen	DesktopBrowserWindowCapabilities::is_visible_on_screen
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::IsAttemptingToCloseBrowser	DesktopBrowserWindowCapabilities::is_attempting_to_close_browser
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::GetContentsSize	DesktopBrowserWindowCapabilities::get_contents_size
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::SetWebContentsBlocked	DesktopBrowserWindowCapabilities::set_web_contents_blocked
+chrome/browser/ui/browser_window/internal/desktop_browser_window_capabilities.cc	81	DesktopBrowserWindowCapabilities::AllowKeyboardLockForInnerContents	DesktopBrowserWindowCapabilities::allow_keyboard_lock_for_inner_contents

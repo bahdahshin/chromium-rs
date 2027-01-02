@@ -13,6 +13,7 @@
 //! The hash checks of the pixels, and `DecodeFrame_AgtmMetadata`, are not here.
 //! See the list at the end of this module.
 
+use std::cell::Cell;
 use std::collections::VecDeque;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -52,7 +53,11 @@ pub struct FakeDav1dContext {
 /// A fake of the dav1d library. Each keyframe gives one picture, with the
 /// timestamp of the input that it came from. Data that is not a fake stream is
 /// an error.
-pub struct FakeDav1dLibrary;
+#[derive(Default)]
+pub struct FakeDav1dLibrary {
+    /// The number of contexts that `dav1d_close` has closed.
+    closed: Rc<Cell<usize>>,
+}
 
 impl Dav1dLibrary for FakeDav1dLibrary {
     type Context = FakeDav1dContext;
@@ -92,6 +97,11 @@ impl Dav1dLibrary for FakeDav1dLibrary {
             Ok(None) => SendResult::Ok,
             Err(()) => SendResult::Error(-EINVAL),
         }
+    }
+
+    fn close(&mut self, context: FakeDav1dContext) {
+        self.closed.set(self.closed.get() + 1);
+        drop(context);
     }
 
     fn get_picture(&mut self, context: &mut FakeDav1dContext) -> GetPictureResult<FakePicture> {
@@ -163,6 +173,10 @@ fn large_config() -> VideoDecoderConfig {
 }
 
 fn fixture() -> Harness<Dav1dVideoDecoder<FakeDav1dLibrary>> {
+    fixture_with(FakeDav1dLibrary::default())
+}
+
+fn fixture_with(library: FakeDav1dLibrary) -> Harness<Dav1dVideoDecoder<FakeDav1dLibrary>> {
     let queue = TaskQueue::default();
     let decoder = Dav1dVideoDecoder::new(
         media_log(),
@@ -171,7 +185,7 @@ fn fixture() -> Harness<Dav1dVideoDecoder<FakeDav1dLibrary>> {
         Box::new(NoAgtmParser),
         false,
         CommandLine::from_argv(["chrome"]),
-        FakeDav1dLibrary,
+        library,
     );
     Harness::new(queue, decoder)
 }
@@ -358,7 +372,7 @@ fn offloading_helper_wraps_an_av1_dav1d_decoder() {
         Box::new(NoAgtmParser),
         false,
         CommandLine::from_argv(["chrome"]),
-        FakeDav1dLibrary,
+        FakeDav1dLibrary::default(),
     );
     assert_eq!(offloading.min_offloading_width(), 0);
     assert_eq!(offloading.supported_codecs(), [VideoCodec::AV1]);
@@ -437,6 +451,18 @@ fn decode_frame_error() {
     initialize(&mut h);
     let not_av1 = shared(DecoderBuffer::copy_from(&[0x82, 0x49, 0x83, 0x42, 0x00]));
     assert!(!h.decode_multiple(vec![not_av1]).is_ok());
+}
+
+/// Dropping the decoder closes its context, as the C++ destructor does.
+#[test]
+fn drop_closes_the_context() {
+    let library = FakeDav1dLibrary::default();
+    let closed = Rc::clone(&library.closed);
+    let mut h = fixture_with(library);
+    initialize(&mut h);
+    assert_eq!(closed.get(), 0);
+    h.destroy();
+    assert_eq!(closed.get(), 1);
 }
 
 // The tests of `dav1d_video_decoder_unittest.cc` that are not here:

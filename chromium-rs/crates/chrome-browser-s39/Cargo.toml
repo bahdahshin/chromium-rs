@@ -1,0 +1,42 @@
+[package]
+name = "chrome-browser-s39"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ui/performance_controls"
+
+[lints]
+workspace = true
+
+[dependencies]
+components-variations-s2 = { path = "../components-variations-s2" }
+third-party-api = { path = "../third-party-api" }
+chrome-browser-s19 = { path = "../chrome-browser-s19" }
+chrome-browser-s9 = { path = "../chrome-browser-s9" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-printing-s1 = { path = "../chromeos-printing-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-omnibox-s2 = { path = "../components-omnibox-s2" }
+components-performance-manager-s1 = { path = "../components-performance-manager-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-reporting-s1 = { path = "../components-reporting-s1" }
+components-services-s3 = { path = "../components-services-s3" }
+content-public-s3 = { path = "../content-public-s3" }
+content-public-s6 = { path = "../content-public-s6" }
+content-public-s7 = { path = "../content-public-s7" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+content-public-s2 = { path = "../content-public-s2" }

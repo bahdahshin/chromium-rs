@@ -12,7 +12,6 @@ use chromium_mojom::remoting::host::mojom::webrtc_types::DesktopSize;
 use remoting_codec_s1::desktop_frame::{DesktopFrame, FourCc, BYTES_PER_PIXEL, FOURCC_ARGB};
 use remoting_codec_s1::desktop_region::{rect_make_wh, DesktopRegion};
 use remoting_codec_s1::libyuv::{I420Mut, Libyuv, Nv12Mut, PlaneMut, PlaneRef, YuvRef};
-use remoting_codec_s1::utils::ScopedParallelConversionCpuCapForTesting;
 use remoting_protocol_s1::frame_consumer::{FrameConsumer, PixelFormat};
 use remoting_protocol_s2::frame_stats::{FrameStats, FrameStatsConsumer};
 use remoting_protocol_s2::video_renderer::VideoRenderer;
@@ -683,10 +682,10 @@ fn on_frame_converts_below_threshold_i420_to_rgba() {
 
 #[test]
 fn on_frame_converts_parallel_i420_to_bgra() {
-    let _force_parallel = ScopedParallelConversionCpuCapForTesting::new(4);
     let queue = TaskQueue::default();
     let renderer = Rc::new(RefCell::new(FakeVideoRenderer::new()));
     let adapter = new_adapter(&renderer, &queue);
+    adapter.set_parallel_cpu_cap_for_testing(4);
 
     renderer.borrow_mut().frame_consumer.pixel_format = PixelFormat::Bgra;
     let large_i420 = create_pattern_i420_buffer(1024, 542);
@@ -732,10 +731,10 @@ fn on_frame_converts_parallel_i420_to_bgra() {
 
 #[test]
 fn on_frame_preserves_order_when_large_frame_precedes_small_frame() {
-    let _force_parallel = ScopedParallelConversionCpuCapForTesting::new(4);
     let queue = TaskQueue::default();
     let renderer = Rc::new(RefCell::new(FakeVideoRenderer::new()));
     let adapter = new_adapter(&renderer, &queue);
+    adapter.set_parallel_cpu_cap_for_testing(4);
 
     let large_i420 = create_pattern_i420_buffer(1024, 542);
     let small_i420 = create_pattern_i420_buffer(32, 24);
